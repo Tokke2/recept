@@ -1,0 +1,42 @@
+# ============================================================
+# PLATS: /.github/workflows/pin-rotation.yml
+# 🔐 AUTOMATISKT PIN-BYTE VAR 20:e DAG (SPEC 279, ägarorder
+# 2026-11-28: "pin lösen, som byts var 20 dag och mail går till
+# tokke2@gmail.com efter byte med pin koden").
+# Logiken bor i pinrotation.py (testbar). Mejl FÖRE skrivning –
+# ägaren kan aldrig låsas ute. Koden loggas ALDRIG.
+# ============================================================
+name: PIN-rotation (20 dagar)
+
+on:
+  schedule:
+    - cron: '30 3 * * *'      # varje natt 03:30 UTC – byter bara när 20 dagar passerat
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  rotera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rotera PIN vid behov (mejlar fore byte)
+        run: python .github/workflows/pinrotation.py
+
+      - name: Committa nya las.json
+        run: |
+          git config user.name  "PIN-roboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/las.json
+          if git diff --cached --quiet; then
+            echo "Ingen rotation idag - inget att committa."
+          else
+            git commit -m "🔐 PIN-roboten: automatiskt 20-dagarsbyte (koden mejlad till ägaren)"
+            for i in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            done
+            exit 1
+          fi

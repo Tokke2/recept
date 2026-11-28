@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     07 · "Bakad, inte köpt." (typografi + ax)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="ax" stroke="#e67e22" stroke-width="12" fill="#f1c40f" stroke-linecap="round">
+  <path d="M500 180 l0 240" fill="none"/>
+  <path d="M500 220 q-60 -20 -70 -80 q60 20 70 80 z"/><path d="M500 220 q60 -20 70 -80 q-60 20 -70 80 z"/>
+  <path d="M500 290 q-60 -20 -70 -80 q60 20 70 80 z"/><path d="M500 290 q60 -20 70 -80 q-60 20 -70 80 z"/>
+  <path d="M500 360 q-60 -20 -70 -80 q60 20 70 80 z"/><path d="M500 360 q60 -20 70 -80 q-60 20 -70 80 z"/>
+</g>
+<g id="linjer" stroke="#2c3e50" stroke-width="8" stroke-linecap="round">
+  <path d="M180 520 l220 0"/><path d="M600 520 l220 0"/>
+</g>
+<g id="text">
+  <text x="500" y="660" font-size="150" font-weight="bold" text-anchor="middle" fill="#2c3e50">Bakad,</text>
+  <text x="500" y="820" font-size="150" font-weight="bold" text-anchor="middle" fill="#c0392b">inte köpt.</text>
+  <text x="500" y="930" font-size="36" letter-spacing="4" text-anchor="middle" fill="#5f6e70" font-family="'Segoe UI', sans-serif">MITT MASKINKÖK · SEDAN 2025</text>
+</g>
+</svg>

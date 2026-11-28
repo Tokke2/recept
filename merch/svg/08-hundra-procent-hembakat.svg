@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     08 · "100 % HEMBAKAT" (retrobadge)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="badge">
+  <path id="tagg" d="M500 60 l54 44 66 -18 30 62 68 8 -4 68 58 36 -36 58 26 64 -62 28 -8 68 -68 -4 -44 54 -60 -34 -60 34 -44 -54 -68 4 -8 -68 -62 -28 26 -64 -36 -58 58 -36 -4 -68 68 -8 30 -62 66 18 z" fill="#c0392b"/>
+  <circle cx="500" cy="500" r="330" fill="#f6f3ee"/>
+  <circle cx="500" cy="500" r="296" fill="none" stroke="#c0392b" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round"/>
+</g>
+<g id="text">
+  <text x="545" y="430" font-size="170" font-weight="bold" text-anchor="end" fill="#2c3e50">100</text><text x="565" y="430" font-size="110" font-weight="bold" text-anchor="start" fill="#2c3e50">%</text>
+  <text x="500" y="560" font-size="96" font-weight="bold" letter-spacing="4" text-anchor="middle" fill="#c0392b">HEMBAKAT</text>
+  <text x="500" y="650" font-size="38" letter-spacing="3" text-anchor="middle" fill="#5f6e70" font-family="'Segoe UI', sans-serif">NOLL KONSERVERINGSMEDEL</text>
+  <text x="500" y="730" font-size="34" letter-spacing="4" font-weight="bold" text-anchor="middle" fill="#2c3e50">· MITT MASKINKÖK ·</text>
+</g>
+</svg>

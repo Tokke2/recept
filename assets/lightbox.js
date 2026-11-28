@@ -33,6 +33,8 @@
         'box-shadow:0 10px 40px rgba(0,0,0,.6);object-fit:contain;">' +
       '<div id="mk-lb-txt" style="color:#e8e2d6;font-size:.9rem;margin-top:12px;text-align:center;' +
         'max-width:640px;"></div>' +
+      '<a id="mk-lb-lank" href="#" style="display:none;color:#f1c40f;font-size:.88rem;font-weight:700;' +
+        'margin-top:8px;text-decoration:underline;">📖 Öppna receptet</a>' +
       '<div id="mk-lb-nr" style="color:#9aa7ab;font-size:.75rem;margin-top:4px;"></div>';
     document.body.appendChild(overlay);
 
@@ -67,6 +69,9 @@
     overlay.querySelector('#mk-lb-img').alt = b.text || 'Bild ' + (idx + 1);
     overlay.querySelector('#mk-lb-txt').textContent = b.text || '';
     overlay.querySelector('#mk-lb-nr').textContent = lista.length > 1 ? (idx + 1) + ' / ' + lista.length : '';
+    var lank = overlay.querySelector('#mk-lb-lank');   /* 🔗 SPEC 280: bild ↔ recept */
+    if (b.href) { lank.href = b.href; lank.style.display = 'inline-block'; }
+    else { lank.style.display = 'none'; }
     var flera = lista.length > 1;
     overlay.querySelector('#mk-lb-prev').style.display = flera ? '' : 'none';
     overlay.querySelector('#mk-lb-next').style.display = flera ? '' : 'none';

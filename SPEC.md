@@ -3926,6 +3926,18 @@ data i json/, ALDRIG per receptfil.
 
 276b. 🩹 Fix (ägarorder 2026-11-28, skärmdump): Adminpanelen-raden BORTTAGEN ur "Verktyg & data" på startsidan (hemlig sida listas inte publikt – nås via losenord.html-vägen eller direkt-URL) + 📰 Nyheter och 🖼️ Galleri tillagda i startsidans EGNA toppmeny (site.js centralmeny hoppar över sidor med egen .topnav – därför saknades flikarna just där). sw v240. ✔️
 
+277. 🕵️ Adminpanelen flyttad till hemliga /bw-admin/ (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: admin.html borttagen; panelen bor nu på /bw-admin/ (index.html i undermapp – svårgissad adress), PIN-sidlåset i spara.js täcker /bw-admin med och utan index.html. Aldrig i meny/sitemap, noindex.
+
+278. 🎨 10 tryckoriginal i vektor-SVG (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: merch/svg/01–10 – handbyggda, 100 % redigerbara (lager-id, text som <text>, palettkommentar, tryck-tips om text→banor). Motiv: logga-emblemet, Degen sköter sig själv, Riskokarmagi, Knaprigt utan krångel, Mjukglass MAX, Maskinerna jobbar – jag tar äran, Bakad inte köpt, 100 % HEMBAKAT, Köksvapenskölden, Först kaffe sen bakmaskinen. Visas med förhandsvisning + ⬇️-nedladdning i /bw-admin merchfliken (json/merch.json → tryckoriginal). Visuellt kvalitetsgranskade (renderade + finputsade i 2 varv).
+
+279. 🔐 Automatiskt PIN-byte var 20:e dag med mejl (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: pin-rotation.yml (nattligt cron) + pinrotation.py – när pin_datum är ≥20 dagar genereras ny PIN (4 siffror + 2 tecken), MEJLAS till ägaren via Web3Forms (tokke2@gmail.com) FÖRE skrivning (mejlfel ⇒ inget byte, aldrig utelåst), därefter skrivs PBKDF2-hash+salt+datum till json/las.json och committas. Hashformatet bitverifierat mot spara.js (Python-hash == live-hash för nuvarande PIN). Koden loggas aldrig.
+
+280. 📸 Galleri ↔ recept-synk (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: galleribilder kan kopplas till recept i /bw-admin (dropdown ur recept-index). Kopplad bild: 📖-länk i galleriet + i lightboxen, och receptsidan får automatiskt ett "📸 Ur galleriet"-kort (site.js; lightbox lazy-laddas vid klick). Okopplade bilder = noll förändring.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

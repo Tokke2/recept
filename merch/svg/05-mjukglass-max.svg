@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     05 · "Mjukglass MAX" (strut)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="glass">
+  <path d="M400 520 l100 330 l100 -330 z" fill="#e67e22"/>
+  <g stroke="#b35c13" stroke-width="7" opacity=".7">
+    <path d="M415 570 l170 0"/><path d="M435 640 l130 0"/><path d="M455 710 l90 0"/><path d="M475 780 l50 0"/>
+    <path d="M440 530 l55 180"/><path d="M560 530 l-55 180"/>
+  </g>
+  <g id="virvel" transform="translate(0,130)"><path d="M500 150 q90 0 90 80 q70 10 70 80 q0 80 -80 80 l-160 0 q-80 0 -80 -80 q0 -70 70 -80 q0 -80 90 -80 z" fill="#f6f3ee" stroke="#2c3e50" stroke-width="14"/>
+  <circle cx="560" cy="250" r="16" fill="#c0392b"/></g>
+</g>
+<g id="text">
+  <text x="585" y="935" font-size="96" font-weight="bold" text-anchor="end" fill="#2c3e50">Mjukglass</text><text x="615" y="935" font-size="96" font-weight="bold" text-anchor="start" fill="#c0392b">MAX</text>
+  <text x="500" y="985" font-size="36" letter-spacing="3" text-anchor="middle" fill="#5f6e70" font-family="'Segoe UI', sans-serif">HEMMAGJORD · MITT MASKINKÖK</text>
+</g>
+</svg>

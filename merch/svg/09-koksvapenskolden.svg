@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     09 · Köksvapenskölden (visp + degskrapa + banderoll)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="skold">
+  <path d="M500 140 q150 60 280 40 l0 300 q0 240 -280 380 q-280 -140 -280 -380 l0 -300 q130 20 280 -40 z" fill="#2c3e50"/>
+  <path d="M500 200 q120 45 225 35 l0 250 q0 200 -225 320 q-225 -120 -225 -320 l0 -250 q105 10 225 -35 z" fill="#f6f3ee"/>
+</g>
+<g id="verktyg" stroke-linecap="round">
+  <g id="visp" stroke="#c0392b" stroke-width="14" fill="none" transform="rotate(-34 500 520)">
+    <path d="M500 300 l0 120"/><path d="M462 420 q-28 85 38 125 q66 -40 38 -125"/>
+    <path d="M481 420 q-10 72 19 117"/><path d="M519 420 q10 72 -19 117"/>
+    <rect x="482" y="252" width="36" height="60" rx="16" fill="#c0392b" stroke="none"/>
+  </g>
+  <g id="degskrapa" stroke="#e67e22" stroke-width="14" fill="none" transform="rotate(34 500 520)">
+    <path d="M500 300 l0 140"/>
+    <path d="M462 440 l76 0 0 66 q0 44 -38 44 q-38 0 -38 -44 z" fill="#e67e22" stroke="none"/>
+    <rect x="482" y="252" width="36" height="60" rx="16" fill="#e67e22" stroke="none"/>
+  </g>
+  <path id="stjarna" d="M500 640 l14 28 31 5 -22 22 5 31 -28 -15 -28 15 5 -31 -22 -22 31 -5 z" fill="#f1c40f" transform="translate(0,22)"/>
+</g>
+<g id="banderoll">
+  <path d="M170 830 l120 -36 0 86 -120 -14 36 -18 z" fill="#a93226"/>
+  <path d="M830 830 l-120 -36 0 86 120 -14 -36 -18 z" fill="#a93226"/>
+  <path d="M280 780 q220 70 440 0 l0 90 q-220 70 -440 0 z" fill="#c0392b"/>
+  <text x="500" y="868" font-size="54" letter-spacing="3" font-weight="bold" text-anchor="middle" fill="#f6f3ee">MITT MASKINKÖK</text>
+</g>
+</svg>

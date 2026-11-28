@@ -706,3 +706,58 @@ window.__MK_UNDERKAT = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passet);
   else passet();
 })();
+
+
+/* ============================================================
+   📸 GALLERI ↔ RECEPT-SYNKEN (SPEC 280, ägarorder 2026-11-28
+   "bilder i galleriet ska kunna synkas med recepten"):
+   bilder i json/galleri.json som kopplats till ett recept (fältet
+   "recept", sätts i adminpanelen /bw-admin) visas automatiskt som
+   ett "Ur galleriet"-kort på receptsidan. Klick → lightbox
+   (assets/lightbox.js laddas först vid behov). Hittas inga
+   kopplade bilder händer ingenting – noll kostnad för övriga.
+   ============================================================ */
+(function receptgalleri() {
+  'use strict';
+  var rot = window.__MK_ROT || window.__MK_ROOT || './';
+  var vag = decodeURIComponent(location.pathname);
+  var m = vag.match(/\/recept\/([^\/]+\/[^\/]+\.html)$/);
+  if (!m || /MALL/i.test(m[1])) return;
+  var mitt = m[1];
+  fetch(rot + 'json/galleri.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var bilder = ((d && d.bilder) || []).filter(function (b) { return b.recept === mitt && b.src; });
+      if (!bilder.length) return;
+      var kort = document.createElement('div');
+      kort.className = 'card no-print';
+      kort.style.cssText = 'background:#fff;border-radius:16px;padding:16px 18px;margin:14px 0;' +
+        'box-shadow:0 4px 16px rgba(0,0,0,.07);border-top:5px solid #8e44ad;';
+      kort.innerHTML = '<h2 style="font-size:1.05rem;margin:0 0 10px;">📸 Ur galleriet</h2>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        bilder.map(function (b, i) {
+          return '<img src="' + rot + b.src.replace(/"/g, '&quot;') + '" alt="' +
+            String(b.text || 'Galleribild').replace(/"/g, '&quot;') + '" loading="lazy" data-gbi="' + i + '" ' +
+            'style="width:clamp(90px,22vw,150px);height:clamp(90px,22vw,150px);object-fit:cover;' +
+            'border-radius:11px;cursor:zoom-in;background:#efe9df;">';
+        }).join('') +
+        '</div><div style="font-size:.74rem;color:#a5967e;margin-top:8px;">Fler bilder i ' +
+        '<a href="' + rot + 'galleri.html" style="color:#8e44ad;">galleriet</a>.</div>';
+      var fot = document.querySelector('footer');
+      if (fot && fot.parentNode) fot.parentNode.insertBefore(kort, fot);
+      else document.body.appendChild(kort);
+      kort.addEventListener('click', function (e) {
+        var img = e.target && e.target.getAttribute && e.target.getAttribute('data-gbi');
+        if (img === null || img === undefined) return;
+        var oppna = function () {
+          window.__MK_LIGHTBOX.open(bilder.map(function (b) { return { src: rot + b.src, text: b.text || '' }; }), +img);
+        };
+        if (window.__MK_LIGHTBOX) return oppna();
+        var sc = document.createElement('script');
+        sc.src = rot + 'assets/lightbox.js';
+        sc.onload = oppna;
+        document.head.appendChild(sc);
+      });
+    })
+    .catch(function () {});
+})();

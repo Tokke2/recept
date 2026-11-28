@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     04 · "Knaprigt utan krångel" (airfryer)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="airfryer">
+  <path d="M330 280 q-70 0 -70 80 l0 280 q0 80 70 80 l340 0 q70 0 70 -80 l0 -280 q0 -80 -70 -80 z" fill="#2c3e50"/>
+  <path d="M330 280 l340 0 q70 0 70 80 l-480 0 q0 -80 70 -80 z" fill="#22313f"/>
+  <circle cx="500" cy="330" r="22" fill="#f1c40f"/>
+  <path d="M310 480 q-40 0 -40 44 l0 120 q0 76 66 76 l328 0 q66 0 66 -76 l0 -120 q0 -44 -40 -44 z" fill="#e67e22"/>
+  <rect x="430" y="540" width="140" height="26" rx="13" fill="#2c3e50"/>
+  <g id="pommes" stroke="#f1c40f" stroke-width="26" stroke-linecap="round">
+    <path d="M430 250 l0 -90"/><path d="M500 240 l0 -110"/><path d="M570 250 l0 -90"/>
+  </g>
+</g>
+<g id="text">
+  <text x="500" y="850" font-size="92" font-weight="bold" text-anchor="middle" fill="#2c3e50">Knaprigt</text>
+  <text x="500" y="950" font-size="68" font-weight="bold" text-anchor="middle" fill="#e67e22">utan krångel</text>
+</g>
+</svg>

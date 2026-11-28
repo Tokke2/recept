@@ -1,5 +1,58 @@
 {
  "_plats": "/json/merch.json – merchbutiken (FÖRBEREDD, ej lanserad). Varor läggs in via adminpanelen. 'lanserad': false → merch.html visar 'öppnar snart' och sidan ligger utanför meny/sitemap. Betalnings-/butikslösning väljs vid lansering (ägarorder 2026-07-05).",
  "lanserad": false,
- "varor": []
+ "varor": [],
+ "tryckoriginal": [
+  {
+   "fil": "merch/svg/01-logo-emblem.svg",
+   "namn": "Logga-emblemet",
+   "info": "Rund badge – perfekt för tygkassar, klistermärken och bröstmotiv."
+  },
+  {
+   "fil": "merch/svg/02-degen-skoter-sig-sjalv.svg",
+   "namn": "Degen sköter sig själv",
+   "info": "Bakmaskin med humor – t-shirt/förkläde."
+  },
+  {
+   "fil": "merch/svg/03-riskokarmagi.svg",
+   "namn": "Riskokarmagi",
+   "info": "Riskokare med gnistor – mugg/t-shirt."
+  },
+  {
+   "fil": "merch/svg/04-knaprigt-utan-krangel.svg",
+   "namn": "Knaprigt utan krångel",
+   "info": "Airfryer-motivet – förkläde/t-shirt."
+  },
+  {
+   "fil": "merch/svg/05-mjukglass-max.svg",
+   "namn": "Mjukglass MAX",
+   "info": "Strutmotiv – barntröjor/mugg."
+  },
+  {
+   "fil": "merch/svg/06-maskinerna-jobbar.svg",
+   "namn": "Maskinerna jobbar – jag tar äran",
+   "info": "Kugghjul + visp – bästsäljarkandidaten."
+  },
+  {
+   "fil": "merch/svg/07-bakad-inte-kopt.svg",
+   "namn": "Bakad, inte köpt.",
+   "info": "Typografiskt statement – förkläde."
+  },
+  {
+   "fil": "merch/svg/08-hundra-procent-hembakat.svg",
+   "namn": "100 % HEMBAKAT",
+   "info": "Retrobadge med taggad kant – klistermärken."
+  },
+  {
+   "fil": "merch/svg/09-koksvapenskolden.svg",
+   "namn": "Köksvapenskölden",
+   "info": "Crest med visp & degskrapa – brodyr/keps."
+  },
+  {
+   "fil": "merch/svg/10-forst-kaffe-sen-bakmaskinen.svg",
+   "namn": "Först kaffe. Sen bakmaskinen.",
+   "info": "Liggande muggmotiv (1240×1000)."
+  }
+ ],
+ "_tryckinfo": "SPEC 278: 10 redigerbara vektororiginal (100% SVG) i merch/svg/. Inför tryck: konvertera text till banor (Inkscape: Path → Object to Path) om tryckeriet saknar Georgia/Segoe UI."
 }

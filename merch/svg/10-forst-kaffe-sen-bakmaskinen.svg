@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     10 · "Först kaffe. Sen bakmaskinen." (muggmotiv, liggande)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="kopp">
+  <path d="M220 300 l240 0 0 170 q0 110 -120 110 q-120 0 -120 -110 z" fill="#c0392b"/>
+  <path d="M460 330 q90 -10 90 70 q0 80 -95 70" fill="none" stroke="#c0392b" stroke-width="26"/>
+  <ellipse cx="340" cy="300" rx="120" ry="24" fill="#8c2d22"/>
+  <g id="anga" stroke="#5f6e70" stroke-width="11" fill="none" stroke-linecap="round" opacity=".8">
+    <path d="M300 250 q-14 -26 0 -52 q14 -26 0 -52"/>
+    <path d="M380 250 q-14 -26 0 -52 q14 -26 0 -52"/>
+  </g>
+</g>
+<g id="pil" stroke="#f1c40f" stroke-width="13" fill="none" stroke-linecap="round">
+  <path d="M520 620 q110 60 240 10" stroke-dasharray="2 24"/>
+</g>
+<g id="maskin">
+  <rect x="760" y="330" width="260" height="250" rx="30" fill="#2c3e50"/>
+  <rect x="790" y="366" width="200" height="110" rx="16" fill="#f6f3ee"/>
+  <path d="M808 476 q0 -70 82 -70 q82 0 82 70 z" fill="#e67e22"/>
+  <circle cx="850" cy="530" r="15" fill="#f1c40f"/><circle cx="930" cy="530" r="15" fill="#27ae60"/>
+</g>
+<g id="text">
+  <text x="620" y="760" font-size="92" font-weight="bold" text-anchor="middle" fill="#2c3e50">Först <tspan fill="#c0392b">kaffe.</tspan></text>
+  <text x="620" y="862" font-size="70" font-weight="bold" text-anchor="middle" fill="#2c3e50">Sen bakmaskinen.</text>
+  <text x="620" y="930" font-size="30" letter-spacing="4" text-anchor="middle" fill="#5f6e70" font-family="'Segoe UI', sans-serif">MITT MASKINKÖK</text>
+</g>
+</svg>

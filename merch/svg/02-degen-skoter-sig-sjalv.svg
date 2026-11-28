@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     MITT MASKINKÖK · TRYCKORIGINAL (SPEC 278, ägarorder 2026-11-28)
+     02 · "Degen sköter sig själv" (bakmaskin)
+     · 100 %% vektor, redigerbar: lagren har id (oppna i Inkscape/Illustrator)
+     · Palett: rod #c0392b · orange #e67e22 · gul #f1c40f · gron #27ae60 · morkbla #2c3e50 · kram #f6f3ee
+     · TIPS INFOR TRYCK: konvertera texten till banor (Inkscape: Path > Object to Path)
+       om tryckeriet saknar fonten. Transparent bakgrund dar inget annat anges.
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Georgia, 'Times New Roman', serif">
+
+<g id="maskin">
+  <rect x="280" y="300" width="440" height="420" rx="48" fill="#2c3e50"/>
+  <rect x="330" y="360" width="340" height="200" rx="26" fill="#f6f3ee"/>
+  <path d="M360 560 q0 -120 140 -120 q140 0 140 120 z" fill="#e67e22"/>
+  <circle cx="420" cy="640" r="26" fill="#c0392b"/>
+  <circle cx="500" cy="640" r="26" fill="#f1c40f"/>
+  <circle cx="580" cy="640" r="26" fill="#27ae60"/>
+  <rect x="300" y="268" width="400" height="44" rx="22" fill="#22313f"/>
+  <g id="anga" stroke="#f6f3ee" stroke-width="11" fill="none" stroke-linecap="round" opacity=".9">
+    <path d="M450 250 q-15 -26 0 -52 q15 -26 0 -52"/>
+    <path d="M550 250 q-15 -26 0 -52 q15 -26 0 -52"/>
+  </g>
+</g>
+<g id="text">
+  <text x="500" y="830" font-size="86" font-weight="bold" text-anchor="middle" fill="#2c3e50">Degen sköter</text>
+  <text x="500" y="925" font-size="86" font-weight="bold" text-anchor="middle" fill="#c0392b">sig själv.</text>
+  <text x="500" y="975" font-size="34" letter-spacing="3" text-anchor="middle" fill="#5f6e70" font-family="'Segoe UI', sans-serif">MITT MASKINKÖK</text>
+</g>
+</svg>
