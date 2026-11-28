@@ -3672,7 +3672,8 @@
   "🛍️ Butiken – Mitt Maskinkök": "🛍️ The shop - My Machine Kitchen",
   "🛍️ Lägg in vara": "🛍️ Enter item",
   "Galleri": "Gallery",
-  "Nyheter": "News"
+  "Nyheter": "News",
+  "Ur galleriet": "From the gallery"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3682,6 +3683,6 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3671,
+ "_auto_genererade": 3672,
  "_senast_robot": "2026-11-28"
 }

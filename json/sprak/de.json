@@ -3796,13 +3796,14 @@
   "🛍️ Butiken – Mitt Maskinkök": "🛍️ Der Shop – My Machine Kitchen",
   "🛍️ Lägg in vara": "🛍️ Artikel eingeben",
   "Galleri": "Galerie",
-  "Nyheter": "Nachrichten"
+  "Nyheter": "Nachrichten",
+  "Ur galleriet": "Aus der Galerie"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3795,
+ "_auto_genererade": 3796,
  "_senast_robot": "2026-11-28"
 }
