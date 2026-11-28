@@ -3794,13 +3794,15 @@
   "🗄️ Arkivera": "🗄️ Archiv",
   "🛍️ Butiken": "🛍️ Der Laden",
   "🛍️ Butiken – Mitt Maskinkök": "🛍️ Der Shop – My Machine Kitchen",
-  "🛍️ Lägg in vara": "🛍️ Artikel eingeben"
+  "🛍️ Lägg in vara": "🛍️ Artikel eingeben",
+  "Galleri": "Galerie",
+  "Nyheter": "Nachrichten"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3793,
+ "_auto_genererade": 3795,
  "_senast_robot": "2026-11-28"
 }
