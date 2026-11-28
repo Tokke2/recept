@@ -71,6 +71,15 @@
   .tagg { display:inline-block; background:#eef4f8; color:var(--bla); border-radius:7px;
           padding:2px 8px; font-size:.74rem; font-weight:700; margin:2px 3px 0 0; }
   img.tumme { width:56px; height:56px; object-fit:cover; border-radius:9px; vertical-align:middle; margin-right:8px; }
+  /* 📱 SPEC 288: panelen i mobilen – stora flikar, fullbreddsknappar */
+  @media (max-width: 640px) {
+    .flikar { position:sticky; top:0; z-index:50; background:var(--bg); padding:8px 0; margin:0 0 12px; }
+    .flikar button { flex:1 1 30%; font-size:.88rem; padding:11px 8px; min-height:44px; }
+    .knapp { width:100%; min-height:48px; font-size:1rem; }
+    .ikonrad button, .ikonrad a { min-height:42px; padding:9px 13px; font-size:.84rem; }
+    input[type=text], input[type=url], input[type=number], select, textarea { font-size:16px; min-height:44px; }
+    h1 { font-size:1.35rem; }
+  }
 </style>
 </head>
 <body>

@@ -154,10 +154,10 @@ window.__MK_UNDERKAT = {
           'scrollbar-width:none;}' +
         '#mk-nav::-webkit-scrollbar{display:none;}' +
         '#mk-nav .brand{font-size:0;gap:0;margin-right:6px;flex-shrink:0;}' +      /* bara loggan */
-        '#mk-nav .brand img{width:30px;height:30px;}' +
+        '#mk-nav .brand img{width:32px;height:32px;}' +
         '#mk-nav a.lnk{display:flex;flex-direction:column;align-items:center;gap:2px;' +
-          'font-size:1.15rem;line-height:1;padding:6px 9px;min-width:54px;flex-shrink:0;border-radius:11px;}' +
-        '#mk-nav a.lnk span{display:block;font-size:.58rem;font-weight:700;letter-spacing:.01em;}' +
+          'font-size:1.3rem;line-height:1;padding:7px 10px;min-width:60px;flex-shrink:0;border-radius:12px;}' +
+        '#mk-nav a.lnk span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.01em;}' +
         '#mk-nav a.lnk.on{box-shadow:0 2px 8px rgba(192,57,43,.35);}}' +
       /* 📲 APP-LÄGE (installerad PWA, ej receptsidor): riktiga APPFLIKAR
          i botten – ser ut som en riktig app (roadmap 48) */
@@ -167,8 +167,8 @@ window.__MK_UNDERKAT = {
         'box-shadow:0 -4px 16px rgba(0,0,0,.08);}' +
       '#mk-nav.app-bottom .brand{display:none;}' +
       '#mk-nav.app-bottom a.lnk{display:flex;flex-direction:column;align-items:center;gap:2px;' +
-        'flex:1;min-width:0;font-size:1.25rem;line-height:1;padding:6px 2px;border-radius:11px;}' +
-      '#mk-nav.app-bottom a.lnk span{display:block;font-size:.6rem;font-weight:700;}' +
+        'flex:1;min-width:0;font-size:1.4rem;line-height:1;padding:7px 2px;border-radius:12px;}' +
+      '#mk-nav.app-bottom a.lnk span{display:block;font-size:.7rem;font-weight:700;}' +
       'body.mk-has-bottomnav{padding-bottom:76px!important;}' +
       /* flytande knappar lyfts över bottenflikar i app-läge */
       'body.mk-has-bottomnav #mk-top{bottom:88px;}' +
@@ -300,7 +300,7 @@ window.__MK_UNDERKAT = {
     var tx = document.createElement('button');
     tx.type = 'button';
     tx.title = 'Textstorlek: A → A+ → A++ (sparas i din webbläsare)';
-    tx.style.cssText = 'margin-left:4px;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit;flex:0 0 auto;';
+    tx.style.cssText = 'margin-left:4px;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:9px;padding:9px 12px;font-weight:700;font-size:.82rem;cursor:pointer;font-family:inherit;flex:0 0 auto;min-height:40px;';
     var visaTx = function (nv) { tx.textContent = ['🔠 A', '🔠 A+', '🔠 A++'][nv] || '🔠 A'; };
     visaTx(window.__MK_TEXTSKALA ? window.__MK_TEXTSKALA.niva : 0);
     tx.onclick = function () { if (window.__MK_TEXTSKALA) visaTx(window.__MK_TEXTSKALA.vaxla()); };

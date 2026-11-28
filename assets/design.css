@@ -301,3 +301,41 @@ html.mk-dark .card { border: 1px solid rgba(255, 255, 255, .06); }
 @media (max-width: 900px) {
   .card { padding-left: clamp(14px, 3vw, 24px); padding-right: clamp(14px, 3vw, 24px); }
 }
+
+/* ============================================================
+   📱 SPEC 288: MOBILPOLISHEN (ägarorder 2026-11-28 "bättre layout
+   och design i mobilappen, bättre synlighet och knappar och ikoner,
+   hela sidan"). Central fil = gäller ALLA sidor. Mörkt läge lägger
+   sina färger EFTER denna fil (morkt.js) och vinner – tryggt.
+   ============================================================ */
+
+/* --- Träffytor: tumvänliga knappar & fält på alla pekskärmar --- */
+@media (pointer: coarse) {
+  button, .btn, .link-btn, .knapp, .tool-btn, a.cta, input[type="submit"] {
+    min-height: 46px;
+  }
+  input[type="text"], input[type="url"], input[type="number"], input[type="search"],
+  input[type="password"], input[type="email"], input[type="date"], select, textarea {
+    font-size: 16px;          /* stoppar iOS-zoomhoppet vid fokus */
+    min-height: 44px;
+  }
+  .flikar button, .chip, .mrec-chip { min-height: 40px; }
+}
+
+/* --- Synlighet: mer kontrast & luft på små skärmar --- */
+@media (max-width: 640px) {
+  .mini, .muted, small, .under { color: #44545d; }
+  .card h2, .rcard h2 { letter-spacing: .01em; }
+  .card, .rcard, .mcard { border-radius: 16px; }
+  footer { font-size: .84rem; padding-bottom: 14px; }
+  /* flytande knappar: stora nog att träffa med tummen */
+  #mk-top, #mk-fab { min-width: 52px; min-height: 52px; font-size: 1.25rem; }
+}
+
+/* --- Tydligt tangentbords-/switchfokus på HELA sajten --- */
+:focus-visible {
+  outline: 3px solid #2980b9;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+

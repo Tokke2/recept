@@ -3959,6 +3959,9 @@ data i json/, ALDRIG per receptfil.
 287. 📱 Adminpanelen som egen PWA-app (ägarorder 2026-11-28) ✔️
    KLART 2026-11-28: bw-admin/manifest.json (MK Admin, standalone, scope ./) + egna appikoner (emblemet på mörk platta med ADMIN-band, 192+512 maskable) + apple-touch-ikon. Installeras via "Lägg till på hemskärmen" på /bw-admin – egen app-ikon skild från huvudappen. sw cachear aldrig /bw-admin (alltid färsk panel).
 
+288. 📱 Mobilpolishen – hela sajten (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: central designhöjning för mobil/pekskärm. design.css: tumvänliga träffytor (knappar ≥46 px, fält ≥44 px + 16 px font = inget iOS-zoomhopp), bättre textkontrast på små skärmar (.mini/.muted/.under), större flytande knappar (≥52 px), tydligt :focus-visible-fokus på hela sajten. Menyerna (centralmenyn + startsidans topnav + appens bottenflikar): ikoner 1.3–1.4rem, fliketiketter .58→.68rem, träffytor 60 px, loggan 32 px, större 🔠-knapp. /bw-admin i mobilen: sticky flikrad, fullbreddsknappar, 44px+-flikar. Mörkt läge opåverkat (morkt.js läggs efter design.css och vinner).
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
