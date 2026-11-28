@@ -3921,6 +3921,9 @@ data i json/, ALDRIG per receptfil.
 275. 🧱 Standardkonverteraren (ägarorder 2026-07-05, "robot ska konvertera alla recept till samma standard") ✔️
    KLART 2026-07-05: självläkningens steg 24 konverterar gamla blandtabellrecept till sajtstandarden: stegrader → Gör så här-kortets <ol> (egna rubriker som 🔥 FORMNING blir <h3>-sektioner), tipsrader → 💡 Tips-kortet, ingredienstabellen behåller ENDAST rader med mängd. Trygghet: original till backup/recept-standard/ FÖRE ändring (skrivs aldrig över), mk-ing2-recept röres aldrig, idempotent, JSON-LD/meta orörda. Första körningen: 5 recept konverterade (applekakan 22 rader, äppelbrödet 17, tomatsåsen 19, lökbrödet 9, havresmuldegen 7). BONUS: steg 22-synken läser nu även mk-ing2-tabeller (data-namn/data-mangd) + rubrikvarianter → täckning 143 → 232 rader.
 
+276. 🕵️ Hemliga adminpanelen + nyheter/galleri/some/merch (ägarorder 2026-07-05) ✔️
+   KLART 2026-07-05: admin.html – PIN-låst (spara.js sidlås), noindex, ALDRIG i meny/sitemap. Fem flikar: 📝 Inlägg (→ json/inlagg.json → nyheter.html), 🖼️ Galleri (bilduppladdning till images/galleri/ via GitHub API → json/galleri.json → galleri.html, båda med delad lightbox assets/lightbox.js: pilar/svep/Esc/bildtext), 📣 Sociala medier (robotens steg 25 skriver utkast + passande hashtags per recept i json/some-utkast.json – ROBOTEN PUBLICERAR ALDRIG SJÄLV, ägaren kopierar/delar FB/X/Pinterest med ett klick; Buffer/Zapier-webhook förberedd i localStorage), 🛍️ Merch (json/merch.json, FÖRBEREDD men EJ lanserad – besökare ser "öppnar snart" på merch.html, butiks-/betallösning väljs vid lansering per ägarorder), 📬 Inkorg (alla formulär går redan till EN adress via Web3Forms-nyckeln; arkivering till json/inkorg.json). Nyheter + Galleri i centralmenyn och sitemapen; ägarredigerade some-utkast bevaras alltid (bevarandetest grönt).
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

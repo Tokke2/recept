@@ -297,7 +297,8 @@ def steg6_sitemap():
     rotsidor = ['', 'recept.html', 'matratter.html', 'maskindatabas.html', 'koksskarm.html',
                 'ingredienser.html', 'nytt-recept.html', 'maskin-import.html',
                 'forslag.html', 'status.html', 'stod.html', 'kopguide.html', 'printables.html',
-                'kokbok.html']   # 📔 e-kokboken (SPEC 251)
+                'kokbok.html',   # 📔 e-kokboken (SPEC 251)
+                'nyheter.html', 'galleri.html']   # 📰🖼️ SPEC 276 (admin.html/merch.html hålls MEDVETET utanför)
 
     def gitdatum(path):
         try:
@@ -1487,6 +1488,83 @@ def steg24_standardkonvertering():
 
 
 
+
+def steg25_someutkast():
+    """📣 SOME-UTKASTROBOTEN (SPEC 276, ägarorder 2026-07-05): skriver
+    ett färdigt inläggsutkast med passande hashtags för varje recept →
+    json/some-utkast.json. Adminpanelen (admin.html) visar utkasten med
+    kopiera/dela-knappar. STÅENDE REGEL: roboten PUBLICERAR ALDRIG själv
+    – den bara förbereder. Ägarens handredigerade texter och
+    publicerade-listan bevaras alltid (nya utkast läggs bara TILL,
+    befintliga skrivs aldrig över)."""
+    fil = 'json/some-utkast.json'
+    bas = 'https://tokke2.github.io/recept/'
+    try:
+        gamla = json.load(open(fil, encoding='utf-8'))
+    except Exception:
+        gamla = {}
+    utkast = {u.get('id'): u for u in gamla.get('utkast', []) if u.get('id')}
+    KAT = {'bakning': ['#bakning', '#hembakat'], 'brod': ['#bröd', '#hembakat'],
+           'deg': ['#deg', '#bakning'], 'glass': ['#glass', '#hemmagjordglass'],
+           'efterratt': ['#efterrätt', '#dessert'], 'varmratt': ['#middagstips', '#vardagsmat'],
+           'sas': ['#sås', '#matlagning'], 'frukost': ['#frukost'], 'dryck': ['#dryck'],
+           'tillbehor': ['#tillbehör', '#matlagning']}
+    MASKIN = [('riskokare', '#riskokare'), ('bakmaskin', '#bakmaskin'),
+              ('airfryer', '#airfryer'), ('creami', '#ninjacreami'),
+              ('glassmaskin', '#glassmaskin'), ('tryckkokare', '#tryckkokare')]
+    fanns, nya = set(), 0
+    for f in sorted(glob.glob('recept/*/*.html')):
+        bn = os.path.basename(f)
+        if bn.upper().startswith('MALL'):
+            continue
+        try:
+            html = open(f, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            continue
+        if 'STUB - receptet har flyttat' in html[:400]:
+            continue
+        rid = f.split('/', 1)[1]
+        fanns.add(rid)
+        if rid in utkast:   # ✋ aldrig skriva över (ägaren kan ha redigerat)
+            continue
+        mt = re.search(r'<title>(.*?)</title>', html, re.S)
+        titel = re.sub(r'\s*\|\s*Mitt Maskinkök\s*$', '', mt.group(1).strip()) if mt else bn
+        md = re.search(r'<meta name="description" content="([^"]*)"', html)
+        besk = (md.group(1).strip() if md else '')[:220]
+        lo = html.lower()
+        taggar = ['#mittmaskinkok', '#recept', '#hemlagat']
+        taggar += KAT.get(f.split('/')[1], ['#matlagning'])
+        taggar += [t for n, t in MASKIN if n in lo]
+        taggar = list(dict.fromkeys(taggar))[:8]
+        from urllib.parse import quote
+        url = bas + 'recept/' + '/'.join(quote(x) for x in rid.split('/'))
+        utkast[rid] = {
+            'id': rid, 'titel': titel,
+            'text': titel + '\n\n' + (besk + '\n\n' if besk else '') + '👉 ' + url,
+            'hashtags': taggar, 'url': url, 'datum': str(date.today())
+        }
+        nya += 1
+    bort = [k for k in utkast if k not in fanns]   # 🧹 raderade recept
+    for k in bort:
+        del utkast[k]
+    ut = {
+        '_plats': '/json/some-utkast.json (AUTOGENERERAD av sjalvlakning.py steg25 – '
+                  'utkast för sociala medier, visas i admin.html; roboten publicerar ALDRIG själv)',
+        'utkast': sorted(utkast.values(), key=lambda u: (u.get('datum', ''), u['id']), reverse=True),
+        'publicerade': gamla.get('publicerade', [])
+    }
+    nytt = json.dumps(ut, ensure_ascii=False, indent=1)
+    try:
+        gammalt = open(fil, encoding='utf-8').read()
+    except Exception:
+        gammalt = ''
+    if nytt != gammalt:
+        open(fil, 'w', encoding='utf-8').write(nytt)
+        if nya or bort:
+            rader.append('| json/some-utkast.json | 📣 %d nya some-utkast, %d städade (roboten publicerar aldrig själv) |' % (nya, len(bort)))
+
+
+
 def main():
     maskiner = lasta_maskiner()
     steg1_effekt(maskiner)
@@ -1510,6 +1588,7 @@ def main():
     steg22_ingredienssynk()
     steg23_prishistorik()
     steg24_standardkonvertering()
+    steg25_someutkast()
     steg12_beskrivningar()
     steg6_sitemap()
     steg7_receptindex()

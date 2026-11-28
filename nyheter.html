@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- PLATS: /nyheter.html (repo-roten)
+     📰 NYHETER (SPEC 276) – inlägg postade via hemliga adminpanelen (admin.html).
+     Läser json/inlagg.json, bilder öppnas i lightbox (assets/lightbox.js). -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#2980b9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📰 Nyheter – Mitt Maskinkök</title>
+<link rel="canonical" href="https://tokke2.github.io/recept/nyheter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mitt Maskinkök">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="📰 Nyheter – Mitt Maskinkök">
+<meta property="og:description" content="Nytt från köket: inlägg, bakhelger, nya recept och maskiner.">
+<meta property="og:url" content="https://tokke2.github.io/recept/nyheter.html">
+<meta property="og:image" content="https://tokke2.github.io/recept/images/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Nytt från köket: inlägg, bakhelger, nya recept och maskiner i Mitt Maskinkök.">
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --dark:#22313f; --muted:#5f6e70; --line:#eee2d2; --bla:#2980b9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Segoe UI',system-ui,sans-serif; color:var(--dark);
+    background:
+      radial-gradient(circle at 8% 4%, rgba(41,128,185,.12), transparent 34%),
+      radial-gradient(circle at 92% 10%, rgba(230,126,34,.10), transparent 32%),
+      var(--bg);
+    padding:clamp(12px,3vw,26px); max-width:min(860px,95vw); margin:0 auto; padding-bottom:110px;
+  }
+  h1 { font-family:Georgia,serif; font-size:clamp(1.4rem,4.5vw,2rem); margin:14px 0 4px; }
+  .under { color:var(--muted); font-size:clamp(.84rem,2.3vw,.95rem); margin-bottom:18px; }
+  .card {
+    background:var(--card); border-radius:clamp(14px,2.5vw,18px); padding:clamp(16px,3.4vw,26px);
+    margin-bottom:clamp(12px,2.4vw,18px); box-shadow:0 4px 18px rgba(0,0,0,.07); border-top:5px solid var(--bla);
+  }
+  .card h2 { font-size:clamp(1.05rem,3vw,1.3rem); margin-bottom:4px; }
+  .datum { font-size:.74rem; letter-spacing:.09em; font-weight:800; color:#a5967e; text-transform:uppercase; }
+  .text { color:var(--dark); font-size:clamp(.88rem,2.4vw,.96rem); line-height:1.7; margin-top:10px; white-space:pre-wrap; }
+  .bilder { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .bilder img {
+    width:clamp(110px,28vw,180px); height:clamp(110px,28vw,180px); object-fit:cover;
+    border-radius:12px; cursor:zoom-in; border:1px solid var(--line); background:#efe9df;
+  }
+  #tomt { text-align:center; padding:40px 10px; color:var(--muted); }
+  footer { text-align:center; color:#a5967e; font-size:.78rem; padding:26px 0 10px; }
+</style>
+</head>
+<body>
+
+<h1>📰 Nyheter</h1>
+<p class="under">Nytt från köket – inlägg, bakhelger, nya recept och maskiner. Klicka på bilderna för att förstora.</p>
+
+<div id="flode" aria-live="polite"></div>
+<div id="tomt" hidden>
+  <div style="font-size:2.4rem;">🍞</div>
+  <p style="margin-top:8px;">Inga inlägg ännu – men ugnen är varm. Titta in snart igen!</p>
+</div>
+
+<footer>Mitt Maskinkök · <a href="index.html" style="color:#a5967e;">Startsidan</a></footer>
+
+<script>
+(function () {
+  'use strict';
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  fetch('json/inlagg.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var alla = (d && d.inlagg) || [];
+      if (!alla.length) { document.getElementById('tomt').hidden = false; return; }
+      var ut = alla.map(function (p, pi) {
+        var bilder = (p.bilder || []).map(function (b, bi) {
+          return '<img src="' + esc(b) + '" alt="' + esc(p.titel || 'Bild') + '" loading="lazy" ' +
+                 'data-post="' + pi + '" data-bild="' + bi + '">';
+        }).join('');
+        return '<article class="card">' +
+          '<div class="datum">' + esc(p.datum || '') + '</div>' +
+          '<h2>' + esc(p.titel || 'Inlägg') + '</h2>' +
+          '<div class="text">' + esc(p.text || '') + '</div>' +
+          (bilder ? '<div class="bilder">' + bilder + '</div>' : '') +
+        '</article>';
+      }).join('');
+      var flode = document.getElementById('flode');
+      flode.innerHTML = ut;
+      flode.addEventListener('click', function (e) {
+        var img = e.target.closest ? e.target.closest('img[data-post]') : null;
+        if (!img || !window.__MK_LIGHTBOX) return;
+        var post = alla[+img.getAttribute('data-post')] || {};
+        var lista = (post.bilder || []).map(function (b) { return { src: b, text: post.titel || '' }; });
+        window.__MK_LIGHTBOX.open(lista, +img.getAttribute('data-bild'));
+      });
+    })
+    .catch(function () { document.getElementById('tomt').hidden = false; });
+})();
+</script>
+<script src="assets/lightbox.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

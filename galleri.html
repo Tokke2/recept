@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- PLATS: /galleri.html (repo-roten)
+     🖼️ BILDGALLERIET (SPEC 276) – bilder upplagda via hemliga adminpanelen (admin.html).
+     Läser json/galleri.json, allt öppnas i lightbox (assets/lightbox.js). -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#8e44ad">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🖼️ Galleri – Mitt Maskinkök</title>
+<link rel="canonical" href="https://tokke2.github.io/recept/galleri.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mitt Maskinkök">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="🖼️ Galleri – Mitt Maskinkök">
+<meta property="og:description" content="Bilder från köket: bak, maskiner och resultat.">
+<meta property="og:url" content="https://tokke2.github.io/recept/galleri.html">
+<meta property="og:image" content="https://tokke2.github.io/recept/images/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Bildgalleriet i Mitt Maskinkök – bak, maskiner och resultat, direkt ur köket.">
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --dark:#22313f; --muted:#5f6e70; --line:#eee2d2; --lila:#8e44ad; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Segoe UI',system-ui,sans-serif; color:var(--dark);
+    background:
+      radial-gradient(circle at 8% 4%, rgba(142,68,173,.11), transparent 34%),
+      radial-gradient(circle at 92% 10%, rgba(241,196,15,.09), transparent 32%),
+      var(--bg);
+    padding:clamp(12px,3vw,26px); max-width:min(1100px,95vw); margin:0 auto; padding-bottom:110px;
+  }
+  h1 { font-family:Georgia,serif; font-size:clamp(1.4rem,4.5vw,2rem); margin:14px 0 4px; }
+  .under { color:var(--muted); font-size:clamp(.84rem,2.3vw,.95rem); margin-bottom:18px; }
+  #rutnat {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(130px,30vw,220px),1fr)); gap:12px;
+  }
+  figure {
+    background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.08);
+    cursor:zoom-in; border:1px solid var(--line);
+  }
+  figure img { width:100%; aspect-ratio:1; object-fit:cover; display:block; background:#efe9df; }
+  figcaption { font-size:.78rem; color:var(--muted); padding:8px 10px; line-height:1.4; }
+  #tomt { text-align:center; padding:40px 10px; color:var(--muted); }
+  footer { text-align:center; color:#a5967e; font-size:.78rem; padding:26px 0 10px; }
+</style>
+</head>
+<body>
+
+<h1>🖼️ Galleri</h1>
+<p class="under">Bilder från köket – klicka för att förstora, bläddra med pilarna eller svep.</p>
+
+<div id="rutnat" aria-live="polite"></div>
+<div id="tomt" hidden>
+  <div style="font-size:2.4rem;">📷</div>
+  <p style="margin-top:8px;">Galleriet är tomt ännu – bilderna är på väg ur ugnen!</p>
+</div>
+
+<footer>Mitt Maskinkök · <a href="index.html" style="color:#a5967e;">Startsidan</a></footer>
+
+<script>
+(function () {
+  'use strict';
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  fetch('json/galleri.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var bilder = (d && d.bilder) || [];
+      if (!bilder.length) { document.getElementById('tomt').hidden = false; return; }
+      var rutnat = document.getElementById('rutnat');
+      rutnat.innerHTML = bilder.map(function (b, i) {
+        return '<figure data-i="' + i + '">' +
+          '<img src="' + esc(b.src) + '" alt="' + esc(b.text || 'Galleribild') + '" loading="lazy">' +
+          (b.text ? '<figcaption>' + esc(b.text) + '</figcaption>' : '') +
+        '</figure>';
+      }).join('');
+      rutnat.addEventListener('click', function (e) {
+        var fig = e.target.closest ? e.target.closest('figure[data-i]') : null;
+        if (!fig || !window.__MK_LIGHTBOX) return;
+        window.__MK_LIGHTBOX.open(bilder.map(function (b) { return { src: b.src, text: b.text || '' }; }),
+                                  +fig.getAttribute('data-i'));
+      });
+    })
+    .catch(function () { document.getElementById('tomt').hidden = false; });
+})();
+</script>
+<script src="assets/lightbox.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

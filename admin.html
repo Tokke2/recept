@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<!-- PLATS: /admin.html (repo-roten)
+     🕵️ HEMLIGA ADMINPANELEN (SPEC 276, ägarorder 2026-07-05).
+     · PIN-låst hel sida (spara.js sidlås, samma PIN som allt annat)
+     · Ligger ALDRIG i meny eller sitemap, noindex
+     · Flikar: 📝 Inlägg · 🖼️ Galleri · 📣 Sociala medier · 🛍️ Merch · 📬 Inkorg
+     · Allt sparas till repot via __MK_SPARA (GitHub-nyckeln i ägarens webbläsare)
+     · Sociala medier: roboten SKRIVER utkast (steg 25) men publicerar ALDRIG –
+       ägaren delar med ett klick. Buffer/Zapier-webhook förberedd. -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#2c3e50">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>🕵️ Adminpanelen – Mitt Maskinkök</title>
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --dark:#22313f; --muted:#5f6e70; --line:#eee2d2;
+          --rod:#c0392b; --gron:#27ae60; --bla:#2980b9; --orange:#e67e22; --lila:#8e44ad; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Segoe UI',system-ui,sans-serif; color:var(--dark); background:var(--bg);
+    padding:clamp(12px,3vw,26px); max-width:min(900px,95vw); margin:0 auto; padding-bottom:110px;
+  }
+  h1 { font-family:Georgia,serif; font-size:clamp(1.3rem,4vw,1.8rem); margin:12px 0 2px; }
+  .under { color:var(--muted); font-size:.86rem; margin-bottom:16px; }
+  .flikar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .flikar button {
+    border:1.5px solid var(--line); background:#fff; color:var(--dark); border-radius:999px;
+    padding:8px 14px; font-weight:700; font-size:.84rem; cursor:pointer; font-family:inherit;
+  }
+  .flikar button.on { background:var(--dark); color:#fff; border-color:var(--dark); }
+  .panel { display:none; }
+  .panel.on { display:block; }
+  .card {
+    background:var(--card); border-radius:16px; padding:clamp(14px,3vw,22px);
+    margin-bottom:14px; box-shadow:0 4px 16px rgba(0,0,0,.07); border-top:5px solid var(--tc,var(--bla));
+  }
+  .card h2 { font-size:1.05rem; margin-bottom:10px; }
+  label { display:block; font-size:.78rem; font-weight:700; color:var(--muted); margin:10px 0 4px; }
+  input[type=text], input[type=url], input[type=number], textarea, select {
+    width:100%; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px;
+    font-family:inherit; font-size:.9rem; background:#fdfcfa; color:var(--dark);
+  }
+  textarea { min-height:110px; resize:vertical; line-height:1.55; }
+  .knapp {
+    background:var(--gron); color:#fff; border:none; border-radius:11px; padding:11px 20px;
+    font-weight:700; font-size:.92rem; cursor:pointer; font-family:inherit; margin-top:12px;
+  }
+  .knapp.bla { background:var(--bla); } .knapp.rod { background:var(--rod); }
+  .knapp.ghost { background:none; border:1.5px solid var(--line); color:var(--dark); }
+  .knapp[disabled] { opacity:.5; cursor:wait; }
+  .status { font-size:.82rem; margin-top:8px; min-height:1.2em; }
+  .status.ok { color:var(--gron); } .status.fel { color:var(--rod); }
+  .lista .rad {
+    border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px;
+    font-size:.84rem; background:#fdfcfa;
+  }
+  .lista .rad b { display:block; }
+  .mini { font-size:.74rem; color:var(--muted); }
+  .ikonrad { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .ikonrad button, .ikonrad a {
+    border:1.5px solid var(--line); background:#fff; border-radius:9px; padding:6px 11px;
+    font-size:.78rem; font-weight:700; cursor:pointer; font-family:inherit; color:var(--dark);
+    text-decoration:none; display:inline-block;
+  }
+  .tagg { display:inline-block; background:#eef4f8; color:var(--bla); border-radius:7px;
+          padding:2px 8px; font-size:.74rem; font-weight:700; margin:2px 3px 0 0; }
+  img.tumme { width:56px; height:56px; object-fit:cover; border-radius:9px; vertical-align:middle; margin-right:8px; }
+</style>
+</head>
+<body>
+
+<h1>🕵️ Adminpanelen</h1>
+<p class="under">Hemlig ägarsida – inlägg, galleri, sociala medier, merch och inkorg. Allt sparas direkt till repot (synligt live inom ~2 min).</p>
+
+<div class="flikar" role="tablist">
+  <button data-flik="inlagg" class="on">📝 Inlägg</button>
+  <button data-flik="galleri">🖼️ Galleri</button>
+  <button data-flik="some">📣 Sociala medier</button>
+  <button data-flik="merch">🛍️ Merch</button>
+  <button data-flik="inkorg">📬 Inkorg</button>
+</div>
+
+<!-- ================= 📝 INLÄGG ================= -->
+<section class="panel on" id="panel-inlagg">
+  <div class="card" style="--tc:var(--bla);">
+    <h2>📝 Nytt inlägg <span class="mini">→ visas på <a href="nyheter.html" target="_blank">nyheter.html</a></span></h2>
+    <label for="in-titel">Rubrik</label>
+    <input type="text" id="in-titel" placeholder="T.ex. Bakhelg: tre nya bröd på gång">
+    <label for="in-text">Text (radbrytningar behålls)</label>
+    <textarea id="in-text" placeholder="Vad händer i köket?"></textarea>
+    <label for="in-bild">Bilder (valfritt – väljer du filer laddas de upp till images/galleri/)</label>
+    <input type="file" id="in-bild" accept="image/*" multiple>
+    <button class="knapp" id="in-spara">📤 Publicera inlägget</button>
+    <div class="status" id="in-status"></div>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>Senaste inläggen</h2>
+    <div class="lista" id="in-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= 🖼️ GALLERI ================= -->
+<section class="panel" id="panel-galleri">
+  <div class="card" style="--tc:var(--lila);">
+    <h2>🖼️ Lägg upp i galleriet <span class="mini">→ visas på <a href="galleri.html" target="_blank">galleri.html</a></span></h2>
+    <label for="ga-fil">Bildfiler (laddas upp till images/galleri/)</label>
+    <input type="file" id="ga-fil" accept="image/*" multiple>
+    <label for="ga-url">…eller en bild-URL (t.ex. redan uppladdad bild)</label>
+    <input type="url" id="ga-url" placeholder="https://…">
+    <label for="ga-text">Bildtext (gäller alla valda bilder)</label>
+    <input type="text" id="ga-text" placeholder="T.ex. Lökbrödet nybakat ur Yum Asian">
+    <button class="knapp" id="ga-spara">📤 Lägg upp</button>
+    <div class="status" id="ga-status"></div>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>I galleriet nu</h2>
+    <div class="lista" id="ga-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= 📣 SOCIALA MEDIER ================= -->
+<section class="panel" id="panel-some">
+  <div class="card" style="--tc:var(--gron);">
+    <h2>📣 Robotens färdiga utkast</h2>
+    <p class="mini">Roboten skriver ett utkast med passande hashtags för varje recept (uppdateras varje natt) –
+    men <b>publicerar aldrig själv</b>. Du granskar, kopierar eller delar med ett klick. ✅ döljer utkastet när du postat det.</p>
+    <div class="lista" id="so-lista" style="margin-top:10px;"><span class="mini">Laddar…</span></div>
+    <button class="knapp ghost" id="so-visa-publicerade" style="display:none;">👁️ Visa redan publicerade</button>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>⚙️ Äkta autopublicering (förberedd)</h2>
+    <p class="mini">Klistra in en webhook-URL från Buffer/Zapier/Make så får varje utkast en ⚡-knapp som skickar
+    texten dit för schemalagd publicering. URL:en sparas bara i din webbläsare.</p>
+    <label for="so-hook">Webhook-URL</label>
+    <input type="url" id="so-hook" placeholder="https://hooks.zapier.com/… (tomt = av)">
+    <button class="knapp bla" id="so-hook-spara">💾 Spara</button>
+    <div class="status" id="so-hook-status"></div>
+  </div>
+</section>
+
+<!-- ================= 🛍️ MERCH ================= -->
+<section class="panel" id="panel-merch">
+  <div class="card" style="--tc:var(--orange);">
+    <h2>🛍️ Lägg in vara <span class="mini">→ <a href="merch.html?granska=1" target="_blank">förhandsgranska butiken</a></span></h2>
+    <p class="mini" id="me-lage"></p>
+    <label for="me-namn">Varans namn</label>
+    <input type="text" id="me-namn" placeholder="T.ex. Förkläde – Mitt Maskinkök">
+    <label for="me-pris">Pris (kr)</label>
+    <input type="number" id="me-pris" min="0" step="1" placeholder="249">
+    <label for="me-besk">Beskrivning (valfri)</label>
+    <input type="text" id="me-besk" placeholder="100 % bomull, tryck fram och bak">
+    <label for="me-bildfil">Produktbild (fil…)</label>
+    <input type="file" id="me-bildfil" accept="image/*">
+    <label for="me-bild">…eller bild-URL</label>
+    <input type="url" id="me-bild" placeholder="https://…">
+    <label for="me-lank">Köplänk (lämna tom tills butikslösningen är vald)</label>
+    <input type="url" id="me-lank" placeholder="https://… (Spreadshirt/Printful/annat)">
+    <label for="me-status">Status</label>
+    <select id="me-status">
+      <option value="utkast">Utkast (syns bara i förhandsgranskning)</option>
+      <option value="aktiv">Aktiv (syns när butiken lanserats)</option>
+    </select>
+    <button class="knapp" id="me-spara">📤 Spara varan</button>
+    <div class="status" id="me-status-rad"></div>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>Varor i butiken</h2>
+    <div class="lista" id="me-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= 📬 INKORG ================= -->
+<section class="panel" id="panel-inkorg">
+  <div class="card" style="--tc:var(--rod);">
+    <h2>📬 Inkorgen</h2>
+    <p class="mini">Alla formulär på sajten (förslag, önskelista, felrapporter) mejlas redan till <b>en och samma adress</b>
+    via Web3Forms-nyckeln i <code>json/forslag.json</code>. Här kan du arkivera meddelanden värda att spara –
+    de hamnar i repot och följer med i backuperna.</p>
+    <label for="ik-kalla">Källa</label>
+    <select id="ik-kalla">
+      <option>Förslagslådan</option><option>Önskelistan</option><option>Felrapport</option><option>Mejl</option><option>Annat</option>
+    </select>
+    <label for="ik-text">Meddelandet (klistra in)</label>
+    <textarea id="ik-text" placeholder="Klistra in mejlet/meddelandet här…"></textarea>
+    <button class="knapp" id="ik-spara">🗄️ Arkivera</button>
+    <div class="status" id="ik-status"></div>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>Arkiverade meddelanden</h2>
+    <div class="lista" id="ik-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<footer style="text-align:center;color:#a5967e;font-size:.78rem;padding:20px 0;">
+  🔒 PIN-låst ägarsida · ligger inte i meny eller sitemap · <a href="index.html" style="color:#a5967e;">Startsidan</a>
+</footer>
+
+<script src="assets/spara.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.__MK_SPARA;
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function idag() { return new Date().toISOString().slice(0, 10); }
+  function sattStatus(id, text, ok) {
+    var el = document.getElementById(id);
+    el.textContent = text; el.className = 'status ' + (ok ? 'ok' : 'fel');
+  }
+  function slug(t) {
+    return String(t).toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'bild';
+  }
+  async function lasJson(fil, reserv) {
+    try {
+      var r = await fetch(fil + '?x=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) return await r.json();
+    } catch (e) {}
+    return reserv;
+  }
+  /* 📤 fil → base64 → images/galleri/ via GitHub API. Returnerar sökvägen. */
+  function tillB64(fil) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { res(String(fr.result).split(',')[1]); };
+      fr.onerror = rej;
+      fr.readAsDataURL(fil);
+    });
+  }
+  async function laddaUppBild(fil, prefix) {
+    var andelse = (fil.name.match(/\.(jpe?g|png|webp|gif)$/i) || ['.jpg'])[0].toLowerCase();
+    var vag = 'images/galleri/' + idag() + '-' + (prefix || '') + slug(fil.name.replace(/\.[^.]+$/, '')) +
+              '-' + Math.random().toString(36).slice(2, 6) + andelse;
+    var b64 = await tillB64(fil);
+    var r = await S.save(vag, b64, '🖼️ Adminpanelen: bild ' + vag, true);
+    if (!r.ok) throw new Error(r.error || 'Uppladdningen misslyckades');
+    return vag;
+  }
+
+  /* ---------- flikväxlingen ---------- */
+  document.querySelectorAll('.flikar button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('.flikar button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.panel').forEach(function (p) {
+        p.classList.toggle('on', p.id === 'panel-' + b.getAttribute('data-flik'));
+      });
+    };
+  });
+
+  /* ================= 📝 INLÄGG ================= */
+  async function visaInlagg() {
+    var d = await lasJson('json/inlagg.json', { inlagg: [] });
+    document.getElementById('in-lista').innerHTML = (d.inlagg || []).slice(0, 10).map(function (p) {
+      return '<div class="rad"><b>' + esc(p.titel) + '</b><span class="mini">' + esc(p.datum) +
+        ((p.bilder || []).length ? ' · 🖼️ ' + p.bilder.length : '') + '</span></div>';
+    }).join('') || '<span class="mini">Inga inlägg ännu.</span>';
+  }
+  document.getElementById('in-spara').onclick = async function () {
+    var titel = document.getElementById('in-titel').value.trim();
+    var text = document.getElementById('in-text').value.trim();
+    if (!titel && !text) return sattStatus('in-status', 'Skriv en rubrik eller text först.', false);
+    var knapp = this; knapp.disabled = true;
+    try {
+      var bilder = [];
+      var filer = document.getElementById('in-bild').files || [];
+      for (var i = 0; i < filer.length; i++) {
+        sattStatus('in-status', '📤 Laddar upp bild ' + (i + 1) + ' av ' + filer.length + '…', true);
+        bilder.push(await laddaUppBild(filer[i], 'inlagg-'));
+      }
+      var d = await lasJson('json/inlagg.json', { _plats: '/json/inlagg.json', inlagg: [] });
+      d.inlagg = d.inlagg || [];
+      d.inlagg.unshift({ id: Date.now(), datum: idag(), titel: titel, text: text, bilder: bilder });
+      var r = await S.save('json/inlagg.json', JSON.stringify(d, null, 1),
+                           '📝 Adminpanelen: nytt inlägg "' + titel.slice(0, 50) + '"');
+      if (!r.ok) throw new Error(r.error);
+      sattStatus('in-status', '✅ Publicerat! Syns på nyheter.html inom ~2 min.', true);
+      document.getElementById('in-titel').value = '';
+      document.getElementById('in-text').value = '';
+      document.getElementById('in-bild').value = '';
+      visaInlagg();
+    } catch (e) { sattStatus('in-status', '❌ ' + (e.message || e), false); }
+    knapp.disabled = false;
+  };
+
+  /* ================= 🖼️ GALLERI ================= */
+  async function visaGalleri() {
+    var d = await lasJson('json/galleri.json', { bilder: [] });
+    document.getElementById('ga-lista').innerHTML = (d.bilder || []).slice(0, 12).map(function (b) {
+      return '<div class="rad"><img class="tumme" src="' + esc(b.src) + '" alt="" loading="lazy">' +
+        esc(b.text || '(utan text)') + ' <span class="mini">· ' + esc(b.datum || '') + '</span></div>';
+    }).join('') || '<span class="mini">Galleriet är tomt.</span>';
+  }
+  document.getElementById('ga-spara').onclick = async function () {
+    var knapp = this; knapp.disabled = true;
+    try {
+      var text = document.getElementById('ga-text').value.trim();
+      var nya = [];
+      var filer = document.getElementById('ga-fil').files || [];
+      for (var i = 0; i < filer.length; i++) {
+        sattStatus('ga-status', '📤 Laddar upp ' + (i + 1) + ' av ' + filer.length + '…', true);
+        nya.push(await laddaUppBild(filer[i], ''));
+      }
+      var url = document.getElementById('ga-url').value.trim();
+      if (url) nya.push(url);
+      if (!nya.length) { sattStatus('ga-status', 'Välj minst en bild.', false); knapp.disabled = false; return; }
+      var d = await lasJson('json/galleri.json', { _plats: '/json/galleri.json', bilder: [] });
+      d.bilder = d.bilder || [];
+      nya.reverse().forEach(function (src) {
+        d.bilder.unshift({ src: src, text: text, datum: idag() });
+      });
+      var r = await S.save('json/galleri.json', JSON.stringify(d, null, 1),
+                           '🖼️ Adminpanelen: ' + nya.length + ' bild(er) till galleriet');
+      if (!r.ok) throw new Error(r.error);
+      sattStatus('ga-status', '✅ Upplagt! Syns på galleri.html inom ~2 min.', true);
+      document.getElementById('ga-fil').value = '';
+      document.getElementById('ga-url').value = '';
+      document.getElementById('ga-text').value = '';
+      visaGalleri();
+    } catch (e) { sattStatus('ga-status', '❌ ' + (e.message || e), false); }
+    knapp.disabled = false;
+  };
+
+  /* ================= 📣 SOCIALA MEDIER ================= */
+  var soData = null, soVisaAlla = false;
+  function hookUrl() { try { return localStorage.getItem('mk-some-hook') || ''; } catch (e) { return ''; } }
+  async function visaSome() {
+    soData = await lasJson('json/some-utkast.json', { utkast: [], publicerade: [] });
+    var pub = soData.publicerade || [];
+    var lista = (soData.utkast || []).filter(function (u) { return soVisaAlla || pub.indexOf(u.id) < 0; });
+    var hook = hookUrl();
+    document.getElementById('so-visa-publicerade').style.display = pub.length ? '' : 'none';
+    document.getElementById('so-lista').innerHTML = lista.length ? lista.map(function (u, i) {
+      var full = u.text + '\n\n' + (u.hashtags || []).join(' ');
+      var publ = pub.indexOf(u.id) >= 0;
+      return '<div class="rad"' + (publ ? ' style="opacity:.55;"' : '') + '>' +
+        '<b>' + esc(u.titel) + (publ ? ' ✅' : '') + '</b>' +
+        '<textarea data-so="' + i + '" style="margin-top:6px;min-height:90px;">' + esc(full) + '</textarea>' +
+        '<div>' + (u.hashtags || []).map(function (h) { return '<span class="tagg">' + esc(h) + '</span>'; }).join('') + '</div>' +
+        '<div class="ikonrad">' +
+          '<button data-kopiera="' + i + '">📋 Kopiera</button>' +
+          '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u.url) + '" target="_blank" rel="noopener">📘 Facebook</a>' +
+          '<a href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(full.slice(0, 500)) + '" target="_blank" rel="noopener">🐦 X</a>' +
+          '<a href="https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(u.url) +
+            '&description=' + encodeURIComponent(u.titel) + '" target="_blank" rel="noopener">📌 Pinterest</a>' +
+          (hook ? '<button data-hook="' + i + '">⚡ Skicka till webhook</button>' : '') +
+          (publ ? '' : '<button data-publ="' + i + '">✅ Markera publicerad</button>') +
+        '</div></div>';
+    }).join('') : '<span class="mini">Inga utkast att visa – roboten fyller på varje natt' +
+                  (pub.length ? ', och ' + pub.length + ' är redan publicerade (👁️ nedan)' : '') + '.</span>';
+
+    var box = document.getElementById('so-lista');
+    box.querySelectorAll('[data-kopiera]').forEach(function (b) {
+      b.onclick = function () {
+        var ta = box.querySelector('textarea[data-so="' + b.getAttribute('data-kopiera') + '"]');
+        (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject())
+          .then(function () { b.textContent = '✅ Kopierat'; })
+          .catch(function () { ta.select(); document.execCommand('copy'); b.textContent = '✅ Kopierat'; });
+      };
+    });
+    box.querySelectorAll('[data-publ]').forEach(function (b) {
+      b.onclick = async function () {
+        var u = lista[+b.getAttribute('data-publ')];
+        soData.publicerade = soData.publicerade || [];
+        if (soData.publicerade.indexOf(u.id) < 0) soData.publicerade.push(u.id);
+        var r = await S.save('json/some-utkast.json', JSON.stringify(soData, null, 1),
+                             '📣 Adminpanelen: "' + u.titel.slice(0, 40) + '" markerad publicerad');
+        if (r.ok) visaSome();
+      };
+    });
+    box.querySelectorAll('[data-hook]').forEach(function (b) {
+      b.onclick = function () {
+        var ta = box.querySelector('textarea[data-so="' + b.getAttribute('data-hook') + '"]');
+        var u = lista[+b.getAttribute('data-hook')];
+        fetch(hookUrl(), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: ta.value, url: u.url, titel: u.titel })
+        }).then(function (r) { b.textContent = r.ok ? '✅ Skickat' : '❌ ' + r.status; })
+          .catch(function () { b.textContent = '❌ Nätfel'; });
+      };
+    });
+  }
+  document.getElementById('so-visa-publicerade').onclick = function () {
+    soVisaAlla = !soVisaAlla;
+    this.textContent = soVisaAlla ? '🙈 Dölj publicerade' : '👁️ Visa redan publicerade';
+    visaSome();
+  };
+  document.getElementById('so-hook').value = hookUrl();
+  document.getElementById('so-hook-spara').onclick = function () {
+    try { localStorage.setItem('mk-some-hook', document.getElementById('so-hook').value.trim()); } catch (e) {}
+    sattStatus('so-hook-status', '✅ Sparad (endast i din webbläsare).', true);
+    visaSome();
+  };
+
+  /* ================= 🛍️ MERCH ================= */
+  async function visaMerch() {
+    var d = await lasJson('json/merch.json', { lanserad: false, varor: [] });
+    document.getElementById('me-lage').innerHTML = d.lanserad
+      ? '🟢 Butiken är <b>LANSERAD</b> – aktiva varor syns för besökare.'
+      : '🟡 Butiken är <b>förberedd men EJ lanserad</b> – besökare ser "öppnar snart". Butiks-/betalningslösning väljs vid lansering.';
+    document.getElementById('me-lista').innerHTML = (d.varor || []).map(function (v, i) {
+      return '<div class="rad">' + (v.bild ? '<img class="tumme" src="' + esc(v.bild) + '" alt="">' : '') +
+        '<b>' + esc(v.namn) + ' · ' + esc(v.pris_kr || '?') + ' kr · ' +
+        (v.status === 'aktiv' ? '🟢 aktiv' : '🟡 utkast') + '</b>' +
+        '<span class="mini">' + esc(v.lank || 'ingen köplänk ännu') + '</span>' +
+        '<div class="ikonrad"><button data-me-bort="' + i + '">🗑️ Ta bort</button>' +
+        '<button data-me-vaxla="' + i + '">' + (v.status === 'aktiv' ? '→ utkast' : '→ aktiv') + '</button></div></div>';
+    }).join('') || '<span class="mini">Inga varor ännu.</span>';
+    var box = document.getElementById('me-lista');
+    box.querySelectorAll('[data-me-bort]').forEach(function (b) {
+      b.onclick = async function () {
+        if (!confirm('Ta bort varan?')) return;
+        d.varor.splice(+b.getAttribute('data-me-bort'), 1);
+        var r = await S.save('json/merch.json', JSON.stringify(d, null, 1), '🛍️ Adminpanelen: vara borttagen');
+        if (r.ok) visaMerch();
+      };
+    });
+    box.querySelectorAll('[data-me-vaxla]').forEach(function (b) {
+      b.onclick = async function () {
+        var v = d.varor[+b.getAttribute('data-me-vaxla')];
+        v.status = v.status === 'aktiv' ? 'utkast' : 'aktiv';
+        var r = await S.save('json/merch.json', JSON.stringify(d, null, 1), '🛍️ Adminpanelen: status ' + v.namn);
+        if (r.ok) visaMerch();
+      };
+    });
+  }
+  document.getElementById('me-spara').onclick = async function () {
+    var namn = document.getElementById('me-namn').value.trim();
+    if (!namn) return sattStatus('me-status-rad', 'Varan behöver ett namn.', false);
+    var knapp = this; knapp.disabled = true;
+    try {
+      var bild = document.getElementById('me-bild').value.trim();
+      var fil = (document.getElementById('me-bildfil').files || [])[0];
+      if (fil) {
+        sattStatus('me-status-rad', '📤 Laddar upp produktbilden…', true);
+        bild = await laddaUppBild(fil, 'merch-');
+      }
+      var d = await lasJson('json/merch.json', { _plats: '/json/merch.json', lanserad: false, varor: [] });
+      d.varor = d.varor || [];
+      d.varor.push({
+        id: Date.now(), namn: namn,
+        pris_kr: document.getElementById('me-pris').value.trim(),
+        beskrivning: document.getElementById('me-besk').value.trim(),
+        bild: bild, lank: document.getElementById('me-lank').value.trim(),
+        status: document.getElementById('me-status').value
+      });
+      var r = await S.save('json/merch.json', JSON.stringify(d, null, 1), '🛍️ Adminpanelen: ny vara "' + namn + '"');
+      if (!r.ok) throw new Error(r.error);
+      sattStatus('me-status-rad', '✅ Sparad!', true);
+      ['me-namn', 'me-pris', 'me-besk', 'me-bild', 'me-lank'].forEach(function (id) { document.getElementById(id).value = ''; });
+      document.getElementById('me-bildfil').value = '';
+      visaMerch();
+    } catch (e) { sattStatus('me-status-rad', '❌ ' + (e.message || e), false); }
+    knapp.disabled = false;
+  };
+
+  /* ================= 📬 INKORG ================= */
+  async function visaInkorg() {
+    var d = await lasJson('json/inkorg.json', { meddelanden: [] });
+    document.getElementById('ik-lista').innerHTML = (d.meddelanden || []).slice(0, 20).map(function (m) {
+      return '<div class="rad"><b>' + esc(m.kalla) + ' · ' + esc(m.datum) + '</b>' +
+        '<div style="white-space:pre-wrap;margin-top:4px;">' + esc(m.text) + '</div></div>';
+    }).join('') || '<span class="mini">Inget arkiverat ännu.</span>';
+  }
+  document.getElementById('ik-spara').onclick = async function () {
+    var text = document.getElementById('ik-text').value.trim();
+    if (!text) return sattStatus('ik-status', 'Klistra in ett meddelande först.', false);
+    var knapp = this; knapp.disabled = true;
+    try {
+      var d = await lasJson('json/inkorg.json', { _plats: '/json/inkorg.json', meddelanden: [] });
+      d.meddelanden = d.meddelanden || [];
+      d.meddelanden.unshift({ datum: idag(), kalla: document.getElementById('ik-kalla').value, text: text });
+      var r = await S.save('json/inkorg.json', JSON.stringify(d, null, 1), '📬 Adminpanelen: meddelande arkiverat');
+      if (!r.ok) throw new Error(r.error);
+      sattStatus('ik-status', '✅ Arkiverat!', true);
+      document.getElementById('ik-text').value = '';
+      visaInkorg();
+    } catch (e) { sattStatus('ik-status', '❌ ' + (e.message || e), false); }
+    knapp.disabled = false;
+  };
+
+  /* ---------- start ---------- */
+  visaInlagg(); visaGalleri(); visaSome(); visaMerch(); visaInkorg();
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -572,7 +572,7 @@
      tills rätt lösenord angetts (samma sessionsupplåsning som ✏️).
      ============================================================ */
   (function sidlas() {
-    if (!/(nytt-recept|maskin-import)\.html$/i.test(location.pathname)) return;
+    if (!/(nytt-recept|maskin-import|admin)\.html$/i.test(location.pathname)) return;
     var unlocked = false;
     try { unlocked = arUpplast(); } catch (e) {}
     if (unlocked) return;

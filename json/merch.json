@@ -1,0 +1,5 @@
+{
+ "_plats": "/json/merch.json – merchbutiken (FÖRBEREDD, ej lanserad). Varor läggs in via adminpanelen. 'lanserad': false → merch.html visar 'öppnar snart' och sidan ligger utanför meny/sitemap. Betalnings-/butikslösning väljs vid lansering (ägarorder 2026-07-05).",
+ "lanserad": false,
+ "varor": []
+}

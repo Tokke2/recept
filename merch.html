@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- PLATS: /merch.html (repo-roten)
+     🛍️ MERCHBUTIKEN (SPEC 276 – FÖRBEREDD, EJ LANSERAD; ägarorder "förbered först,
+     lösning när vi lanserar den"). Varor läggs in via adminpanelen → json/merch.json.
+     'lanserad': false → besökare ser "öppnar snart". Vid lansering väljs betalnings-/
+     butikslösning, lanserad sätts till true och sidan länkas in i meny + sitemap.
+     noindex tills dess. -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#e67e22">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>🛍️ Butiken – Mitt Maskinkök</title>
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --dark:#22313f; --muted:#5f6e70; --line:#eee2d2; --orange:#e67e22; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Segoe UI',system-ui,sans-serif; color:var(--dark);
+    background:radial-gradient(circle at 10% 6%, rgba(230,126,34,.12), transparent 36%), var(--bg);
+    padding:clamp(12px,3vw,26px); max-width:min(1000px,95vw); margin:0 auto; padding-bottom:110px;
+  }
+  h1 { font-family:Georgia,serif; font-size:clamp(1.4rem,4.5vw,2rem); margin:14px 0 4px; }
+  .under { color:var(--muted); font-size:clamp(.84rem,2.3vw,.95rem); margin-bottom:18px; }
+  #snart { text-align:center; padding:52px 14px; }
+  #snart .stor { font-size:3rem; }
+  #varor { display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(150px,36vw,240px),1fr)); gap:14px; }
+  .vara {
+    background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.08);
+    border:1px solid var(--line); display:flex; flex-direction:column;
+  }
+  .vara img { width:100%; aspect-ratio:1; object-fit:cover; background:#efe9df; display:block; }
+  .vara .inner { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .vara h2 { font-size:.95rem; }
+  .vara .pris { font-weight:800; color:var(--orange); font-size:.95rem; }
+  .vara a.kop {
+    margin-top:auto; text-align:center; background:var(--orange); color:#fff; text-decoration:none;
+    border-radius:10px; padding:9px 10px; font-weight:700; font-size:.86rem;
+  }
+  footer { text-align:center; color:#a5967e; font-size:.78rem; padding:26px 0 10px; }
+</style>
+</head>
+<body>
+
+<h1>🛍️ Butiken</h1>
+<p class="under">Merch från Mitt Maskinkök.</p>
+
+<div id="snart" hidden>
+  <div class="stor">🧵</div>
+  <h2 style="margin:10px 0 6px;">Butiken öppnar snart!</h2>
+  <p style="color:var(--muted);font-size:.9rem;">Förkläden, muggar och annat gott är under uppsegling.<br>
+  Titta in igen – eller följ <a href="nyheter.html" style="color:#e67e22;">nyheterna</a> så missar du inte öppningen.</p>
+</div>
+
+<div id="varor" aria-live="polite"></div>
+
+<footer>Mitt Maskinkök · <a href="index.html" style="color:#a5967e;">Startsidan</a></footer>
+
+<script>
+(function () {
+  'use strict';
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  /* 👁️ ?granska=1 → ägarens förhandsvisning från adminpanelen (visar även utkast) */
+  var granska = /[?&]granska=1/.test(location.search);
+  fetch('json/merch.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var varor = ((d && d.varor) || []).filter(function (v) {
+        return granska || (d.lanserad && v.status === 'aktiv');
+      });
+      if ((!d.lanserad && !granska) || !varor.length) {
+        document.getElementById('snart').hidden = false;
+        if (!granska) return;
+      }
+      document.getElementById('varor').innerHTML = varor.map(function (v) {
+        return '<div class="vara">' +
+          (v.bild ? '<img src="' + esc(v.bild) + '" alt="' + esc(v.namn) + '" loading="lazy">' : '') +
+          '<div class="inner">' +
+            '<h2>' + esc(v.namn) + (granska && v.status !== 'aktiv' ? ' <span style="font-size:.7rem;color:#a5967e;">(utkast)</span>' : '') + '</h2>' +
+            (v.pris_kr ? '<div class="pris">' + esc(v.pris_kr) + ' kr</div>' : '') +
+            (v.beskrivning ? '<div style="font-size:.8rem;color:var(--muted);line-height:1.5;">' + esc(v.beskrivning) + '</div>' : '') +
+            (v.lank ? '<a class="kop" href="' + esc(v.lank) + '" target="_blank" rel="noopener sponsored">🛒 Till butiken</a>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    })
+    .catch(function () { document.getElementById('snart').hidden = false; });
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
