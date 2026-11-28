@@ -1273,11 +1273,16 @@ def steg22_ingredienssynk():
             html = open(f, encoding='utf-8', errors='ignore').read()
         except Exception:
             continue
-        m = re.search(r'Ingredienser</h2>\s*<table>(.*?)</table>', html, re.S)
-        if not m:
-            continue
         rel = f.split('recept/', 1)[1]
-        for td1, td2 in re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td>', m.group(1)):
+        # 🆕 moderna recept (sparade via ✏️): mk-ing2-tabell med data-attribut
+        par = [(mm.group(1), mm.group(2)) for mm in
+               re.finditer(r'<tr[^>]*data-namn="([^"]*)"[^>]*data-mangd="([^"]*)"', html)]
+        if not par:
+            m = re.search(r'Ingredienser[^<]*</h2>\s*<table[^>]*>(.*?)</table>', html, re.S)
+            if not m:
+                continue
+            par = re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td>', m.group(1))
+        for td1, td2 in par:
             namn = re.sub(r'<[^>]+>', '', td1).replace('💧', '').strip()
             mangd = re.sub(r'<[^>]+>', '', td2).strip()
             # 🧹 äldre recept har ALLT i en tabell: steg/rubriker/tips har
@@ -1379,6 +1384,109 @@ def steg23_prishistorik():
 
 
 
+
+def steg24_standardkonvertering():
+    """🧱 STANDARDKONVERTERAREN (SPEC 275, ägarorder 2026-07-05 "robot
+    ska konvertera alla recept till samma standard"): gamla recept har
+    ALLT i ingredienstabellen – rubrikrader (🥣 GÖR SÅ HÄR, 💡 TIPS,
+    🔥 …) och stegtext utan mängd. Konverteringen flyttar:
+      · stegrader → Gör så här-kortet (<ol>; egna rubriker blir <h3>)
+      · tipsrader → 💡 Tips-kortet (<ul>)
+      · ingredienstabellen behåller ENDAST rader med mängd
+    Trygghet: originalet sparas FÖRST till backup/recept-standard/
+    (skrivs aldrig över), mk-ing2-recept (redan standard) röres ej,
+    idempotent (ren tabell → ingenting händer). JSON-LD/meta röres ej."""
+    RUBRIK_RX = re.compile(r'^[^A-Za-zÅÄÖåäö0-9]*[A-ZÅÄÖ0-9][A-ZÅÄÖ0-9 &;:/–\-]{2,}$')
+    for f in sorted(glob.glob('recept/*/*.html')):
+        bas = os.path.basename(f)
+        if 'MALL' in bas.upper() or re.match(r'^(google|bingsiteauth|yandex_)', bas, re.I):
+            continue
+        try:
+            html = open(f, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            continue
+        if 'data-namn=' in html:
+            continue   # mk-ing2 = redan modern standard
+        m = re.search(r'(<h2>[^<]*Ingredienser[^<]*</h2>\s*)<table>(.*?)</table>', html, re.S)
+        if not m:
+            continue
+        trs = re.findall(r'<tr>.*?</tr>', m.group(2), re.S)
+        ing_rader, sektioner, tips = [], [], []
+        aktuell = None   # (titel eller None, steglista)
+        lage = 'ing'
+        flytt = 0
+        for tr in trs:
+            tds = re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, re.S)
+            namn = re.sub(r'<[^>]+>', '', tds[0]).strip() if tds else ''
+            mangd = re.sub(r'<[^>]+>', '', tds[1]).strip() if len(tds) > 1 else ''
+            if '<th' in tr or (namn.lower().startswith('ingrediens') and not mangd):
+                ing_rader.append(tr)
+                continue
+            if mangd:
+                ing_rader.append(tr)   # äkta ingrediens – oavsett läge
+                continue
+            if not namn:
+                flytt += 1   # helt tom rad → släng
+                continue
+            # rad utan mängd: rubrik, steg eller tips
+            kal = namn.upper()
+            ar_rubrik = (RUBRIK_RX.match(namn) and len(namn.split()) <= 7
+                         and not re.match(r'^\d+\.', namn))
+            if ar_rubrik and ('TIPS' in kal or '💡' in namn):
+                lage = 'tips'; flytt += 1
+            elif ar_rubrik and ('GÖR SÅ HÄR' in kal or '🥣' in namn):
+                lage = 'steg'; aktuell = (None, []); sektioner.append(aktuell); flytt += 1
+            elif ar_rubrik:
+                lage = 'steg'; aktuell = (namn, []); sektioner.append(aktuell); flytt += 1
+            elif lage == 'steg':
+                aktuell[1].append(re.sub(r'^\d+\.\s*', '', namn)); flytt += 1
+            else:   # tips-läge ELLER lös anteckning i ingrediensdelen
+                tips.append(namn); flytt += 1
+        if not flytt:
+            continue   # redan ren = standard
+        # 🗄️ trygghetskopia FÖRST (skrivs aldrig över)
+        os.makedirs('backup/recept-standard', exist_ok=True)
+        kopia = 'backup/recept-standard/' + bas
+        if not os.path.exists(kopia):
+            open(kopia, 'w', encoding='utf-8').write(html)
+        # 1) ren ingredienstabell
+        html = html.replace(m.group(0), m.group(1) + '<table>\n    ' +
+                            '\n    '.join(ing_rader) + '\n  </table>', 1)
+        def esc(t):
+            return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        # 2) stegen in i Gör så här-kortet
+        if sektioner and any(st for _, st in sektioner):
+            block = ''
+            for titel, steg in sektioner:
+                if not steg:
+                    continue
+                if titel:
+                    block += '<h3 style="font-size:.95rem;margin:14px 0 6px;">' + esc(titel) + '</h3>'
+                block += '<ol>' + ''.join('<li>' + esc(x) + '</li>' for x in steg) + '</ol>'
+            tom_ol = re.search(r'<ol>\s*</ol>', html)
+            if tom_ol:
+                html = html.replace(tom_ol.group(0), block, 1)
+            elif re.search(r'<h2>[^<]*Gör så här[^<]*</h2>', html):
+                html = re.sub(r'(<h2>[^<]*Gör så här[^<]*</h2>)', r'\1' + block.replace('\\', '\\\\'), html, count=1)
+            else:
+                html = html.replace('</table>\n</div>',
+                                    '</table>\n</div>\n\n<div class="card">\n  <h2>🥣 Gör så här</h2>' +
+                                    block + '\n</div>', 1)
+        # 3) tipsen till 💡-kortet
+        if tips:
+            ul = '<ul>' + ''.join('<li>' + esc(t) + '</li>' for t in tips) + '</ul>'
+            mt = re.search(r'(<h2>[^<]*Tips[^<]*</h2>)', html)
+            if mt:
+                html = html.replace(mt.group(1), mt.group(1) + ul, 1)
+            else:
+                html = re.sub(r'(<footer>)', '<div class="card">\n  <h2>💡 Tips</h2>' + ul + '\n</div>\n\n\\1',
+                              html, count=1).replace('\\1', '', 1) if False else html.replace(
+                              '<footer>', '<div class="card">\n  <h2>💡 Tips</h2>' + ul + '\n</div>\n\n<footer>', 1)
+        open(f, 'w', encoding='utf-8').write(html)
+        rader.append('| %s | 🧱 standardkonverterad: %d rader flyttade ur ingredienstabellen (kopia i backup/recept-standard/) |' % (bas, flytt))
+
+
+
 def main():
     maskiner = lasta_maskiner()
     steg1_effekt(maskiner)
@@ -1401,6 +1509,7 @@ def main():
     steg21_maskinrecept(maskiner)
     steg22_ingredienssynk()
     steg23_prishistorik()
+    steg24_standardkonvertering()
     steg12_beskrivningar()
     steg6_sitemap()
     steg7_receptindex()

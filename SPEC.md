@@ -3918,6 +3918,9 @@ data i json/, ALDRIG per receptfil.
 274. 📬 Synk-plinget i veckorapporten (förslag 1170) ✔️
    KLART 2026-07-05: söndagsmejlet innehåller nu även 🗄️ backupläget (antal nya kopior ELLER 🚨-larm om borttagna poster senaste 7 dagarna, ur backup/ingredienser/LOGG.md) och 🔄 ingrediens-synken (antal osynkade rader + topp 5-namn, eller 🎉-rad när allt är kopplat).
 
+275. 🧱 Standardkonverteraren (ägarorder 2026-07-05, "robot ska konvertera alla recept till samma standard") ✔️
+   KLART 2026-07-05: självläkningens steg 24 konverterar gamla blandtabellrecept till sajtstandarden: stegrader → Gör så här-kortets <ol> (egna rubriker som 🔥 FORMNING blir <h3>-sektioner), tipsrader → 💡 Tips-kortet, ingredienstabellen behåller ENDAST rader med mängd. Trygghet: original till backup/recept-standard/ FÖRE ändring (skrivs aldrig över), mk-ing2-recept röres aldrig, idempotent, JSON-LD/meta orörda. Första körningen: 5 recept konverterade (applekakan 22 rader, äppelbrödet 17, tomatsåsen 19, lökbrödet 9, havresmuldegen 7). BONUS: steg 22-synken läser nu även mk-ing2-tabeller (data-namn/data-mangd) + rubrikvarianter → täckning 143 → 232 rader.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
