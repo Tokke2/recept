@@ -3548,7 +3548,10 @@
   "👂 Lyssnar … (tryck för stopp)": "👂 Listening... (tap to stop)",
   "🔄 ingen vändning": "🔄 no turning",
   "🔄 vänd halvvägs": "🔄 turn halfway",
-  "🤔 Hörde ”": "🤔 Heard \""
+  "🤔 Hörde ”": "🤔 Heard \"",
+  "Byggs automatiskt ur de nattliga backupkopiorna – växer för varje vecka. ⬆️⬇️ = varor med prisrörelse.": "Automatically built from the nightly backup copies - growing every week. ⬆️⬇️ = goods with price movement.",
+  "📉 Prishistorik": "📉 Price history",
+  "🔄 Synk mot recepten": "🔄 Sync to the recipes"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3558,6 +3561,6 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3547,
+ "_auto_genererade": 3550,
  "_senast_robot": "2026-11-28"
 }

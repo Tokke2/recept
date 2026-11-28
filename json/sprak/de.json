@@ -3673,13 +3673,16 @@
   "👂 Lyssnar … (tryck för stopp)": "👂 Zuhören... (tippen, um zu stoppen)",
   "🔄 ingen vändning": "🔄 kein Drehen",
   "🔄 vänd halvvägs": "🔄 Auf halbem Weg umdrehen",
-  "🤔 Hörde ”": "🤔 Gehört“"
+  "🤔 Hörde ”": "🤔 Gehört“",
+  "Byggs automatiskt ur de nattliga backupkopiorna – växer för varje vecka. ⬆️⬇️ = varor med prisrörelse.": "Wird automatisch aus den nächtlichen Sicherungskopien erstellt und wächst jede Woche. ⬆️⬇️ = Waren mit Preisbewegung.",
+  "📉 Prishistorik": "📉 Preisverlauf",
+  "🔄 Synk mot recepten": "🔄 Mit den Rezepten synchronisieren"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3672,
+ "_auto_genererade": 3675,
  "_senast_robot": "2026-11-28"
 }
