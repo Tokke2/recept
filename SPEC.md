@@ -3909,6 +3909,9 @@ data i json/, ALDRIG per receptfil.
 271. 🔄 Ingrediens-synken (ägarorder 2026-07-05, "bättre synk av ingredienser mot recept") ✔️
    KLART 2026-07-05: självläkningens steg 22 matchar nattligen VARJE ingrediensrad i VARJE recept mot json/ingredienser.json med EXAKT kalkyl.js-poängtrappan (alias/exakt=100, prefix=80, ordöverlapp 60/40/30) → json/ingrediens-synk.json (robotägd). Ingredienser.html visar 🔄-kortet: osynkade rader (namn + antal + receptchips; pris/kcal kan ej räknas → lägg till vara eller alias-koppla via 🔗 i kalkylen), 💤 oanvända poster i hopfällbar detalj. Första körningen: 25 osynkade (Bakpulver-bristen bekräftad!), 0 tvetydiga, 36 oanvända. Meningsheuristik rensar stegtext ur gamla blandtabeller.
 
+272. 🗄️🛡️ Ingrediens-backupen & raderingsskyddet (ägarorder 2026-07-05) ✔️
+   KLART 2026-07-05: (1) backup-ingredienser.yml körs nu VARJE DYGN 04:00 svensk tid med ägarregeln: arkivkopia ENDAST när NYA ingredienser tillkommit; saknas poster vs senaste kopian → 🚨-larmrad i LOGG.md och INGEN arkivering (senaste kopian behåller de borttagna = räddningsplanka); tysta dygn ger ingen commit. (2) Länkkopplade ingredienser (butikslänk, recept-alias eller används av recept enligt nattsynken; synkfil saknas → räknas som använd) kan ENDAST raderas av admin: PIN-låset (SPEC 249) krävs FÖRE dialogen + stark bekräftelse – skriv RADERA för att låsa upp knappen, som listar de skyddade med 🔗. Oanvända okopplade poster raderas som förr.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

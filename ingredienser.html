@@ -593,7 +593,39 @@ function chkChanged() {
 async function deleteChecked() {
   const ids = [...document.querySelectorAll('.rowChk:checked')].map(c => c.dataset.id);
   if (!ids.length) return;
-  const namn = ING.filter(i => ids.includes(i.id)).map(i => i.namn);
+  const valda = ING.filter(i => ids.includes(i.id));
+  const namn = valda.map(i => i.namn);
+
+  /* 🛡️ RADERINGSSKYDDET (SPEC 272, ägarorder 2026-07-05): "länkkopplade"
+     ingredienser får ALDRIG tas bort utom av admin med stark bekräftelse.
+     Länkkopplad = har butikslänk (lank), har recept-alias, ELLER används
+     av något recept (enligt nattliga ingrediens-synken). Saknas synkfilen
+     antas posten använd – försiktighetsprincipen. */
+  let oanv = null;
+  try {
+    const sy = await (await fetch('json/ingrediens-synk.json?v=' + Date.now(), { cache: 'no-store' })).json();
+    oanv = Array.isArray(sy.oanvanda) ? sy.oanvanda : null;
+  } catch (e) { /* synkfil saknas → oanv = null → allt räknas som använt */ }
+  const lankkopplad = i => !!(
+    (i.lank && /^https?:\/\//i.test(i.lank)) ||
+    (i.alias && i.alias.length) ||
+    (oanv ? !oanv.includes(i.namn) : true)
+  );
+  const skyddade = valda.filter(lankkopplad);
+
+  if (skyddade.length) {
+    /* steg 1: ENDAST admin – PIN-låset (PBKDF2 + felspärr, SPEC 249) */
+    if (!window.__MK_SPARA || !window.__MK_SPARA.requireUnlock) {
+      alert('Spara-modulen laddas fortfarande – prova igen om en sekund.');
+      return;
+    }
+    if (!(await window.__MK_SPARA.requireUnlock())) {
+      document.getElementById('actionResult').innerHTML =
+        '<div class="errbox">🛡️ ' + skyddade.length + ' av de markerade är länkkopplade (butikslänk/recept-alias/används av recept) – bara admin kan ta bort dem.</div>';
+      return;
+    }
+  }
+
   /* Egen bekräftelsedialog (webbläsare som Brave kan blockera confirm()) */
   const ok = await new Promise(resolve => {
     const bg = document.createElement('div');
@@ -604,12 +636,33 @@ async function deleteChecked() {
       <h3 style="margin:6px 0;">Ta bort ${ids.length === 1 ? 'ingrediensen' : ids.length + ' ingredienser'}?</h3>
       <p style="font-size:.85rem;color:var(--muted);margin:0 0 10px;max-height:100px;overflow:auto;">${namn.join(' · ')}</p>
       <p style="font-size:.78rem;color:var(--accent);margin:0 0 12px;">Recept som använder dem tappar sin live-kalkyl för de raderna.</p>
+      ${skyddade.length ? `<div style="background:#fdf0ee;border:1.5px solid #c0392b;border-radius:10px;padding:10px 12px;margin:0 0 12px;text-align:left;">
+        <b style="font-size:.85rem;color:#c0392b;">🛡️ ${skyddade.length === 1 ? '1 länkkopplad post' : skyddade.length + ' länkkopplade poster'}:</b>
+        <div style="font-size:.8rem;color:var(--dark);margin:4px 0 8px;">${skyddade.map(i => '🔗 ' + i.namn).join(' · ')}</div>
+        <label style="font-size:.78rem;font-weight:700;color:#c0392b;display:block;margin-bottom:4px;">Skriv RADERA för att låsa upp knappen:</label>
+        <input id="dc-bekrafta" type="text" autocomplete="off" autocapitalize="characters" style="width:100%;padding:9px 12px;border:2px solid #c0392b;border-radius:8px;font-size:1rem;text-align:center;letter-spacing:.2em;box-sizing:border-box;" placeholder="RADERA">
+      </div>` : ''}
       <div style="display:flex;gap:10px;">
-        <button id="dc-ja" style="flex:1;background:#c0392b;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-family:inherit;">🗑️ Ta bort</button>
+        <button id="dc-ja" ${skyddade.length ? 'disabled style="flex:1;background:#e8b4ae;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:not-allowed;font-family:inherit;"' : 'style="flex:1;background:#c0392b;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-family:inherit;"'}>🗑️ Ta bort</button>
         <button id="dc-nej" style="background:#ecf0f1;color:var(--dark);border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-family:inherit;">Avbryt</button>
       </div></div>`;
     document.body.appendChild(bg);
-    bg.querySelector('#dc-ja').onclick = () => { bg.remove(); resolve(true); };
+    /* 🛡️ stark bekräftelse: knappen låses upp först när RADERA är skrivet */
+    const bekr = bg.querySelector('#dc-bekrafta');
+    if (bekr) {
+      const jaBtn = bg.querySelector('#dc-ja');
+      bekr.addEventListener('input', () => {
+        const ratt = bekr.value.trim().toUpperCase() === 'RADERA';
+        jaBtn.disabled = !ratt;
+        jaBtn.style.background = ratt ? '#c0392b' : '#e8b4ae';
+        jaBtn.style.cursor = ratt ? 'pointer' : 'not-allowed';
+      });
+      setTimeout(() => bekr.focus(), 150);
+    }
+    bg.querySelector('#dc-ja').onclick = () => {
+      if (bg.querySelector('#dc-ja').disabled) return;
+      bg.remove(); resolve(true);
+    };
     bg.querySelector('#dc-nej').onclick = () => { bg.remove(); resolve(false); };
     let dcDown = false;
     bg.addEventListener('mousedown', e => { dcDown = (e.target === bg); });
