@@ -3924,6 +3924,8 @@ data i json/, ALDRIG per receptfil.
 276. 🕵️ Hemliga adminpanelen + nyheter/galleri/some/merch (ägarorder 2026-07-05) ✔️
    KLART 2026-07-05: admin.html – PIN-låst (spara.js sidlås), noindex, ALDRIG i meny/sitemap. Fem flikar: 📝 Inlägg (→ json/inlagg.json → nyheter.html), 🖼️ Galleri (bilduppladdning till images/galleri/ via GitHub API → json/galleri.json → galleri.html, båda med delad lightbox assets/lightbox.js: pilar/svep/Esc/bildtext), 📣 Sociala medier (robotens steg 25 skriver utkast + passande hashtags per recept i json/some-utkast.json – ROBOTEN PUBLICERAR ALDRIG SJÄLV, ägaren kopierar/delar FB/X/Pinterest med ett klick; Buffer/Zapier-webhook förberedd i localStorage), 🛍️ Merch (json/merch.json, FÖRBEREDD men EJ lanserad – besökare ser "öppnar snart" på merch.html, butiks-/betallösning väljs vid lansering per ägarorder), 📬 Inkorg (alla formulär går redan till EN adress via Web3Forms-nyckeln; arkivering till json/inkorg.json). Nyheter + Galleri i centralmenyn och sitemapen; ägarredigerade some-utkast bevaras alltid (bevarandetest grönt).
 
+276b. 🩹 Fix (ägarorder 2026-11-28, skärmdump): Adminpanelen-raden BORTTAGEN ur "Verktyg & data" på startsidan (hemlig sida listas inte publikt – nås via losenord.html-vägen eller direkt-URL) + 📰 Nyheter och 🖼️ Galleri tillagda i startsidans EGNA toppmeny (site.js centralmeny hoppar över sidor med egen .topnav – därför saknades flikarna just där). sw v240. ✔️
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
