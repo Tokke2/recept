@@ -3938,6 +3938,27 @@ data i json/, ALDRIG per receptfil.
 280. 📸 Galleri ↔ recept-synk (ägarorder 2026-11-28) ✔️
    KLART 2026-11-28: galleribilder kan kopplas till recept i /bw-admin (dropdown ur recept-index). Kopplad bild: 📖-länk i galleriet + i lightboxen, och receptsidan får automatiskt ett "📸 Ur galleriet"-kort (site.js; lightbox lazy-laddas vid klick). Okopplade bilder = noll förändring.
 
+281. 🚀 Lanseringsväxeln för butiken (ägarorder 2026-11-28: "admin ska väljas när han vill lansera" + "ska ej länkas innan varor lagts till") ✔️
+   KLART 2026-11-28: 🚀 Lansera-knapp i /bw-admin (SPÄRRAD tills ≥1 vara har status AKTIV), ⏸️ Stäng-knapp när lanserad. Lansering skapar automatiskt ett nyhetsinlägg. Självläkningens steg 26 länkar in/ut butiken (startsidans toppmeny + centralmenyn + noindex-växel i merch.html + sitemap-villkor i steg 6) – idempotent åt båda håll, roboten verkställer inom ett dygn.
+
+282. 👕 Mockupgeneratorn (förslag 1179) ✔️
+   KLART 2026-11-28: mockups.py + mockups.yml – renderar varje tryckoriginal på passande produkt (t-shirt/mugg/förkläde, handritade vektorprodukter) → merch/mockups/<stem>-mockup.png (1000 px). 10 butiksbilder genererade och visuellt granskade; 👕-länk per original i /bw-admin. Regenereras automatiskt när original ändras.
+
+283. 📬 Inkorgs-webhooken (förslag 1180) ✔️
+   KLART 2026-11-28: inkorg.yml – repository_dispatch (event_type: inkorg, client_payload {kalla, text}) arkiverar inkommande meddelanden till json/inkorg.json (max 300, äldst ut) → syns direkt i 📬-fliken. Manuell testkörning via Actions-fliken. ÄRLIGT: Web3Forms webhook kräver deras betalplan ELLER gratis Pipedream/Make-brygga (lägger på Authorization-headern) – instruktion i panelen.
+
+284. 🗜️ Galleri-miniatyrer (förslag 1182) ✔️
+   KLART 2026-11-28: galleribild.py (del 1) – mini/<filnamn>.webp (max 480 px, q70) för varje galleribild; galleri.html laddar miniatyren först med automatisk fallback till originalet (onerror). Original raderas aldrig.
+
+285. 🖼️ OG-delningsbilder (förslag 1183) ✔️
+   KLART 2026-11-28: ogbilder.py + og-bilder.yml – 1200×630-delningsbild per recept (emblemet + radbruten titel + sajtrad) → images/og/, og:image/twitter:image skrivs in i recepthuvudet (recepten saknade og:image helt). Bygger ENDAST det som saknas (ägarens egna bilder skrivs aldrig över). Första fullkörningen sker i natt (cron 04:20 UTC) eller vid nästa receptpush; lokal provbild kvalitetsgranskad.
+
+286. 🕵️ EXIF-tvätten (förslag 1186) ✔️
+   KLART 2026-11-28: galleribild.py (del 2) – alla jpg/png i images/galleri/ sparas om UTAN metadata (GPS, kameramodell) via galleri-webp.yml (triggas av adminuppladdningar + nattligt). Integritetsskydd för hemmabilder.
+
+287. 📱 Adminpanelen som egen PWA-app (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: bw-admin/manifest.json (MK Admin, standalone, scope ./) + egna appikoner (emblemet på mörk platta med ADMIN-band, 192+512 maskable) + apple-touch-ikon. Installeras via "Lägg till på hemskärmen" på /bw-admin – egen app-ikon skild från huvudappen. sw cachear aldrig /bw-admin (alltid färsk panel).
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

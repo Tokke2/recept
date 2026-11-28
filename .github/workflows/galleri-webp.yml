@@ -1,0 +1,40 @@
+# ============================================================
+# PLATS: /.github/workflows/galleri-webp.yml
+# 🗜️🕵️ SPEC 284+286: EXIF-tvätt + webp-miniatyrer för galleriet.
+# Triggras när bilder laddas upp via adminpanelen (push till
+# images/galleri/) + nattligt säkerhetsnät. GITHUB_TOKEN-pushar
+# triggar inte nya workflows → ingen loop.
+# ============================================================
+name: Galleribilder (EXIF-tvätt + miniatyrer)
+
+on:
+  push:
+    paths: ['images/galleri/**']
+  schedule:
+    - cron: '40 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python .github/workflows/galleribild.py
+      - run: |
+          git config user.name  "Galleriroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add images/galleri/
+          if git diff --cached --quiet; then
+            echo "Inget att gora."
+          else
+            git commit -m "🗜️ Galleriroboten: EXIF-tvätt + miniatyrer"
+            for i in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            done
+            exit 1
+          fi

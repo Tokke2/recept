@@ -6,52 +6,62 @@
   {
    "fil": "merch/svg/01-logo-emblem.svg",
    "namn": "Logga-emblemet",
-   "info": "Rund badge – perfekt för tygkassar, klistermärken och bröstmotiv."
+   "info": "Rund badge – perfekt för tygkassar, klistermärken och bröstmotiv.",
+   "mockup": "merch/mockups/01-logo-emblem-mockup.png"
   },
   {
    "fil": "merch/svg/02-degen-skoter-sig-sjalv.svg",
    "namn": "Degen sköter sig själv",
-   "info": "Bakmaskin med humor – t-shirt/förkläde."
+   "info": "Bakmaskin med humor – t-shirt/förkläde.",
+   "mockup": "merch/mockups/02-degen-skoter-sig-sjalv-mockup.png"
   },
   {
    "fil": "merch/svg/03-riskokarmagi.svg",
    "namn": "Riskokarmagi",
-   "info": "Riskokare med gnistor – mugg/t-shirt."
+   "info": "Riskokare med gnistor – mugg/t-shirt.",
+   "mockup": "merch/mockups/03-riskokarmagi-mockup.png"
   },
   {
    "fil": "merch/svg/04-knaprigt-utan-krangel.svg",
    "namn": "Knaprigt utan krångel",
-   "info": "Airfryer-motivet – förkläde/t-shirt."
+   "info": "Airfryer-motivet – förkläde/t-shirt.",
+   "mockup": "merch/mockups/04-knaprigt-utan-krangel-mockup.png"
   },
   {
    "fil": "merch/svg/05-mjukglass-max.svg",
    "namn": "Mjukglass MAX",
-   "info": "Strutmotiv – barntröjor/mugg."
+   "info": "Strutmotiv – barntröjor/mugg.",
+   "mockup": "merch/mockups/05-mjukglass-max-mockup.png"
   },
   {
    "fil": "merch/svg/06-maskinerna-jobbar.svg",
    "namn": "Maskinerna jobbar – jag tar äran",
-   "info": "Kugghjul + visp – bästsäljarkandidaten."
+   "info": "Kugghjul + visp – bästsäljarkandidaten.",
+   "mockup": "merch/mockups/06-maskinerna-jobbar-mockup.png"
   },
   {
    "fil": "merch/svg/07-bakad-inte-kopt.svg",
    "namn": "Bakad, inte köpt.",
-   "info": "Typografiskt statement – förkläde."
+   "info": "Typografiskt statement – förkläde.",
+   "mockup": "merch/mockups/07-bakad-inte-kopt-mockup.png"
   },
   {
    "fil": "merch/svg/08-hundra-procent-hembakat.svg",
    "namn": "100 % HEMBAKAT",
-   "info": "Retrobadge med taggad kant – klistermärken."
+   "info": "Retrobadge med taggad kant – klistermärken.",
+   "mockup": "merch/mockups/08-hundra-procent-hembakat-mockup.png"
   },
   {
    "fil": "merch/svg/09-koksvapenskolden.svg",
    "namn": "Köksvapenskölden",
-   "info": "Crest med visp & degskrapa – brodyr/keps."
+   "info": "Crest med visp & degskrapa – brodyr/keps.",
+   "mockup": "merch/mockups/09-koksvapenskolden-mockup.png"
   },
   {
    "fil": "merch/svg/10-forst-kaffe-sen-bakmaskinen.svg",
    "namn": "Först kaffe. Sen bakmaskinen.",
-   "info": "Liggande muggmotiv (1240×1000)."
+   "info": "Liggande muggmotiv (1240×1000).",
+   "mockup": "merch/mockups/10-forst-kaffe-sen-bakmaskinen-mockup.png"
   }
  ],
  "_tryckinfo": "SPEC 278: 10 redigerbara vektororiginal (100% SVG) i merch/svg/. Inför tryck: konvertera text till banor (Inkscape: Path → Object to Path) om tryckeriet saknar Georgia/Segoe UI."

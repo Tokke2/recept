@@ -1,0 +1,38 @@
+# ============================================================
+# PLATS: /.github/workflows/og-bilder.yml
+# 🖼️ SPEC 285 (förslag 1183): delningsbilder (og:image) per recept.
+# Nattligt + när recept ändras. Bygger bara det som saknas.
+# ============================================================
+name: OG-delningsbilder
+
+on:
+  push:
+    paths: ['recept/**/*.html']
+  schedule:
+    - cron: '20 4 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  ogbilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python .github/workflows/ogbilder.py
+      - run: |
+          git config user.name  "Delningsbildroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add images/og/ recept/
+          if git diff --cached --quiet; then
+            echo "Allt redan byggt."
+          else
+            git commit -m "🖼️ Delningsbildroboten: og-bilder för recepten"
+            for i in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            done
+            exit 1
+          fi

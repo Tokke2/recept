@@ -309,6 +309,13 @@ def steg6_sitemap():
         except Exception:
             return str(date.today())
 
+    # 🛍️ SPEC 281: butiken länkas ENDAST när ägaren lanserat OCH minst 1 aktiv vara finns
+    try:
+        _m = json.load(open('json/merch.json', encoding='utf-8'))
+        if _m.get('lanserad') and any(v.get('status') == 'aktiv' for v in _m.get('varor', [])):
+            rotsidor.append('merch.html')
+    except Exception:
+        pass
     poster = []
     for p in rotsidor:
         fil = p or 'index.html'
@@ -1565,6 +1572,53 @@ def steg25_someutkast():
 
 
 
+
+def steg26_merchlansering():
+    """🛍️ LANSERINGSVÄXELN (SPEC 281, ägarorder 2026-11-28: admin
+    väljer NÄR butiken lanseras + "ska ej länkas innan varor lagts
+    till"): läser json/merch.json. lanserad=true OCH ≥1 aktiv vara →
+    butiken länkas in (startsidans toppmeny, centralmenyn i site.js,
+    noindex bort ur merch.html; sitemapen sköts av steg 6). Annars →
+    allt länkas UT igen. Idempotent åt båda håll – ägaren styr med
+    🚀/⏸️-knapparna i /bw-admin."""
+    try:
+        d = json.load(open('json/merch.json', encoding='utf-8'))
+    except Exception:
+        return
+    ska = bool(d.get('lanserad')) and any(v.get('status') == 'aktiv' for v in d.get('varor', []))
+
+    idx = open('index.html', encoding='utf-8').read()
+    rad = '  <a class="link" href="merch.html">🛍️ <span>Butik</span></a>\n'
+    ank = '  <a class="link" href="galleri.html">🖼️ <span>Galleri</span></a>\n'
+    if ska and rad not in idx and ank in idx:
+        open('index.html', 'w', encoding='utf-8').write(idx.replace(ank, ank + rad, 1))
+        rader.append('| index.html | 🛍️ butikslänken IN i toppmenyn (butiken lanserad) |')
+    elif not ska and rad in idx:
+        open('index.html', 'w', encoding='utf-8').write(idx.replace(rad, ''))
+        rader.append('| index.html | ⏸️ butikslänken UT ur toppmenyn |')
+
+    sj = open('assets/site.js', encoding='utf-8').read()
+    prad = "      { file: 'merch.html', ikon: '🛍️', namn: 'Butik', kort: 'Butik' },\n"
+    pank = "      { file: 'galleri.html', ikon: '🖼️', namn: 'Galleri', kort: 'Bilder' },\n"
+    if ska and prad not in sj and pank in sj:
+        open('assets/site.js', 'w', encoding='utf-8').write(sj.replace(pank, pank + prad, 1))
+        rader.append('| assets/site.js | 🛍️ Butik-fliken IN i centralmenyn |')
+    elif not ska and prad in sj:
+        open('assets/site.js', 'w', encoding='utf-8').write(sj.replace(prad, ''))
+        rader.append('| assets/site.js | ⏸️ Butik-fliken UT ur centralmenyn |')
+
+    mh = open('merch.html', encoding='utf-8').read()
+    noidx = '<meta name="robots" content="noindex, nofollow">\n'
+    vp = '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+    if ska and noidx in mh:
+        open('merch.html', 'w', encoding='utf-8').write(mh.replace(noidx, ''))
+        rader.append('| merch.html | 🔓 noindex borttagen (butiken får synas i sök) |')
+    elif not ska and noidx not in mh and vp in mh:
+        open('merch.html', 'w', encoding='utf-8').write(mh.replace(vp, vp + noidx, 1))
+        rader.append('| merch.html | 🔒 noindex tillbaka (butiken olanserad) |')
+
+
+
 def main():
     maskiner = lasta_maskiner()
     steg1_effekt(maskiner)
@@ -1589,6 +1643,7 @@ def main():
     steg23_prishistorik()
     steg24_standardkonvertering()
     steg25_someutkast()
+    steg26_merchlansering()
     steg12_beskrivningar()
     steg6_sitemap()
     steg7_receptindex()

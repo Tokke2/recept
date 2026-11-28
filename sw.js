@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v241';
+const VERSION = 'maskinkok-v242';
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
@@ -92,7 +92,8 @@ const NEVER_CACHE = [
   'mymemory.translated.net',
   'translate.googleapis.com',
   'abacus.jasoncameron.dev',
-  'mpc.getswish.net'
+  'mpc.getswish.net',
+  '/bw-admin'          // 🕵️ adminpanelen cacheas aldrig – alltid färsk
 ];
 
 /* ================= INSTALL: förcacha kärnan ================= */

@@ -13,6 +13,10 @@
 <meta name="theme-color" content="#2c3e50">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MK Admin">
 <title>🕵️ Adminpanelen – Mitt Maskinkök</title>
 <style>
   :root { --bg:#f6f3ee; --card:#fff; --dark:#22313f; --muted:#5f6e70; --line:#eee2d2;
@@ -186,6 +190,11 @@
     <p class="mini">Alla formulär på sajten (förslag, önskelista, felrapporter) mejlas redan till <b>en och samma adress</b>
     via Web3Forms-nyckeln i <code>json/forslag.json</code>. Här kan du arkivera meddelanden värda att spara –
     de hamnar i repot och följer med i backuperna.</p>
+    <p class="mini" style="margin-top:6px;">⚡ <b>Automatisk väg (förberedd):</b> repot har en webhook-mottagare –
+    POST till GitHubs API <code>dispatches</code> med event_type <code>inkorg</code> och
+    <code>client_payload: {kalla, text}</code> så arkiverar roboten själv. Koppla t.ex. Web3Forms
+    (betalplanens webhook) eller en gratis Pipedream/Make-brygga. Går även att testköra manuellt i
+    Actions-fliken → "Inkorgen (webhook-mottagaren)".</p>
     <label for="ik-kalla">Källa</label>
     <select id="ik-kalla">
       <option>Förslagslådan</option><option>Önskelistan</option><option>Felrapport</option><option>Mejl</option><option>Annat</option>
@@ -425,11 +434,38 @@
         '<img src="../' + esc(t.fil) + '" alt="' + esc(t.namn) + '" style="width:100%;aspect-ratio:1;object-fit:contain;" loading="lazy">' +
         '<div style="font-size:.76rem;font-weight:700;margin-top:4px;">' + esc(t.namn) + '</div>' +
         '<div class="mini" style="margin:2px 0 6px;">' + esc(t.info || '') + '</div>' +
-        '<a href="../' + esc(t.fil) + '" download style="font-size:.76rem;font-weight:700;color:var(--bla);">⬇️ Ladda ner SVG</a></div>';
+        '<a href="../' + esc(t.fil) + '" download style="font-size:.76rem;font-weight:700;color:var(--bla);">⬇️ SVG</a>' +
+        (t.mockup ? ' · <a href="../' + esc(t.mockup) + '" target="_blank" style="font-size:.76rem;font-weight:700;color:var(--orange);">👕 Mockup</a>' : '') + '</div>';
     }).join('') || '<span class="mini">Inga original ännu.</span>';
-    document.getElementById('me-lage').innerHTML = d.lanserad
-      ? '🟢 Butiken är <b>LANSERAD</b> – aktiva varor syns för besökare.'
-      : '🟡 Butiken är <b>förberedd men EJ lanserad</b> – besökare ser "öppnar snart". Butiks-/betalningslösning väljs vid lansering.';
+    var aktiva = (d.varor || []).filter(function (v) { return v.status === 'aktiv'; }).length;
+    document.getElementById('me-lage').innerHTML = (d.lanserad
+      ? '🟢 Butiken är <b>LANSERAD</b> – aktiva varor syns för besökare. ' +
+        '<button class="knapp rod" id="me-stang" style="margin:6px 0 0;padding:8px 14px;font-size:.8rem;">⏸️ Stäng butiken</button>'
+      : '🟡 Butiken är <b>förberedd men EJ lanserad</b> – besökare ser "öppnar snart".<br>' +
+        '<button class="knapp" id="me-lansera" style="margin:8px 0 0;"' + (aktiva ? '' : ' disabled') + '>🚀 Lansera butiken</button>' +
+        '<span class="mini" style="display:block;margin-top:4px;">' +
+        (aktiva ? 'Lansering: butiken öppnas, roboten länkar in den i meny + sitemap inom ett dygn, och ett nyhetsinlägg skapas.'
+                : 'Kräver minst 1 vara med status AKTIV – butiken länkas aldrig in tom (ägarregeln).') + '</span>');
+    var lanseraKnapp = document.getElementById('me-lansera');
+    if (lanseraKnapp) lanseraKnapp.onclick = async function () {
+      if (!confirm('Lansera butiken? Roboten länkar in den i menyn och sitemapen inom ett dygn.')) return;
+      d.lanserad = true;
+      var r = await S.save('json/merch.json', JSON.stringify(d, null, 1), '🚀 Adminpanelen: BUTIKEN LANSERAD');
+      if (!r.ok) return alert(r.error || 'Kunde inte spara');
+      var ni = await lasJson('../json/inlagg.json', { _plats: '/json/inlagg.json', inlagg: [] });
+      ni.inlagg = ni.inlagg || [];
+      ni.inlagg.unshift({ id: Date.now(), datum: idag(), titel: '🛍️ Butiken är öppen!',
+        text: 'Nu finns merch från Mitt Maskinkök – titta in i butiken och stötta köket!', bilder: [] });
+      await S.save('json/inlagg.json', JSON.stringify(ni, null, 1), '📝 Auto-inlägg: butikslanseringen');
+      visaMerch(); visaInlagg();
+    };
+    var stangKnapp = document.getElementById('me-stang');
+    if (stangKnapp) stangKnapp.onclick = async function () {
+      if (!confirm('Stäng butiken? Roboten avlänkar den ur meny + sitemap inom ett dygn.')) return;
+      d.lanserad = false;
+      var r = await S.save('json/merch.json', JSON.stringify(d, null, 1), '⏸️ Adminpanelen: butiken stängd');
+      if (r.ok) visaMerch();
+    };
     document.getElementById('me-lista').innerHTML = (d.varor || []).map(function (v, i) {
       return '<div class="rad">' + (v.bild ? '<img class="tumme" src="' + esc(v.bild) + '" alt="">' : '') +
         '<b>' + esc(v.namn) + ' · ' + esc(v.pris_kr || '?') + ' kr · ' +

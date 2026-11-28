@@ -1,0 +1,72 @@
+# ============================================================
+# PLATS: /.github/workflows/inkorg.yml
+# 📬 SPEC 283 (förslag 1180): WEBHOOK-MOTTAGAREN – äkta inkorgen.
+# Tar emot meddelanden utifrån och arkiverar dem i json/inkorg.json
+# (syns direkt i adminpanelens 📬-flik).
+# Två vägar in:
+#  1) repository_dispatch (event_type: inkorg, client_payload:
+#     {kalla, text}) – koppla Web3Forms Pro-webhook eller en gratis
+#     Pipedream/Make-brygga som lägger på Authorization-headern.
+#  2) workflow_dispatch – manuell testkörning i Actions-fliken.
+# Max 300 meddelanden sparas (äldst åker ut). HTML escapas i panelen.
+# ============================================================
+name: Inkorgen (webhook-mottagaren)
+
+on:
+  repository_dispatch:
+    types: [inkorg]
+  workflow_dispatch:
+    inputs:
+      kalla:
+        description: 'Källa (t.ex. Förslagslådan)'
+        required: false
+        default: 'Manuell testkörning'
+      text:
+        description: 'Meddelandet'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  arkivera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arkivera meddelandet
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import date
+          ev = json.load(open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8'))
+          nytto = ev.get('client_payload') or ev.get('inputs') or {}
+          text = str(nytto.get('text', '')).strip()[:4000]
+          kalla = str(nytto.get('kalla', 'Webhook')).strip()[:80] or 'Webhook'
+          if not text:
+              print('Tomt meddelande - inget arkiveras.')
+              raise SystemExit(0)
+          fil = 'json/inkorg.json'
+          try:
+              d = json.load(open(fil, encoding='utf-8'))
+          except Exception:
+              d = {'_plats': '/json/inkorg.json', 'meddelanden': []}
+          d.setdefault('meddelanden', []).insert(0, {
+              'datum': str(date.today()), 'kalla': kalla, 'text': text, 'via': 'webhook'})
+          d['meddelanden'] = d['meddelanden'][:300]
+          json.dump(d, open(fil, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('Arkiverat fran kalla: %s (%d tecken).' % (kalla, len(text)))
+          PY
+      - run: |
+          git config user.name  "Inkorgsroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/inkorg.json
+          if git diff --cached --quiet; then
+            echo "Inget att committa."
+          else
+            git commit -m "📬 Inkorgsroboten: nytt meddelande arkiverat"
+            for i in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            done
+            exit 1
+          fi

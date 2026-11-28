@@ -68,10 +68,15 @@
     .then(function (d) {
       var bilder = (d && d.bilder) || [];
       if (!bilder.length) { document.getElementById('tomt').hidden = false; return; }
+      /* 🗜️ SPEC 284: robotens webp-miniatyrer laddas först, originalet som reserv */
+      function mini(src) {
+        return /^images\/galleri\/[^/]+$/.test(src) ? 'images/galleri/mini/' + src.split('/').pop() + '.webp' : src;
+      }
       var rutnat = document.getElementById('rutnat');
       rutnat.innerHTML = bilder.map(function (b, i) {
         return '<figure data-i="' + i + '">' +
-          '<img src="' + esc(b.src) + '" alt="' + esc(b.text || 'Galleribild') + '" loading="lazy">' +
+          '<img src="' + esc(mini(b.src)) + '" data-org="' + esc(b.src) + '" alt="' + esc(b.text || 'Galleribild') + '" loading="lazy" ' +
+            'onerror="this.onerror=null;this.src=this.getAttribute(\'data-org\')">' +
           ((b.text || b.recept) ? '<figcaption>' + esc(b.text || '') +
             (b.recept ? (b.text ? ' · ' : '') + '<a href="recept/' + esc(b.recept) + '" style="color:#8e44ad;font-weight:700;" onclick="event.stopPropagation()">📖 Recept</a>' : '') +
           '</figcaption>' : '') +

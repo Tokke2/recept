@@ -1,0 +1,87 @@
+# ============================================================
+# PLATS: /.github/workflows/ogbilder.py
+# 🖼️ DELNINGSBILDROBOTEN (SPEC 285, förslag 1183): bygger en
+# og-bild (1200x630) per recept – emblem + titel + sajtrad – och
+# skriver in og:image/twitter:image i receptets <head>. Då får
+# some-utkasten (steg 25) snygga kort på Facebook/X/Pinterest.
+# · Bild byggs ENDAST om den saknas (ägaren kan ersätta för hand)
+# · HTML rörs ENDAST om og:image-taggen saknas
+# Körs av og-bilder.yml (nattligt + när recept ändras). Kräver pillow.
+# ============================================================
+import glob, os, re
+from PIL import Image, ImageDraw, ImageFont
+
+BAS = 'https://tokke2.github.io/recept/'
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+FONT2 = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+
+def rensa(t):
+    t = re.sub(r'\s*\|\s*Mitt Maskink.k\s*$', '', t.strip())
+    t = ''.join(ch for ch in t if ord(ch) < 0x2500)   # emoji bort (fonten saknar dem)
+    return re.sub(r'\s+', ' ', t).strip(' -–·')
+
+def radbryt(d, text, font, maxb):
+    ord_, rader, rad = text.split(), [], ''
+    for o in ord_:
+        prov = (rad + ' ' + o).strip()
+        if d.textlength(prov, font=font) <= maxb:
+            rad = prov
+        else:
+            if rad:
+                rader.append(rad)
+            rad = o
+    if rad:
+        rader.append(rad)
+    return rader
+
+def bygg(titel, ut):
+    im = Image.new('RGB', (1200, 630), (246, 243, 238))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 1200, 14], fill=(192, 57, 43))
+    d.rectangle([0, 616, 1200, 630], fill=(192, 57, 43))
+    emblem = Image.open('images/logo-emblem-512.png').convert('RGBA').resize((330, 330))
+    im.paste(emblem, (62, 150), emblem)
+    x, bredd = 440, 690
+    for storlek in (64, 56, 48, 42):
+        f = ImageFont.truetype(FONT, storlek)
+        rader = radbryt(d, titel, f, bredd)
+        if len(rader) <= 4:
+            break
+    hojd = len(rader) * int(storlek * 1.25)
+    y = max(120, (630 - hojd) // 2 - 30)
+    for rad in rader:
+        d.text((x, y), rad, font=f, fill=(34, 49, 63))
+        y += int(storlek * 1.25)
+    f2 = ImageFont.truetype(FONT2, 30)
+    d.text((x, y + 18), 'MITT MASKINKOK  ·  tokke2.github.io/recept', font=f2, fill=(165, 150, 126))
+    os.makedirs(os.path.dirname(ut), exist_ok=True)
+    im.save(ut, 'PNG', optimize=True)
+
+def kor():
+    byggda = 0
+    for f in sorted(glob.glob('recept/*/*.html')):
+        bn = os.path.basename(f)
+        if bn.upper().startswith('MALL'):
+            continue
+        html = open(f, encoding='utf-8', errors='ignore').read()
+        if 'STUB - receptet har flyttat' in html[:400]:
+            continue
+        slug = f.split('/')[1] + '--' + bn[:-5]
+        ut = 'images/og/' + slug + '.png'
+        mt = re.search(r'<title>(.*?)</title>', html, re.S)
+        titel = rensa(mt.group(1)) if mt else bn[:-5].replace('-', ' ')
+        if not os.path.exists(ut):
+            bygg(titel, ut)
+            byggda += 1
+        if 'property="og:image"' not in html and '</head>' in html:
+            url = BAS + 'images/og/' + slug + '.png'
+            taggar = ('<meta property="og:image" content="%s">\n'
+                      '<meta property="og:image:width" content="1200">\n'
+                      '<meta property="og:image:height" content="630">\n'
+                      '<meta name="twitter:card" content="summary_large_image">\n'
+                      '<meta name="twitter:image" content="%s">\n') % (url, url)
+            open(f, 'w', encoding='utf-8').write(html.replace('</head>', taggar + '</head>', 1))
+    print('og-bilder byggda: %d' % byggda)
+
+if __name__ == '__main__':
+    kor()
