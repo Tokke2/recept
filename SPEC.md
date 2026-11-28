@@ -3962,6 +3962,9 @@ data i json/, ALDRIG per receptfil.
 288. 📱 Mobilpolishen – hela sajten (ägarorder 2026-11-28) ✔️
    KLART 2026-11-28: central designhöjning för mobil/pekskärm. design.css: tumvänliga träffytor (knappar ≥46 px, fält ≥44 px + 16 px font = inget iOS-zoomhopp), bättre textkontrast på små skärmar (.mini/.muted/.under), större flytande knappar (≥52 px), tydligt :focus-visible-fokus på hela sajten. Menyerna (centralmenyn + startsidans topnav + appens bottenflikar): ikoner 1.3–1.4rem, fliketiketter .58→.68rem, träffytor 60 px, loggan 32 px, större 🔠-knapp. /bw-admin i mobilen: sticky flikrad, fullbreddsknappar, 44px+-flikar. Mörkt läge opåverkat (morkt.js läggs efter design.css och vinner).
 
+289. 🌙 Mörkt läge-fixar ur ägarens mobilskärmdump (2026-11-28) ✔️
+   KLART 2026-11-28: (1) topp-/bottenmenyn + startsidans topnav mörknar nu med temat (var kvar ljus → osynliga fliketiketter), temaknappen likaså. (2) Bottenkrocken: Fortsätt-pillret lyfts till egen våning (92 px) ovanför temaknapp + FAB på mobil, 158 px i appläge med bottenflikar. (3) Veckans recept/Billigast just nu-korten följer temat (css-variabler i hem.js i stället för hårdkodat vitt). (4) Egenfix: 288:s kontrasthöjning av gråtext skopad till ENBART ljust läge. sw v244.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

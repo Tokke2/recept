@@ -146,12 +146,12 @@
   /* ---------- Bygg sektionen ---------- */
   function kort(r, rubrik, motivering, farg) {
     return '<a href="recept/' + r.fil.split('/').map(encodeURIComponent).join('/') + '" style="display:flex;gap:16px;align-items:center;' +
-      'background:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;color:#2c3e50;' +
+      'background:var(--card,#fff);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--dark,#2c3e50);' +
       'box-shadow:0 2px 8px rgba(0,0,0,.07);border-left:5px solid ' + farg + ';flex:1;min-width:260px;">' +
       '<span style="font-size:2.6rem;flex-shrink:0;">' + r.emoji + '</span>' +
       '<span><b style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:' + farg + ';">' + rubrik + '</b>' +
       '<br><b style="font-size:1.05rem;">' + r.namn + '</b>' +
-      '<br><span style="font-size:.82rem;color:#5f6e70;">' + motivering + '</span></span></a>';
+      '<br><span style="font-size:.82rem;color:var(--muted,#5f6e70);">' + motivering + '</span></span></a>';
   }
 
   async function byggSektion() {

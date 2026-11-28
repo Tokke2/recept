@@ -324,7 +324,9 @@ html.mk-dark .card { border: 1px solid rgba(255, 255, 255, .06); }
 
 /* --- Synlighet: mer kontrast & luft på små skärmar --- */
 @media (max-width: 640px) {
-  .mini, .muted, small, .under { color: #44545d; }
+  /* OBS: endast ljust läge – mörkt läge behåller sin ljusgrå (fix i SPEC 289) */
+  html:not(.mk-dark) .mini, html:not(.mk-dark) .muted,
+  html:not(.mk-dark) small, html:not(.mk-dark) .under { color: #44545d; }
   .card h2, .rcard h2 { letter-spacing: .01em; }
   .card, .rcard, .mcard { border-radius: 16px; }
   footer { font-size: .84rem; padding-bottom: 14px; }
@@ -338,4 +340,32 @@ html.mk-dark .card { border: 1px solid rgba(255, 255, 255, .06); }
   outline-offset: 2px;
   border-radius: 6px;
 }
+
+/* ============================================================
+   🌙📱 SPEC 289: MÖRKT LÄGE-FIXAR UR ÄGARENS SKÄRMDUMP (2026-11-28)
+   1) Topp-/bottenmenyn var kvar LJUS i mörkt läge → etiketterna
+      (ljus text ur temat) blev osynliga på ljus platta. Nu mörknar
+      menyerna med temat.
+   2) Bottenkrocken: Fortsätt-pillret, temaknappen och +-knappen
+      låg i samma hörn på mobilen → Fortsätt lyfts ovanför raden.
+   ============================================================ */
+html.mk-dark #mk-nav, html.mk-dark .topnav {
+  background: rgba(23, 29, 36, .93);
+  border-bottom-color: #2d353f;
+}
+html.mk-dark #mk-nav.app-bottom { border-top-color: #2d353f; box-shadow: 0 -4px 16px rgba(0, 0, 0, .5); }
+html.mk-dark #mk-nav .brand, html.mk-dark .topnav .brand,
+html.mk-dark #mk-nav a.lnk, html.mk-dark .topnav a.link { color: #e8e2d6; }
+html.mk-dark #mk-nav a.lnk:hover, html.mk-dark .topnav a.link:hover { background: #2a333d; }
+/* aktiv flik förblir röd med vit text – lyser fint i mörkret */
+
+/* temaknappen (runda, nere till vänster) följer också med in i mörkret */
+html.mk-dark .mk-tema-knapp { background: #27313c !important; border-color: #3a4654 !important; color: #e8e2d6 !important; }
+
+/* --- bottenkrocken: Fortsätt-pillret får egen våning på mobilen --- */
+@media (max-width: 640px) {
+  .mk-fortsatt { bottom: 92px !important; max-width: 86vw !important; }
+}
+body.mk-has-bottomnav .mk-fortsatt { bottom: 158px !important; }
+body.mk-has-bottomnav .mk-tema-knapp { bottom: 92px !important; }
 

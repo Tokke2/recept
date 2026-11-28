@@ -309,7 +309,7 @@
     try { last = JSON.parse(localStorage.getItem('mk-last-recipe') || 'null'); } catch (e) {}
     if (!last || Date.now() - last.tid > 3 * 24 * 3600 * 1000) return; // max 3 dagar
     var card = document.createElement('a');
-    card.className = 'no-print';
+    card.className = 'no-print mk-fortsatt';
     card.href = 'recept/' + last.url;
     card.style.cssText =
       'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:96;' +
