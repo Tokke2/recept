@@ -174,6 +174,72 @@
   </div>
 </div>
 
+<!-- 📉 PRISHISTORIKEN (SPEC 273, förslag 1169): serierna kokas nattligen
+     av självläkningens steg 23 ur dygnsbackuparna → graf per ingrediens. -->
+<div class="card no-print" id="prisKort" style="display:none;">
+  <h2>📉 Prishistorik</h2>
+  <p style="font-size:.85rem;color:var(--muted);margin:4px 0 10px;">Byggs automatiskt ur de nattliga backupkopiorna – växer för varje vecka. ⬆️⬇️ = varor med prisrörelse.</p>
+  <select id="prisVal" style="padding:9px 12px;border:1.5px solid #e0d9cd;border-radius:10px;font-size:.9rem;font-family:inherit;max-width:100%;"></select>
+  <div id="prisGraf" style="margin-top:12px;"></div>
+</div>
+<script>
+(async function () {
+  try {
+    var d = await (await fetch('json/prishistorik.json', { cache: 'no-store' })).json();
+    var serier = d.serier || {};
+    var namn = Object.keys(serier).filter(function (n) { return serier[n].length >= 1; });
+    if (!namn.length) return;
+    var rorelse = function (n) {
+      var pr = serier[n].map(function (p) { return p[1]; });
+      return Math.max.apply(null, pr) !== Math.min.apply(null, pr);
+    };
+    namn.sort(function (a, b) { return (rorelse(b) - rorelse(a)) || a.localeCompare(b, 'sv'); });
+    var val = document.getElementById('prisVal');
+    val.innerHTML = namn.map(function (n) {
+      return '<option value="' + n.replace(/"/g, '&quot;') + '">' + (rorelse(n) ? '⬆️⬇️ ' : '➖ ') + n + '</option>';
+    }).join('');
+    function rita() {
+      var sr = serier[val.value] || [];
+      var el = document.getElementById('prisGraf');
+      if (sr.length < 2) {
+        el.innerHTML = '<p style="font-size:.85rem;color:var(--muted);">⏳ Bara en mätpunkt ännu (' +
+          (sr[0] ? sr[0][1] + ' kr/kg, ' + sr[0][0] : '–') + ') – grafen växer med backuparna.</p>';
+        return;
+      }
+      var W = 620, H = 180, P = 34;
+      var pr = sr.map(function (p) { return p[1]; });
+      var mn = Math.min.apply(null, pr), mx = Math.max.apply(null, pr);
+      if (mn === mx) { mn -= .5; mx += .5; }
+      var X = function (i) { return P + i * (W - 2 * P) / (sr.length - 1); };
+      var Y = function (v) { return H - P - (v - mn) * (H - 2 * P) / (mx - mn); };
+      var pts = sr.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ');
+      var forsta = sr[0][1], sista = sr[sr.length - 1][1];
+      var diff = sista - forsta;
+      var procent = forsta ? Math.round(diff / forsta * 1000) / 10 : 0;
+      var farg = diff > 0 ? '#c0392b' : diff < 0 ? '#27ae60' : '#5f6e70';
+      el.innerHTML =
+        '<div style="font-size:.9rem;font-weight:700;margin-bottom:6px;color:' + farg + ';">' +
+          sista.toLocaleString('sv-SE') + ' kr/kg nu · ' + (diff > 0 ? '+' : '') + procent + ' % sedan ' + sr[0][0] + '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;" role="img" aria-label="Prisgraf">' +
+          '<line x1="' + P + '" y1="' + Y(mn) + '" x2="' + (W - P) + '" y2="' + Y(mn) + '" stroke="#e0d9cd" stroke-width="1"/>' +
+          '<line x1="' + P + '" y1="' + Y(mx) + '" x2="' + (W - P) + '" y2="' + Y(mx) + '" stroke="#e0d9cd" stroke-width="1"/>' +
+          '<text x="' + (P - 4) + '" y="' + (Y(mx) + 4) + '" text-anchor="end" font-size="11" fill="#5f6e70">' + mx + '</text>' +
+          '<text x="' + (P - 4) + '" y="' + (Y(mn) + 4) + '" text-anchor="end" font-size="11" fill="#5f6e70">' + mn + '</text>' +
+          '<polyline points="' + pts + '" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+          sr.map(function (p, i) {
+            return '<circle cx="' + X(i) + '" cy="' + Y(p[1]) + '" r="3.4" fill="#e67e22"><title>' + p[0] + ': ' + p[1] + ' kr/kg</title></circle>';
+          }).join('') +
+          '<text x="' + P + '" y="' + (H - 8) + '" font-size="11" fill="#5f6e70">' + sr[0][0] + '</text>' +
+          '<text x="' + (W - P) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="#5f6e70">' + sr[sr.length - 1][0] + '</text>' +
+        '</svg>';
+    }
+    val.onchange = rita;
+    rita();
+    document.getElementById('prisKort').style.display = '';
+  } catch (e) { /* historiken saknas ännu – kortet förblir dolt */ }
+})();
+</script>
+
 <!-- 🔄 INGREDIENS-SYNKEN (SPEC 271): byggs nattligen av självläkningens
      steg 22 – visar exakt vilka receptrader som saknar databaspost
      (= pris/kcal kan inte räknas) och vilka poster inget recept använder. -->

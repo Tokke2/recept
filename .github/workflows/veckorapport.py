@@ -81,12 +81,46 @@ def main():
             pass
     flaggor = robotflaggor()
 
+    # 🔄 SPEC 274 (förslag 1170): ingrediens-synken in i mejlet
+    osynk = []
+    try:
+        osynk = json.load(open('json/ingrediens-synk.json', encoding='utf-8')).get('osynkade', [])
+    except Exception:
+        pass
+
+    # 🗄️ backuplarmen (🚨 = poster försvunna) senaste 7 dagarna
+    backuplarm, backupkopior = [], 0
+    try:
+        grans = str(date.today() - timedelta(days=7))
+        for rad in open('backup/ingredienser/LOGG.md', encoding='utf-8').read().splitlines():
+            m = re.match(r'\| (\d{4}-\d{2}-\d{2}) \| (.*) \|$', rad.strip())
+            if not m or m.group(1) < grans:
+                continue
+            if '🚨' in m.group(2):
+                backuplarm.append(m.group(1) + ': ' + m.group(2)[:150])
+            elif '✅' in m.group(2) and 'ingredienser-' in m.group(2):
+                backupkopior += 1
+    except Exception:
+        pass
+
     rader = ['📊 MITT MASKINKÖK – VECKORAPPORTEN (%s)' % date.today(), '']
     rader.append('📈 Besök denna vecka: %s' % ('%d nya sidvisningar' % nya if nya is not None else 'för lite loggdata ännu'))
     if totalt is not None:
         rader.append('   Totalt sedan start: %d' % totalt)
     rader.append('🛒 Köpklick totalt: %s' % (kop if kop is not None else 'räknar-API:t svarade inte (självläkande)'))
     rader.append('📖 Recept: %d st, varav %d med verifierade delar' % (recept, verif))
+    rader.append('')
+    if backuplarm:
+        rader.append('🚨 BACKUPLARM (ingredienser borttagna – senaste kopian behåller dem):')
+        rader += ['  ' + b for b in backuplarm]
+    else:
+        rader.append('🗄️ Ingrediensbackupen: %s denna vecka, inga larm.' %
+                     ('%d ny(a) kopia(or)' % backupkopior if backupkopior else 'inga nya kopior (inga nya varor)'))
+    if osynk:
+        rader.append('🔄 Osynkade ingrediensrader: %d st (pris/kcal saknas) – värst: %s. Hela listan: ingredienser.html' %
+                     (len(osynk), ', '.join(o.get('namn', '')[:30] for o in osynk[:5])))
+    else:
+        rader.append('🔄 Ingrediens-synken: alla receptrader hittar sin databaspost! 🎉')
     rader.append('')
     if flaggor:
         rader.append('🤖 ROBOTFLAGGOR SENASTE VECKAN (%d):' % len(flaggor))

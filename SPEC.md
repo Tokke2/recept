@@ -3912,6 +3912,12 @@ data i json/, ALDRIG per receptfil.
 272. 🗄️🛡️ Ingrediens-backupen & raderingsskyddet (ägarorder 2026-07-05) ✔️
    KLART 2026-07-05: (1) backup-ingredienser.yml körs nu VARJE DYGN 04:00 svensk tid med ägarregeln: arkivkopia ENDAST när NYA ingredienser tillkommit; saknas poster vs senaste kopian → 🚨-larmrad i LOGG.md och INGEN arkivering (senaste kopian behåller de borttagna = räddningsplanka); tysta dygn ger ingen commit. (2) Länkkopplade ingredienser (butikslänk, recept-alias eller används av recept enligt nattsynken; synkfil saknas → räknas som använd) kan ENDAST raderas av admin: PIN-låset (SPEC 249) krävs FÖRE dialogen + stark bekräftelse – skriv RADERA för att låsa upp knappen, som listar de skyddade med 🔗. Oanvända okopplade poster raderas som förr.
 
+273. 📉 Prishistoriken (förslag 1169) ✔️
+   KLART 2026-07-05: självläkningens steg 23 kokar json/prishistorik.json ur dygnsbackuparna (datum ur filnamnet + dagens läge; oförändrade mittenpunkter komprimeras bort – 8,7 kB för 68 varor). Ingredienser.html fick 📉-kortet: dropdown (⬆️⬇️-varor med prisrörelse först), SVG-graf med min/max-linjer, punkt-tooltips och "+X % sedan DATUM"-rad (röd upp/grön ner). Växer automatiskt för varje backup – 18 varor har redan rörelse.
+
+274. 📬 Synk-plinget i veckorapporten (förslag 1170) ✔️
+   KLART 2026-07-05: söndagsmejlet innehåller nu även 🗄️ backupläget (antal nya kopior ELLER 🚨-larm om borttagna poster senaste 7 dagarna, ur backup/ingredienser/LOGG.md) och 🔄 ingrediens-synken (antal osynkade rader + topp 5-namn, eller 🎉-rad när allt är kopplat).
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

@@ -1327,6 +1327,58 @@ def steg22_ingredienssynk():
 
 
 
+
+def steg23_prishistorik():
+    """📉 PRISHISTORIKEN (SPEC 273, förslag 1169): kokar ihop
+    json/prishistorik.json ur dygnsbackuparna i backup/ingredienser/ –
+    en prisserie per ingrediens (datum ur filnamnet). Efterföljande
+    punkter med OFÖRÄNDRAT pris slås ihop (första+sista behålls) så
+    filen förblir liten. Robotägd fil – ritas bara om vid förändring."""
+    serier = {}
+    for f in sorted(glob.glob('backup/ingredienser/ingredienser-????-??-??.json')):
+        datum = os.path.basename(f)[13:23]
+        try:
+            poster = json.load(open(f, encoding='utf-8')).get('ingredienser', [])
+        except Exception:
+            continue
+        for p_ in poster:
+            namn = p_.get('namn', '')
+            pris = p_.get('pris_kr_per_kg')
+            if not namn or not isinstance(pris, (int, float)):
+                continue
+            serier.setdefault(namn, []).append([datum, round(float(pris), 2)])
+    # dagens läge som sista punkt
+    try:
+        idag = str(date.today())
+        for p_ in json.load(open('json/ingredienser.json', encoding='utf-8')).get('ingredienser', []):
+            namn, pris = p_.get('namn', ''), p_.get('pris_kr_per_kg')
+            if namn and isinstance(pris, (int, float)):
+                sr = serier.setdefault(namn, [])
+                if not sr or sr[-1][0] != idag:
+                    sr.append([idag, round(float(pris), 2)])
+    except Exception:
+        pass
+    # komprimera: mittenpunkter med samma pris som grannarna tas bort
+    for namn in serier:
+        sr, ut = serier[namn], []
+        for i, pkt in enumerate(sr):
+            if 0 < i < len(sr) - 1 and sr[i - 1][1] == pkt[1] == sr[i + 1][1]:
+                continue
+            ut.append(pkt)
+        serier[namn] = ut
+    utfil = {'_plats': '/json/prishistorik.json  (byggs av självläkningens steg 23 ur dygnsbackuparna – ändra ALDRIG för hand)',
+             'serier': dict(sorted(serier.items()))}
+    FIL = 'json/prishistorik.json'
+    try:
+        gammal = json.load(open(FIL, encoding='utf-8'))
+    except Exception:
+        gammal = None
+    if gammal != utfil:
+        json.dump(utfil, open(FIL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        rader.append('| %s | 📉 prishistoriken omkokt (%d ingredienser) |' % (FIL, len(serier)))
+
+
+
 def main():
     maskiner = lasta_maskiner()
     steg1_effekt(maskiner)
@@ -1348,6 +1400,7 @@ def main():
     steg20_bildoptimering()
     steg21_maskinrecept(maskiner)
     steg22_ingredienssynk()
+    steg23_prishistorik()
     steg12_beskrivningar()
     steg6_sitemap()
     steg7_receptindex()
