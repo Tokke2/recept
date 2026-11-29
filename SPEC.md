@@ -4067,6 +4067,9 @@ data i json/, ALDRIG per receptfil.
 325. 🛠️ Open Food Facts-sökningen lagad (ägarorder 2026-11-29, skärmdump "kunde inte nå") ✔️
    KLART 2026-11-29: gamla cgi/search.pl svarar 503 (nedlagt hos OFF) – bytt till officiella search-a-licious-API:et (search.openfoodfacts.org, CORS verifierat mot tokke2.github.io) med cgi som reserv. Söktips i dialogen: bäst träffar på engelska ("baking soda" = 184 träffar). Min 3 tecken + 700 ms skrivpaus (API-budget ~10 sök/min). sw v260.
 
+326. 📏 OFF-mått till gram + auto-0kcal (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: träfflistan omvandlar amerikanska förpackningsmått (oz/lb → g, fl oz/gallon/quart/pint → ml, "16 oz ≈ 454 g"); metriska lämnas orörda. Väljs en träff med 0 kcal kryssas "varan har verkligen 0 kcal" (ei-nollok) i automatiskt + notis. Näringsvärdena var redan per 100 g. sw v261.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

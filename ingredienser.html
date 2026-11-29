@@ -511,6 +511,27 @@ async function slvSok(bg, i) {
    Open Food Facts – öppet världsomspännande API (ODbL, inget API-krav, CORS).
    Bra för MÄRKESVAROR (bikarbonat, proteinpulver, läsk...) som saknas hos SLV.
    OBS: datan är användarinlagd – granska alltid innan du sparar. */
+/* 📏 SPEC 326: amerikanska mått → gram/ml (ägarorder 2026-11-29 "omvandla allt till g") */
+function offMangd(q) {
+  if (!q) return '';
+  const t = String(q).trim();
+  const m = t.match(/^([\d.,]+)\s*(fl\.?\s*oz|oz|lbs?|lb|pounds?|gallons?|gal|quarts?|qt|pints?|pt)\.?$/i);
+  if (!m) return t;                         /* redan metriskt (g/kg/ml/l) – låt stå */
+  const v = parseFloat(m[1].replace(',', '.'));
+  if (isNaN(v)) return t;
+  const enh = m[2].toLowerCase().replace(/\s|\./g, '');
+  const G = { oz: 28.3495, lb: 453.592, lbs: 453.592, pound: 453.592, pounds: 453.592 };
+  const ML = { floz: 29.5735, gal: 3785.41, gallon: 3785.41, gallons: 3785.41,
+               qt: 946.353, quart: 946.353, quarts: 946.353, pt: 473.176, pint: 473.176, pints: 473.176 };
+  const fmt = (x, suf) => {
+    if (x < 1000) return Math.round(x) + ' ' + suf;
+    return (Math.round(x / 10) / 100).toLocaleString('sv-SE') + ' ' + (suf === 'g' ? 'kg' : 'l');
+  };
+  if (G[enh] != null) return t + ' ≈ ' + fmt(v * G[enh], 'g');
+  if (ML[enh] != null) return t + ' ≈ ' + fmt(v * ML[enh], 'ml');
+  return t;
+}
+
 async function offSok(bg, i) {
   const ut = bg.querySelector('#ei-slvres');
   const q0 = (i.namn || '').split(/\s+/)[0];
@@ -540,7 +561,7 @@ async function offSok(bg, i) {
     if (!d) { box.innerHTML = '<span style="color:#c0392b;">⚠️ Kunde inte nå Open Food Facts just nu – prova igen om en stund.</span>'; return; }
     const tr = (d.hits || d.products || []).filter(p => p.product_name && p.nutriments && p.nutriments['energy-kcal_100g'] != null);
     box.innerHTML = tr.map((p, ix) =>
-      `<button type="button" data-off="${ix}" style="display:block;width:100%;text-align:left;background:#f6f3ee;border:1px solid #e0d9cd;border-radius:8px;padding:8px 12px;margin-bottom:4px;cursor:pointer;font-family:inherit;font-size:.86rem;">🌍 ${String(p.product_name).slice(0, 60)}${p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 30) + ')</span>' : ''}${p.quantity ? ' · ' + String(p.quantity).slice(0, 15) : ''} · ${Math.round(p.nutriments['energy-kcal_100g'])} kcal</button>`).join('') ||
+      `<button type="button" data-off="${ix}" style="display:block;width:100%;text-align:left;background:#f6f3ee;border:1px solid #e0d9cd;border-radius:8px;padding:8px 12px;margin-bottom:4px;cursor:pointer;font-family:inherit;font-size:.86rem;">🌍 ${String(p.product_name).slice(0, 60)}${p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 30) + ')</span>' : ''}${p.quantity ? ' · ' + offMangd(String(p.quantity).slice(0, 25)) : ''} · ${Math.round(p.nutriments['energy-kcal_100g'])} kcal</button>`).join('') ||
       '<span style="color:var(--muted);font-size:.82rem;">Ingen träff med näringsdata. 💡 Prova på ENGELSKA – t.ex. "baking soda" (bikarbonat), "baking powder" (bakpulver), "potato starch" (potatismjöl) – eller varumärket.</span>';
     box.querySelectorAll('[data-off]').forEach(b => b.onclick = () => {
       const p = tr[+b.getAttribute('data-off')];
@@ -548,7 +569,13 @@ async function offSok(bg, i) {
       const satt = (fid, v) => { if (v != null && !isNaN(+v)) bg.querySelector('#' + fid).value = Math.round(+v * 100) / 100; };
       satt('ei-kcal', nv['energy-kcal_100g']); satt('ei-prot', nv['proteins_100g']);
       satt('ei-kolh', nv['carbohydrates_100g']); satt('ei-fett', nv['fat_100g']); satt('ei-fiber', nv['fiber_100g']);
-      ut.innerHTML = `<span style="color:#27ae60;font-weight:700;">✅ Ifyllt från Open Food Facts: "${String(p.product_name).slice(0, 60)}" (per 100 g, användarinlagd data – granska!). Tryck 💾 Spara.</span>`;
+      /* ✅ SPEC 326: 0 kcal ⇒ kryssa "varan har verkligen 0 kcal" automatiskt */
+      var nollkryss = '';
+      if (+nv['energy-kcal_100g'] === 0) {
+        const nk = bg.querySelector('#ei-nollok');
+        if (nk && !nk.checked) { nk.checked = true; nollkryss = ' 0 kcal-rutan kryssades i automatiskt.'; }
+      }
+      ut.innerHTML = `<span style="color:#27ae60;font-weight:700;">✅ Ifyllt från Open Food Facts: "${String(p.product_name).slice(0, 60)}" (per 100 g, användarinlagd data – granska!).${nollkryss} Tryck 💾 Spara.</span>`;
     });
   };
   bg.querySelector('#ei-offq').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(sok, 700); });
