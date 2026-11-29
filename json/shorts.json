@@ -1,4 +1,19 @@
 {
  "_plats": "/json/shorts.json - robotens shortsutkast (SPEC 309). Roboten BYGGER videor men publicerar ALDRIG sjalv - admin skickar via kopplingarna i bw-admin.",
- "skapade": []
+ "skapade": [
+  {
+   "fil": "some/shorts/applekaka-i-riskokare.mp4",
+   "recept": "bakning/applekaka-i-riskokare.html",
+   "titel": "Äpplekaka i riskokare",
+   "datum": "2026-11-29",
+   "status": "utkast"
+  },
+  {
+   "fil": "some/shorts/ananaskaka-med-svartvinbarssylt-i-riskokare.mp4",
+   "recept": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+   "titel": "Ananaskaka med svartvinbärssylt i riskokare",
+   "datum": "2026-11-29",
+   "status": "utkast"
+  }
+ ]
 }
