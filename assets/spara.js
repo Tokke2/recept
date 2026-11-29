@@ -389,7 +389,8 @@
     try { unlocked = arUpplast(); } catch (e) {}
     if (unlocked) return true;
     var lock = await getLock();
-    if (!lock.on || (!lock.pinHash && !lock.pw && !lock.hash)) return true;  // lås avstängt
+    /* 🚨 SPEC 303-fixen: engångsläget är ETT LÅS – återställd PIN (tom pin_hash) får ALDRIG tolkas som avstängt lås */
+    if (!lock.on || (!lock.pinHash && !lock.pw && !lock.hash && !lock.engangsHash)) return true;  // lås avstängt
 
     /* 🔄 SPEC 301: PIN ÅTERSTÄLLD → engångskod ur chatten → eget PIN-val (Bitwarden-vänligt) */
     if (lock.pinLage === 'aterstalld' && lock.engangsHash && !lock.pinHash) {
