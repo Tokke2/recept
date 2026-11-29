@@ -371,8 +371,71 @@ def fetch_generisk(url):
     return post, varning
 
 
+
+
+def fetch_systembolaget(url):
+    """🔞 SYSTEMBOLAGET (SPEC 317, agarorder 2026-11-29 "aven pris fran
+    systembolaget"): laser produktens __NEXT_DATA__-JSON (priceInclVat,
+    volume ml, alcoholPercentage). kr/kg raknas med spritdensitet
+    (1 - 0.0015 x alk%). Naring finns INTE pa Systembolaget - befintliga
+    naringstal bevaras av merge-skyddet i main()."""
+    m = re.search(r'-(\d+)/?\s*$', url.split('?')[0])
+    if not m:
+        return None, 'Hittar inget produktnummer sist i Systembolagslanken'
+    pnr = m.group(1)
+    try:
+        req = urllib.request.Request(url, headers={
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'})
+        html = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'ignore')
+    except Exception as e:
+        return None, 'Kunde inte hamta Systembolaget: %s' % e
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">([\s\S]*?)</script>', html)
+    if not m:
+        return None, 'Ingen __NEXT_DATA__ pa sidan (Systembolaget kan ha bytt struktur)'
+    try:
+        data = json.loads(m.group(1))
+    except Exception as e:
+        return None, 'Trasig __NEXT_DATA__-JSON: %s' % e
+    traff = []
+    def leta(o):
+        if isinstance(o, dict):
+            if str(o.get('productNumber', '')) == pnr and o.get('volume'):
+                traff.append(o)
+            for v in o.values():
+                leta(v)
+        elif isinstance(o, list):
+            for v in o:
+                leta(v)
+    leta(data)
+    if not traff:
+        return None, 'Produkt %s hittades inte i sidans data' % pnr
+    p = traff[0]
+    pris = float(p.get('priceInclVat') or 0)
+    vol_ml = float(p.get('volume') or 0)
+    alk = float(p.get('alcoholPercentage') or 0)
+    if not pris or not vol_ml:
+        return None, 'Pris eller volym saknas i produktdatan'
+    dens = round(1.0 - alk * 0.0015, 4)          # 35% -> 0.9475 kg/l
+    kr_kg = round(pris / (vol_ml / 1000.0 * dens), 2)
+    namn = ('%s %s' % (p.get('productNameBold') or '', p.get('productNameThin') or '')).strip()[:90]
+    post = {
+        'id': slug(namn),
+        'namn': namn,
+        'varumarke': (p.get('productNameBold') or '')[:40],
+        'pris_kr_per_kg': kr_kg,
+        'kcal': 0, 'protein': 0, 'kolhydrat': 0, 'fett': 0, 'fiber': 0,
+        'lank': url,
+        'alkohol': True,
+        'kalla': 'systembolaget.se (pris auto: %.0f kr / %.0f ml, %.0f%%)' % (pris, vol_ml, alk),
+        'uppdaterad': date.today().isoformat()
+    }
+    return post, 'naring saknas hos Systembolaget - kompletteras manuellt (naringsskyddet bevarar befintliga tal)'
+
+
 def fetch_product(url):
     """Produktlank -> (post, felmeddelande)."""
+    if 'systembolaget.se' in url:
+        return fetch_systembolaget(url)
     if 'ica.se' in url:
         return fetch_ica(url)
     if 'willys.se' in url or 'hemkop.se' in url:
@@ -511,6 +574,13 @@ def main():
                     or norm(g.get('namn')).startswith(norm(post['namn']))
                     or norm(post['namn']).startswith(norm(g.get('namn')))):
                 post['id'] = g['id']  # behall gammalt id (recept kan peka pa det)
+                # 🛡️ SPEC 317 naringsskyddet: en uppdatering far ALDRIG nolla
+                # befintlig naring (t.ex. Systembolaget saknar naringstal).
+                for falt in ('kcal', 'protein', 'kolhydrat', 'fett', 'fiber'):
+                    if not post.get(falt) and g.get(falt):
+                        post[falt] = g[falt]
+                if g.get('alkohol'):
+                    post['alkohol'] = True
                 items[i] = post
                 hittad = True
                 break

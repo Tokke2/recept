@@ -1393,6 +1393,79 @@ def steg23_prishistorik():
 
 
 
+
+
+def steg27_systembolagspriser():
+    """🔞 SPEC 317 (agarorder 2026-11-29 "aven pris fran systembolaget"):
+    manadsvis prisuppdatering for ingredienser med systembolaget.se-lank.
+    Hamtar priceInclVat/volume/alcoholPercentage ur produktsidans
+    __NEXT_DATA__, raknar kr/kg med spritdensitet (1 - 0.0015 x alk%).
+    ROR ALDRIG naringstal (konverterarregeln 275: aldrig ta bort data).
+    Kors bara nar posten ar >= 30 dagar gammal - "auto-uppdateras
+    manadsvis" precis som butikslankarna."""
+    import urllib.request
+    FIL = 'json/ingredienser.json'
+    try:
+        db = json.load(open(FIL, encoding='utf-8'))
+    except Exception:
+        return
+    andrad = False
+    idag = date.today()
+    for p in db.get('ingredienser', []):
+        u = str(p.get('lank') or '')
+        if 'systembolaget.se' not in u:
+            continue
+        try:
+            alder = (idag - date.fromisoformat(str(p.get('uppdaterad') or '2000-01-01'))).days
+        except Exception:
+            alder = 9999
+        if alder < 30:
+            continue
+        m = re.search(r'-(\d+)/?$', u.split('?')[0])
+        if not m:
+            continue
+        pnr = m.group(1)
+        try:
+            req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'})
+            html = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'ignore')
+            nd = re.search(r'<script id="__NEXT_DATA__" type="application/json">([\s\S]*?)</script>', html)
+            data = json.loads(nd.group(1))
+        except Exception as e:
+            rader.append('| %s | ⚠️ Systembolagspriset kunde inte hamtas (%s) – gamla priset star kvar |' % (p.get('namn', '?'), str(e)[:60]))
+            continue
+        traff = []
+        def leta(o):
+            if isinstance(o, dict):
+                if str(o.get('productNumber', '')) == pnr and o.get('volume'):
+                    traff.append(o)
+                for v in o.values():
+                    leta(v)
+            elif isinstance(o, list):
+                for v in o:
+                    leta(v)
+        leta(data)
+        if not traff:
+            continue
+        prod = traff[0]
+        pris = float(prod.get('priceInclVat') or 0)
+        vol = float(prod.get('volume') or 0)
+        alk = float(prod.get('alcoholPercentage') or 0)
+        if not pris or not vol:
+            continue
+        dens = round(1.0 - alk * 0.0015, 4)
+        nytt = round(pris / (vol / 1000.0 * dens), 2)
+        p['uppdaterad'] = idag.isoformat()
+        p['alkohol'] = True
+        if abs(float(p.get('pris_kr_per_kg') or 0) - nytt) >= 0.01:
+            gammalt = p.get('pris_kr_per_kg')
+            p['pris_kr_per_kg'] = nytt
+            p['kalla'] = 'systembolaget.se (pris auto: %.0f kr / %.0f ml, %.0f%%)' % (pris, vol, alk)
+            rader.append('| %s | 🔞 Systembolagspris uppdaterat: %s → %s kr/kg |' % (p.get('namn', '?'), gammalt, nytt))
+        andrad = True
+    if andrad:
+        json.dump(db, open(FIL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
 def steg24_standardkonvertering():
     """🧱 STANDARDKONVERTERAREN (SPEC 275, ägarorder 2026-07-05 "robot
     ska konvertera alla recept till samma standard"): gamla recept har
@@ -1644,6 +1717,7 @@ def main():
     steg24_standardkonvertering()
     steg25_someutkast()
     steg26_merchlansering()
+    steg27_systembolagspriser()
     steg12_beskrivningar()
     steg6_sitemap()
     steg7_receptindex()

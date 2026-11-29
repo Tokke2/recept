@@ -170,14 +170,14 @@
   {
    "id": "rom",
    "namn": "Captain Morgan Spiced Rum",
-   "pris_kr_per_kg": 327,
+   "pris_kr_per_kg": 399.55,
    "kcal": 230,
    "protein": 0,
    "kolhydrat": 0.5,
    "fett": 0,
    "fiber": 0,
    "lank": "https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/",
-   "kalla": "systembolaget.se (referenslänk – prisroboten rör den inte)",
+   "kalla": "systembolaget.se (pris auto: 265 kr / 700 ml, 35%)",
    "uppdaterad": "2026-11-29",
    "alkohol": true
   },

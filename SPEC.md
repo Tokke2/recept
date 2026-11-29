@@ -4046,6 +4046,9 @@ data i json/, ALDRIG per receptfil.
 316. 🔞 Captain Morgan → Systembolaget med åldersmärkning (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: ingrediensen rom länkad till ägarens exakta Systembolagsadress (regel: produktlänkar hittas aldrig på – endast exakt länk via ✏️). Nytt alkohol:true-fält: ingredienstabellen visar röd 🔞 Länkad 20+-badge, receptsidornas kalkyl visar 🔞 i stället för 🛒, båda med bekräftelsedialog före öppning. ÄRLIGHET: Systembolagets åldersgräns är 20 år i butik (18 år gäller servering) – dialogen anger båda. Referenslänk: prisroboten (willys/hemkop) rör den aldrig. sw v257.
 
+317. 🔞💰 Systembolagspriser i prisroboten (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: fetch_systembolaget i ingrediens-import.py (klistra in SB-länk → vara med kr/kg ur __NEXT_DATA__: pris/volym/alkohol%, spritdensitet 1−0.0015×alk%) + självläkningens steg27 uppdaterar SB-priser månadsvis (≥30 dagar). Näringsskyddet: uppdateringar får ALDRIG nolla befintliga näringstal (gäller nu ALLA butiker). Rom-posten: 327 → 399.55 kr/kg (riktiga priset 265 kr/700 ml). sw v258.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
