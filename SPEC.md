@@ -4037,6 +4037,9 @@ data i json/, ALDRIG per receptfil.
 313. 🧹 Luftigare adminpanel utan överlapp (ägarorder 2026-11-29, skärmdump) ✔️
    KLART 2026-11-29: site.js laddas inte längre i /bw-admin – den injicerade publika toppmenyn/språkväljaren/FAB:en/stödraden som låg ÖVER panelinnehållet, och dess Abacus-ping räknade ägarens egna adminbesök i besöksstatistiken (nu renare siffror). Egen 🏠 Till sajten-länk i stället. Luftigare mått: större kortmellanrum/padding, mer label- och flikluft. sw v254.
 
+314. 🎨 Receptdelens layout + flikar + översättning (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: recept.html-flikarna i SPEC 291-ramstilen (vit inramad flikrad, aktiv flik mörk med skugga – samma som adminpanelen), verktygsraden (sök/sortering/makrofilter) i eget inramat kort, mer luft (större grid-gap, marginaler). Översättning: ~50 handrättade/nya EN-poster + ~30 DE (bl.a. "Auto"→"Car" rättad, "Gör så här"→Method/Zubereitung, alla sorteringsval, saknade UI-ord). _handfixade-lista i sprak-json; sprak-roboten skriver aldrig över befintliga nycklar. sw v255.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
