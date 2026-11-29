@@ -96,6 +96,10 @@
 
 <h1>🕵️ Adminpanelen</h1>
 <p class="under">Hemlig ägarsida – inlägg, galleri, sociala medier, merch och inkorg. Allt sparas direkt till repot (synligt live inom ~2 min).</p>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 10px;">
+  <span class="mini" id="adm-lage" style="align-self:center;"></span>
+  <button class="knapp ghost" id="adm-loggaut" style="font-size:.8rem;">🚪 Logga ut</button>
+</div>
 
 <div class="flikar" role="tablist">
   <button data-flik="inlagg" class="on">📝 Inlägg</button>
@@ -159,14 +163,33 @@
     <h2>⚙️ Äkta autopublicering (förberedd)</h2>
     <p class="mini">Klistra in en webhook-URL från Buffer/Zapier/Make så får varje utkast en ⚡-knapp som skickar
     texten dit för schemalagd publicering. URL:en sparas bara i din webbläsare.</p>
-    <label for="so-hook">Webhook-URL</label>
-    <input type="url" id="so-hook" placeholder="https://hooks.zapier.com/… (tomt = av)">
-    <button class="knapp bla" id="so-hook-spara">💾 Spara</button>
+    <label for="so-hook">Standard-webhook (används när plattformen saknar egen)</label>
+    <input type="url" id="so-hook" placeholder="https://hook.eu1.make.com/… (tomt = av)">
+    <p class="mini" style="margin-top:10px;">🔗 <b>Plattformskopplingar</b> – en webhook per plattform (gratis Make/Zapier/Pipedream-scenario som postar vidare). Du kopplar Facebook/Instagram/TikTok/YouTube mot ditt konto DÄR en gång – sidan kan aldrig posta själv, och URL:erna sparas ENDAST i din webbläsare.</p>
+    <label>📘 Facebook (inlägg &amp; Reels)</label>
+    <input type="url" id="so-hook-facebook" placeholder="https://…">
+    <label>📸 Instagram</label>
+    <input type="url" id="so-hook-instagram" placeholder="https://…">
+    <label>🎵 TikTok</label>
+    <input type="url" id="so-hook-tiktok" placeholder="https://…">
+    <label>▶️ YouTube Shorts</label>
+    <input type="url" id="so-hook-youtube" placeholder="https://…">
+    <div class="mini" id="so-koppl-lage" style="margin:8px 0 2px;"></div>
+    <button class="knapp bla" id="so-hook-spara">💾 Spara kopplingarna</button>
     <div class="status" id="so-hook-status"></div>
   </div>
 </section>
 
 <!-- ================= 🛍️ MERCH ================= -->
+  <div class="card">
+    <h2>🎬 Shorts (robotens videoutkast)</h2>
+    <p class="mini">Roboten bygger korta vertikala videor (1080×1920) av dina recept – den publicerar ALDRIG själv. Du skickar till TikTok/YouTube Shorts/Facebook Reels via kopplingarna ovan (webhooken får videolänken + texten).</p>
+    <button class="knapp ghost" id="sh-ny">🎬 Skapa nya shorts nu</button>
+    <div class="status" id="sh-status"></div>
+    <div class="lista" id="sh-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
 <section class="panel" id="panel-merch">
   <div class="card" style="--tc:var(--orange);">
     <h2>🛍️ Lägg in vara <span class="mini">→ <a href="../merch.html?granska=1" target="_blank">förhandsgranska butiken</a></span></h2>
@@ -506,7 +529,10 @@
           '<a href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(full.slice(0, 500)) + '" target="_blank" rel="noopener">🐦 X</a>' +
           '<a href="https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(u.url) +
             '&description=' + encodeURIComponent(u.titel) + '" target="_blank" rel="noopener">📌 Pinterest</a>' +
-          (hook ? '<button data-hook="' + i + '">⚡ Skicka till webhook</button>' : '') +
+          (hook ? '<button data-hook="' + i + '">⚡ Webhook</button>' : '') +
+          [['facebook', '📘→FB'], ['instagram', '📸→IG']].map(function (q) {
+            return (typeof hookEgen === 'function' && hookEgen(q[0])) ? '<button data-plats="' + q[0] + '" data-i="' + i + '">' + q[1] + '</button>' : '';
+          }).join('') +
           (publ ? '' : '<button data-publ="' + i + '">✅ Markera publicerad</button>') +
         '</div></div>';
     }).join('') : '<span class="mini">Inga utkast att visa – roboten fyller på varje natt' +
@@ -542,18 +568,113 @@
           .catch(function () { b.textContent = '❌ Nätfel'; });
       };
     });
+    box.querySelectorAll('[data-plats]').forEach(function (b) {
+      b.onclick = function () {
+        var u = lista[+b.getAttribute('data-i')];
+        var ta = box.querySelector('textarea[data-so="' + b.getAttribute('data-i') + '"]');
+        fetch(hookEgen(b.getAttribute('data-plats')), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ typ: 'inlagg', plattform: b.getAttribute('data-plats'), text: ta.value, url: u.url, titel: u.titel })
+        }).then(function (r) { b.textContent = r.ok ? '✅ Skickat' : '❌ ' + r.status; })
+          .catch(function () { b.textContent = '❌ Nätfel'; });
+      };
+    });
   }
   document.getElementById('so-visa-publicerade').onclick = function () {
     soVisaAlla = !soVisaAlla;
     this.textContent = soVisaAlla ? '🙈 Dölj publicerade' : '👁️ Visa redan publicerade';
     visaSome();
   };
+  /* 🔗 SPEC 308: plattformskopplingarna (sparas endast lokalt i webbläsaren) */
+  var PLATTAR = [['facebook', '📘 Facebook'], ['instagram', '📸 Instagram'], ['tiktok', '🎵 TikTok'], ['youtube', '▶️ YouTube Shorts']];
+  function hookEgen(p) { try { return localStorage.getItem('mk-some-hook-' + p) || ''; } catch (e) { return ''; } }
+  function hookFor(p) { return hookEgen(p) || hookUrl(); }
+  function kopplLage() {
+    document.getElementById('so-koppl-lage').innerHTML = PLATTAR.map(function (p) {
+      return p[1] + ': ' + (hookEgen(p[0]) ? '<b style="color:#27ae60;">kopplad</b>' : (hookUrl() ? 'via standard' : '<span style="color:#c0392b;">ej kopplad</span>'));
+    }).join(' · ');
+  }
   document.getElementById('so-hook').value = hookUrl();
+  PLATTAR.forEach(function (p) { document.getElementById('so-hook-' + p[0]).value = hookEgen(p[0]); });
+  kopplLage();
   document.getElementById('so-hook-spara').onclick = function () {
-    try { localStorage.setItem('mk-some-hook', document.getElementById('so-hook').value.trim()); } catch (e) {}
-    sattStatus('so-hook-status', '✅ Sparad (endast i din webbläsare).', true);
+    try {
+      localStorage.setItem('mk-some-hook', document.getElementById('so-hook').value.trim());
+      PLATTAR.forEach(function (p) { localStorage.setItem('mk-some-hook-' + p[0], document.getElementById('so-hook-' + p[0]).value.trim()); });
+    } catch (e) {}
+    sattStatus('so-hook-status', '✅ Sparade (endast i din webbläsare).', true);
+    kopplLage();
     visaSome();
+    visaShorts();
   };
+
+  /* 🎬 SPEC 309: shortsutkasten */
+  async function visaShorts() {
+    var d = await lasJson('../json/shorts.json', { skapade: [] });
+    var skickade = {};
+    try { skickade = JSON.parse(localStorage.getItem('mk-shorts-skickade') || '{}'); } catch (e) {}
+    var BAS = 'https://tokke2.github.io/recept/';
+    document.getElementById('sh-lista').innerHTML = (d.skapade || []).length
+      ? d.skapade.slice(0, 12).map(function (p, i) {
+          var knappar = [['tiktok', '🎵 TikTok'], ['youtube', '▶️ YT Shorts'], ['facebook', '📘 FB Reels']].map(function (q) {
+            if (!hookFor(q[0])) return '';
+            var gjort = (skickade[p.fil] || []).indexOf(q[0]) >= 0;
+            return '<button data-sh="' + i + '" data-plat="' + q[0] + '"' + (gjort ? ' style="opacity:.55;"' : '') + '>' + q[1] + (gjort ? ' ✅' : '') + '</button>';
+          }).join('');
+          return '<div class="rad"><b>🎬 ' + esc(p.titel) + '</b><span class="mini">' + esc(p.datum) + '</span>' +
+            '<div class="ikonrad"><a href="../' + esc(p.fil) + '" target="_blank" rel="noopener">▶️ Öppna videon</a>' + knappar + '</div></div>';
+        }).join('')
+      : '<span class="mini">Inga shorts ännu – tryck "Skapa nya shorts nu" så bygger roboten (tar ~2 min + ~2 min till live).</span>';
+    document.getElementById('sh-lista').querySelectorAll('[data-sh]').forEach(function (b) {
+      b.onclick = function () {
+        var p = d.skapade[+b.getAttribute('data-sh')];
+        var plat = b.getAttribute('data-plat');
+        var url = hookFor(plat);
+        if (!url) return;
+        fetch(url, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ typ: 'short', plattform: plat, titel: p.titel,
+            video_url: BAS + p.fil, recept_url: BAS + 'recept/' + p.recept,
+            text: p.titel + ' – hela receptet gratis: ' + BAS })
+        }).then(function (r) {
+          if (r.ok) {
+            skickade[p.fil] = skickade[p.fil] || [];
+            if (skickade[p.fil].indexOf(plat) < 0) skickade[p.fil].push(plat);
+            try { localStorage.setItem('mk-shorts-skickade', JSON.stringify(skickade)); } catch (e) {}
+          }
+          b.textContent = r.ok ? '✅ Skickat' : '❌ ' + r.status;
+        }).catch(function () { b.textContent = '❌ Nätfel'; });
+      };
+    });
+  }
+  visaShorts();
+  document.getElementById('sh-ny').onclick = function () {
+    var token = '';
+    try { token = localStorage.getItem('mk-gh-token') || ''; } catch (e) {}
+    if (!token) { sattStatus('sh-status', '⚠️ GitHub-nyckeln saknas i webbläsaren – spara något först (så frågas nyckeln fram) eller kör via GitHub → Actions → Shorts-roboten.', false); return; }
+    sattStatus('sh-status', '⏳ Startar roboten…', true);
+    fetch('https://api.github.com/repos/Tokke2/recept/actions/workflows/shorts.yml/dispatches', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' },
+      body: JSON.stringify({ ref: 'main' })
+    }).then(function (r) {
+      sattStatus('sh-status', r.status === 204 ? '✅ Roboten är igång! Nya shorts dyker upp här om några minuter (ladda om fliken).' : '❌ GitHub svarade ' + r.status, r.status === 204);
+    }).catch(function () { sattStatus('sh-status', '❌ Nätfel mot GitHub.', false); });
+  };
+
+  /* 🚪 SPEC 310 + 🕐 311: utloggning + visat läge */
+  (function () {
+    var lage = document.getElementById('adm-lage');
+    try {
+      var d24 = parseInt(localStorage.getItem('mk-unlock-24h'), 10);
+      if (d24 && Date.now() < d24) lage.textContent = '🕐 24h-läget: upplåst till ' + new Date(d24).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {}
+    document.getElementById('adm-loggaut').onclick = function () {
+      if (S && S.loggaUt) S.loggaUt();
+      try { sessionStorage.removeItem('mk-edit-unlocked'); localStorage.removeItem('mk-unlock-24h'); } catch (e) {}
+      location.reload();
+    };
+  })();
 
   /* ================= 🛍️ MERCH ================= */
   async function visaMerch() {

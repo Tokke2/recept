@@ -29,8 +29,21 @@
   /* ⏲️ SPEC 249: upplåsningen gäller 30 min (förnyas vid användning) –
      förr satt den tills fliken stängdes. */
   var UNLOCK_MS = 30 * 60 * 1000;
+  var DYGN_KEY = 'mk-unlock-24h';   /* 🕐 SPEC 311: ägarens 24h-kryssruta */
   function lasUpp() { try { sessionStorage.setItem(UNLOCK_KEY, String(Date.now())); } catch (e) {} }
+  function lasUpp24() { try { localStorage.setItem(DYGN_KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (e) {} }
+  function loggaUtAllt() {
+    try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+    try { localStorage.removeItem(DYGN_KEY); } catch (e) {}
+  }
   function arUpplast() {
+    try {
+      var d24 = parseInt(localStorage.getItem(DYGN_KEY), 10);
+      if (d24) {
+        if (Date.now() < d24) return true;   /* 🕐 24h-läget gäller */
+        localStorage.removeItem(DYGN_KEY);   /* utgånget → städa */
+      }
+    } catch (e0) {}
     try {
       var v = sessionStorage.getItem(UNLOCK_KEY);
       if (!v) return false;
@@ -226,6 +239,8 @@
           '<input type="password" autocomplete="current-password" name="password" id="mkPinIn" placeholder="••••" ' +
             'style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:1.3rem;text-align:center;letter-spacing:.4em;box-sizing:border-box;">' +
           '<div id="mkPinMsg" style="color:#c0392b;font-size:.82rem;min-height:18px;margin-top:6px;"></div>' +
+          '<label style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:.78rem;color:#5f6e70;margin-top:4px;cursor:pointer;">' +
+            '<input type="checkbox" id="mkPin24" style="width:17px;height:17px;accent-color:#27ae60;"> Håll upplåst i 24 h på den här enheten</label>' +
           '<div style="display:flex;gap:10px;margin-top:10px;">' +
             '<button type="submit" id="mkPinOk" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">🔓 Lås upp</button>' +
             '<button type="button" id="mkPinNej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">Avbryt</button>' +
@@ -258,6 +273,7 @@
         if (sparrKoll()) return;
         if (await checkPin(input.value.trim(), lock)) {
           sparrSpara({ n: 0, till: 0 });   /* rätt PIN nollar spärren */
+          try { var k24 = bg.querySelector('#mkPin24'); if (k24 && k24.checked) lasUpp24(); } catch (e24) {}
           bg.remove(); resolve(true);
         } else {
           fel++;
@@ -629,6 +645,7 @@
     remove: remove,
     unlock: requireUnlock,   /* 🔒 sidlås: nytt-recept/maskin-import låser hela sidan */
     requireUnlock: requireUnlock,   /* 🔐 SPEC 249: ett enda PIN-lås för hela sajten (redigera.js delegerar hit) */
+    loggaUt: loggaUtAllt,   /* 🚪 SPEC 310: adminpanelens utloggning (30-min + 24h-läget) */
     pinByt: sparaLas,        /* 🔢 adminpanelen: (nyPin, epost) – kräver unlock först */
     lasInfo: getLock,        /* 🔢 adminpanelen: pin_datum/epost (read-only) */
     hasToken: function () { return !!getToken(); },

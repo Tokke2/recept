@@ -1,0 +1,28 @@
+# 🎬 SPEC 309: shorts-roboten – bygger videoutkast, publicerar ALDRIG själv.
+name: Shorts-roboten
+on:
+  schedule:
+    - cron: '10 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verktyg
+        run: |
+          pip install pillow
+          command -v ffmpeg || (sudo apt-get update -y && sudo apt-get install -y ffmpeg)
+      - name: Bygg shorts
+        run: python3 .github/workflows/shorts.py
+      - name: Spara till repot
+        run: |
+          git config user.name 'shorts-roboten'
+          git config user.email 'actions@github.com'
+          git add some/shorts json/shorts.json
+          git diff --cached --quiet && echo 'Inget nytt.' && exit 0
+          git commit -m '🎬 Shorts-roboten: nya videoutkast (admin publicerar själv)'
+          git pull --rebase origin main
+          git push
