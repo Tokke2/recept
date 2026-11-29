@@ -586,8 +586,13 @@
             a.href = ing.lank;
             a.target = '_blank';
             a.rel = 'noopener';
-            a.title = 'Öppna produkten i butiken (' + (ing.namn || '') + ')';
-            a.textContent = '🛒';
+            a.title = ing.alkohol
+              ? 'Alkohol – referenslänk till Systembolaget (20 års åldersgräns i butik): ' + (ing.namn || '')
+              : 'Öppna produkten i butiken (' + (ing.namn || '') + ')';
+            a.textContent = ing.alkohol ? '🔞' : '🛒';
+            if (ing.alkohol) a.onclick = function () {
+              return confirm('🔞 Länken går till Systembolaget.\nÅldersgräns 20 år i butik (18 år på servering).\n\nFortsätta?');
+            };
             a.style.cssText = 'margin-left:6px;text-decoration:none;font-size:.85em;vertical-align:middle;';
             nc.appendChild(a);
           } else {

@@ -4043,6 +4043,9 @@ data i json/, ALDRIG per receptfil.
 315. 🌬️ Luftigare toppmeny (ägarorder 2026-11-29, skärmdump "lite trångt där uppe") ✔️
    KLART 2026-11-29: #mk-nav radbryter nu på desktop när länkarna inte får plats (flex-wrap) i stället för att klämma loggan bakom aktiva fliken och klippa högerikonerna (doldes av överbreddsvaktens overflow-clip). Loggan har fast bredd + nowrap. Mobilen behåller sidoskrollen (nowrap). Språkpillret följer automatiskt menyhöjden (sprak.js placeBelowNav). sw v256.
 
+316. 🔞 Captain Morgan → Systembolaget med åldersmärkning (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: ingrediensen rom länkad till ägarens exakta Systembolagsadress (regel: produktlänkar hittas aldrig på – endast exakt länk via ✏️). Nytt alkohol:true-fält: ingredienstabellen visar röd 🔞 Länkad 20+-badge, receptsidornas kalkyl visar 🔞 i stället för 🛒, båda med bekräftelsedialog före öppning. ÄRLIGHET: Systembolagets åldersgräns är 20 år i butik (18 år gäller servering) – dialogen anger båda. Referenslänk: prisroboten (willys/hemkop) rör den aldrig. sw v257.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
