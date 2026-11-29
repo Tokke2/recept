@@ -4064,6 +4064,9 @@ data i json/, ALDRIG per receptfil.
 
 324. 🧹 Översättningsvakten (förslag 1216) ✔️ – sprak-roboten skriver json/sprak/granskning.json (oöversatta rader + svenska tecken kvar, max 60/språk, handfixade undantas); listas i ⚙️-flikens nya kort. sw v259.
 
+325. 🛠️ Open Food Facts-sökningen lagad (ägarorder 2026-11-29, skärmdump "kunde inte nå") ✔️
+   KLART 2026-11-29: gamla cgi/search.pl svarar 503 (nedlagt hos OFF) – bytt till officiella search-a-licious-API:et (search.openfoodfacts.org, CORS verifierat mot tokke2.github.io) med cgi som reserv. Söktips i dialogen: bäst träffar på engelska ("baking soda" = 184 träffar). Min 3 tecken + 700 ms skrivpaus (API-budget ~10 sök/min). sw v260.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
