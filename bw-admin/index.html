@@ -653,10 +653,10 @@
     try { token = localStorage.getItem('mk-gh-token') || ''; } catch (e) {}
     if (!token) { sattStatus('sh-status', '⚠️ GitHub-nyckeln saknas i webbläsaren – spara något först (så frågas nyckeln fram) eller kör via GitHub → Actions → Shorts-roboten.', false); return; }
     sattStatus('sh-status', '⏳ Startar roboten…', true);
-    fetch('https://api.github.com/repos/Tokke2/recept/actions/workflows/shorts.yml/dispatches', {
+    fetch('https://api.github.com/repos/Tokke2/recept/dispatches', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' },
-      body: JSON.stringify({ ref: 'main' })
+      body: JSON.stringify({ event_type: 'shorts' })
     }).then(function (r) {
       sattStatus('sh-status', r.status === 204 ? '✅ Roboten är igång! Nya shorts dyker upp här om några minuter (ladda om fliken).' : '❌ GitHub svarade ' + r.status, r.status === 204);
     }).catch(function () { sattStatus('sh-status', '❌ Nätfel mot GitHub.', false); });
