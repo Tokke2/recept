@@ -4031,6 +4031,9 @@ data i json/, ALDRIG per receptfil.
 311. 🕐 24h-kryssrutan (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: PIN-dialogen fick "Håll upplåst i 24 h på den här enheten" – localStorage mk-unlock-24h med utgångstid, kollas först i arUpplast, städas när tiden gått ut; panelen visar "🕐 24h-läget: upplåst till HH:MM". Utan kryss gäller 30 minuter som förr. sw v252.
 
+312. 🎬 Egen Shorts-flik + ⚙️ Inställningar-flik (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: shorts fick egen flik i panelen; webhook-kopplingarna för sociala medier (standard + FB/IG/TikTok/YT) flyttade till ny ⚙️ Inställningar-flik; some-fliken länkar dit. Rättade samtidigt att shorts-kortet låg utanför panelsektionerna. sw v253.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

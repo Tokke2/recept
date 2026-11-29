@@ -105,9 +105,11 @@
   <button data-flik="inlagg" class="on">📝 Inlägg</button>
   <button data-flik="galleri">🖼️ Galleri</button>
   <button data-flik="some">📣 Sociala medier</button>
+  <button data-flik="shorts">🎬 Shorts</button>
   <button data-flik="merch">🛍️ Merch</button>
   <button data-flik="inkorg">📬 Inkorg</button>
   <button data-flik="statistik">📊 Statistik</button>
+  <button data-flik="install">⚙️ Inställningar</button>
 </div>
 
 <!-- ================= 📝 INLÄGG ================= -->
@@ -159,8 +161,24 @@
     <div class="lista" id="so-lista" style="margin-top:10px;"><span class="mini">Laddar…</span></div>
     <button class="knapp ghost" id="so-visa-publicerade" style="display:none;">👁️ Visa redan publicerade</button>
   </div>
+  <p class="mini">🔗 Webhook-kopplingarna (Facebook/Instagram/TikTok/YouTube) hittar du under fliken <b>⚙️ Inställningar</b>.</p>
+</section>
+
+<!-- ================= 🎬 SHORTS ================= -->
+<section class="panel" id="panel-shorts">
+  <div class="card" style="--tc:var(--gron);">
+    <h2>🎬 Shorts (robotens videoutkast)</h2>
+    <p class="mini">Roboten bygger korta vertikala videor (1080×1920) av dina recept – men ENDAST när du trycker på knappen, och den publicerar ALDRIG själv. Du skickar till TikTok/YouTube Shorts/Facebook Reels via kopplingarna under fliken ⚙️ Inställningar (webhooken får videolänken + texten).</p>
+    <button class="knapp ghost" id="sh-ny">🎬 Skapa nya shorts nu</button>
+    <div class="status" id="sh-status"></div>
+    <div class="lista" id="sh-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= ⚙️ INSTÄLLNINGAR ================= -->
+<section class="panel" id="panel-install">
   <div class="card" style="--tc:var(--line);">
-    <h2>⚙️ Äkta autopublicering (förberedd)</h2>
+    <h2>🔗 Kopplade sociala medier</h2>
     <p class="mini">Klistra in en webhook-URL från Buffer/Zapier/Make så får varje utkast en ⚡-knapp som skickar
     texten dit för schemalagd publicering. URL:en sparas bara i din webbläsare.</p>
     <label for="so-hook">Standard-webhook (används när plattformen saknar egen)</label>
@@ -181,15 +199,6 @@
 </section>
 
 <!-- ================= 🛍️ MERCH ================= -->
-  <div class="card">
-    <h2>🎬 Shorts (robotens videoutkast)</h2>
-    <p class="mini">Roboten bygger korta vertikala videor (1080×1920) av dina recept – men ENDAST när du trycker på knappen, och den publicerar ALDRIG själv. Du skickar till TikTok/YouTube Shorts/Facebook Reels via kopplingarna ovan (webhooken får videolänken + texten).</p>
-    <button class="knapp ghost" id="sh-ny">🎬 Skapa nya shorts nu</button>
-    <div class="status" id="sh-status"></div>
-    <div class="lista" id="sh-lista"><span class="mini">Laddar…</span></div>
-  </div>
-</section>
-
 <section class="panel" id="panel-merch">
   <div class="card" style="--tc:var(--orange);">
     <h2>🛍️ Lägg in vara <span class="mini">→ <a href="../merch.html?granska=1" target="_blank">förhandsgranska butiken</a></span></h2>
