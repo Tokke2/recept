@@ -4070,6 +4070,9 @@ data i json/, ALDRIG per receptfil.
 326. 📏 OFF-mått till gram + auto-0kcal (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: träfflistan omvandlar amerikanska förpackningsmått (oz/lb → g, fl oz/gallon/quart/pint → ml, "16 oz ≈ 454 g"); metriska lämnas orörda. Väljs en träff med 0 kcal kryssas "varan har verkligen 0 kcal" (ei-nollok) i automatiskt + notis. Näringsvärdena var redan per 100 g. sw v261.
 
+327. 🏷️ Bättre receptfiltrering (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: ⏱️ tidsfilter (≤30 min/≤1 h/≤2 h ur verifierade maskintider – recept utan utläsbar tid döljs ärligt när filtret är på), 🌟 Verifierade-knapp, aktiva filterchips med ✕ per filter + "Rensa alla", och delbara filterlänkar (?q=&m=&k=&tid=&f=&sort= speglas i adressraden och läses vid sidladdning). sw v262.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

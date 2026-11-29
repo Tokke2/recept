@@ -262,7 +262,15 @@
       <button id="fProt" onclick="makroToggle('prot')" title="Visa bara recept med minst 8 g protein per 100 g (beräknat ur ingrediensdatabasen)" style="border:1.5px solid #27ae60;background:#fff;color:#27ae60;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">💪 Proteinrikt</button>
       <button id="fLatt" onclick="makroToggle('latt')" title="Visa bara recept med högst 150 kcal per 100 g" style="border:1.5px solid #2980b9;background:#fff;color:#2980b9;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">🍃 Lätt</button>
       <button id="fFav" onclick="favToggle()" title="Visa bara dina favoriter (⭐-knappen på varje recept)" style="border:1.5px solid #f39c12;background:#fff;color:#f39c12;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">⭐ Favoriter</button>
+      <button id="fVerif" onclick="makroToggle('verif')" title="Visa bara recept som är verifierade (lagade på riktigt med tid & maskin kontrollerade)" style="border:1.5px solid #b8860b;background:#fff;color:#b8860b;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">🌟 Verifierade</button>
+      <select id="tidFilter" onchange="apply()" title="Filtrera på verifierad maskintid (recept utan utläsbar tid döljs när filtret är aktivt)">
+        <option value="0">⏱️ Alla tider</option>
+        <option value="30">⏱️ ≤ 30 min</option>
+        <option value="60">⏱️ ≤ 1 h</option>
+        <option value="120">⏱️ ≤ 2 h</option>
+      </select>
     </div>
+    <div id="aktivaFilter" class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;"></div>
     <div class="result-count" id="count"></div>
     <div class="grid" id="grid">
       <div class="skel"><div class="a"></div><div class="b"></div><div class="c"></div><div class="c" style="width:60%;margin-bottom:18px;"></div></div>
@@ -480,6 +488,7 @@ async function init() {
     var sparadSort = localStorage.getItem('mk-sort');
     if (sparadSort && document.querySelector('#sort option[value="' + sparadSort + '"]')) document.getElementById('sort').value = sparadSort;
   } catch (e) {}
+  lasUrlFiltren();   /* 🔗 SPEC 327: delbara filterlänkar */
   buildTabs();
   apply();
   loadGlobalRatings();
@@ -492,7 +501,7 @@ async function init() {
    ÄRLIGHET: visas ENDAST när ≥70 % av receptets vikt matchats –
    annars inga siffror alls. Per styck när recept:portioner finns.
    ============================================================ */
-const MAKRO = { prot: false, latt: false };
+const MAKRO = { prot: false, latt: false, verif: false };
 /* ⭐ FAVORITFILTRET (SPEC 263, förslag 1158): läser samma lista som
    ⭐-knappen på receptsidorna (assets/favorit.js, localStorage) */
 let FAV = false;
@@ -506,13 +515,50 @@ function favToggle() {
   el.style.color = FAV ? '#fff' : '#f39c12';
   apply();
 }
+const MAKRO_EL = { prot: 'fProt', latt: 'fLatt', verif: 'fVerif' };
+const MAKRO_FARG = { prot: '#27ae60', latt: '#2980b9', verif: '#b8860b' };
 function makroToggle(k) {
   MAKRO[k] = !MAKRO[k];
-  const el = document.getElementById(k === 'prot' ? 'fProt' : 'fLatt');
-  const farg = k === 'prot' ? '#27ae60' : '#2980b9';
-  el.style.background = MAKRO[k] ? farg : '#fff';
-  el.style.color = MAKRO[k] ? '#fff' : farg;
+  ritaMakroKnapp(k);
   apply();
+}
+function ritaMakroKnapp(k) {
+  const el = document.getElementById(MAKRO_EL[k]);
+  if (!el) return;
+  el.style.background = MAKRO[k] ? MAKRO_FARG[k] : '#fff';
+  el.style.color = MAKRO[k] ? '#fff' : MAKRO_FARG[k];
+}
+/* 🧹 SPEC 327: rensa enskilt filter via chipsen */
+function rensaFilter(typ) {
+  if (typ === 'q') { document.getElementById('q').value = ''; apply(); }
+  else if (typ === 'm') setTab('all');
+  else if (typ === 'k') { activeKat = 'all'; const sel = document.getElementById('katVal'); if (sel) sel.value = 'all'; apply(); }
+  else if (typ === 'tid') { document.getElementById('tidFilter').value = '0'; apply(); }
+  else if (typ === 'fav') favToggle();
+  else if (typ === 'prot' || typ === 'latt' || typ === 'verif') makroToggle(typ);
+  else if (typ === 'alla') {
+    document.getElementById('q').value = '';
+    document.getElementById('tidFilter').value = '0';
+    activeKat = 'all'; const sel = document.getElementById('katVal'); if (sel) sel.value = 'all';
+    if (FAV) { FAV = false; const f = document.getElementById('fFav'); f.style.background = '#fff'; f.style.color = '#f39c12'; }
+    Object.keys(MAKRO).forEach(k => { MAKRO[k] = false; ritaMakroKnapp(k); });
+    setTab('all');
+  }
+}
+/* 🔗 SPEC 327: läs delbara filterlänkar (?q=&m=&k=&tid=&f=&sort=) */
+function lasUrlFiltren() {
+  try {
+    const p = new URLSearchParams(location.search);
+    if (p.get('q')) document.getElementById('q').value = p.get('q');
+    if (p.get('m')) activeTab = p.get('m');
+    if (p.get('k')) activeKat = p.get('k');
+    if (p.get('tid') && ['30', '60', '120'].includes(p.get('tid'))) document.getElementById('tidFilter').value = p.get('tid');
+    if (p.get('sort')) { const so = document.getElementById('sort'); if ([...so.options].some(o => o.value === p.get('sort'))) so.value = p.get('sort'); }
+    (p.get('f') || '').split(',').forEach(f => {
+      if (f === 'fav') { FAV = true; const el = document.getElementById('fFav'); el.style.background = '#f39c12'; el.style.color = '#fff'; }
+      else if (MAKRO[f] !== undefined) { MAKRO[f] = true; ritaMakroKnapp(f); }
+    });
+  } catch (e) {}
 }
 async function beraknaMakron() {
   try {
@@ -718,6 +764,7 @@ function tidUr(r) {
 function apply() {
   const q = (document.getElementById('q').value || '').trim().toLowerCase();
   const sort = document.getElementById('sort').value;
+  const TIDMAX = +((document.getElementById('tidFilter') || {}).value || 0);
   let list = [...RECIPES];
   if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
   else if (sort === 'new') list.reverse();
@@ -735,6 +782,8 @@ function apply() {
            (activeKat === 'all' || (activeKat.includes(':') ? (r.kat === activeKat.split(':')[0] && r.under === activeKat.split(':')[1]) : r.kat === activeKat)) &&
            (!MAKRO.prot || (r.makro && r.makro.prot100 >= 8)) &&
            (!MAKRO.latt || (r.makro && r.makro.kcal100 <= 150)) &&
+           (!MAKRO.verif || r.verifierad) &&
+           (!TIDMAX || (tidUr(r) !== null && tidUr(r) <= TIDMAX)) &&
            (!FAV || favLista().includes(r.file));
   });
 
@@ -756,6 +805,32 @@ function apply() {
   document.getElementById('noHit').style.display = filtered.length ? 'none' : 'block';
   document.getElementById('count').textContent =
     filtered.length === RECIPES.length ? `${RECIPES.length} recept` : `${filtered.length} av ${RECIPES.length} recept`;
+
+  /* 🏷️ SPEC 327: aktiva filterchips + delbar länk */
+  try {
+    const chips = [];
+    const chip = (typ, text) => chips.push(`<button onclick="rensaFilter('${typ}')" style="border:1.5px solid #2c3e50;background:#2c3e50;color:#fff;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;">${text} ✕</button>`);
+    if (q) chip('q', '🔍 "' + q.slice(0, 20) + '"');
+    if (activeTab !== 'all') { const so = document.getElementById('maskinVal'); chip('m', '🔧 ' + (so && so.selectedOptions[0] ? so.selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, '') : 'maskin')); }
+    if (activeKat !== 'all') { const so = document.getElementById('katVal'); chip('k', '🏷️ ' + (so && so.selectedOptions[0] ? so.selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, '').trim() : 'kategori')); }
+    if (TIDMAX) chip('tid', '⏱️ ≤ ' + (TIDMAX >= 60 ? (TIDMAX / 60) + ' h' : TIDMAX + ' min'));
+    if (MAKRO.prot) chip('prot', '💪 Proteinrikt');
+    if (MAKRO.latt) chip('latt', '🍃 Lätt');
+    if (MAKRO.verif) chip('verif', '🌟 Verifierade');
+    if (FAV) chip('fav', '⭐ Favoriter');
+    if (chips.length >= 2) chips.push(`<button onclick="rensaFilter('alla')" style="border:1.5px solid #c0392b;background:#fff;color:#c0392b;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;">✖ Rensa alla</button>`);
+    document.getElementById('aktivaFilter').innerHTML = chips.join('');
+    /* delbar länk: filtren speglas i adressraden (utan omladdning) */
+    const prm = new URLSearchParams();
+    if (q) prm.set('q', q);
+    if (activeTab !== 'all') prm.set('m', activeTab);
+    if (activeKat !== 'all') prm.set('k', activeKat);
+    if (TIDMAX) prm.set('tid', String(TIDMAX));
+    const fl = Object.keys(MAKRO).filter(k => MAKRO[k]).concat(FAV ? ['fav'] : []);
+    if (fl.length) prm.set('f', fl.join(','));
+    if (sort !== 'name') prm.set('sort', sort);
+    history.replaceState(null, '', location.pathname + (prm.toString() ? '?' + prm.toString() : '') + location.hash);
+  } catch (e) {}
 }
 
 </script>
