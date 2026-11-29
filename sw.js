@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v250';
+const VERSION = 'maskinkok-v251';
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
@@ -124,6 +124,19 @@ self.addEventListener('fetch', e => {
   const url = e.request.url;
 
   if (NEVER_CACHE.some(h => url.includes(h))) return;
+
+  /* 🔐 SPEC 304: SÄKERHETSFILEN ALLTID NÄTVERK-FÖRST – en gammal cache
+     fick servera ett redan lagat hål (ägarens "inget pin igen" 2026-11-29).
+     Nätet först, cache endast som offline-reserv. */
+  if (url.includes('assets/spara.js')) {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res.ok) putIn(CACHE_CORE, e.request, res.clone());
+        return res;
+      }).catch(() => caches.match(e.request).then(c => c || new Response('', { status: 504 })))
+    );
+    return;
+  }
 
   const isRecipeHtml = (url.includes('/recept/') || url.includes('/ratter/')) && /\.html?(\?|$)/i.test(url);
   const isRecipePdf  = url.includes('/recept/') && /\.pdf(\?|$)/i.test(url);

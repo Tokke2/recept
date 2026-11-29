@@ -128,6 +128,51 @@ def main():
     else:
         rader.append('🤖 Robotflaggor senaste veckan: inga – allt grönt! 🎉')
     rader.append('')
+    # 🧬 SPEC 306 (förslag 1205): nya varianter + topprecept + PIN-läget
+    try:
+        vd = json.load(open('json/varianter.json', encoding='utf-8')).get('varianter', {})
+        nya_var = []
+        for nyckel, lista in vd.items():
+            for v in lista:
+                try:
+                    if (date.today() - date.fromisoformat(str(v.get('datum')))).days <= 7:
+                        nya_var.append('%s (%s)' % (v.get('namn', '?'),
+                                       nyckel.split('/')[-1].replace('.html', '').replace('-', ' ')))
+                except Exception:
+                    pass
+        rader.append('🧬 Nya receptvarianter denna vecka: ' + (', '.join(nya_var[:8]) if nya_var else 'inga'))
+    except Exception:
+        pass
+    try:
+        def _slug(p):
+            import re as _re
+            p = str(p).lower()
+            p = _re.sub(r'\.html?$', '', p)
+            p = p.replace('å', 'a').replace('ä', 'a').replace('ö', 'o')
+            p = _re.sub(r'[^a-z0-9]+', '-', p).strip('-')[:50].rstrip('-')
+            return p or 'start'
+        idxr = json.load(open('json/recept-index.json', encoding='utf-8')).get('recept', [])
+        basta, basta_n = None, 0
+        for r in idxr:
+            n = abacus('besok-' + _slug('recept/' + r.get('fil', '')))
+            if n and n > basta_n:
+                basta, basta_n = r.get('fil'), n
+        if basta:
+            rader.append('🏆 Populäraste receptet: %s (%d visningar totalt)' %
+                         (basta.split('/')[-1].replace('.html', '').replace('-', ' '), basta_n))
+    except Exception:
+        pass
+    try:
+        lasf = json.load(open('json/las.json', encoding='utf-8'))
+        if lasf.get('pin_lage') == 'aterstalld':
+            rader.append('🔐 PIN-läget: ÅTERSTÄLLD – väntar på ditt eget PIN-val (engångskoden gavs i chatten).')
+        else:
+            ald = (date.today() - date.fromisoformat(str(lasf.get('pin_datum', '1970-01-01')))).days
+            rader.append('🔐 PIN-läget: %s, %d dagar gammal.' %
+                         ('egen PIN (Bitwarden-flödet)' if lasf.get('egen_pin') else 'robotvald PIN', ald))
+    except Exception:
+        pass
+    rader.append('')
     rader.append('📱 Klientfel (Svarta lådan/sidledsvakten) kan inte mejlas – de bor i webbläsaren. Kika i adminpanelen vid behov.')
     rader.append('🔗 Adminpanelen: https://tokke2.github.io/recept/losenord.html')
 

@@ -1,0 +1,16 @@
+# 🛡️ SPEC 307 (förslag 1198): grindtestet – körs vid varje push som rör låset.
+name: Grindtestet (låsvakten)
+on:
+  push:
+    paths:
+      - 'assets/spara.js'
+      - 'json/las.json'
+      - '.github/workflows/lastest.py'
+  workflow_dispatch:
+jobs:
+  grindtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kör grindtestet
+        run: python3 .github/workflows/lastest.py

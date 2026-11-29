@@ -4007,6 +4007,18 @@ data i json/, ALDRIG per receptfil.
 303. 🚨 SÄKERHETSFIX: återställd PIN öppnade låset helt (ägaren upptäckte 2026-11-29) ✔️
    KLART 2026-11-29: requireUnlocks "lås avstängt"-genväg (tom pin_hash = inget lås) kördes FÖRE SPEC 301:s engångskodsgren → hela låset stod öppet under återställningsläget. Fix: genvägen kräver nu även att engangs_hash saknas. Engångskodsgrinden + 3-felspärren gäller därmed som tänkt. (GitHub-nyckelkravet för allt SPARANDE var aldrig påverkat – men grinden ska stoppa nyfikna och gjorde det inte.) sw v250.
 
+304. 🔐 spara.js alltid nätverk-först i service workern ✔️
+   KLART 2026-11-29: förklaring till ägarens "inget pin igen": assets serveras stale-while-revalidate, så gamla (hålade) spara.js kunde köras EN sista gång ur cachen trots att fixen låg live. Nu hämtas säkerhetsfilen ALLTID från nätet först (cache endast offline-reserv) – säkerhetslagningar slår igenom omedelbart. sw v251.
+
+305. 🏪 Butiksklick per butik (förslag 1199) ✔️
+   KLART 2026-11-29: intakt.js pingar kop-butik-<butik> (hostname→partner-id, annars domännamnsslug) vid varje köpklick; statistikfliken fick kortet "Butiksklick per butik" (partnerlistan ur affiliate.json, aktiv-märkning). Anonymt: endast butiksnamnet räknas.
+
+306. 📬 Veckorapporten++ (förslag 1205) ✔️
+   KLART 2026-11-29: veckorapporten innehåller nu 🧬 nya varianter senaste 7 dagarna, 🏆 populäraste receptet (Abacus-toppen) och 🔐 PIN-läget (återställd/egen/robotvald + ålder).
+
+307. 🛡️ Grindtestet i varje push (förslag 1198) ✔️
+   KLART 2026-11-29: nytt workflow lastest.yml + lastest.py – körs vid varje push som rör assets/spara.js eller json/las.json: validerar las.json-schemat (hashformat, ≥310000 varv, tomt lås kräver aktivt engångsläge, inga klartextfält), att SPEC 303-gardet finns kvar i spara.js, och att ingen GitHub-token läckt i spårade filer. Rött = bygget stoppas + GitHub mejlar.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

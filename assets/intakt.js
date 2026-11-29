@@ -52,6 +52,16 @@
       if (k2) id = k2.id.slice(5);
     }
     pinga('kop-total');
+    /* 🏪 SPEC 305 (förslag 1199): anonym räknare per butik (endast butiksnamnet, aldrig vad/vem) */
+    var host = String(a.hostname || '').toLowerCase().replace(/^www\./, '');
+    var butik = '';
+    if (/(^|\.)amazon\./.test(host)) butik = 'amazon';
+    else if (host.indexOf('netonnet') === 0) butik = 'netonnet';
+    else if (host.indexOf('komplett') === 0) butik = 'komplett';
+    else if (host.indexOf('philips') === 0) butik = 'philips';
+    else if (host.indexOf('ninjakitchen') === 0) butik = 'ninja';
+    else butik = slugga(host.split('.')[0] || '');
+    if (butik) pinga('kop-butik-' + butik);
     if (id) pinga('kop-' + slugga(id));
   }, true);
 })();

@@ -254,6 +254,11 @@
     <p class="mini">Sidvisningar per recept sedan räknaren startade (1 per besökssession).</p>
     <div class="lista" id="st-topp"><span class="mini">Laddar…</span></div>
   </div>
+  <div class="card">
+    <h2>🏪 Butiksklick per butik</h2>
+    <p class="mini">Anonyma klickräknare – bara butiksnamnet räknas, aldrig vad eller vem.</p>
+    <div class="lista" id="st-butik"><span class="mini">Laddar…</span></div>
+  </div>
 </section>
 
 <footer style="text-align:center;color:#a5967e;font-size:.78rem;padding:20px 0;">
@@ -376,6 +381,21 @@
             '<a class="mini" href="../recept/' + esc(p.fil) + '" target="_blank" rel="noopener">Öppna →</a></div>';
         }).join('')
       : '<span class="mini">Inga receptvisningar registrerade ännu (räknaren är ny) – eller så nås inte räknar-API:t just nu.</span>';
+    /* 🏪 SPEC 305: klick per butik (partnerlistan ur affiliate.json) */
+    var aff = await lasJson('../json/affiliate.json', { partners: {} });
+    var pids = Object.keys(aff.partners || {});
+    var bpar = await Promise.all(pids.map(async function (pid) {
+      var n = await abacus('kop-butik-' + pid);
+      return { pid: pid, namn: (aff.partners[pid].namn || pid), aktiv: !!aff.partners[pid].aktiv, n: n == null ? 0 : n };
+    }));
+    bpar.sort(function (x, y) { return y.n - x.n; });
+    document.getElementById('st-butik').innerHTML = bpar.length
+      ? bpar.map(function (p) {
+          return '<div class="rad"><b>' + esc(p.namn) + '</b>' +
+            (p.aktiv ? ' <span class="mini" style="color:#27ae60;">aktiv partner</span>' : ' <span class="mini">ej partner ännu</span>') +
+            '<span class="mini">' + p.n + ' klick</span></div>';
+        }).join('')
+      : '<span class="mini">Inga butiker i partnerlistan.</span>';
   }
 
   /* ================= 📝 INLÄGG ================= */
