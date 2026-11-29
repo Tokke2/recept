@@ -3980,6 +3980,21 @@ data i json/, ALDRIG per receptfil.
 294. ✂️ Korttexten klipptes i miniatyrvyn ✔️
    KLART 2026-11-29: .rm-namn i recept.html höjd från 2 till 4 rader (-webkit-line-clamp) – långa namn som "Hundglass – Ananas & Yoghurt – Glassmaskin" syns nu hela. sw v246.
 
+295. 🧬 Variantvakten i nytt recept (förslag 1188) ✔️
+   KLART 2026-11-29: varianter.js bevakar receptnamnet på nytt-recept.html mot recept-index.json (ordlikhet i filnamnen, maskinord ignoreras) – vid träff visas lila tipsruta med länk till befintliga receptet: "gör hellre en variant".
+
+296. 🥕 Variantingredienser → inköpslistan (förslag 1189) ✔️
+   KLART 2026-11-29: varianter kan ha extraingredienser (en per rad i dialogen). 🧪 Testa varianten lägger dem som 🧬-rader i ingredienstabellen → följer automatiskt med i inköpslistan och "Ställ fram allt". Mängd/namn delas med regex ("1 dl riven morot" → mängd "1 dl").
+
+297. 🤖 Klickbara maskinchips (förslag 1190) ✔️
+   KLART 2026-11-29: chipsen "Maskiner som behövs" länkar till maskindatabas.html#id (matchning mot modellnamn/namn i json/maskiner/); omatchade chips förblir olänkade.
+
+298. 🧑‍🍳 Testa varianten i kockläget (förslag 1192) ✔️
+   KLART 2026-11-29: aktiv variant (sessionStorage mk-variant-test) blir ett eget 🧬-steg först i kockläget med ändringen + extraingredienserna. ÄGARREGEL: besökare ser 🧪-knappen ENDAST på varianter som ägaren ✅-verifierat (knapp i upplåst läge, PIN-låst sparning); overifierade visar "🧪 ej verifierad ännu". Ägaren kan alltid testa.
+
+299. 🖼️ Variantbilder (förslag 1194) ✔️
+   KLART 2026-11-29: valfri bild per variant (URL eller repo-sökväg, t.ex. ur galleriet) – visas som miniatyr i variantrutan, klick öppnar bilden i full storlek. sw v247.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

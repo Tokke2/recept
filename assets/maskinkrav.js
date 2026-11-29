@@ -41,7 +41,7 @@
       var nyckel = m.namn.toLowerCase();
       if (sedda[nyckel]) return;
       sedda[nyckel] = 1;
-      delar.push('<span style="display:inline-flex;align-items:center;gap:6px;background:var(--card,#fff);' +
+      delar.push('<span data-maskin="' + esc(m.namn) + '" style="display:inline-flex;align-items:center;gap:6px;background:var(--card,#fff);' +
         'border:1.5px solid var(--line,#e0d9cd);border-radius:999px;padding:6px 13px;font-size:.8rem;' +
         'font-weight:700;color:var(--dark,#2c3e50);">🤖 ' +
         (m.roll ? '<span style="color:var(--muted,#5f6e70);font-weight:600;">' + esc(m.roll) + ':</span> ' : '') +
@@ -54,6 +54,38 @@
     rad.innerHTML = '<span style="font-size:.78rem;font-weight:700;color:var(--muted,#5f6e70);' +
       'align-self:center;">Maskiner som behövs:</span>' + delar.join('');
     h1.insertAdjacentElement('afterend', rad);
+    lankaChips(rad);
+  }
+
+  /* --- 1190: chipsen länkar till maskinens post i maskindatabasen --- */
+  async function lankaChips(rad) {
+    try {
+      var ROT = '../../';
+      var idx = await (await fetch(ROT + 'json/maskiner-index.json', { cache: 'no-store' })).json();
+      var park = [];
+      await Promise.all(idx.map(async function (f) {
+        try { park.push(await (await fetch(ROT + 'json/maskiner/' + f)).json()); } catch (e) {}
+      }));
+      rad.querySelectorAll('span[data-maskin]').forEach(function (chip) {
+        var namn = (chip.getAttribute('data-maskin') || '').toLowerCase();
+        var hit = null;
+        for (var i = 0; i < park.length; i++) {
+          var mdl = (park[i].modellnamn || '').toLowerCase();
+          var fullt = (park[i].namn || '').toLowerCase();
+          if ((mdl && mdl.length >= 4 && namn.indexOf(mdl) !== -1) ||
+              (fullt && (namn.indexOf(fullt) !== -1 || fullt.indexOf(namn) !== -1))) { hit = park[i]; break; }
+        }
+        if (!hit || !hit.id) return;
+        var a = document.createElement('a');
+        a.href = ROT + 'maskindatabas.html#' + hit.id;
+        a.title = 'Öppna i maskindatabasen (program & tider)';
+        a.style.cssText = 'text-decoration:none;color:inherit;';
+        chip.parentNode.insertBefore(a, chip);
+        a.appendChild(chip);
+        chip.style.cursor = 'pointer';
+        chip.insertAdjacentHTML('beforeend', ' <span style="font-size:.7rem;color:var(--muted,#5f6e70);">↗</span>');
+      });
+    } catch (e) {}
   }
 
   /* --- 2) verifieringsrutan under instruktionerna --- */

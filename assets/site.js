@@ -558,6 +558,7 @@ window.__MK_UNDERKAT = {
   if (isRattPage) scripts.push('ratt.js');   /* 🍽️ maträttssidor (ratter/) */
   if (/recept\.html$/i.test(location.pathname)) scripts.push('kokbok.js');
   if (/(nytt-recept|generator|maskin-import|ingredienser|maskindatabas|forslag|matratter)\.html$/i.test(location.pathname)) scripts.push('spara.js');
+  if (/nytt-recept\.html$/i.test(location.pathname)) scripts.push('varianter.js');   /* 🧬 1188: variantvakten */
   if (/(index\.html$|\/recept\/?$)/i.test(location.pathname)) scripts.push('hem.js');   /* 🏠 Startsidan 2.0 */
 
   /* 🧲 TILL TOPPEN-KNAPPEN (roadmap 126): endast långa listsidor –

@@ -207,6 +207,22 @@
        VARJE öppning – satsväljarens ×½/×2 syns i "Ställ fram allt"
        och stegchipsen (förr lästes de bara en gång vid sidladdning). */
     uppdateraIngSteg();
+    /* 🧬 SPEC 298 (förslag 1192): aktiv variant → eget steg i kockläget.
+       varianter.js lägger valet i sessionStorage mk-variant-test. */
+    steps = steps.filter(function (st) { return !st.isVariant; });
+    try {
+      var vt = JSON.parse(sessionStorage.getItem('mk-variant-test') || 'null');
+      if (vt && vt.namn && location.pathname.indexOf(String(vt.nyckel || '').replace(/^recept\//, '')) !== -1) {
+        var ve = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+        var pos = (steps[0] && steps[0].isIngredients) ? 1 : 0;
+        steps.splice(pos, 0, {
+          text: '<b>🧬 Variant: ' + ve(vt.namn) + '</b><div style="font-size:.7em;opacity:.9;margin-top:12px;">' + ve(vt.beskrivning) +
+            (vt.ingredienser && vt.ingredienser.length ? '<br>🥕 Extra: ' + ve(vt.ingredienser.join(' · ')) : '') + '</div>',
+          plain: 'Variant: ' + vt.namn + '. ' + vt.beskrivning,
+          section: '🧬 Variant', done: false, isVariant: true
+        });
+      }
+    } catch (e) {}
     // Fortsätt där du var? (egen fråga i overlayn – confirm() blockeras av Brave!)
     idx = 0;
     var fragaFortsatt = (saved.idx > 0 && saved.idx < steps.length);
