@@ -4023,7 +4023,7 @@ data i json/, ALDRIG per receptfil.
    KLART 2026-11-29: egen webhook per plattform (Facebook/Instagram/TikTok/YouTube Shorts) + standard-webhook; status "kopplad/via standard/ej kopplad"; utkasten får 📘→FB/📸→IG-knappar. ÄRLIGHET: posten går via ägarens eget gratis Make/Zapier/Pipedream-scenario (kontot kopplas DÄR en gång) – sidan kan aldrig posta själv; URL:er endast i webbläsaren, aldrig i repot.
 
 309. 🎬 Shorts-roboten (ägarorder 2026-11-29) ✔️
-   KLART 2026-11-29: shorts.py+yml (måndagar 05:10 + knapp i panelen via workflow_dispatch): bygger 1080×1920-videor (~15 s, 3 kort: titel+receptbild, beskrivning+maskiner, CTA; PIL-kort + ffmpeg, max 2/körning) → some/shorts/ + json/shorts.json. Publicerar ALDRIG själv (regel 260/262), endast ägarens innehåll (256). Panelen listar utkasten med 🎵 TikTok/▶️ YT Shorts/📘 FB Reels-knappar via kopplingarna; skickat-markering lokalt.
+   KLART 2026-11-29: shorts.py+yml (startas ENDAST av admin via knappen i panelen – inget schema, ägarorder 2026-11-29): bygger 1080×1920-videor (~15 s, 3 kort: titel+receptbild, beskrivning+maskiner, CTA; PIL-kort + ffmpeg, max 2/körning) → some/shorts/ + json/shorts.json. Publicerar ALDRIG själv (regel 260/262), endast ägarens innehåll (256). Panelen listar utkasten med 🎵 TikTok/▶️ YT Shorts/📘 FB Reels-knappar via kopplingarna; skickat-markering lokalt.
 
 310. 🚪 Logga ut i adminpanelen (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: knapp uppe till höger – rensar både 30-minuterssessionen och 24h-läget (spara.js exporterar loggaUt) och laddar om till låsskärmen.
