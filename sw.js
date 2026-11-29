@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v245';
+const VERSION = 'maskinkok-v246';
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
@@ -66,6 +66,8 @@ const CORE = [
   'assets/hem.js',
   'assets/kommentarer.js',
   'assets/verifierad.js',
+  'assets/maskinkrav.js',
+  'assets/varianter.js',
   'assets/portion.js',
   'assets/hydrering.js',
   'assets/radio.js',

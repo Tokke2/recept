@@ -3968,6 +3968,18 @@ data i json/, ALDRIG per receptfil.
 290. 🗺️ Krockfria zoner – hela mobilappen (ägarorder 2026-11-28) ✔️
    KLART 2026-11-28: fullständig inventering av ALLA flytande element (grep på position:fixed i samtliga assets) → central våningskarta i design.css. Riktiga krockar lösta: ⬆️ till-toppen låg PÅ temaknappen (båda nere till vänster) → egen våning 76px; 📤 dela-knappen på ingredienssidan låg i FAB-hörnet → våning 90px; kokbokens lila valbar täckte knapparna → allt lyfts när body.mk-kb-val är aktiv; appens bottenflikar lyfter numera HELA kartan (+72px); språkflaggan hålls under menyn på mobil; env(safe-area-inset-bottom) överallt (iPhone-hemindikatorn). Innehållsskydd: overflow-x:clip + overflow-wrap + max-width på bilder/tabeller/iframes i kort. sw v245.
 
+291. 🗂️ Snyggare adminflikar (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: flikraden i bw-admin fick inramad list (2px ram, rundade hörn, skugga) och varje flik egen 2px-ram med hover-lyft; aktiv flik mörk med skugga.
+
+292. 🤖 Maskinkrav överst + verifieringsruta under instruktionerna ✔️
+   KLART 2026-11-29: nytt assets/maskinkrav.js på alla receptsidor: (1) chips "Maskiner som behövs" direkt under h1 (ur recept:maskiner-metan, dubbletter slås ihop, roll visas); (2) grön "✅ Verifierat i köket"-ruta under Gör så här med datum + maskiner – ENDAST när recept:verifierad finns, annars visas ingenting alls.
+
+293. 🧬 Receptvarianter i stället för dubblettrecept (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: nytt assets/varianter.js + json/varianter.json. Ägaren kan på valfri receptsida (upplåst läge, PIN-låst sparning) lägga en VARIANT – t.ex. knåda in morot/lök före gräddningen – i stället för att ladda upp samma recept igen. Visas för alla besökare som 🧬-ruta under instruktionerna; utan varianter visas inget för besökare. Maskinord tvättas automatiskt ur variantnamnet (ägarregeln "ej maskin i titelnamnet" – maskinerna står redan överst via 292).
+
+294. ✂️ Korttexten klipptes i miniatyrvyn ✔️
+   KLART 2026-11-29: .rm-namn i recept.html höjd från 2 till 4 rader (-webkit-line-clamp) – långa namn som "Hundglass – Ananas & Yoghurt – Glassmaskin" syns nu hela. sw v246.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
