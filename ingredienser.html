@@ -181,6 +181,7 @@
   <p style="font-size:.85rem;color:var(--muted);margin:4px 0 10px;">Byggs automatiskt ur de nattliga backupkopiorna – växer för varje vecka. ⬆️⬇️ = varor med prisrörelse.</p>
   <select id="prisVal" style="padding:9px 12px;border:1.5px solid #e0d9cd;border-radius:10px;font-size:.9rem;font-family:inherit;max-width:100%;"></select>
   <div id="prisGraf" style="margin-top:12px;"></div>
+  <div id="prisAndringar" style="margin-top:14px;"></div>
 </div>
 <script>
 (async function () {
@@ -198,6 +199,27 @@
     val.innerHTML = namn.map(function (n) {
       return '<option value="' + n.replace(/"/g, '&quot;') + '">' + (rorelse(n) ? '⬆️⬇️ ' : '➖ ') + n + '</option>';
     }).join('');
+    /* 💹 SPEC 322 (förslag 1213): senaste prisändringarna, publikt */
+    (function () {
+      var andr = [];
+      namn.forEach(function (n) {
+        var sr = serier[n];
+        for (var i = sr.length - 1; i > 0; i--) {
+          if (sr[i][1] !== sr[i - 1][1]) { andr.push({ n: n, d: sr[i][0], fran: sr[i - 1][1], till: sr[i][1] }); break; }
+        }
+      });
+      if (!andr.length) return;
+      andr.sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+      document.getElementById('prisAndringar').innerHTML =
+        '<h3 style="font-size:1rem;margin:0 0 8px;">💹 Senaste prisändringarna</h3>' +
+        andr.slice(0, 8).map(function (x) {
+          var upp = x.till > x.fran;
+          var proc = x.fran ? Math.round((x.till - x.fran) / x.fran * 1000) / 10 : 0;
+          return '<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e0d9cd;padding:6px 2px;font-size:.86rem;flex-wrap:wrap;">' +
+            '<span><b>' + x.n + '</b> <span style="color:var(--muted);font-size:.76rem;">' + x.d + '</span></span>' +
+            '<span style="color:' + (upp ? '#c0392b' : '#27ae60') + ';font-weight:700;">' + x.fran + ' → ' + x.till + ' kr/kg (' + (upp ? '+' : '') + proc + ' %)</span></div>';
+        }).join('');
+    })();
     function rita() {
       var sr = serier[val.value] || [];
       var el = document.getElementById('prisGraf');
@@ -485,6 +507,44 @@ async function slvSok(bg, i) {
   bg.querySelector('#ei-slvq').addEventListener('input', rita);
   rita();
 }
+/* 🌍 SPEC 318 (ägarorder 2026-11-29 "finns det något mer än livsmedelsverket?"):
+   Open Food Facts – öppet världsomspännande API (ODbL, inget API-krav, CORS).
+   Bra för MÄRKESVAROR (bikarbonat, proteinpulver, läsk...) som saknas hos SLV.
+   OBS: datan är användarinlagd – granska alltid innan du sparar. */
+async function offSok(bg, i) {
+  const ut = bg.querySelector('#ei-slvres');
+  const q0 = (i.namn || '').split(/\s+/)[0];
+  ut.innerHTML = `<input type="text" id="ei-offq" value="${q0.replace(/"/g, '&quot;')}" placeholder="Sök i Open Food Facts (märkesvaror, hela världen)..." style="width:100%;margin-bottom:6px;">
+    <div id="ei-offtraff"></div>
+    <div style="font-size:.72rem;color:var(--muted);margin-top:4px;">🌍 Open Food Facts (ODbL) – användarinlagd data, granska innan du sparar. Värden per 100 g.</div>`;
+  let timer = null;
+  const sok = async () => {
+    const q = bg.querySelector('#ei-offq').value.trim();
+    if (q.length < 2) return;
+    const box = bg.querySelector('#ei-offtraff');
+    box.innerHTML = '⏳ Söker...';
+    let d;
+    try {
+      d = await (await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(q) +
+        '&search_simple=1&action=process&json=1&page_size=8&fields=product_name,brands,nutriments,quantity')).json();
+    } catch (e) { box.innerHTML = '<span style="color:#c0392b;">⚠️ Kunde inte nå Open Food Facts just nu.</span>'; return; }
+    const tr = (d.products || []).filter(p => p.product_name && p.nutriments && p.nutriments['energy-kcal_100g'] != null);
+    box.innerHTML = tr.map((p, ix) =>
+      `<button type="button" data-off="${ix}" style="display:block;width:100%;text-align:left;background:#f6f3ee;border:1px solid #e0d9cd;border-radius:8px;padding:8px 12px;margin-bottom:4px;cursor:pointer;font-family:inherit;font-size:.86rem;">🌍 ${String(p.product_name).slice(0, 60)}${p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 30) + ')</span>' : ''}${p.quantity ? ' · ' + String(p.quantity).slice(0, 15) : ''} · ${Math.round(p.nutriments['energy-kcal_100g'])} kcal</button>`).join('') ||
+      '<span style="color:var(--muted);font-size:.82rem;">Ingen träff med näringsdata – prova annat ord (gärna engelska eller varumärket).</span>';
+    box.querySelectorAll('[data-off]').forEach(b => b.onclick = () => {
+      const p = tr[+b.getAttribute('data-off')];
+      const nv = p.nutriments;
+      const satt = (fid, v) => { if (v != null && !isNaN(+v)) bg.querySelector('#' + fid).value = Math.round(+v * 100) / 100; };
+      satt('ei-kcal', nv['energy-kcal_100g']); satt('ei-prot', nv['proteins_100g']);
+      satt('ei-kolh', nv['carbohydrates_100g']); satt('ei-fett', nv['fat_100g']); satt('ei-fiber', nv['fiber_100g']);
+      ut.innerHTML = `<span style="color:#27ae60;font-weight:700;">✅ Ifyllt från Open Food Facts: "${String(p.product_name).slice(0, 60)}" (per 100 g, användarinlagd data – granska!). Tryck 💾 Spara.</span>`;
+    });
+  };
+  bg.querySelector('#ei-offq').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(sok, 450); });
+  sok();
+}
+
 function openEdit(id) {
   window.__ei_slv = null;   /* 🏛️ nollställ SLV-markören per dialog */
   const i = ING.find(x => x.id === id);
@@ -506,6 +566,7 @@ function openEdit(id) {
       <div class="row">${f('Protein g', 'ei-prot', i.protein || 0, '0.1')}${f('Kolhydrat g', 'ei-kolh', i.kolhydrat || 0, '0.1')}${f('Fett g', 'ei-fett', i.fett || 0, '0.1')}${f('Fiber g', 'ei-fiber', i.fiber || 0, '0.1')}</div>
       <div class="row"><div style="flex:1;">
         <button type="button" id="ei-slv" style="background:#2c3e50;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">🏛️ Hämta näring från Livsmedelsverket</button>
+        <button type="button" id="ei-off" style="background:#8e44ad;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;margin-left:6px;">🌍 Open Food Facts</button>
         <div id="ei-slvres" style="margin-top:8px;font-size:.85rem;"></div>
       </div></div>
       <div class="row"><div style="flex:1;"><label>📦 Grupp (valfri – t.ex. "hemgjord sylt": alla i samma grupp kan skiftas i recepten)</label>
@@ -539,6 +600,7 @@ function openEdit(id) {
     '|' + document.getElementById('ei-egen').checked + '|' + document.getElementById('ei-mat').checked +
     '|' + document.getElementById('ei-lankej').checked;
   bg.querySelector('#ei-slv').onclick = () => slvSok(bg, i);   /* 🏛️ punkt 167 */
+  bg.querySelector('#ei-off').onclick = () => offSok(bg, i);   /* 🌍 SPEC 318 */
   /* 🌱 Kryssas Egenodlad i: priset nollas + namnet får "hemodlad" direkt i fälten */
   document.getElementById('ei-egen').addEventListener('change', function () {
     const nf = document.getElementById('ei-namn'), pf = document.getElementById('ei-pris');

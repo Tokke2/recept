@@ -39,6 +39,10 @@
     padding:10px 16px; font-weight:700; font-size:.88rem; cursor:pointer; font-family:inherit;
     transition:border-color .15s, box-shadow .15s, transform .15s;
   }
+  .flikar button { position:relative; }
+  .flikar .bdg { position:absolute; top:-7px; right:-7px; background:var(--rod); color:#fff;
+                 border-radius:999px; font-size:.68rem; font-weight:800; padding:1px 6px;
+                 box-shadow:0 2px 6px rgba(0,0,0,.25); }
   .flikar button:hover { border-color:var(--dark); transform:translateY(-1px); }
   .flikar button.on {
     background:var(--dark); color:#fff; border-color:var(--dark);
@@ -197,6 +201,11 @@
     <button class="knapp bla" id="so-hook-spara">💾 Spara kopplingarna</button>
     <div class="status" id="so-hook-status"></div>
   </div>
+  <div class="card" style="--tc:var(--lila);">
+    <h2>🧹 Översättningsvakten</h2>
+    <p class="mini">Roboten listar misstänkta auto-översättningar (oöversatta rader, svenska tecken kvar i engelskan). Säg till i chatten vilka som ska handrättas – handfixade poster skrivs aldrig över.</p>
+    <div class="lista" id="ov-lista"><span class="mini">Laddar…</span></div>
+  </div>
 </section>
 
 <!-- ================= 🛍️ MERCH ================= -->
@@ -292,6 +301,10 @@
     <p class="mini">Anonyma klickräknare – bara butiksnamnet räknas, aldrig vad eller vem.</p>
     <div class="lista" id="st-butik"><span class="mini">Laddar…</span></div>
   </div>
+  <div class="card" style="--tc:var(--gron);">
+    <h2>🎬 Shorts</h2>
+    <div class="lista" id="st-shorts"><span class="mini">Laddar…</span></div>
+  </div>
 </section>
 
 <footer style="text-align:center;color:#a5967e;font-size:.78rem;padding:20px 0;">
@@ -353,6 +366,35 @@
       if (b.getAttribute('data-flik') === 'statistik') visaStat();
     };
   });
+
+  /* 📲 SPEC 323 (förslag 1214): ?flik=shorts/inkorg öppnar rätt flik direkt (PWA-genvägarna) */
+  (function () {
+    try {
+      var f = new URLSearchParams(location.search).get('flik');
+      if (f) { var kn = document.querySelector('.flikar [data-flik="' + f + '"]'); if (kn) kn.click(); }
+    } catch (e) {}
+  })();
+
+  /* 📬 SPEC 321 (förslag 1211): olästa-badge på inkorgsfliken */
+  (async function () {
+    try {
+      var d = await lasJson('../json/inkorg.json', { meddelanden: [] });
+      var n = (d.meddelanden || []).length;
+      var sedda = parseInt(localStorage.getItem('mk-inkorg-sedd') || '0', 10) || 0;
+      var kn = document.querySelector('.flikar [data-flik="inkorg"]');
+      if (!kn) return;
+      var olasta = Math.max(0, n - sedda);
+      if (olasta > 0) {
+        var b = document.createElement('span');
+        b.className = 'bdg'; b.textContent = olasta > 99 ? '99+' : olasta;
+        kn.appendChild(b);
+      }
+      kn.addEventListener('click', function () {
+        try { localStorage.setItem('mk-inkorg-sedd', String(n)); } catch (e) {}
+        var b2 = kn.querySelector('.bdg'); if (b2) b2.remove();
+      });
+    } catch (e) {}
+  })();
 
   /* ================= 📊 STATISTIK (SPEC 300) ================= */
   var statKord = false;
@@ -429,6 +471,20 @@
             '<span class="mini">' + p.n + ' klick</span></div>';
         }).join('')
       : '<span class="mini">Inga butiker i partnerlistan.</span>';
+    /* 🎬 SPEC 320 (förslag 1210): shorts-statistiken */
+    var shd = await lasJson('../json/shorts.json', { skapade: [] });
+    var skick = {};
+    try { skick = JSON.parse(localStorage.getItem('mk-shorts-skickade') || '{}'); } catch (e) {}
+    var perPlat = { tiktok: 0, youtube: 0, facebook: 0 };
+    Object.keys(skick).forEach(function (f) {
+      (skick[f] || []).forEach(function (p) { if (perPlat[p] != null) perPlat[p]++; });
+    });
+    document.getElementById('st-shorts').innerHTML =
+      '<div class="rad"><b>🎬 Byggda videoutkast</b><span class="mini">' + (shd.skapade || []).length + ' st</span></div>' +
+      '<div class="rad"><b>🎵 Skickade till TikTok</b><span class="mini">' + perPlat.tiktok + ' st</span></div>' +
+      '<div class="rad"><b>▶️ Skickade till YouTube Shorts</b><span class="mini">' + perPlat.youtube + ' st</span></div>' +
+      '<div class="rad"><b>📘 Skickade till FB Reels</b><span class="mini">' + perPlat.facebook + ' st</span></div>' +
+      '<p class="mini" style="margin-top:6px;">Skickat-räkningen gäller den här webbläsaren (markeringarna sparas lokalt).</p>';
   }
 
   /* ================= 📝 INLÄGG ================= */
@@ -658,6 +714,22 @@
     });
   }
   visaShorts();
+
+  /* 🧹 SPEC 324 (förslag 1216): översättningsvaktens lista */
+  (async function () {
+    var g = await lasJson('../json/sprak/granskning.json', { en: [], de: [] });
+    var rader = [];
+    ['en', 'de'].forEach(function (kod) {
+      (g[kod] || []).slice(0, 10).forEach(function (p) {
+        rader.push('<div class="rad"><b>' + (kod === 'en' ? '🇬🇧' : '🇩🇪') + ' ' + esc(String(p.k).slice(0, 60)) + '</b>' +
+          '<span class="mini">→ ' + esc(String(p.v).slice(0, 60)) + ' · ' + esc(p.orsak) + '</span></div>');
+      });
+    });
+    var tot = (g.en || []).length + (g.de || []).length;
+    document.getElementById('ov-lista').innerHTML = rader.length
+      ? rader.join('') + (tot > 20 ? '<p class="mini">… och ' + (tot - 20) + ' till i json/sprak/granskning.json.</p>' : '')
+      : '<span class="mini">✅ Inga misstänkta översättningar just nu.</span>';
+  })();
   document.getElementById('sh-ny').onclick = function () {
     var token = '';
     try { token = localStorage.getItem('mk-gh-token') || ''; } catch (e) {}

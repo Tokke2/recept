@@ -233,6 +233,41 @@ def oversatt_nya(nya, mal):
     return ut
 
 
+def vakta_oversattningar():
+    """🧹 SPEC 324 (forslag 1216): listar misstankta auto-oversattningar
+    till json/sprak/granskning.json for granskning i adminpanelen.
+    Handfixade poster (_handfixade) hoppas alltid over."""
+    from datetime import date as _d
+    ut = {'_plats': '/json/sprak/granskning.json - skrivs av sprak-robotens vakt (SPEC 324)',
+          'datum': str(_d.today())}
+    for kod in ('en', 'de'):
+        try:
+            d = json.load(open('json/sprak/%s.json' % kod, encoding='utf-8'))
+        except Exception:
+            continue
+        hand = set(d.get('_handfixade', []))
+        suspekta = []
+        for k, v in d.get('texter', {}).items():
+            if k in hand or not isinstance(v, str):
+                continue
+            orsak = None
+            if v.strip() == k.strip() and len(k) > 3 and any(c.isalpha() for c in k):
+                orsak = 'ser ooversatt ut (samma som svenskan)'
+            elif kod == 'en' and any(c in 'åäöÅÄÖ' for c in v):
+                orsak = 'svenska tecken kvar i engelskan'
+            elif kod == 'de' and any(c in 'åÅ' for c in v):
+                orsak = 'svenskt å kvar i tyskan'
+            elif not v.strip():
+                orsak = 'tom oversattning'
+            if orsak:
+                suspekta.append({'k': k, 'v': v, 'orsak': orsak})
+        suspekta.sort(key=lambda p: len(p['k']))
+        ut[kod] = suspekta[:60]
+    json.dump(ut, open('json/sprak/granskning.json', 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+    print('🧹 Granskning: %d EN + %d DE misstankta' % (len(ut.get('en', [])), len(ut.get('de', []))))
+
+
 def main():
     texter = skorda()
     print('🌾 Skördade %d översättbara texter' % len(texter))
@@ -259,6 +294,9 @@ def main():
         with open(fil, 'w', encoding='utf-8') as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
         print('✅ %s: +%d nya → %d totalt' % (kod, len(oversatta), len(bef)))
+
+
+    vakta_oversattningar()
 
 
 if __name__ == '__main__':

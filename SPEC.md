@@ -4049,6 +4049,21 @@ data i json/, ALDRIG per receptfil.
 317. 🔞💰 Systembolagspriser i prisroboten (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: fetch_systembolaget i ingrediens-import.py (klistra in SB-länk → vara med kr/kg ur __NEXT_DATA__: pris/volym/alkohol%, spritdensitet 1−0.0015×alk%) + självläkningens steg27 uppdaterar SB-priser månadsvis (≥30 dagar). Näringsskyddet: uppdateringar får ALDRIG nolla befintliga näringstal (gäller nu ALLA butiker). Rom-posten: 327 → 399.55 kr/kg (riktiga priset 265 kr/700 ml). sw v258.
 
+318. 🌍 Open Food Facts som andra näringskälla (ägarorder 2026-11-29 "finns det något mer än livsmedelsverket?") ✔️
+   KLART 2026-11-29: lila 🌍-knapp i ✏️-dialogen – söker Open Food Facts (öppet ODbL-API, ingen nyckel, CORS) och fyller kcal/protein/kolh/fett/fiber per 100 g. Bra för märkesvaror (bikarbonat m.m.) som saknas hos SLV. ÄRLIGHET: användarinlagd data – granska före spara (texten säger det).
+
+319. 🧃 Barnvänlig-raden (förslag 1209) ✔️ – recept med alkoholingrediens får automatiskt "funkar även utan X – hoppa över den" under ingredienstabellen (kalkyl.js, en per sida).
+
+320. 🎬 Shorts-statistik i 📊-fliken (förslag 1210) ✔️ – byggda utkast + skickade per plattform (lokala markeringar).
+
+321. 📬 Inkorgsbadge (förslag 1211) ✔️ – rött olästa-antal på 📬-fliken; nollas när fliken öppnas (mk-inkorg-sedd).
+
+322. 💹 Senaste prisändringarna (förslag 1213) ✔️ – publik lista under prishistoriken på ingredienser.html (senaste ändringen per vara, ±%).
+
+323. 📲 Admin-PWA-genvägar (förslag 1214) ✔️ – manifest-shortcuts (Shorts/Inkorg/Statistik) + ?flik=-öppning i panelen.
+
+324. 🧹 Översättningsvakten (förslag 1216) ✔️ – sprak-roboten skriver json/sprak/granskning.json (oöversatta rader + svenska tecken kvar, max 60/språk, handfixade undantas); listas i ⚙️-flikens nya kort. sw v259.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

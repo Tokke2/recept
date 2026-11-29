@@ -1,0 +1,148 @@
+{
+ "_plats": "/json/sprak/granskning.json - skrivs av sprak-robotens vakt (SPEC 324)",
+ "datum": "2026-11-29",
+ "en": [
+  {
+   "k": "Kcal",
+   "v": "Kcal",
+   "orsak": "ser ooversatt ut (samma som svenskan)"
+  },
+  {
+   "k": "Slush",
+   "v": "Slush",
+   "orsak": "ser ooversatt ut (samma som svenskan)"
+  },
+  {
+   "k": "Program",
+   "v": "Program",
+   "orsak": "ser ooversatt ut (samma som svenskan)"
+  },
+  {
+   "k": "Protein",
+   "v": "Protein",
+   "orsak": "ser ooversatt ut (samma som svenskan)"
+  },
+  {
+   "k": "Yoghurt",
+   "v": "Yoghurt",
+   "orsak": "ser ooversatt ut (samma som svenskan)"
+  },
+  {
+   "k": "Böbmjöl / vita bönor",
+   "v": "Böbmeal / white beans",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Merch från Mitt Maskinkök.",
+   "v": "Merch from Mitt Maskinkök.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Sätt på kylskåpsdörren · från Mitt Maskinkök",
+   "v": "Put the refrigerator door on · from Mitt Maskinkök",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Lägg till via butikslänk (Willys / Hemköp / ICA)",
+   "v": "Add via store link (Willys / Hemköp / ICA)",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "🛒 Lägg till via butikslänk (Willys / Hemköp / ICA)",
+   "v": "🛒 Add via store link (Willys / Hemköp / ICA)",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Böbmjöl ersatt med majsmjöl · Max 500 kcal per boll",
+   "v": "Böb flour replaced with corn flour · Max 500 kcal per ball",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "💚 Stöd Mitt Maskinkök – håll sajten gratis & självgående",
+   "v": "💚 Support Mitt Maskinkök - keep the site free & self-running",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Installera Mitt Maskinkök som app – recepten funkar offline i köket",
+   "v": "Install Mitt Maskinkök as an app - the recipes work offline in the kitchen",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Beräkningar baserade på ingrediensdatabas © Rickard Längkvist 2025–2026",
+   "v": "Calculations based on ingredient database © Rickard Längkvist 2025–2026",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Gillar du sajten? Stöd utvecklingen av Mitt Maskinkök – bjud på en kaffe!",
+   "v": "Do you like the site? Support the development of Mitt Maskinkök - offer a coffee!",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Gratis e-kokbok med alla verifierade recept från Mitt Maskinkök – spara som PDF.",
+   "v": "Free e-cookbook with all verified recipes from Mitt Maskinkök - save as PDF.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Föreslå nya funktioner och rösta i förslagslådan – var med och forma Mitt Maskinkök.",
+   "v": "Suggest new functions and vote in the suggestion box - help shape Mitt Maskinkök.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Visitkort och flyer för Mitt Maskinkök – ladda ner eller skriv ut trycksakerna direkt.",
+   "v": "Business cards and flyers for Mitt Maskinkök - download or print the printed materials directly.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Köksskärmen för surfplattan på bänken – klocka, timers och veckans recept i Mitt Maskinkök.",
+   "v": "The kitchen screen for the tablet on the bench - clock, timers and the recipe of the week in Mitt Maskinkök.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Recept kopplat till Maskindatabas · Beräkningar baserade på ingrediensdatabas © Rickard Längkvist 2025–2026",
+   "v": "Recipe linked to Machine database · Calculations based on ingredient database © Rickard Längkvist 2025–2026",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Alla program och tider verifierade mot maskinernas bruksanvisningar · Kostnadsberäkningar © Rickard Längkvist",
+   "v": "All programs and times verified against the machines' operating instructions · Cost calculations © Rickard Längkvist",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Recept kopplat till Maskindatabas v3.0 · Beräkningar baserade på ingrediensdatabas © Rickard Längkvist 2025–2026",
+   "v": "Recipe linked to Machine database v3.0 · Calculations based on ingredient database © Rickard Längkvist 2025–2026",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Mitt Maskinkök är gratis, reklamfritt och öppen källkod. Din gåva håller recepten, robotarna och maskindatabasen vid liv. Tack!",
+   "v": "Mitt Maskinkök is free, ad-free and open source. Your gift keeps the recipes, robots and machine database alive. Thanks!",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Svara på 4 snabba frågor och få en maskinrekommendation ur Mitt Maskinköks verkliga maskinpark – med program, kapacitet och recepten som redan finns på sajten.",
+   "v": "Answer 4 quick questions and get a machine recommendation from Mitt Maskinkök's real machine park - with programs, capacity and the recipes that are already on the site.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Ingrediensdatabasen i Mitt Maskinkök – näringsvärden, priser och vikter för receptens alla ingredienser. Sök, bläddra och lägg till via butikslänk eller manuellt.",
+   "v": "The ingredient database in Mitt Maskinkök - nutritional values, prices and weights for all ingredients in the recipes. Search, browse and add via store link or manually.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Mitt Maskinkök är gratis, reklamfritt och öppen källkod. Din gåva håller recepten, robotarna och maskindatabasen vid liv. Valfritt belopp via Swish, PayPal eller Ko-fi. Tack!",
+   "v": "Mitt Maskinkök is free, ad-free and open source. Your gift keeps the recipes, robots and machine database alive. Any amount via Swish, PayPal or Ko-fi. Thanks!",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Willys/Hemköp ger alltid komplett data (öppet API). Andra butiker (Gymgrossisten, Coop, tillverkare...) läses generiskt – namn, pris och näring hämtas när sidan visar dem, annars fyller du i resten med ✏️. ⚠️ ICA visar aldrig näring publikt.",
+   "v": "Willys/Hemköp always provides complete data (open API). Other stores (Gymgrossisten, Coop, manufacturer...) are read generically - name, price and nutrition are retrieved when the page shows them, otherwise you fill in the rest with ✏️. ⚠️ ICA never shows nutrition publicly.",
+   "orsak": "svenska tecken kvar i engelskan"
+  }
+ ],
+ "de": [
+  {
+   "k": "Fett",
+   "v": "Fett",
+   "orsak": "ser ooversatt ut (samma som svenskan)"
+  }
+ ]
+}

@@ -603,6 +603,21 @@
             ok.style.cssText = 'margin-left:6px;color:#27ae60;font-weight:700;font-size:.8em;vertical-align:middle;';
             nc.appendChild(ok);
           }
+          /* 🧃 SPEC 319 (förslag 1209): recept med alkohol får automatiskt
+             en barnvänlig-rad – hoppa över spriten = alkoholfri variant. */
+          if (ing.alkohol && !document.getElementById('mk-barnvanlig')) {
+            var tabell = r.el.closest('table');
+            if (tabell && tabell.parentNode) {
+              var bv = document.createElement('p');
+              bv.id = 'mk-barnvanlig';
+              bv.className = 'no-print';
+              bv.innerHTML = '🧃 <b>Barnvänligt:</b> receptet funkar även utan ' +
+                (ing.namn || 'alkoholen') + ' – hoppa bara över den, så blir det alkoholfritt.';
+              bv.style.cssText = 'background:#eef7fb;border-left:3px solid #2980b9;border-radius:0 8px 8px 0;' +
+                'padding:8px 12px;font-size:.85rem;margin:8px 0;';
+              tabell.parentNode.insertBefore(bv, tabell.nextSibling);
+            }
+          }
           /* 🔁 OMMATCHNING (SPEC 230, användarens order "i receptet,
              kunna ommatcha ingrediens till annan"): även MATCHADE
              rader får en diskret 🔁 som öppnar samma matchningsdialog

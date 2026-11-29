@@ -19,5 +19,40 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "🎬 Shorts",
+   "short_name": "Shorts",
+   "url": "./?flik=shorts",
+   "icons": [
+    {
+     "src": "ikon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "📬 Inkorgen",
+   "short_name": "Inkorg",
+   "url": "./?flik=inkorg",
+   "icons": [
+    {
+     "src": "ikon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "📊 Statistik",
+   "short_name": "Statistik",
+   "url": "./?flik=statistik",
+   "icons": [
+    {
+     "src": "ikon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }
