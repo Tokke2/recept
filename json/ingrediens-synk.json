@@ -1,8 +1,8 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 232,
-  "osynkade": 37,
+  "rader": 245,
+  "osynkade": 41,
   "tvetydiga": 0,
   "oanvanda": 29
  },
@@ -59,6 +59,34 @@
    "antal": 1,
    "recept": [
     "bakning/applekaka-i-riskokare.html"
+   ]
+  },
+  {
+   "namn": "Kardemumma (mald)",
+   "antal": 1,
+   "recept": [
+    "bakning/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "🥯 FYLLNING: Kanel (mald)",
+   "antal": 1,
+   "recept": [
+    "bakning/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "🎨 DEKORATION: Ägg (uppvispat, till pensling) – valfritt",
+   "antal": 1,
+   "recept": [
+    "bakning/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "🎨 DEKORATION: Pärlsocker – valfritt",
+   "antal": 1,
+   "recept": [
+    "bakning/kanellimpa.html"
    ]
   },
   {

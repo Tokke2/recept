@@ -657,3 +657,18 @@
 
 | recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+
+**2026-11-29**
+
+| kanellimpa.html | ⚡ energidata skapad: clatronic-bba3774 90 min, cosori-twinfry-10l 30 min, ninja-af500eucp 32 min |
+| recept/bakning/kanellimpa.html | 🍽️ recept:portioner "12 skivor" ur receptets text (steg11) |
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| varmratt--helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.png | 🖼️ bild krympt 121 → 75 kB |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 0 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 41 osynkade, 0 tvetydiga, 29 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/bakning/kanellimpa.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (55 adresser) |
+| json/recept-index.json | 📁 omgenererad (38 recept) |

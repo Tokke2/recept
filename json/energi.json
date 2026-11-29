@@ -372,6 +372,23 @@
     "min": 16,
     "moment": "Steg 16 (🤖 auto ur receptets meta)"
    }
+  ],
+  "kanellimpa.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 30,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 32,
+    "moment": "Steg 13 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }
