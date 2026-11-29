@@ -369,3 +369,61 @@ html.mk-dark .mk-tema-knapp { background: #27313c !important; border-color: #3a4
 body.mk-has-bottomnav .mk-fortsatt { bottom: 158px !important; }
 body.mk-has-bottomnav .mk-tema-knapp { bottom: 92px !important; }
 
+/* ============================================================
+   🗺️ SPEC 290: KROCKFRIA ZONER (ägarorder 2026-11-28 "alla flikar,
+   kort, menyer, allt i mobilappen ska anpassas efter skärmar så
+   ingenting krockar"). EN central karta över ALLA flytande element
+   – varje knapp har sin egen våning, och allt lyfts när en
+   bottenbar är aktiv. !important krävs: elementen stylas inline.
+
+   VÅNINGSKARTAN (från skärmkanten):
+   · Vänsterkolumn:  🌙 temaknappen (våning 1) → ⬆️ till-toppen (våning 2)
+   · Högerkolumn:    ➕ FAB (våning 1) → 📤 dela-ingredienser (våning 2)
+   · Mitten:         Fortsätt-pillret (egen våning, SPEC 289)
+   · Lyftlägen:      appens bottenflikar (+72px) · kokbokens valbar (+74px)
+   · env(safe-area-inset-bottom) = iPhone-hemindikatorn täcker aldrig något
+   ============================================================ */
+
+/* --- vänsterkolumnen --- */
+.mk-tema-knapp {
+  left: 14px !important;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#mk-top {
+  left: 14px !important;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* --- högerkolumnen --- */
+#mk-fab { bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important; }
+#mkDelaIng {
+  right: 16px !important;
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* --- appläge med bottenflikar: hela kartan en trappa upp --- */
+body.mk-has-bottomnav .mk-tema-knapp { bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mk-has-bottomnav #mk-top { bottom: calc(152px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mk-has-bottomnav #mk-fab { bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mk-has-bottomnav #mkDelaIng { bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* --- kokbokens lila valbar (bottom:0) aktiv: lyft allt över den --- */
+body.mk-kb-val .mk-tema-knapp { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mk-kb-val #mk-top { bottom: calc(154px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mk-kb-val #mk-fab { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mk-kb-val .mk-fortsatt { bottom: 160px !important; }
+
+/* --- språkflaggan: aldrig ovanpå menyflikar på mobilen --- */
+@media (max-width: 640px) {
+  #mk-lang { top: var(--mk-lang-top, 64px) !important; }
+}
+
+/* --- innehållsskyddet: inget kort/tabell/bild sticker ut i sidled --- */
+@media (max-width: 640px) {
+  body { overflow-x: clip; }
+  .card, .rcard, .mcard { overflow-wrap: anywhere; }
+  .card img, .rcard img, figure img { max-width: 100%; height: auto; }
+  .card table { max-width: 100%; }
+  .card iframe, .card video { max-width: 100%; }
+}
+

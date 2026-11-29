@@ -3965,6 +3965,9 @@ data i json/, ALDRIG per receptfil.
 289. 🌙 Mörkt läge-fixar ur ägarens mobilskärmdump (2026-11-28) ✔️
    KLART 2026-11-28: (1) topp-/bottenmenyn + startsidans topnav mörknar nu med temat (var kvar ljus → osynliga fliketiketter), temaknappen likaså. (2) Bottenkrocken: Fortsätt-pillret lyfts till egen våning (92 px) ovanför temaknapp + FAB på mobil, 158 px i appläge med bottenflikar. (3) Veckans recept/Billigast just nu-korten följer temat (css-variabler i hem.js i stället för hårdkodat vitt). (4) Egenfix: 288:s kontrasthöjning av gråtext skopad till ENBART ljust läge. sw v244.
 
+290. 🗺️ Krockfria zoner – hela mobilappen (ägarorder 2026-11-28) ✔️
+   KLART 2026-11-28: fullständig inventering av ALLA flytande element (grep på position:fixed i samtliga assets) → central våningskarta i design.css. Riktiga krockar lösta: ⬆️ till-toppen låg PÅ temaknappen (båda nere till vänster) → egen våning 76px; 📤 dela-knappen på ingredienssidan låg i FAB-hörnet → våning 90px; kokbokens lila valbar täckte knapparna → allt lyfts när body.mk-kb-val är aktiv; appens bottenflikar lyfter numera HELA kartan (+72px); språkflaggan hålls under menyn på mobil; env(safe-area-inset-bottom) överallt (iPhone-hemindikatorn). Innehållsskydd: overflow-x:clip + overflow-wrap + max-width på bilder/tabeller/iframes i kort. sw v245.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
