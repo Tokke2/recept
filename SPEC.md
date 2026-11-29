@@ -4040,6 +4040,9 @@ data i json/, ALDRIG per receptfil.
 314. 🎨 Receptdelens layout + flikar + översättning (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: recept.html-flikarna i SPEC 291-ramstilen (vit inramad flikrad, aktiv flik mörk med skugga – samma som adminpanelen), verktygsraden (sök/sortering/makrofilter) i eget inramat kort, mer luft (större grid-gap, marginaler). Översättning: ~50 handrättade/nya EN-poster + ~30 DE (bl.a. "Auto"→"Car" rättad, "Gör så här"→Method/Zubereitung, alla sorteringsval, saknade UI-ord). _handfixade-lista i sprak-json; sprak-roboten skriver aldrig över befintliga nycklar. sw v255.
 
+315. 🌬️ Luftigare toppmeny (ägarorder 2026-11-29, skärmdump "lite trångt där uppe") ✔️
+   KLART 2026-11-29: #mk-nav radbryter nu på desktop när länkarna inte får plats (flex-wrap) i stället för att klämma loggan bakom aktiva fliken och klippa högerikonerna (doldes av överbreddsvaktens overflow-clip). Loggan har fast bredd + nowrap. Mobilen behåller sidoskrollen (nowrap). Språkpillret följer automatiskt menyhöjden (sprak.js placeBelowNav). sw v256.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

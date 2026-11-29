@@ -139,9 +139,12 @@ window.__MK_UNDERKAT = {
       /* Central toppmeny */
       '#mk-nav{position:sticky;top:0;z-index:110;background:rgba(246,243,238,.93);' +
         'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e5ddd0;' +
-        'display:flex;align-items:center;gap:4px;padding:9px 16px;font-family:Segoe UI,system-ui,sans-serif;}' +
+        'display:flex;align-items:center;gap:4px;padding:9px 16px;font-family:Segoe UI,system-ui,sans-serif;' +
+        /* 🌬️ SPEC 315: radbryt i stället för att klämma loggan/klippa ikonerna när utrymmet tryter */
+        'flex-wrap:wrap;row-gap:2px;}' +
       '#mk-nav .brand{font-family:Georgia,serif;font-weight:700;font-size:1.02rem;color:#2c3e50;' +
-        'text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:7px;}' +
+        'text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:7px;' +
+        'flex:0 0 auto;white-space:nowrap;padding-right:10px;}' +
       '#mk-nav a.lnk{color:#2c3e50;text-decoration:none;font-size:.86rem;font-weight:600;' +
         'padding:8px 12px;border-radius:9px;transition:background .14s;white-space:nowrap;' +
         '-webkit-tap-highlight-color:transparent;}' +
@@ -151,7 +154,7 @@ window.__MK_UNDERKAT = {
          rad med stora träffytor – aktiv sida tydligt röd */
       '@media (max-width:640px){' +
         '#mk-nav{padding:6px 8px;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;' +
-          'scrollbar-width:none;}' +
+          'scrollbar-width:none;flex-wrap:nowrap;}' +
         '#mk-nav::-webkit-scrollbar{display:none;}' +
         '#mk-nav .brand{font-size:0;gap:0;margin-right:6px;flex-shrink:0;}' +      /* bara loggan */
         '#mk-nav .brand img{width:32px;height:32px;}' +
