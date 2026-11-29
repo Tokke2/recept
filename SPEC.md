@@ -4034,6 +4034,9 @@ data i json/, ALDRIG per receptfil.
 312. 🎬 Egen Shorts-flik + ⚙️ Inställningar-flik (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: shorts fick egen flik i panelen; webhook-kopplingarna för sociala medier (standard + FB/IG/TikTok/YT) flyttade till ny ⚙️ Inställningar-flik; some-fliken länkar dit. Rättade samtidigt att shorts-kortet låg utanför panelsektionerna. sw v253.
 
+313. 🧹 Luftigare adminpanel utan överlapp (ägarorder 2026-11-29, skärmdump) ✔️
+   KLART 2026-11-29: site.js laddas inte längre i /bw-admin – den injicerade publika toppmenyn/språkväljaren/FAB:en/stödraden som låg ÖVER panelinnehållet, och dess Abacus-ping räknade ägarens egna adminbesök i besöksstatistiken (nu renare siffror). Egen 🏠 Till sajten-länk i stället. Luftigare mått: större kortmellanrum/padding, mer label- och flikluft. sw v254.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
