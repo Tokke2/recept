@@ -1,15 +1,12 @@
 {
  "_plats": "/json/las.json  (central laasfil - PIN-skyddet. Byts via adminpanelen losenord.html, aldrig for hand)",
- "kommentar": "PIN AATERSTAELLD (SPEC 301, aegarorder 2026-11-29): vid naesta upplaasning kraevs engaangskoden (given i chatten), sedan vaeljer aegaren en EGEN PIN som kan sparas i Bitwarden. Egen PIN roteras INTE automatiskt (egen_pin saetts av flodet).",
+ "kommentar": "PIN lagras som PBKDF2-SHA256 (310000 varv, slumpad salt) - SPEC 249. Filen ar publikt lasbar; grinden stoppar nyfikna och haschen tal numera offline-angrepp. Riktiga skrivskyddet ar din personliga GitHub-nyckel i webblasaren. Nytt PIN-val tvingas var 20:e dag.",
  "pin_kdf": "pbkdf2-sha256",
- "pin_salt": "",
+ "pin_salt": "3acc6d5ede98550ca29748f4597e2f49",
  "pin_iter": 310000,
- "pin_hash": "",
- "pin_lage": "aterstalld",
- "engangs_salt": "2b567a5a0b02bdaea2f19a6dfa84c5b3",
- "engangs_iter": 310000,
- "engangs_hash": "f4c2aae13827d48059e7c54ea5ff00bd9bad3eba58b1c22e45c4d31f51e170f0",
+ "pin_hash": "50629383adc716034a549d5a8e88934ec96f5f40ec33fcbc668b365fa0ef6f85",
  "pin_datum": "2026-11-29",
+ "egen_pin": true,
  "epost": "",
  "las_redigering": true
 }
