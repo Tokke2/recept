@@ -4001,6 +4001,9 @@ data i json/, ALDRIG per receptfil.
 301. 🔐 PIN återställd + eget val + Bitwarden (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: las.json återställd (pin_lage=aterstalld, engångskod PBKDF2-hashad; koden gavs ENDAST i chatten). Första upplåsningen: engångskod → ägaren väljer EGEN PIN i Bitwarden-vänligt formulär (riktig form + username + autocomplete new-password/current-password; Enter submit-säkrad). Egen PIN sparas med egen_pin=true → pinrotation.py roterar ALDRIG egen PIN och klientens 20-dagarstvång+påminnelse hoppar över den (annars skulle Bitwarden-posten sluta stämma – säg till om rotationen ska återaktiveras). sw v248.
 
+302. 🔄 Rotation + Bitwarden i samspel (ägarorder 2026-11-29 "funkar med rotation + bitwarden") ✔️
+   KLART 2026-11-29: 20-dagarsrotationen är TILLBAKA även för egen PIN – men bytet sker i KLIENTEN vid nästa upplåsning (tvångsbyte i Bitwarden-vänligt new-password-formulär → Bitwarden uppdaterar den sparade posten själv). Roboten mejlar en påminnelse vid dag 20 (EN gång per PIN-period, rotation_pamind-markör) och tar över som säkerhetsnät först efter 40 dagar utan inloggning (roterar + mejlar koden + ber ägaren uppdatera Bitwarden-posten manuellt; egen_pin nollas). Robotvald PIN roteras som förr var 20:e dag. sw v249.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

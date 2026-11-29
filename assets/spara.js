@@ -416,7 +416,7 @@
          aldrig mitt i en verifiering/redigering ute i köket
          (användarens förtydligande 2026-11-15). */
       var arAdminpanel = /losenord\.html$/i.test(location.pathname);
-      if (!lock.egenPin && arAdminpanel && alder > PIN_DAGAR - 3 && alder <= PIN_DAGAR) {
+      if (arAdminpanel && alder > PIN_DAGAR - 3 && alder <= PIN_DAGAR) {
         var visad = false;
         try { visad = sessionStorage.getItem('mk-pin-pamind') === '1'; } catch (e) {}
         if (!visad) {
@@ -440,9 +440,9 @@
           }
         }
       }
-      if (alder > PIN_DAGAR && !lock.egenPin) {   /* 🔐 SPEC 301: egen PIN (Bitwarden) tvångsbyts aldrig */
+      if (alder > PIN_DAGAR) {   /* 🔄 SPEC 302: gäller även egen PIN – Bitwarden uppdaterar sin post via new-password-formuläret */
         var ny = await askNyPin('⏳ Dags för ny PIN',
-          'Din PIN är ' + alder + ' dagar gammal (gränsen är ' + PIN_DAGAR + ') – välj en ny för att fortsätta.');
+          'Din PIN är ' + alder + ' dagar gammal (gränsen är ' + PIN_DAGAR + ') – välj en ny för att fortsätta. Sparar du PIN i Bitwarden föreslår den själv att uppdatera posten.');
         if (!ny) { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} return false; }
         await sparaLas(ny, lock.epost);
       }
