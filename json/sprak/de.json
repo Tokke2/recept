@@ -3849,14 +3849,20 @@
   "A–Ö": "A–Z",
   "Ö–A": "Z–A",
   "Skriv ut": "Drucken",
-  "Bikarbonat": "Natron"
+  "Bikarbonat": "Natron",
+  "Alkohol – referenslänk till Systembolaget (20 års åldersgräns i butik):": "Alkohol – Referenzlink zum Systembolaget (Altersgrenze 20 Jahre im Laden):",
+  "Filtrera på verifierad maskintid (recept utan utläsbar tid döljs när filtret är aktivt)": "Filter nach verifizierter Maschinenzeit (Rezepte ohne lesbare Zeit werden ausgeblendet, wenn der Filter aktiv ist)",
+  "Visa bara recept som är verifierade (lagade på riktigt med tid & maskin kontrollerade)": "Zeigen Sie nur Rezepte an, die verifiziert sind (echt hergestellt mit Zeit- und Maschinenprüfung)",
+  "⏱️ Alla tider": "⏱️ Alle Zeiten",
+  "⏱️ ≤ 30 min": "⏱️ ≤ 30 Min",
+  "🌟 Verifierade": "🌟 Verifiziert"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3848,
+ "_auto_genererade": 3854,
  "_senast_robot": "2026-11-29",
  "_handfixade": [
   "Auto",
