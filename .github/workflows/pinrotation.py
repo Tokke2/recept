@@ -28,6 +28,9 @@ def rotera(idag=None, dry=False):
     except ValueError:
         d0 = date(1970, 1, 1)
     dagar = (idag - d0).days
+    if las.get('egen_pin') or las.get('pin_lage') == 'aterstalld':
+        print('Egen PIN vald av agaren (Bitwarden) eller aterstallning pagaende - roboten roterar ALDRIG en egen PIN. (SPEC 301)')
+        return
     if dagar < 20:
         print('PIN ar %d dagar gammal (<20) - ingen rotation idag.' % dagar)
         return None

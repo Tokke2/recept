@@ -3995,6 +3995,12 @@ data i json/, ALDRIG per receptfil.
 299. 🖼️ Variantbilder (förslag 1194) ✔️
    KLART 2026-11-29: valfri bild per variant (URL eller repo-sökväg, t.ex. ur galleriet) – visas som miniatyr i variantrutan, klick öppnar bilden i full storlek. sw v247.
 
+300. 📊 Statistikflik i adminpanelen (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: ny flik 📊 Statistik i bw-admin: besök totalt + butiksklick (Abacus GET), nya sedan igår, 30-dagarsgraf ur robotägda besok-historik.json, 🏆-topplista över mest besökta recepten (en anonym räknare per receptsida, samma slug-algoritm som site.js). INTEGRITET: endast anonyma räknare – inga IP, inga kakor, inga personuppgifter; laddas först när fliken öppnas.
+
+301. 🔐 PIN återställd + eget val + Bitwarden (ägarorder 2026-11-29) ✔️
+   KLART 2026-11-29: las.json återställd (pin_lage=aterstalld, engångskod PBKDF2-hashad; koden gavs ENDAST i chatten). Första upplåsningen: engångskod → ägaren väljer EGEN PIN i Bitwarden-vänligt formulär (riktig form + username + autocomplete new-password/current-password; Enter submit-säkrad). Egen PIN sparas med egen_pin=true → pinrotation.py roterar ALDRIG egen PIN och klientens 20-dagarstvång+påminnelse hoppar över den (annars skulle Bitwarden-posten sluta stämma – säg till om rotationen ska återaktiveras). sw v248.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

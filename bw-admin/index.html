@@ -103,6 +103,7 @@
   <button data-flik="some">📣 Sociala medier</button>
   <button data-flik="merch">🛍️ Merch</button>
   <button data-flik="inkorg">📬 Inkorg</button>
+  <button data-flik="statistik">📊 Statistik</button>
 </div>
 
 <!-- ================= 📝 INLÄGG ================= -->
@@ -229,6 +230,32 @@
   </div>
 </section>
 
+<!-- ================= 📊 STATISTIK (SPEC 300) ================= -->
+<section class="panel" id="panel-statistik">
+  <div class="card">
+    <h2>📊 Besökare</h2>
+    <p class="mini">🔒 Endast anonyma räknare (Abacus) – inga IP-adresser, inga kakor, inga personuppgifter. Räknar aldrig test/förhandsvisning.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;">
+      <div style="flex:1 1 130px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.6rem;font-weight:700;" id="st-besok">–</div><div class="mini">besök totalt</div>
+      </div>
+      <div style="flex:1 1 130px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.6rem;font-weight:700;" id="st-idag">–</div><div class="mini">nya sedan igår</div>
+      </div>
+      <div style="flex:1 1 130px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.6rem;font-weight:700;" id="st-kop">–</div><div class="mini">butiksklick totalt</div>
+      </div>
+    </div>
+    <h2 style="font-size:1rem;margin-top:14px;">📈 Senaste 30 dagarna</h2>
+    <div id="st-graf" class="mini">Laddar…</div>
+  </div>
+  <div class="card">
+    <h2>🏆 Populäraste recepten</h2>
+    <p class="mini">Sidvisningar per recept sedan räknaren startade (1 per besökssession).</p>
+    <div class="lista" id="st-topp"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
 <footer style="text-align:center;color:#a5967e;font-size:.78rem;padding:20px 0;">
   🔒 PIN-låst ägarsida · ligger inte i meny eller sitemap · <a href="../index.html" style="color:#a5967e;">Startsidan</a>
 </footer>
@@ -285,8 +312,71 @@
       document.querySelectorAll('.panel').forEach(function (p) {
         p.classList.toggle('on', p.id === 'panel-' + b.getAttribute('data-flik'));
       });
+      if (b.getAttribute('data-flik') === 'statistik') visaStat();
     };
   });
+
+  /* ================= 📊 STATISTIK (SPEC 300) ================= */
+  var statKord = false;
+  function statSlug(p) {
+    return String(p).toLowerCase().replace(/\.html?$/, '')
+      .replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      .slice(0, 50).replace(/-+$/, '') || 'start';
+  }
+  async function abacus(nyckel) {
+    try {
+      var r = await fetch('https://abacus.jasoncameron.dev/get/mitt-maskinkok-tokke2/' + nyckel, { cache: 'no-store' });
+      if (r.status === 404) return 0;
+      if (!r.ok) return null;
+      return parseInt((await r.json()).value, 10) || 0;
+    } catch (e) { return null; }
+  }
+  async function visaStat() {
+    if (statKord) return;
+    statKord = true;
+    /* totalsiffror */
+    var besok = await abacus('besok-total');
+    var kop = await abacus('kop-total');
+    document.getElementById('st-besok').textContent = besok == null ? '⚠️' : besok;
+    document.getElementById('st-kop').textContent = kop == null ? '⚠️' : kop;
+    /* graf ur robotloggen */
+    var hist = await lasJson('../json/besok-historik.json', []);
+    if (Array.isArray(hist) && hist.length) {
+      var sista = hist[hist.length - 1];
+      if (besok != null) document.getElementById('st-idag').textContent = Math.max(0, besok - (sista.besok || 0));
+      var rader = hist.slice(-30);
+      var max = Math.max.apply(null, rader.map(function (p) { return p.besok || 0; })) || 1;
+      document.getElementById('st-graf').innerHTML =
+        '<div style="display:flex;align-items:flex-end;gap:3px;height:90px;">' + rader.map(function (p) {
+          var h = Math.max(4, Math.round((p.besok || 0) / max * 86));
+          return '<div title="' + esc(p.datum) + ': ' + (p.besok || 0) + ' besök" style="flex:1;background:#2980b9;border-radius:3px 3px 0 0;height:' + h + 'px;"></div>';
+        }).join('') + '</div>' +
+        '<div class="mini" style="display:flex;justify-content:space-between;margin-top:4px;"><span>' +
+        esc(rader[0].datum) + '</span><span>' + esc(rader[rader.length - 1].datum) + '</span></div>';
+    } else {
+      document.getElementById('st-graf').innerHTML = '<span class="mini">Ingen historik ännu – loggroboten fyller på varje natt.</span>';
+    }
+    /* topplistan: en räknare per recept */
+    var idx = await lasJson('../json/recept-index.json', { recept: [] });
+    var alla = (idx.recept || []);
+    var par = await Promise.all(alla.map(async function (r) {
+      var n = await abacus('besok-' + statSlug('recept/' + r.fil));
+      return { fil: r.fil, n: n == null ? 0 : n };
+    }));
+    par.sort(function (a, b) { return b.n - a.n; });
+    var topp = par.filter(function (p) { return p.n > 0; }).slice(0, 10);
+    var fint = function (fil) {
+      return fil.replace(/^.*\//, '').replace(/\.html$/, '').replace(/-/g, ' ');
+    };
+    document.getElementById('st-topp').innerHTML = topp.length
+      ? topp.map(function (p, i) {
+          return '<div class="rad"><b>' + (i === 0 ? '🏆 ' : (i + 1) + '. ') + esc(fint(p.fil)) + '</b>' +
+            '<span class="mini">' + p.n + ' visningar</span>' +
+            '<a class="mini" href="../recept/' + esc(p.fil) + '" target="_blank" rel="noopener">Öppna →</a></div>';
+        }).join('')
+      : '<span class="mini">Inga receptvisningar registrerade ännu (räknaren är ny) – eller så nås inte räknar-API:t just nu.</span>';
+  }
 
   /* ================= 📝 INLÄGG ================= */
   async function visaInlagg() {

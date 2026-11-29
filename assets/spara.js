@@ -66,6 +66,11 @@
           pinIter: parseInt(d.pin_iter, 10) || 0,
           pinKdf: String(d.pin_kdf || ''),
           pinDatum: String(d.pin_datum || ''),
+          pinLage: String(d.pin_lage || ''),
+          engangsSalt: String(d.engangs_salt || '').toLowerCase().trim(),
+          engangsIter: parseInt(d.engangs_iter, 10) || 0,
+          engangsHash: String(d.engangs_hash || '').toLowerCase().trim(),
+          egenPin: d.egen_pin === true,
           epost: String(d.epost || ''),
           on: d.las_redigering !== false
         };
@@ -216,14 +221,16 @@
           '<div style="font-size:2rem;">🔢</div>' +
           '<h3 style="margin:6px 0 4px;">Ange din PIN</h3>' +
           '<p style="font-size:.85rem;color:#5f6e70;margin:0 0 12px;">Adminlåset för redigering &amp; sparning</p>' +
+          '<form id="mkPinForm" action="#">' +
           '<input type="text" name="username" value="maskinkok-admin" autocomplete="username" style="position:absolute;left:-9999px;" tabindex="-1" aria-hidden="true">' +
           '<input type="password" autocomplete="current-password" name="password" id="mkPinIn" placeholder="••••" ' +
             'style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:1.3rem;text-align:center;letter-spacing:.4em;box-sizing:border-box;">' +
           '<div id="mkPinMsg" style="color:#c0392b;font-size:.82rem;min-height:18px;margin-top:6px;"></div>' +
           '<div style="display:flex;gap:10px;margin-top:10px;">' +
-            '<button id="mkPinOk" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">🔓 Lås upp</button>' +
-            '<button id="mkPinNej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">Avbryt</button>' +
+            '<button type="submit" id="mkPinOk" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">🔓 Lås upp</button>' +
+            '<button type="button" id="mkPinNej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">Avbryt</button>' +
           '</div>' +
+          '</form>' +
         '</div>';
       document.body.appendChild(bg);
       var input = bg.querySelector('#mkPinIn');
@@ -269,9 +276,53 @@
           input.select();
         }
       }
-      bg.querySelector('#mkPinOk').onclick = attempt;
+      bg.querySelector('#mkPinForm').addEventListener('submit', function (e) { e.preventDefault(); attempt(); });
       bg.querySelector('#mkPinNej').onclick = function () { bg.remove(); resolve(false); };
-      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
+      /* Enter hanteras av formulärets submit (Bitwarden-vänligt) */
+    });
+  }
+
+  /* 🔄 SPEC 301: engångskodsdialogen efter PIN-återställning */
+  function askEngangs(lock) {
+    return new Promise(function (resolve) {
+      var bg = document.createElement('div');
+      bg.className = 'no-print';
+      bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:450;display:flex;align-items:center;justify-content:center;padding:16px;';
+      bg.innerHTML =
+        '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:26px 28px;text-align:center;font-family:Segoe UI,system-ui,sans-serif;color:#2c3e50;">' +
+          '<div style="font-size:2rem;">🔄</div>' +
+          '<h3 style="margin:6px 0 4px;">PIN-koden är återställd</h3>' +
+          '<p style="font-size:.86rem;color:#5f6e70;margin:0 0 12px;">Ange <b>engångskoden</b> (du fick den i chatten). Direkt efteråt väljer du en egen PIN.</p>' +
+          '<form id="mkEgForm" action="#">' +
+            '<input type="password" autocomplete="one-time-code" id="mkEgIn" placeholder="kok-……" ' +
+              'style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:1.15rem;text-align:center;box-sizing:border-box;">' +
+            '<div id="mkEgMsg" style="color:#c0392b;font-size:.82rem;min-height:18px;margin-top:6px;"></div>' +
+            '<div style="display:flex;gap:10px;margin-top:10px;">' +
+              '<button type="submit" id="mkEgOk" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">🔓 Fortsätt</button>' +
+              '<button type="button" id="mkEgNej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">Avbryt</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+      document.body.appendChild(bg);
+      var input = bg.querySelector('#mkEgIn');
+      setTimeout(function () { input.focus(); }, 120);
+      var fel = 0;
+      bg.querySelector('#mkEgForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var ok = false;
+        try { ok = (await pbkdf2Hex(input.value.trim(), lock.engangsSalt, lock.engangsIter || PIN_ITER)) === lock.engangsHash; } catch (e2) {}
+        if (ok) { bg.remove(); resolve(true); return; }
+        fel++;
+        if (fel >= 3) {
+          bg.querySelector('#mkEgMsg').textContent = '❌ 3 felaktiga försök – skickas till startsidan...';
+          input.disabled = true;
+          setTimeout(function () { location.href = (window.__MK_ROOT || './') + 'index.html'; }, 1400);
+          return;
+        }
+        bg.querySelector('#mkEgMsg').textContent = 'Fel kod – försök ' + fel + ' av 3';
+        input.select();
+      });
+      bg.querySelector('#mkEgNej').onclick = function () { bg.remove(); resolve(false); };
     });
   }
 
@@ -284,16 +335,20 @@
         '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:26px 28px;font-family:Segoe UI,system-ui,sans-serif;color:#2c3e50;">' +
           '<h3 style="margin:0 0 6px;">' + rubrik + '</h3>' +
           '<p style="font-size:.85rem;color:#5f6e70;margin:0 0 12px;">' + intro + '</p>' +
+          '<form id="mkNpForm" action="#">' +
+          '<input type="text" name="username" value="maskinkok-admin" autocomplete="username" style="position:absolute;left:-9999px;" tabindex="-1" aria-hidden="true">' +
           '<input type="password" autocomplete="new-password" name="new-password" id="mkNp1" placeholder="Ny PIN (4–20 tecken, specialtecken OK)" style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:1.1rem;text-align:center;box-sizing:border-box;margin-bottom:8px;">' +
-          '<input type="password" inputmode="numeric" autocomplete="off" id="mkNp2" placeholder="Upprepa PIN" style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:1.1rem;text-align:center;box-sizing:border-box;">' +
+          '<input type="password" autocomplete="new-password" id="mkNp2" placeholder="Upprepa PIN" style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:1.1rem;text-align:center;box-sizing:border-box;">' +
           '<div id="mkNpMsg" style="color:#c0392b;font-size:.82rem;min-height:18px;margin-top:6px;"></div>' +
           '<div style="display:flex;gap:10px;margin-top:8px;">' +
-            '<button id="mkNpOk" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">💾 Spara PIN</button>' +
-            '<button id="mkNpNej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">Avbryt</button>' +
+            '<button type="submit" id="mkNpOk" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">💾 Spara PIN</button>' +
+            '<button type="button" id="mkNpNej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">Avbryt</button>' +
           '</div>' +
+          '</form>' +
         '</div>';
       document.body.appendChild(bg);
       setTimeout(function () { bg.querySelector('#mkNp1').focus(); }, 120);
+      bg.querySelector('#mkNpForm').addEventListener('submit', function (e) { e.preventDefault(); });
       bg.querySelector('#mkNpOk').onclick = function () {
         var a = bg.querySelector('#mkNp1').value.trim(), b = bg.querySelector('#mkNp2').value.trim();
         if (!pinOk(a)) { bg.querySelector('#mkNpMsg').textContent = 'PIN = 4–20 tecken'; return; }
@@ -319,6 +374,7 @@
       pin_iter: PIN_ITER,
       pin_hash: hash,
       pin_datum: new Date().toISOString().slice(0, 10),
+      egen_pin: true,   /* 🔐 SPEC 301: egen vald PIN – rotationsroboten rör den ALDRIG (Bitwarden-posten ska alltid stämma) */
       epost: String(epost || ''),
       las_redigering: true
     };
@@ -335,6 +391,19 @@
     var lock = await getLock();
     if (!lock.on || (!lock.pinHash && !lock.pw && !lock.hash)) return true;  // lås avstängt
 
+    /* 🔄 SPEC 301: PIN ÅTERSTÄLLD → engångskod ur chatten → eget PIN-val (Bitwarden-vänligt) */
+    if (lock.pinLage === 'aterstalld' && lock.engangsHash && !lock.pinHash) {
+      if (!(await askEngangs(lock))) return false;
+      lasUpp();
+      var pinNy = await askNyPin('🆕 Välj din egen PIN',
+        'Engångskoden stämde! Välj nu din egen PIN (4–20 tecken, specialtecken OK). Bitwarden känner igen fälten och frågar om att spara den – svara ja så är den alltid till hands.');
+      if (pinNy) {
+        var okS = await sparaLas(pinNy, lock.epost);
+        if (!okS && window.__MK_TOAST) window.__MK_TOAST('⚠️ PIN-koden kunde inte sparas – GitHub-nyckeln behövs. Prova igen.');
+      }
+      return true;
+    }
+
     /* 🔢 PIN-läget (normalfallet) */
     if (lock.pinHash) {
       if (!(await askPin(lock))) return false;
@@ -347,7 +416,7 @@
          aldrig mitt i en verifiering/redigering ute i köket
          (användarens förtydligande 2026-11-15). */
       var arAdminpanel = /losenord\.html$/i.test(location.pathname);
-      if (arAdminpanel && alder > PIN_DAGAR - 3 && alder <= PIN_DAGAR) {
+      if (!lock.egenPin && arAdminpanel && alder > PIN_DAGAR - 3 && alder <= PIN_DAGAR) {
         var visad = false;
         try { visad = sessionStorage.getItem('mk-pin-pamind') === '1'; } catch (e) {}
         if (!visad) {
@@ -371,7 +440,7 @@
           }
         }
       }
-      if (alder > PIN_DAGAR) {
+      if (alder > PIN_DAGAR && !lock.egenPin) {   /* 🔐 SPEC 301: egen PIN (Bitwarden) tvångsbyts aldrig */
         var ny = await askNyPin('⏳ Dags för ny PIN',
           'Din PIN är ' + alder + ' dagar gammal (gränsen är ' + PIN_DAGAR + ') – välj en ny för att fortsätta.');
         if (!ny) { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} return false; }
