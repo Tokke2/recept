@@ -3673,7 +3673,11 @@
   "🛍️ Lägg in vara": "🛍️ Enter item",
   "Galleri": "Gallery",
   "Nyheter": "News",
-  "Ur galleriet": "From the gallery"
+  "Ur galleriet": "From the gallery",
+  "Grönsaksfrallor – knåda in riven morot och lök före gräddningen": "Vegetable rolls - knead in grated carrot and onion before baking",
+  "Roll: Maskin · program | Roll: ...": "Role: Machine · program | Role: ...",
+  "T.ex. Grönsaksfrallor": "For example. Vegetable rolls",
+  "T.ex. Knåda in 1 dl riven morot och en finhackad liten gul lök i degen efter degprogrammet, precis före gräddningen.": "E.g. Knead 1 dl grated carrot and a finely chopped small yellow onion into the dough after the dough program, just before baking."
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3683,6 +3687,6 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3672,
- "_senast_robot": "2026-11-28"
+ "_auto_genererade": 3676,
+ "_senast_robot": "2026-11-29"
 }

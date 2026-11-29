@@ -3797,13 +3797,17 @@
   "🛍️ Lägg in vara": "🛍️ Artikel eingeben",
   "Galleri": "Galerie",
   "Nyheter": "Nachrichten",
-  "Ur galleriet": "Aus der Galerie"
+  "Ur galleriet": "Aus der Galerie",
+  "Grönsaksfrallor – knåda in riven morot och lök före gräddningen": "Gemüsebrötchen – vor dem Backen geriebene Karotten und Zwiebeln unterkneten",
+  "Roll: Maskin · program | Roll: ...": "Rolle: Maschine · Programm | Rolle: ...",
+  "T.ex. Grönsaksfrallor": "Z.B. Gemüsebrötchen",
+  "T.ex. Knåda in 1 dl riven morot och en finhackad liten gul lök i degen efter degprogrammet, precis före gräddningen.": "Z.B. Kneten Sie nach dem Teigprogramm, kurz vor dem Backen, 1 dl geriebene Karotten und eine fein gehackte kleine gelbe Zwiebel in den Teig."
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3796,
- "_senast_robot": "2026-11-28"
+ "_auto_genererade": 3800,
+ "_senast_robot": "2026-11-29"
 }
