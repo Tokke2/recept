@@ -106,6 +106,7 @@
     if (!tbl) return '';
     var ut = [];
     tbl.querySelectorAll('tr').forEach(function (tr) {
+      if (tr.classList.contains('mk-del-rubrik')) return;   /* SPEC 336: delrubriker är inte ingredienser */
       if (tr.classList.contains('total')) return;
       var tds = tr.querySelectorAll('td');
       if (tds.length < 2) return;

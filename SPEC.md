@@ -4088,6 +4088,9 @@ data i json/, ALDRIG per receptfil.
 334. 📱 QR för filterlänkar (förslag 1225) ✔️ – "📱 QR"-knapp i receptfiltrens chipsrad → overlay med QR (api.qrserver.com) för aktuell delbar vy.
 335. 🖼️ OFF-miniatyrer (förslag 1226) ✔️ – produktbilder (image_front_small_url) i Open Food Facts-träfflistan, onerror-städning, cgi-reserven hämtar fältet.
 
+336. 🧩 Ingrediensdelar i recepten (ägarorder 2026-11-30) ✔️
+   Rader med VERSAL-prefix ("🥯 FYLLNING: Strösocker", "🎨 DEKORATION: Ägg") grupperas automatiskt under delrubriker i ingredienstabellen; raderna utan prefix rubriceras "🥖 Bak". Kända delar får namn+emoji (Fyllning/Dekoration & pensling/Topping/Glasyr/Sås/Marinad/Garnering m.fl.), okända kapitaliseras. Recept utan prefix lämnas orörda. Körs sent (1,2 s) så kalkyl/skala/avbockning hunnit läsa tabellen; rubrikraden har 1 td → kockläget ignorerar den naturligt. Skydd: inkopslista (utskrift + 🛒) och etikett hoppar över .mk-del-rubrik; ✏️-städlistan tar bort .mk-del-rubrik + .mk-ing-shop + .ink-bdg ur sparade filer (den sista var en SPEC 331-bugg – 🛒-knappar hade annars bakats in vid ✏️-spar). Nya delar märks med "DELNAMN:" i ingrediensnamnet. sw v266.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

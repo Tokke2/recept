@@ -43,6 +43,7 @@
     var namn = (document.querySelector('meta[name="recept:namn"]') || {}).content || document.title;
     var rader = [];
     tbl.querySelectorAll('tr').forEach(function (tr) {
+      if (tr.classList.contains('mk-del-rubrik')) return;   /* SPEC 336: delrubriker är inte varor */
       if (tr.classList.contains('total')) return;
       var tds = tr.querySelectorAll('td');
       if (tds.length < 2) return;
@@ -205,7 +206,7 @@
     var tbl = ingTable();
     if (!tbl) return;
     tbl.querySelectorAll('tr').forEach(function (tr) {
-      if (tr.querySelector('th') || tr.classList.contains('tot') || tr.querySelector('.mk-ing-shop')) return;
+      if (tr.querySelector('th') || tr.classList.contains('tot') || tr.classList.contains('mk-del-rubrik') || tr.querySelector('.mk-ing-shop')) return;
       var td = tr.querySelector('td');
       if (!td) return;
       var namn = rentNamn(td);

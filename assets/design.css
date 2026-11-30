@@ -273,6 +273,13 @@ html.mk-dark .mrec-kat { border-color: #3a434e; }
 html.mk-dark .mrec-kat span { background: #2a323c; }
 html.mk-dark .mrec-kat.on { background: #e67e22; border-color: #e67e22; }
 html.mk-dark .mrec-kat.on span { background: rgba(255, 255, 255, .25); }
+/* 🧩 SPEC 336: delrubriker i receptens ingredienstabeller (Bak/Fyllning/Pensling) */
+.mk-del-rubrik td { background: #f0ebe3 !important; color: #8e6e53 !important; font-weight: 800;
+  font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px !important;
+  border-left: none !important; }
+html.mk-dark .mk-del-rubrik td { background: #2a323c !important; color: #cbb89a !important; }
+@media print { .mk-del-rubrik td { background: #eee !important; color: #000 !important;
+  border-bottom: .5pt solid #999 !important; -webkit-print-color-adjust: exact; } }
 .mrec-chip { display: inline-block; background: var(--card, #fff); border: 1.5px solid #e0d9cd; border-radius: 999px;
   padding: 7px 13px; font-size: .84rem; font-weight: 600; color: inherit; text-decoration: none; line-height: 1.2; }
 .mrec-chip:hover { border-color: #e67e22; box-shadow: 0 2px 8px rgba(0, 0, 0, .1); }

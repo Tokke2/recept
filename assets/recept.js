@@ -818,3 +818,71 @@
   })();
 
 })();
+
+/* ============================================================
+   🧩 SPEC 336 (ägarorder): INGREDIENSDELAR – "Bak · Fyllning ·
+   Pensling". Rader med VERSAL-prefix ("🥯 FYLLNING: Strösocker")
+   grupperas under rubrikrader; raderna utan prefix blir "🥖 Bak".
+   Körs SENT (1,2 s) så kalkyl/skala/avbockning redan läst tabellen.
+   Rubrikraden har 1 td (colspan) → kocklägets lasIngredienser,
+   v2-reserven m.fl. ignorerar den naturligt.
+   ============================================================ */
+(function ingrediensDelar() {
+  'use strict';
+  var NAMN = {
+    FYLLNING: '🥯 Fyllning', DEKORATION: '🎨 Dekoration & pensling', PENSLING: '🎨 Pensling',
+    TOPPING: '🍒 Topping', GLASYR: '🧁 Glasyr', FROSTING: '🧁 Frosting', SAS: '🥣 Sås', SÅS: '🥣 Sås',
+    MARINAD: '🫙 Marinad', GARNERING: '🌿 Garnering', FYLLNING2: '🥯 Fyllning', KRYDDSMET: '🧂 Kryddsmet'
+  };
+  function korDelar() {
+    var tbl = document.querySelector('.mk-ing2');
+    if (!tbl) {
+      var cards = document.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        var h = cards[i].querySelector('h2');
+        if (h && /ingrediens/i.test(h.textContent)) { tbl = cards[i].querySelector('table'); break; }
+      }
+    }
+    if (!tbl || tbl.getAttribute('data-mk-delar')) return;
+    var rader = [];
+    tbl.querySelectorAll('tr').forEach(function (tr) {
+      if (tr.querySelector('th') || tr.classList.contains('tot') || tr.classList.contains('mk-del-rubrik')) return;
+      var td = tr.querySelector('td');
+      if (!td || tr.querySelectorAll('td').length < 2) return;
+      var txt = (td.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^total/i.test(txt)) return;
+      var m = txt.match(/^[^A-Za-zÅÄÖåäö0-9]*([A-ZÅÄÖ]{3,20})\s*:/);
+      rader.push({ tr: tr, grupp: m ? m[1] : '' });
+    });
+    if (!rader.length || !rader.some(function (r) { return r.grupp; })) return;   /* inga delar → rör inget */
+    tbl.setAttribute('data-mk-delar', '1');
+    var antalKol = Math.max(2, (tbl.querySelector('tr') || { children: [] }).children.length);
+    function rubrikRad(text) {
+      var tr = document.createElement('tr');
+      tr.className = 'mk-del-rubrik';
+      var td = document.createElement('td');
+      td.setAttribute('colspan', String(antalKol));
+      td.textContent = text;
+      tr.appendChild(td);
+      return tr;
+    }
+    var senaste = null, basRubrikSatt = false;
+    rader.forEach(function (r) {
+      var g = r.grupp || 'BAS';
+      if (g === senaste) return;
+      senaste = g;
+      var text;
+      if (g === 'BAS') {
+        if (basRubrikSatt) return;
+        basRubrikSatt = true;
+        text = '🥖 Bak';
+      } else {
+        text = NAMN[g] || ('🧩 ' + g.charAt(0) + g.slice(1).toLowerCase());
+      }
+      r.tr.parentNode.insertBefore(rubrikRad(text), r.tr);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(korDelar, 1200); });
+  } else setTimeout(korDelar, 1200);
+})();
