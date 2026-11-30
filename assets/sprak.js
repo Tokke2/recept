@@ -80,6 +80,9 @@
     '#mk-lang .prog i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#c0392b,#e67e22);' +
       'border-radius:99px;animation:mkprog 1s infinite linear;}' +
     '@keyframes mkprog{from{transform:translateX(-110%);}to{transform:translateX(280%);}}' +
+    /* 📱 SPEC 337 (ägarorder "bättre synlighet"): kompakt pill på mobil –
+       bara flaggan+pilen, täcker inte knapparna under */
+    '@media (max-width:640px){#mk-lang .pill .nm{display:none;}#mk-lang .pill{padding:8px 11px;gap:4px;}}' +
     '@media print{#mk-lang{display:none!important;}}';
   document.head.appendChild(css);
 

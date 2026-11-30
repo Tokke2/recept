@@ -442,6 +442,11 @@ body.mk-kb-val .mk-fortsatt { bottom: 160px !important; }
 @media (max-width: 640px) {
   body { overflow-x: clip; }
   .card, .rcard, .mcard { overflow-wrap: anywhere; }
+  /* 🔤 SPEC 337: rubriker får ALDRIG klippas mitt i ordet ("Receptsamlinge/n") –
+     avstavning med bindestreck i stället (lang="sv" ger svenska brytpunkter) */
+  .card h1, .card h2, .card h3, .rcard h2, .rcard h3, .mcard h2, .mcard h3 {
+    overflow-wrap: break-word; word-break: normal;
+    hyphens: auto; -webkit-hyphens: auto; }
   .card img, .rcard img, figure img { max-width: 100%; height: auto; }
   .card table { max-width: 100%; }
   .card iframe, .card video { max-width: 100%; }

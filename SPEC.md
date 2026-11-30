@@ -4091,6 +4091,9 @@ data i json/, ALDRIG per receptfil.
 336. 🧩 Ingrediensdelar i recepten (ägarorder 2026-11-30) ✔️
    Rader med VERSAL-prefix ("🥯 FYLLNING: Strösocker", "🎨 DEKORATION: Ägg") grupperas automatiskt under delrubriker i ingredienstabellen; raderna utan prefix rubriceras "🥖 Bak". Kända delar får namn+emoji (Fyllning/Dekoration & pensling/Topping/Glasyr/Sås/Marinad/Garnering m.fl.), okända kapitaliseras. Recept utan prefix lämnas orörda. Körs sent (1,2 s) så kalkyl/skala/avbockning hunnit läsa tabellen; rubrikraden har 1 td → kockläget ignorerar den naturligt. Skydd: inkopslista (utskrift + 🛒) och etikett hoppar över .mk-del-rubrik; ✏️-städlistan tar bort .mk-del-rubrik + .mk-ing-shop + .ink-bdg ur sparade filer (den sista var en SPEC 331-bugg – 🛒-knappar hade annars bakats in vid ✏️-spar). Nya delar märks med "DELNAMN:" i ingrediensnamnet. sw v266.
 
+337. 👁️ Bättre synlighet på startsidan (ägarorder 2026-11-30, skärmdump) ✔️
+   Inget nytt byggt – tre synlighetsfixar: (1) kortrubriker klipptes mitt i ordet ("Receptsamlinge/n") av overflow-wrap:anywhere → rubriker får break-word + svensk avstavning (hyphens:auto); (2) huvudkorten går till 1 kolumn redan ≤480 px (tidigare 380) – rymligare på vanliga mobiler; (3) språkpillret visar bara flaggan+pilen på mobil (≤640) så det inte täcker knapparna under (hero-CTA i skärmdumpen). sw v267.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

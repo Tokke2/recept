@@ -224,7 +224,8 @@
     footer { padding:28px 14px; margin-top:40px; }
   }
   /* extra smalt (gamla mobiler): huvudkorten i en kolumn */
-  @media (max-width:380px) { .main-cards { grid-template-columns:1fr; } }
+  /* 📱 SPEC 337: 1 kolumn redan på vanliga mobiler – rymligare, inga klippta ord */
+  @media (max-width:480px) { .main-cards { grid-template-columns:1fr; } }
 
   footer {
     text-align:center; color:#d9cdb8; font-size:.82rem; padding:38px 20px;
