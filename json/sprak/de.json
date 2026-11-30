@@ -3855,15 +3855,17 @@
   "Visa bara recept som är verifierade (lagade på riktigt med tid & maskin kontrollerade)": "Zeigen Sie nur Rezepte an, die verifiziert sind (echt hergestellt mit Zeit- und Maschinenprüfung)",
   "⏱️ Alla tider": "⏱️ Alle Zeiten",
   "⏱️ ≤ 30 min": "⏱️ ≤ 30 Min",
-  "🌟 Verifierade": "🌟 Verifiziert"
+  "🌟 Verifierade": "🌟 Verifiziert",
+  "Startsida": "Startseite",
+  "Tillbaka dit du kom ifrån (annars receptsamlingen)": "Zurück dorthin, wo du herkommst (ansonsten die Rezeptsammlung)"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3854,
- "_senast_robot": "2026-11-29",
+ "_auto_genererade": 3856,
+ "_senast_robot": "2026-11-30",
  "_handfixade": [
   "Auto",
   "A–Ö",

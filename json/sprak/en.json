@@ -3728,7 +3728,9 @@
   "Filtrera på verifierad maskintid (recept utan utläsbar tid döljs när filtret är aktivt)": "Filter on verified machine time (recipes without readable time are hidden when the filter is active)",
   "Visa bara recept som är verifierade (lagade på riktigt med tid & maskin kontrollerade)": "Only show recipes that are verified (made for real with time & machine checked)",
   "⏱️ Alla tider": "⏱️ All times",
-  "🌟 Verifierade": "🌟 Verified"
+  "🌟 Verifierade": "🌟 Verified",
+  "Startsida": "Home page",
+  "Tillbaka dit du kom ifrån (annars receptsamlingen)": "Back to where you came from (otherwise the recipe collection)"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3738,8 +3740,8 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3727,
- "_senast_robot": "2026-11-29",
+ "_auto_genererade": 3729,
+ "_senast_robot": "2026-11-30",
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
