@@ -229,6 +229,7 @@ window.__MK_UNDERKAT = {
     function visa(ja) {
       if (ja && !b) {
         b = document.createElement('button');
+        b.id = 'mk-top';   /* ⬆️ SPEC 328: id:t fanns i CSS-reglerna men aldrig på knappen */
         b.className = 'no-print';
         b.textContent = '⬆️';
         b.title = 'Tillbaka till toppen';
@@ -249,9 +250,10 @@ window.__MK_UNDERKAT = {
       vantar = true;
       setTimeout(function () {
         vantar = false;
-        visa(window.scrollY > window.innerHeight * 2);
+        visa(window.scrollY > window.innerHeight);   /* SPEC 328: 1 skärm räcker */
       }, 150);
     }, { passive: true });
+    setTimeout(function () { visa(window.scrollY > window.innerHeight); }, 400);   /* SPEC 328: även utan första scroll-händelse */
   })();
 
   /* ============================================================

@@ -34,7 +34,9 @@
   css.id = 'mk-rnav-style';
   css.textContent =
     /* Dölj FAB, Till toppen, språkpiller på receptsidor */
-    '#mk-fab,#mk-top,#mk-lang{display:none!important;}' +
+    '#mk-fab,#mk-lang{display:none!important;}' +
+    /* ⬆️ SPEC 328 (ägarorder): topp-pilen VISAS på receptsidor – ovanför verktygsraden */
+    '#mk-top{bottom:108px!important;right:14px!important;}' +
     /* Luft i botten så raden inte täcker innehållet */
     'body{padding-bottom:86px!important;}' +
     /* 📱 ENDAST upp/ner-scroll på receptsidor: ingen sidledsscroll/
@@ -90,8 +92,8 @@
   bar.className = 'no-print';
   bar.setAttribute('aria-label', 'Receptnavigering');
   bar.innerHTML =
-    '<a class="rb" id="rnHome" href="../recept.html" title="Till receptsamlingen">' +
-      '<span class="ic">🏠</span><span class="lb">Startsida</span></a>' +
+    '<button class="rb" id="rnHome" title="Tillbaka dit du kom ifrån (annars receptsamlingen)">' +
+      '<span class="ic">↩️</span><span class="lb">Tillbaka</span></button>' +
     '<button class="rb arr off" id="rnPrev" title="Föregående recept">' +
       '<span class="ic">←</span><span class="lb">Föregående</span></button>' +
     '<button class="rb cook" id="rnCook" title="Starta kockläget">' +
@@ -125,6 +127,27 @@
     merBtn.setAttribute('aria-expanded', String(!open));
     merBtn.querySelector('.ic').textContent = open ? '⋯' : '✕';
   });
+
+  /* ---------- ↩️ Tillbaka (SPEC 328, ägarorder): historik om vi kom
+     inifrån sajten, annars receptsamlingen – alltid med RÄTT djup ---------- */
+  document.getElementById('rnHome').addEventListener('click', function () {
+    var intern = false;
+    try { intern = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (intern && history.length > 1) history.back();
+    else location.href = (window.__MK_ROT || '../') + 'recept.html';
+  });
+  /* 🏠 Startsida + 📖 Receptsamlingen bor i Mer-trayn (rätt djup) */
+  (function () {
+    var rot = window.__MK_ROT || '../';
+    [['🏠', 'Startsida', rot + 'index.html'], ['📖', 'Alla recept', rot + 'recept.html']].forEach(function (k) {
+      var a = document.createElement('a');
+      a.className = 'rb';
+      a.href = k[2];
+      a.title = k[1];
+      a.innerHTML = '<span class="ic">' + k[0] + '</span><span class="lb">' + k[1] + '</span>';
+      merTray.appendChild(a);
+    });
+  })();
 
   /* ---------- Kockläge ---------- */
   document.getElementById('rnCook').addEventListener('click', function () {
@@ -190,13 +213,13 @@
     try { cached = JSON.parse(sessionStorage.getItem('mk-rnav-list')); } catch (e) {}
     /* NYA RECEPT: om denna sida saknas i cachen är listan gammal
        (t.ex. recept nyss sparat via nytt-recept.html) → hämta färskt. */
-    if (cached && cached.length && cached.indexOf(myFile) !== -1) return cached;
+    if (cached && cached.length && cached.some(function (f) { return f.split('/').pop() === myFile; })) return cached;
 
     var files = await fetchList();
     /* GitHub-API:t kan släpa efter någon minut efter en sparning –
        lägg då in denna sida på rätt A–Ö-plats lokalt så bläddringen
        fungerar direkt ändå. */
-    if (files.length && files.indexOf(myFile) === -1 && /\.html?$/i.test(myFile)) {
+    if (files.length && !files.some(function (f) { return f.split('/').pop() === myFile; }) && /\.html?$/i.test(myFile)) {
       files.push(myFile);
       files.sort(function (a, b) { return a.localeCompare(b, 'sv'); });
     }
@@ -207,6 +230,11 @@
   }
 
   var prevFile = null, nextFile = null;
+  /* 🧭 SPEC 328: EN länkbyggare med rätt rot – sidopilarna/tangenterna
+     byggde tidigare relativa länkar som 404:ade mellan kategorimappar */
+  function gaTill(fil) {
+    location.href = (window.__MK_ROT || '../') + 'recept/' + fil.split('/').map(encodeURIComponent).join('/');
+  }
 
   getList().then(function (files) {
     /* 📁 hitta MIN fil även när listan har kategorisökvägar (deg/x.html) */
@@ -221,12 +249,12 @@
     if (prevFile) {
       pb.classList.remove('off');
       pb.title = 'Föregående: ' + prevFile.replace(/\.html$/i, '').replace(/[-_]+/g, ' ');
-      pb.addEventListener('click', function () { location.href = (window.__MK_ROT || '../') + 'recept/' + prevFile.split('/').map(encodeURIComponent).join('/'); });
+      pb.addEventListener('click', function () { gaTill(prevFile); });
     }
     if (nextFile) {
       nb.classList.remove('off');
       nb.title = 'Nästa: ' + nextFile.replace(/\.html$/i, '').replace(/[-_]+/g, ' ');
-      nb.addEventListener('click', function () { location.href = (window.__MK_ROT || '../') + 'recept/' + nextFile.split('/').map(encodeURIComponent).join('/'); });
+      nb.addEventListener('click', function () { gaTill(nextFile); });
     }
     byggSidopilar();
   });
@@ -269,7 +297,7 @@
       vp.title = 'Föregående recept: ' + namn(prevFile);
       vp.setAttribute('aria-label', vp.title);
       vp.innerHTML = '←<small>Förra</small>';
-      vp.addEventListener('click', function () { location.href = prevFile.split('/').map(encodeURIComponent).join('/'); });
+      vp.addEventListener('click', function () { gaTill(prevFile); });
       document.body.appendChild(vp);
     }
     if (nextFile) {
@@ -278,7 +306,7 @@
       hp.title = 'Nästa recept: ' + namn(nextFile);
       hp.setAttribute('aria-label', hp.title);
       hp.innerHTML = '→<small>Nästa</small>';
-      hp.addEventListener('click', function () { location.href = nextFile.split('/').map(encodeURIComponent).join('/'); });
+      hp.addEventListener('click', function () { gaTill(nextFile); });
       document.body.appendChild(hp);
     }
   }
@@ -287,7 +315,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (document.querySelector('[style*="z-index:1000"], #mk-pd-bg')) return; // overlay öppet
-    if (e.key === 'ArrowLeft' && prevFile) location.href = prevFile.split('/').map(encodeURIComponent).join('/');
-    if (e.key === 'ArrowRight' && nextFile) location.href = nextFile.split('/').map(encodeURIComponent).join('/');
+    if (e.key === 'ArrowLeft' && prevFile) gaTill(prevFile);
+    if (e.key === 'ArrowRight' && nextFile) gaTill(nextFile);
   });
 })();

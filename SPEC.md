@@ -4073,6 +4073,9 @@ data i json/, ALDRIG per receptfil.
 327. 🏷️ Bättre receptfiltrering (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: ⏱️ tidsfilter (≤30 min/≤1 h/≤2 h ur verifierade maskintider – recept utan utläsbar tid döljs ärligt när filtret är på), 🌟 Verifierade-knapp, aktiva filterchips med ✕ per filter + "Rensa alla", och delbara filterlänkar (?q=&m=&k=&tid=&f=&sort= speglas i adressraden och läses vid sidladdning). sw v262.
 
+328. 🧭 Receptbläddring/tillbaka/topp-pil lagade (ägarorder 2026-11-29, skärmdumpar) ✔️
+   KLART 2026-11-29: (1) sidopilarnas/piltangenternas receptbyten byggde relativa länkar utan kategorimapp → 404 mellan kategorier – nu central gaTill() med __MK_ROT; (2) rnHome pekade på ../recept.html (fel djup från kategorimappar) → nu ↩️ Tillbaka-knapp (historik om man kom inifrån sajten, annars receptsamlingen) + 🏠 Startsida/📖 Alla recept i Mer-trayn med rätt djup; (3) topp-pilen fick sitt id (mk-top – CSS-reglerna träffade aldrig knappen), visas nu ÄVEN på receptsidor ovanför verktygsraden, tröskel 2→1 skärmhöjd + koll direkt vid laddning; (4) receptnavs sessionscache matchade aldrig (basnamn vs kategoriväg) → basnamnsmatch. sw v263.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
