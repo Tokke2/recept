@@ -4100,6 +4100,21 @@ data i json/, ALDRIG per receptfil.
 339. 👁️ Mörkt tema-kontrast (ägarorder 2026-11-30, skärmdump recept.html) ✔️
    Huvudfelet: maskin-/kategorirullgardinerna hade inline background:#fff → vit ruta med ljus ärvd text (oläsligt). Fix: (1) väljarna temadrivna (var(--card)/var(--dark)); (2) design.css-mörkerregler med !important för input/select/textarea (mörk bakgrund, ljus text, synlig ram #55606c) + option-färger + ljusare placeholder + orange fokusring; (3) kort får skönjbar kant i mörkt läge, th-text ljusare, --muted höjd a9b3b5→bac5c7; (4) print-skydd: mörka fälten blir ljusa på papper (etiketter/utskrift alltid ljusa-regeln). sw v269.
 
+340. 👁️ Mörkt tema-kontrast på ALLA sidor (ägarorder "gör samma på alla sidor") ✔️
+   design.css fångar nu gamla hårdkodade vita inline-stilar i mörkt läge med attributselektor + !important: `html.mk-dark [style*="background:#fff"] { background:var(--card)!important; color:var(--dark)!important }` – träffar modaler, chips, knappar m.m. på samtliga sidor utan att röra varje fil. nytt-recept.html #fKat temadriven. Print-blocket nollställer (etiketter/utskrift alltid ljusa).
+
+341. 🧰 sw-självläkning med rätt djup (förslag 1230) ✔️
+   healAndCache injicerade alltid `../assets/site.js` – fel för recept i underkategorimappar. Ny siteSnippetFor(request) räknar djupet från sw-scopet och bygger rätt antal `../`. sw v270.
+
+342. 🔤 Textstorleksväljare A/A+/A++ (förslag 1229) ✔️
+   Ny assets/syn.js: ⚙️-knapp (verktygsraden på receptsidor, flytande rund knapp ovanför temaknappen annars) med panel "Syn & läsbarhet". Textknapparna styr befintliga motorn mk-textskala (100/112/125 %, appliceras tidigt i site.js). mk-textskala vitlistad i stadare.js.
+
+343. 🔦 Hög kontrast-läge (förslag 1237) ✔️
+   Samma ⚙️-panel: "Hög kontrast PÅ/AV" → html.mk-hc (mk-kontrast i localStorage, appliceras tidigt i site.js utan blink). design.css: svarta/vita ramar 2px på kort & fält, understrukna länkar, knallgul fokusring; egen variant ovanpå mörkt tema (#000-bakgrund, vita ramar). Print nollställer. syn.js i sw-CORE.
+
+344. 🛡️ Temakontrast-vakt i grindtestet (förslag 1228) ✔️
+   lastest.py sektion 4: bygget faller om någon spårad HTML-fil har select/input/textarea med hårdkodad vit inline-bakgrund (339-felet), eller om design.css tappar mörkt-tema-!important-reglerna (339) eller inline-vit-fångaren (340).
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

@@ -242,6 +242,31 @@ html.mk-dark input:focus, html.mk-dark select:focus, html.mk-dark textarea:focus
 /* ramar som SYNS: kort och tabeller får en skönjbar kant i mörkt läge */
 html.mk-dark .card, html.mk-dark .rcard, html.mk-dark .mcard { border: 1px solid #39434e; }
 html.mk-dark th { color: #cdd6d8; }
+
+/* 👁️ SPEC 340 ("gör samma på alla sidor"): gamla hårdkodade VITA
+   inline-stilar fångas i mörkt läge – attributselektor + !important
+   vinner över style="background:#fff" varhelst den finns (modaler,
+   knappar, chips på ALLA sidor). Ljust läge påverkas inte alls. */
+html.mk-dark [style*="background:#fff"], html.mk-dark [style*="background: #fff"],
+html.mk-dark [style*="background:white"], html.mk-dark [style*="background: white"] {
+  background: var(--card) !important; color: var(--dark) !important;
+}
+
+/* 🔦 SPEC 343 (förslag 1237): HÖG KONTRAST-läge (html.mk-hc) – val i
+   ⚙️ Syn & läsbarhet (assets/syn.js). Kraftigare ramar, understrukna
+   länkar och knallgul fokusring. Fungerar ovanpå både ljust & mörkt. */
+html.mk-hc { --dark: #000; --muted: #333; }
+html.mk-hc body { color: #000; }
+html.mk-hc .card, html.mk-hc .rcard, html.mk-hc .mcard { border: 2px solid #000 !important; }
+html.mk-hc input:not([type=checkbox]):not([type=radio]), html.mk-hc select, html.mk-hc textarea {
+  border: 2px solid #000 !important; color: #000 !important; }
+html.mk-hc main a:not(.btn):not(.rcard), html.mk-hc p a, html.mk-hc li a { text-decoration: underline; }
+html.mk-hc :focus { outline: 3px solid #ffd600 !important; outline-offset: 2px; }
+html.mk-hc.mk-dark { --bg: #000; --card: #0d1319; --dark: #fff; --muted: #e0e0e0; background: #000; }
+html.mk-hc.mk-dark body { color: #fff; }
+html.mk-hc.mk-dark .card, html.mk-hc.mk-dark .rcard, html.mk-hc.mk-dark .mcard { border: 2px solid #cfd8dc !important; }
+html.mk-hc.mk-dark input:not([type=checkbox]):not([type=radio]), html.mk-hc.mk-dark select, html.mk-hc.mk-dark textarea {
+  background: #000 !important; color: #fff !important; border: 2px solid #cfd8dc !important; }
 html.mk-dark img:not(.hero-img) { filter: brightness(.94); }
 html.mk-dark a { color: #7fb8e6; }
 html.mk-dark header a, html.mk-dark .mk-hero a { color: inherit; }
@@ -257,6 +282,11 @@ html.mk-dark header a, html.mk-dark .mk-hero a { color: inherit; }
   html.mk-dark th { background: #f0ebe3; color: #5f6e70; }
   html.mk-dark input, html.mk-dark select, html.mk-dark textarea {
     background: #fff !important; color: #2c3e50 !important; border-color: #999 !important; }
+  html.mk-dark [style*="background:#fff"], html.mk-dark [style*="background: #fff"],
+  html.mk-dark [style*="background:white"], html.mk-dark [style*="background: white"] {
+    background: #fff !important; color: #2c3e50 !important; }
+  html.mk-hc, html.mk-hc.mk-dark { --bg: #fff; --card: #fff; --dark: #2c3e50; --muted: #5f6e70; background: #fff; }
+  html.mk-hc :focus { outline: none !important; }
   html.mk-dark img { filter: none; }
 }
 

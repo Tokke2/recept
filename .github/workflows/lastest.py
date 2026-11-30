@@ -68,6 +68,31 @@ kolla('ingen GitHub-token i repot', not lackor)
 if lackor:
     print('  Lackande filer: ' + ', '.join(lackor))
 
+# ---------- 4) temakontrast-vakten (SPEC 344, forslag 1228) ----------
+# 339-felet far ALDRIG aterkomma: formularfalt med hardkodad vit
+# inline-bakgrund blir olasliga i morkt tema. Dessutom maste
+# design.css behalla sina morkt-tema-!important-regler.
+vita = []
+falt_pat = re.compile(
+    r'<(select|input|textarea)\b[^>]*style="[^"]*background:\s*(#fff\b|#ffffff\b|white\b)', re.I)
+for f in filer:
+    if not f.endswith('.html'):
+        continue
+    try:
+        inneh = open(f, encoding='utf-8', errors='ignore').read()
+    except Exception:
+        continue
+    if falt_pat.search(inneh):
+        vita.append(f)
+kolla('inga formularfalt med hardkodad vit inline-bakgrund', not vita)
+if vita:
+    print('  Vita falt i: ' + ', '.join(vita))
+dc = open('assets/design.css', encoding='utf-8').read()
+kolla('design.css: morka faltregler med !important kvar (SPEC 339)',
+      'background: #262e37 !important' in dc)
+kolla('design.css: inline-vit-fangaren kvar (SPEC 340)',
+      'html.mk-dark [style*="background:#fff"]' in dc)
+
 if fel:
     print('\nGRINDTESTET RODT: %d fel - bygget stoppas.' % len(fel))
     sys.exit(1)

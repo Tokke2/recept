@@ -22,12 +22,26 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v269';
+const VERSION = 'maskinkok-v270';
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
 
 const SITE_SNIPPET = '<script src="../assets/site.js"></script>';
+
+/* 🧰 SPEC 341 (förslag 1230): snippet med RÄTT djup – recept i under-
+   kategorimappar (recept/<kategori>/<fil>.html) fick tidigare ../ som
+   pekade fel. Djupet räknas från sw-scopet, aldrig gissat. */
+function siteSnippetFor(request) {
+  try {
+    const scopePath = new URL(self.registration.scope).pathname;
+    let p = new URL(request.url).pathname;
+    if (p.startsWith(scopePath)) p = p.slice(scopePath.length);
+    else p = p.replace(/^\//, '');
+    const djup = Math.max(0, p.split('/').length - 1);
+    return '<script src="' + '../'.repeat(djup) + 'assets/site.js"></script>';
+  } catch (e) { return SITE_SNIPPET; }
+}
 
 /* Kärnfiler som förcachas vid installation → recepten har alltid
    sina moduler offline, även vid första receptbesöket. */
@@ -49,6 +63,7 @@ const CORE = [
   'assets/kokbok.js',
   'assets/dela.js',
   'assets/morkt.js',
+  'assets/syn.js',
   'assets/favorit.js',
   'kokbok.html',
   'assets/spara.js',
@@ -215,9 +230,10 @@ function healAndCache(request, res) {
   if (!res || !res.ok) return res;
   return res.text().then(body => {
     if (!body.includes('assets/site.js')) {
+      const SNIP = siteSnippetFor(request);   /* 🧰 SPEC 341: rätt djup */
       body = body.includes('</body>')
-        ? body.replace('</body>', SITE_SNIPPET + '\n</body>')
-        : body + '\n' + SITE_SNIPPET;
+        ? body.replace('</body>', SNIP + '\n</body>')
+        : body + '\n' + SNIP;
     }
     const fixed = new Response(body, {
       status: res.status,

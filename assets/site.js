@@ -55,6 +55,11 @@ window.__MK_UNDERKAT = {
     if (morkt) document.documentElement.classList.add('mk-dark');
   } catch (e) {}
 
+  /* 🔦 SPEC 343: hög kontrast-läget appliceras lika tidigt (⚙️ i syn.js) */
+  try {
+    if (localStorage.getItem('mk-kontrast') === '1') document.documentElement.classList.add('mk-hc');
+  } catch (e) {}
+
   var NIV = ['', '112%', '125%'];
   var n = 0;
   try { n = parseInt(localStorage.getItem('mk-textskala'), 10) || 0; } catch (e) {}
@@ -558,7 +563,7 @@ window.__MK_UNDERKAT = {
      ============================================================ */
   ensureCss('print.css');
   ensureCss('design.css');   /* 🎨 central designfil – vinner över sidornas :root */
-  var scripts = ['logg.js', 'morkt.js', 'dela.js', 'felrapport.js', 'stadare.js', 'print.js', 'app.js', 'sprak.js', 'betyg.js', 'affiliate.js', 'intakt.js', 'emoji.js', 'seo.js', 'hero.js', 'sok.js'];
+  var scripts = ['logg.js', 'morkt.js', 'dela.js', 'felrapport.js', 'stadare.js', 'print.js', 'app.js', 'sprak.js', 'betyg.js', 'affiliate.js', 'intakt.js', 'emoji.js', 'seo.js', 'hero.js', 'sok.js', 'syn.js'];
   if (isRecipePage) scripts.push('ingrediens.js', 'kalkyl.js', 'recept.js', 'energi.js', 'receptnav.js', 'redigera.js', 'maskinmatch.js', 'spara.js', 'enheter.js', 'skala.js', 'etikett.js', 'tydlig.js', 'maskinlank.js', 'kommentarer.js', 'verifierad.js', 'maskinkrav.js', 'varianter.js', 'portion.js', 'hydrering.js', 'radio.js', 'jast.js', 'bakpulver.js', 'inkopslista.js', 'tipsa.js', 'favorit.js');
   if (isRattPage) scripts.push('ratt.js');   /* 🍽️ maträttssidor (ratter/) */
   if (/recept\.html$/i.test(location.pathname)) scripts.push('kokbok.js');
