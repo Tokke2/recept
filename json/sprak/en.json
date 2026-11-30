@@ -3730,7 +3730,13 @@
   "⏱️ Alla tider": "⏱️ All times",
   "🌟 Verifierade": "🌟 Verified",
   "Startsida": "Home page",
-  "Tillbaka dit du kom ifrån (annars receptsamlingen)": "Back to where you came from (otherwise the recipe collection)"
+  "Tillbaka dit du kom ifrån (annars receptsamlingen)": "Back to where you came from (otherwise the recipe collection)",
+  "BAS": "BASS",
+  "Bak · Fyllning · Pensling": "Back · Filling · Brushing",
+  "Köp": "Buy",
+  "Tömma hela inköpslistan?": "Empty the entire shopping list?",
+  "– butiksdiskar eller inköpslista": "– shop counters or shopping list",
+  "🥣 Sås": "🥣 Sauce"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3740,7 +3746,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3729,
+ "_auto_genererade": 3735,
  "_senast_robot": "2026-11-30",
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
