@@ -150,6 +150,7 @@
   <input type="text" id="q" placeholder="🔍 Sök ingrediens..." oninput="renderList()">
   <!-- 🏷️ FILTERCHIPS (punkt 164): snabbfilter – bl.a. allt som saknar butikslänk -->
   <div id="chips" class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;"></div>
+  <div id="katrad" class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px;"></div>
   <div class="count" id="count"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;" class="no-print">
     <button class="btn" id="delBtn" style="background:#c0392b;margin:0;padding:8px 16px;font-size:.85rem;display:none;" onclick="deleteChecked()">🗑️ Ta bort markerade</button>
@@ -315,7 +316,43 @@
      (ingrediens-import.py) hämtar pris + näring → ingredienser.json
    · Manuellt → skrivs direkt in i json/ingredienser.json
    ============================================================ */
-let ING = [], sortKey = 'namn', sortAsc = true, FILTER = 'alla';
+let ING = [], sortKey = 'namn', sortAsc = true, FILTER = 'alla', KAT = 'alla';
+/* 🗂️ SPEC 330 (ägarorder): kategorier i ingrediensdatabasen – ordnad
+   lista, FÖRSTA regex-träffen vinner (specifikt före generellt).
+   Fältet i.kategori (framtida ✏️-stöd) övertrumfar ordlistan. */
+const ING_KATS = [
+  ['palagg',   '🥜', 'Pålägg & såser',          /jordnötssmör|peanut butter|taco|sauce|dressing|ketchup/i],
+  ['skafferi', '🥫', 'Skafferi & konserv',      /kokos|buljong/i],
+  ['mejeri',   '🥛', 'Mejeri & ägg',            /mjölk|grädde|smör|margarin|yoghurt|ost|kvarg|gouda|ägg/i],
+  ['kott',     '🥩', 'Kött, fisk & protein',    /kyckling|fläsk|färs(?!k)|korv|skinka|lax|fisk|salami|pepperoni|kött|protein|vassle|whey/i],
+  ['mjolgryn', '🌾', 'Mjöl, gryn & baljväxter', /mjöl|gryn|ris\b|linser|bönor|pasta|makaron|couscous/i],
+  ['sott',     '🍬', 'Socker & sött',           /socker|sirap|honung|kakao|sylt|marmelad|vanilj|choklad/i],
+  ['bak',      '🧂', 'Bak & kryddor',           /jäst|bakpulver|bikarbonat|salt|krydd|kanel|kardemumma|peppar/i],
+  ['gront',    '🥕', 'Grönsaker',               /tomat|lök|squash|zucchini|potatis|morot|morötter|gurka|paprika|spenat/i],
+  ['frukt',    '🍎', 'Frukt & bär',             /ananas|banan|citron|lime|apelsin|bär|jordgubb|hallon|blåbär|mango|äpple|rabarber/i],
+  ['fett',     '🫒', 'Olja & fett',             /olja|raps|frityr/i],
+  ['dryck',    '🧃', 'Dryck',                   /vatten|juice|läsk|saft|kaffe|\bte\b/i],
+  ['ovrigt',   '📦', 'Övrigt',                  /(?:)/]
+];
+function ingKat(i) {
+  if (i.kategori && ING_KATS.some(k => k[0] === i.kategori)) return i.kategori;
+  if (i.alkohol) return 'dryck';
+  const n = (i.namn || '') + ' ' + (i.varumarke || '');
+  for (const k of ING_KATS) { if (k[0] !== 'ovrigt' && k[3].test(n)) return k[0]; }
+  return 'ovrigt';
+}
+function katInfo(id) { return ING_KATS.find(k => k[0] === id) || ING_KATS[ING_KATS.length - 1]; }
+function sattKat(k) { KAT = k; renderList(); }
+function renderKatRad() {
+  const el = document.getElementById('katrad');
+  if (!el) return;
+  const antal = {};
+  ING.forEach(i => { const k = ingKat(i); antal[k] = (antal[k] || 0) + 1; });
+  const kn = (id, tx, n) =>
+    `<button onclick="sattKat('${id}')" style="border:1.5px solid ${KAT === id ? '#8e6e53' : '#d5cbb8'};background:${KAT === id ? '#8e6e53' : 'var(--card,#fff)'};color:${KAT === id ? '#fff' : 'var(--dark,#2c3e50)'};border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.78rem;min-height:34px;">${tx} <span style="opacity:.75;">${n}</span></button>`;
+  el.innerHTML = kn('alla', '🗂️ Alla', ING.length) +
+    ING_KATS.filter(k => antal[k[0]]).map(k => kn(k[0], k[1] + ' ' + k[2], antal[k[0]])).join('');
+}
 
 async function loadDb() {
   ING = [];
@@ -337,6 +374,23 @@ async function loadDb() {
     } catch (e) { ING = []; }
   }
   renderList();
+  /* 🛒 SPEC 331: recepten länkar hit med #ing=<namn> → sök fram + markera */
+  try {
+    const h = decodeURIComponent(location.hash || '');
+    if (h.startsWith('#ing=')) {
+      const namn = h.slice(5).trim();
+      if (namn) {
+        document.getElementById('q').value = namn;
+        renderList();
+        const tb = document.getElementById('rows');
+        if (tb && tb.firstElementChild) {
+          tb.firstElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          tb.firstElementChild.style.outline = '3px solid #e6a817';
+          setTimeout(() => { if (tb.firstElementChild) tb.firstElementChild.style.outline = ''; }, 4000);
+        }
+      }
+    }
+  } catch (e) {}
 }
 
 function setSort(k) {
@@ -381,10 +435,12 @@ function exportDb(typ) {
 }
 function renderList() {
   renderChips();
+  renderKatRad();
   const q = (document.getElementById('q').value || '').trim().toLowerCase();
   let list = ING.filter(i => !q || (i.namn + ' ' + (i.varumarke || '')).toLowerCase().includes(q));
   if (FILTER === 'lank') list = list.filter(saknarLank);
   if (FILTER === 'data') list = list.filter(saknarData);
+  if (KAT !== 'alla') list = list.filter(i => ingKat(i) === KAT);
   list.sort((a, b) => {
     const va = a[sortKey], vb = b[sortKey];
     if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
@@ -392,14 +448,21 @@ function renderList() {
   });
   document.getElementById('count').textContent = list.length === ING.length
     ? ING.length + ' ingredienser' : list.length + ' av ' + ING.length + ' ingredienser';
-  /* 🔤 BOKSTAVSGRUPPER (punkt 164): namn-sortering utan sök/filter → sektioner */
-  let senasteBokstav = '';
+  /* 🗂️ SPEC 330: namn-sortering utan sök/filter → KATEGORISEKTIONER
+     (ersätter bokstavsgrupperna – "bättre indelning, inte så stökig") */
+  let senasteGrupp = '';
+  if (sortKey === 'namn' && !q && FILTER === 'alla' && KAT === 'alla') {
+    const ordning = {};
+    ING_KATS.forEach((k, ix) => { ordning[k[0]] = ix; });
+    list.sort((a2, b2) => (ordning[ingKat(a2)] - ordning[ingKat(b2)]) ||
+      String(a2.namn).localeCompare(String(b2.namn), 'sv') * (sortAsc ? 1 : -1));
+  }
   const grupprad = i => {
-    if (sortKey !== 'namn' || q || FILTER !== 'alla') return '';
-    const b = (i.namn || '').charAt(0).toUpperCase();
-    if (b === senasteBokstav) return '';
-    senasteBokstav = b;
-    return `<tr class="grupprad"><td colspan="8" style="background:#f0ebe3;font-weight:800;font-size:.8rem;letter-spacing:.12em;color:#8e6e53;padding:6px 12px;">${b}</td></tr>`;
+    if (sortKey !== 'namn' || q || FILTER !== 'alla' || KAT !== 'alla') return '';
+    const k = katInfo(ingKat(i));
+    if (k[0] === senasteGrupp) return '';
+    senasteGrupp = k[0];
+    return `<tr class="grupprad"><td colspan="8" style="background:#f0ebe3;font-weight:800;font-size:.8rem;letter-spacing:.12em;color:#8e6e53;padding:6px 12px;">${k[1]} ${k[2].toUpperCase()}</td></tr>`;
   };
   document.getElementById('rows').innerHTML = list.map(i => grupprad(i) + `<tr style="background:${i.recept ? 'rgba(230,168,23,.14)' : (i.lank || i.lank_onodig) ? 'rgba(39,174,96,.06)' : 'rgba(192,57,43,.05)'};${i.recept ? 'border-left:4px solid #e6a817;' : ''}">
     <td><input type="checkbox" class="rowChk" data-id="${i.id}" onclick="chkChanged()"></td>
@@ -554,14 +617,14 @@ async function offSok(bg, i) {
     if (!d) {
       try {
         const r2 = await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(q) +
-          '&search_simple=1&action=process&json=1&page_size=8&fields=product_name,brands,nutriments,quantity');
+          '&search_simple=1&action=process&json=1&page_size=8&fields=product_name,brands,nutriments,quantity,image_front_small_url');
         if (r2.ok) { const g = await r2.json(); d = { hits: g.products || [] }; }
       } catch (e) {}
     }
     if (!d) { box.innerHTML = '<span style="color:#c0392b;">⚠️ Kunde inte nå Open Food Facts just nu – prova igen om en stund.</span>'; return; }
     const tr = (d.hits || d.products || []).filter(p => p.product_name && p.nutriments && p.nutriments['energy-kcal_100g'] != null);
     box.innerHTML = tr.map((p, ix) =>
-      `<button type="button" data-off="${ix}" style="display:block;width:100%;text-align:left;background:#f6f3ee;border:1px solid #e0d9cd;border-radius:8px;padding:8px 12px;margin-bottom:4px;cursor:pointer;font-family:inherit;font-size:.86rem;">🌍 ${String(p.product_name).slice(0, 60)}${p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 30) + ')</span>' : ''}${p.quantity ? ' · ' + offMangd(String(p.quantity).slice(0, 25)) : ''} · ${Math.round(p.nutriments['energy-kcal_100g'])} kcal</button>`).join('') ||
+      `<button type="button" data-off="${ix}" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#f6f3ee;border:1px solid #e0d9cd;border-radius:8px;padding:8px 12px;margin-bottom:4px;cursor:pointer;font-family:inherit;font-size:.86rem;">${p.image_front_small_url ? '<img src="' + p.image_front_small_url + '" alt="" loading="lazy" onerror="this.remove()" style="width:36px;height:36px;object-fit:contain;background:#fff;border-radius:6px;flex-shrink:0;">' : '🌍'} <span>${String(p.product_name).slice(0, 60)}${p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 30) + ')</span>' : ''}${p.quantity ? ' · ' + offMangd(String(p.quantity).slice(0, 25)) : ''} · ${Math.round(p.nutriments['energy-kcal_100g'])} kcal</span></button>`).join('') ||
       '<span style="color:var(--muted);font-size:.82rem;">Ingen träff med näringsdata. 💡 Prova på ENGELSKA – t.ex. "baking soda" (bikarbonat), "baking powder" (bakpulver), "potato starch" (potatismjöl) – eller varumärket.</span>';
     box.querySelectorAll('[data-off]').forEach(b => b.onclick = () => {
       const p = tr[+b.getAttribute('data-off')];

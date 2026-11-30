@@ -4079,6 +4079,15 @@ data i json/, ALDRIG per receptfil.
 329. 🗂️ Kategoriknappar för maskinkortens kopplade recept (ägarorder 2026-11-29) ✔️
    KLART 2026-11-29: maskindatabasens "Recept med denna maskin" grupperas per receptkategori (ur filvägen) – knapprad 🗂️ Alla + en knapp per kategori med antal, klick visar bara den kategorin. Knappraden visas bara när kortet har ≥2 kategorier. Racefix: reservlistan (byggMaskinRecept) skriver inte längre över kart-renderingen (data-mrec-karta-flaggan). CSS i design.css inkl. mörkt tema. sw v264.
 
+330. 🗂️ Ingredienskategorier (ägarorder 2026-11-29) ✔️
+   Databasen indelad i 12 kategorier (Pålägg/Skafferi/Mejeri & ägg/Kött fisk protein/Mjöl gryn/Socker/Bak & kryddor/Grönsaker/Frukt/Olja/Dryck/Övrigt) via prioriterad regex-ordlista + alkohol-flaggan; fältet kategori i json övertrumfar. Knapprad med antal; vald kategori filtrerar; standardvyn grupperas med kategorirubriker i stället för bokstäver. sw v265.
+331. 🛒 Ingrediensklick i recepten (ägarorder 2026-11-29) ✔️
+   Varje ingrediensrad i recepten får 🛒-knapp → dialog: "Till butiksdiskarna" (ingredienser.html#ing=<namn> som söker fram + markerar raden) eller "Lägg i inköpslistan" (localStorage mk-inkop, avbockning/radering/töm i egen vy, badge med antal). Byggd i assets/inkopslista.js.
+332. 🛟 Meny-livboj (förslag 1218) ✔️ – statisk mini-CSS för #mk-nav inbakad i receptsidor med statisk meny → menyn ser aldrig trasig ut om site.js inte laddar.
+333. 🧠 Kategoriminne maskinsidan (förslag 1219) ✔️ – senast valda receptkategorin per maskin sparas (mk-mrec-kat-<id>) och återställs.
+334. 📱 QR för filterlänkar (förslag 1225) ✔️ – "📱 QR"-knapp i receptfiltrens chipsrad → overlay med QR (api.qrserver.com) för aktuell delbar vy.
+335. 🖼️ OFF-miniatyrer (förslag 1226) ✔️ – produktbilder (image_front_small_url) i Open Food Facts-träfflistan, onerror-städning, cgi-reserven hämtar fältet.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

@@ -728,13 +728,24 @@ window.addEventListener('hashchange', oppnaFranHash);
          ${katrad}<div class="mrec-rad">${lista.map(chip).join('')}</div>`
       : `<div class="mrec-rubrik" style="opacity:.6;">📭 Inga recept för denna maskin ännu – <a href="nytt-recept.html">skapa det första</a></div>`;
     el.dataset.mrecKarta = '1';   /* kartan äger kortet – reservlistan skriver inte över */
-    if (kats.length > 1) el.addEventListener('click', ev => {
-      const b = ev.target.closest('.mrec-kat');
-      if (!b) return;
-      el.querySelectorAll('.mrec-kat').forEach(x => x.classList.toggle('on', x === b));
-      const v = b.dataset.kval;
+    const valjKat = v => {
+      el.querySelectorAll('.mrec-kat').forEach(x => x.classList.toggle('on', x.dataset.kval === v));
       el.querySelectorAll('.mrec-chip').forEach(c => { c.style.display = (v === 'all' || c.dataset.kat === v) ? '' : 'none'; });
-    });
+    };
+    if (kats.length > 1) {
+      el.addEventListener('click', ev => {
+        const b = ev.target.closest('.mrec-kat');
+        if (!b) return;
+        valjKat(b.dataset.kval);
+        /* 🧠 SPEC 333 (förslag 1219): kom ihåg valet per maskin */
+        try { localStorage.setItem('mk-mrec-kat-' + m.id, b.dataset.kval); } catch (e) {}
+      });
+      /* 🧠 SPEC 333: återställ senast valda kategorin */
+      try {
+        const sparad = localStorage.getItem('mk-mrec-kat-' + m.id);
+        if (sparad && (sparad === 'all' || kats.includes(sparad))) valjKat(sparad);
+      } catch (e) {}
+    }
   });
   const utan = karta.utan_maskin || [];
   if (utan.length) {
