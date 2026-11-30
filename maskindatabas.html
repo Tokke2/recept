@@ -696,16 +696,45 @@ window.addEventListener('hashchange', oppnaFranHash);
   try {
     karta = await (await fetch('json/maskin-recept.json', { cache: 'no-store' })).json();
   } catch (e) { return; }   /* kartan saknas → korten lämnas orörda */
+  /* ⏳ SPEC 329: vänta in att maskinkorten renderats (MACHINES fylls
+     asynkront) – annars uteblev kartlistan slumpmässigt (race) */
+  let forsok = 0;
+  while ((!MACHINES.length || !document.querySelector('[id^="mrec-"]')) && forsok++ < 60) {
+    await new Promise(r => setTimeout(r, 250));
+  }
+  if (!MACHINES.length) return;
+  /* 🗂️ SPEC 329 (ägarorder): kopplade recept grupperas per kategori –
+     knappraden visar bara den kategori man är intresserad av */
+  const MREC_KAT = { matratt:['🍽️','Maträtter'], husdjur:['🐶','Husdjur'], sas:['🥣','Sås & dressing'],
+    sylt:['🫙','Sylt & marmelad'], saft:['🧃','Saft & dryck'], glass:['🍦','Glass & fryst'],
+    snacks:['🥨','Snacks'], brod:['🍞','Bröd'], deg:['🥖','Deg'], bakning:['🍰','Bakning & fika'],
+    efterratt:['🍮','Efterrätt'], varmratt:['🍲','Varmrätter'], ovrigt:['🍽️','Övrigt'] };
+  const katAv = f => { const d = String(f).split('/'); return d.length > 1 && MREC_KAT[d[0]] ? d[0] : 'ovrigt'; };
   const chip = r =>
-    `<a class="mrec-chip" href="recept/${r.fil.split('/').map(encodeURIComponent).join('/')}">${r.emoji} ${r.namn}</a>`;
+    `<a class="mrec-chip" data-kat="${katAv(r.fil)}" href="recept/${r.fil.split('/').map(encodeURIComponent).join('/')}">${r.emoji} ${r.namn}</a>`;
   MACHINES.forEach(m => {
     const el = document.getElementById('mrec-' + m.id);
     if (!el) return;
     const lista = (karta.maskiner && karta.maskiner[m.id]) || [];
+    const kats = [...new Set(lista.map(r => katAv(r.fil)))];
+    const knapp = (v, tx, n, on) =>
+      `<button type="button" class="mrec-kat${on ? ' on' : ''}" data-kval="${v}">${tx} <span>${n}</span></button>`;
+    const katrad = kats.length > 1
+      ? `<div class="mrec-katrad">${knapp('all', '🗂️ Alla', lista.length, true)}${kats
+          .map(k => knapp(k, MREC_KAT[k][0] + ' ' + MREC_KAT[k][1], lista.filter(r => katAv(r.fil) === k).length, false)).join('')}</div>`
+      : '';
     el.innerHTML = lista.length
       ? `<div class="mrec-rubrik">📖 Recept med denna maskin <span class="mrec-antal">${lista.length}</span></div>
-         <div class="mrec-rad">${lista.map(chip).join('')}</div>`
+         ${katrad}<div class="mrec-rad">${lista.map(chip).join('')}</div>`
       : `<div class="mrec-rubrik" style="opacity:.6;">📭 Inga recept för denna maskin ännu – <a href="nytt-recept.html">skapa det första</a></div>`;
+    el.dataset.mrecKarta = '1';   /* kartan äger kortet – reservlistan skriver inte över */
+    if (kats.length > 1) el.addEventListener('click', ev => {
+      const b = ev.target.closest('.mrec-kat');
+      if (!b) return;
+      el.querySelectorAll('.mrec-kat').forEach(x => x.classList.toggle('on', x === b));
+      const v = b.dataset.kval;
+      el.querySelectorAll('.mrec-chip').forEach(c => { c.style.display = (v === 'all' || c.dataset.kat === v) ? '' : 'none'; });
+    });
   });
   const utan = karta.utan_maskin || [];
   if (utan.length) {
@@ -766,11 +795,13 @@ async function byggMaskinRecept() {
     );
     const box = document.getElementById('mrec-' + m.id);
     if (!box || !träffar.length) return;
+    const kartaAger = () => !!box.dataset.mrecKarta;   /* SPEC 329: kartan vinner alltid */
     /* 📖-räknaren syns även på gallerikortet */
     const g = document.getElementById('g-' + m.id);
     if (g && !g.querySelector('.grec')) {
       g.insertAdjacentHTML('beforeend', '<div class="grec" style="font-size:.72rem;color:#27ae60;font-weight:700;margin-top:2px;">📖 ' + träffar.length + ' recept</div>');
     }
+    if (kartaAger()) return;   /* SPEC 329: kart-listan med kategoriknappar står redan där */
     box.innerHTML =
       `<div style="margin:4px 0 14px;padding:12px 16px;background:#f4fbf6;border-left:4px solid #27ae60;border-radius:10px;">
         <b style="font-size:.9rem;">📖 Recept för den här maskinen (${träffar.length})</b>
