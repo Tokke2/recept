@@ -80,10 +80,11 @@
     '#mk-lang .prog i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#c0392b,#e67e22);' +
       'border-radius:99px;animation:mkprog 1s infinite linear;}' +
     '@keyframes mkprog{from{transform:translateX(-110%);}to{transform:translateX(280%);}}' +
-    /* 📱 SPEC 337 (ägarorder "bättre synlighet"): kompakt pill på mobil –
-       bara flaggan+pilen, täcker inte knapparna under */
-    '@media (max-width:640px){#mk-lang .pill .nm{display:none;}#mk-lang .pill{padding:8px 11px;gap:4px;}}' +
-    '@media print{#mk-lang{display:none!important;}}';
+    /* 🌊 SPEC 338 (ägarorder "inget ska gömas"): pillret ligger i FLÖDET
+       under menyn – hela texten synlig och täcker aldrig något */
+    '#mk-lang.inflow{position:relative;top:auto!important;right:auto!important;}' +
+    '#mk-lang-rad{display:flex;justify-content:flex-end;padding:8px 14px 0;}' +
+    '@media print{#mk-lang,#mk-lang-rad{display:none!important;}}';
   document.head.appendChild(css);
 
   var widget = document.createElement('div');
@@ -102,15 +103,31 @@
     '</div><div class="prog"><i></i></div>';
   document.body.appendChild(widget);
 
-  /* Krockskydd: lägg pillret UNDER toppmenyn (site.js #mk-nav eller egen .topnav) */
-  function placeBelowNav() {
+  /* 🌊 SPEC 338: pillret bor i DOKUMENTFLÖDET i en egen höger-rad direkt
+     under toppmenyn (eller överst när menyn ligger i botten) – inget
+     fixed-element som kan lägga sig ovanpå knappar (ägarorder: inget
+     ska gömmas). Fixed-läget finns kvar bara som reserv utan body. */
+  function placeraPill() {
+    if (!document.body) return;
+    var rad = document.getElementById('mk-lang-rad');
+    if (!rad) {
+      rad = document.createElement('div');
+      rad.id = 'mk-lang-rad';
+      rad.className = 'no-print';
+    }
     var nav = document.getElementById('mk-nav') || document.querySelector('.topnav');
-    var top = nav ? (nav.getBoundingClientRect().height + 10) : 14;
-    document.documentElement.style.setProperty('--mk-lang-top', top + 'px');
+    if (nav && !nav.classList.contains('app-bottom')) {
+      if (nav.nextElementSibling !== rad) nav.insertAdjacentElement('afterend', rad);
+    } else if (!rad.parentNode) {
+      document.body.insertBefore(rad, document.body.firstChild);
+    }
+    if (widget.parentNode !== rad) rad.appendChild(widget);
+    widget.classList.add('inflow');
   }
-  placeBelowNav();
-  setTimeout(placeBelowNav, 300);   // om nav skapas strax efter
-  window.addEventListener('resize', placeBelowNav, { passive: true });
+  placeraPill();
+  setTimeout(placeraPill, 300);   // om menyn skapas strax efter
+  setTimeout(placeraPill, 1200);  // sent byggda menyer
+  window.addEventListener('resize', placeraPill, { passive: true });
 
   widget.querySelector('.pill').addEventListener('click', function (e) {
     e.stopPropagation();

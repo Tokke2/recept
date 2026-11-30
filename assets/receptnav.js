@@ -34,7 +34,9 @@
   css.id = 'mk-rnav-style';
   css.textContent =
     /* Dölj FAB, Till toppen, språkpiller på receptsidor */
-    '#mk-fab,#mk-lang{display:none!important;}' +
+    '#mk-fab{display:none!important;}' +
+    /* 🌍 SPEC 338 (ägarorder): språkpillret göms INTE längre – det ligger
+       numera i flödet under menyn (sprak.js) och täcker inget */
     /* ⬆️ SPEC 328 (ägarorder): topp-pilen VISAS på receptsidor – ovanför verktygsraden */
     '#mk-top{bottom:108px!important;right:14px!important;}' +
     /* Luft i botten så raden inte täcker innehållet */

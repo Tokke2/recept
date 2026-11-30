@@ -4094,6 +4094,9 @@ data i json/, ALDRIG per receptfil.
 337. 👁️ Bättre synlighet på startsidan (ägarorder 2026-11-30, skärmdump) ✔️
    Inget nytt byggt – tre synlighetsfixar: (1) kortrubriker klipptes mitt i ordet ("Receptsamlinge/n") av overflow-wrap:anywhere → rubriker får break-word + svensk avstavning (hyphens:auto); (2) huvudkorten går till 1 kolumn redan ≤480 px (tidigare 380) – rymligare på vanliga mobiler; (3) språkpillret visar bara flaggan+pilen på mobil (≤640) så det inte täcker knapparna under (hero-CTA i skärmdumpen). sw v267.
 
+338. 🌍 Språkpillret: inget göms (ägarorder 2026-11-30, rättelse av 337:3) ✔️
+   337:s mobilregel som dolde "Svenska"-texten BORTTAGEN (ägarorder: inget ska gömas). I stället ligger pillret nu i DOKUMENTFLÖDET: egen högerställd rad (#mk-lang-rad) direkt under toppmenyn (eller överst i body när menyn är i bottenläge) – hela texten alltid synlig och pillret kan aldrig täcka knappar. Dessutom borttagen: receptsidornas gamla döljregel för #mk-lang (receptnav.js) – pillret syns nu även på recepten. sw v268.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller
