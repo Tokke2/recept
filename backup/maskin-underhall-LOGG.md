@@ -62,3 +62,7 @@
 | 2026-11-09 | ✅ allt friskt – inga åtgärder |
 | 2026-11-16 | ✅ allt friskt – inga åtgärder |
 | 2026-11-23 | ✅ allt friskt – inga åtgärder |
+
+**2026-11-30**
+
+| clatronic-bba3774.json | 🔗 död tillverkarlänk ersatt |
