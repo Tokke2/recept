@@ -663,7 +663,7 @@ function buildTabs() {
   const used = new Set();
   RECIPES.forEach(r => r.maskin_ids.forEach(id => used.add(id)));
   let h = `<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;flex-wrap:wrap;">🔧 Maskin:
-    <select id="maskinVal" onchange="setTabSel(this.value)" style="padding:10px 14px;border:2px solid #e0d9cd;border-radius:10px;font-size:1rem;font-family:inherit;max-width:100%;background:#fff;cursor:pointer;">
+    <select id="maskinVal" onchange="setTabSel(this.value)" style="padding:10px 14px;border:2px solid #e0d9cd;border-radius:10px;font-size:1rem;font-family:inherit;max-width:100%;background:var(--card,#fff);color:var(--dark,#2c3e50);cursor:pointer;">
     <option value="all">🍽️ Alla recept (${RECIPES.length})</option>` +
     DB.maskiner.filter(m => used.has(m.id)).map(m => {
       const n = RECIPES.filter(r => r.maskin_ids.includes(m.id)).length;
@@ -699,7 +699,7 @@ function buildKats() {
   });
   document.getElementById('katbar').innerHTML =
     `<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;flex-wrap:wrap;">🏷️ Kategori:` +
-    `<select id="katVal" onchange="setKatSel(this.value)" style="padding:10px 14px;border:2px solid #e0d9cd;border-radius:10px;font-size:1rem;font-family:inherit;max-width:100%;background:#fff;cursor:pointer;">${opts}</select></label>` +
+    `<select id="katVal" onchange="setKatSel(this.value)" style="padding:10px 14px;border:2px solid #e0d9cd;border-radius:10px;font-size:1rem;font-family:inherit;max-width:100%;background:var(--card,#fff);color:var(--dark,#2c3e50);cursor:pointer;">${opts}</select></label>` +
     `<span style="flex:1;"></span>` +
     `<span style="display:inline-flex;gap:6px;align-items:center;">` +
     `<button class="vybtn" data-vy="mini" onclick="setVy('mini',true)" title="Kompakta bildminiatyrer">🖼️ Miniatyrer</button>` +

@@ -4097,6 +4097,9 @@ data i json/, ALDRIG per receptfil.
 338. 🌍 Språkpillret: inget göms (ägarorder 2026-11-30, rättelse av 337:3) ✔️
    337:s mobilregel som dolde "Svenska"-texten BORTTAGEN (ägarorder: inget ska gömas). I stället ligger pillret nu i DOKUMENTFLÖDET: egen högerställd rad (#mk-lang-rad) direkt under toppmenyn (eller överst i body när menyn är i bottenläge) – hela texten alltid synlig och pillret kan aldrig täcka knappar. Dessutom borttagen: receptsidornas gamla döljregel för #mk-lang (receptnav.js) – pillret syns nu även på recepten. sw v268.
 
+339. 👁️ Mörkt tema-kontrast (ägarorder 2026-11-30, skärmdump recept.html) ✔️
+   Huvudfelet: maskin-/kategorirullgardinerna hade inline background:#fff → vit ruta med ljus ärvd text (oläsligt). Fix: (1) väljarna temadrivna (var(--card)/var(--dark)); (2) design.css-mörkerregler med !important för input/select/textarea (mörk bakgrund, ljus text, synlig ram #55606c) + option-färger + ljusare placeholder + orange fokusring; (3) kort får skönjbar kant i mörkt läge, th-text ljusare, --muted höjd a9b3b5→bac5c7; (4) print-skydd: mörka fälten blir ljusa på papper (etiketter/utskrift alltid ljusa-regeln). sw v269.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

@@ -220,7 +220,7 @@ td { font-variant-numeric: tabular-nums; }
 html.mk-dark {
   color-scheme: dark;
   --bg: #14181d; --card: #1d242c; --dark: #e8e4da;
-  --muted: #a9b3b5; --green: #2ecc71;
+  --muted: #bac5c7; --green: #2ecc71;   /* 👁️ SPEC 339: dämpad text ljusare – läsbar */
   background: #14181d;
 }
 html.mk-dark body { background: var(--bg); color: var(--dark); }
@@ -229,9 +229,19 @@ html.mk-dark td { border-bottom-color: #2d353f; }
 html.mk-dark tbody tr:nth-child(even) { background: rgba(255, 255, 255, .035); }
 html.mk-dark tbody tr:hover { background: rgba(255, 255, 255, .06); }
 html.mk-dark .card { box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+/* 👁️ SPEC 339 (ägarorder "gör allt bättre"): fält/rullgardiner i mörkt läge
+   får ALDRIG vara vita med ljus text – !important vinner även över gamla
+   inline-stilar. Tydliga ramar (#55606c) + ljus text + mörk meny. */
 html.mk-dark input:not([type=checkbox]):not([type=radio]), html.mk-dark select, html.mk-dark textarea {
-  background: #262e37; color: var(--dark); border-color: #3a434e;
+  background: #262e37 !important; color: #e8e4da !important; border-color: #55606c !important;
 }
+html.mk-dark select option { background: #262e37; color: #e8e4da; }
+html.mk-dark ::placeholder { color: #9aa6ad; opacity: 1; }
+html.mk-dark input:focus, html.mk-dark select:focus, html.mk-dark textarea:focus {
+  border-color: #e67e22 !important; outline: 2px solid rgba(230, 126, 34, .45); outline-offset: 1px; }
+/* ramar som SYNS: kort och tabeller får en skönjbar kant i mörkt läge */
+html.mk-dark .card, html.mk-dark .rcard, html.mk-dark .mcard { border: 1px solid #39434e; }
+html.mk-dark th { color: #cdd6d8; }
 html.mk-dark img:not(.hero-img) { filter: brightness(.94); }
 html.mk-dark a { color: #7fb8e6; }
 html.mk-dark header a, html.mk-dark .mk-hero a { color: inherit; }
@@ -245,6 +255,8 @@ html.mk-dark header a, html.mk-dark .mk-hero a { color: inherit; }
   }
   html.mk-dark body { background: #fff !important; color: #2c3e50 !important; }
   html.mk-dark th { background: #f0ebe3; color: #5f6e70; }
+  html.mk-dark input, html.mk-dark select, html.mk-dark textarea {
+    background: #fff !important; color: #2c3e50 !important; border-color: #999 !important; }
   html.mk-dark img { filter: none; }
 }
 
