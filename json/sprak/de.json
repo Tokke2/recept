@@ -3863,15 +3863,17 @@
   "Köp": "Kaufen",
   "Tömma hela inköpslistan?": "Die gesamte Einkaufsliste leeren?",
   "– butiksdiskar eller inköpslista": "– Ladentheken oder Einkaufsliste",
-  "🥣 Sås": "🥣 Soße"
+  "🥣 Sås": "🥣 Soße",
+  "Syn & läsbarhet: textstorlek och hög kontrast": "Sichtbarkeit und Lesbarkeit: Textgröße und hoher Kontrast",
+  "Syn och läsbarhet": "Sicht und Lesbarkeit"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3862,
- "_senast_robot": "2026-11-30",
+ "_auto_genererade": 3864,
+ "_senast_robot": "2026-12-01",
  "_handfixade": [
   "Auto",
   "A–Ö",

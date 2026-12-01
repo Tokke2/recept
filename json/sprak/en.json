@@ -3736,7 +3736,9 @@
   "Köp": "Buy",
   "Tömma hela inköpslistan?": "Empty the entire shopping list?",
   "– butiksdiskar eller inköpslista": "– shop counters or shopping list",
-  "🥣 Sås": "🥣 Sauce"
+  "🥣 Sås": "🥣 Sauce",
+  "Syn & läsbarhet: textstorlek och hög kontrast": "Vision & readability: text size and high contrast",
+  "Syn och läsbarhet": "Sight and readability"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3746,8 +3748,8 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3735,
- "_senast_robot": "2026-11-30",
+ "_auto_genererade": 3737,
+ "_senast_robot": "2026-12-01",
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
