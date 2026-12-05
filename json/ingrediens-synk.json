@@ -1,8 +1,8 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 245,
-  "osynkade": 41,
+  "rader": 256,
+  "osynkade": 42,
   "tvetydiga": 0,
   "oanvanda": 29
  },
@@ -25,11 +25,35 @@
    ]
   },
   {
+   "namn": "Bakpulver",
+   "antal": 2,
+   "recept": [
+    "bakning/applekaka-i-riskokare.html",
+    "bakning/potatismuffins.html"
+   ]
+  },
+  {
    "namn": "kcal + äpple",
    "antal": 2,
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "brod/brod-med-rivet-apple-bakmaskin.html"
+   ]
+  },
+  {
+   "namn": "Svartpeppar (mald)",
+   "antal": 2,
+   "recept": [
+    "bakning/potatismuffins.html",
+    "sas/klassisk-hamburgdressing.html"
+   ]
+  },
+  {
+   "namn": "Paprikapulver (rosenpaprika)",
+   "antal": 2,
+   "recept": [
+    "bakning/potatismuffins.html",
+    "sas/klassisk-hamburgdressing.html"
    ]
   },
   {
@@ -45,13 +69,6 @@
    "antal": 1,
    "recept": [
     "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html"
-   ]
-  },
-  {
-   "namn": "Bakpulver",
-   "antal": 1,
-   "recept": [
-    "bakning/applekaka-i-riskokare.html"
    ]
   },
   {
@@ -87,6 +104,13 @@
    "antal": 1,
    "recept": [
     "bakning/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "Riven ost (Hushållsost/Gouda)",
+   "antal": 1,
+   "recept": [
+    "bakning/potatismuffins.html"
    ]
   },
   {
@@ -217,20 +241,6 @@
   },
   {
    "namn": "Vitlök (pressade klyftor)",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Paprikapulver (rosenpaprika)",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Svartpeppar (mald)",
    "antal": 1,
    "recept": [
     "sas/klassisk-hamburgdressing.html"

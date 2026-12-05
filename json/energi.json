@@ -389,6 +389,28 @@
     "min": 32,
     "moment": "Steg 13 (🤖 auto ur receptets meta)"
    }
+  ],
+  "potatismuffins.html": [
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 4 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 20,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 22,
+    "moment": "Steg 12 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }
