@@ -653,13 +653,13 @@
   };
 
   /* ============================================================
-     🔒 SIDLÅS: sidor som SKAPAR innehåll (nytt-recept.html,
-     maskin-import.html) kräver lösenord DIREKT vid öppning –
+     🔒 SIDLÅS: adminens alla /bw-admin/-sidor och maskin-import.html
+     kräver PIN DIREKT vid öppning –
      inte först vid sparning. Innehållet döljs bakom en låsskärm
      tills rätt lösenord angetts (samma sessionsupplåsning som ✏️).
      ============================================================ */
   (function sidlas() {
-    if (!/(nytt-recept|maskin-import)\.html$|\/bw-admin(\/|\/index\.html)?$/i.test(location.pathname)) return;
+    if (!/maskin-import\.html$|\/bw-admin(?:\/.*)?$/i.test(location.pathname)) return;
     var unlocked = false;
     try { unlocked = arUpplast(); } catch (e) {}
     if (unlocked) return;
@@ -674,7 +674,7 @@
         '<div style="text-align:center;max-width:380px;">' +
           '<div style="font-size:3rem;">🔒</div>' +
           '<h2 style="color:#2c3e50;margin:10px 0 6px;">Ägarsida</h2>' +
-          '<p style="color:#5f6e70;font-size:.9rem;margin:0 0 18px;">Att lägga till recept och maskiner kräver lösenord.</p>' +
+          '<p style="color:#5f6e70;font-size:.9rem;margin:0 0 18px;">Adminverktyget kräver din PIN-kod.</p>' +
           '<button id="mk-sidlas-open" style="background:#c0392b;color:#fff;border:none;border-radius:12px;' +
             'padding:13px 30px;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;">🔓 Lås upp</button>' +
           '<div style="margin-top:14px;"><a href="' + (window.__MK_ROOT || './') + 'index.html" ' +

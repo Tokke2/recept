@@ -4115,6 +4115,9 @@ data i json/, ALDRIG per receptfil.
 344. 🛡️ Temakontrast-vakt i grindtestet (förslag 1228) ✔️
    lastest.py sektion 4: bygget faller om någon spårad HTML-fil har select/input/textarea med hårdkodad vit inline-bakgrund (339-felet), eller om design.css tappar mörkt-tema-!important-reglerna (339) eller inline-vit-fångaren (340).
 
+345. 🕵️ Receptskaparen flyttad till den hemliga adminpanelen ✔️
+   Hela text-/HTML-importen, parsning, maskinförslag, förhandsvisning, nedladdning och direktuppladdning finns nu under `/bw-admin/nytt-recept.html`, nås via 🍳 Recept i `/bw-admin/`. `assets/spara.js` PIN-skyddar ALLA `/bw-admin/`-undersidor; adminrecept-sidan laddar spara.js + varianter.js men aldrig site.js. `nytt-recept.html` i repo-roten är endast en noindex-informationssida utan formulär, filfält eller uppladdningslänkar. Publik toppmeny, startsida, recept-/maskinsidor, PWA-genväg och sitemap länkar inte längre dit; receptönskemål går via den publika önskelistan. Maskin-/recept-JSON och förhandsvisning använder korrekt `../`-rot från adminmappen. Grindtestet stoppar återinförande av uppladdning/länkar på offentliga sidor. sw v271.
+
 ## ⏸️ ARBETSREGEL FÖR ROADMAPEN (användarens beställning)
 
 - 🛡️ REGRESSIONSKOLL VID VARJE KODÄNDRING: när kod skrivs eller

@@ -295,7 +295,7 @@ def steg6_sitemap():
     och mallar tas aldrig med."""
     bas = 'https://tokke2.github.io/recept/'
     rotsidor = ['', 'recept.html', 'matratter.html', 'maskindatabas.html', 'koksskarm.html',
-                'ingredienser.html', 'nytt-recept.html', 'maskin-import.html',
+                'ingredienser.html', 'maskin-import.html',
                 'forslag.html', 'status.html', 'stod.html', 'kopguide.html', 'printables.html',
                 'kokbok.html',   # 📔 e-kokboken (SPEC 251)
                 'nyheter.html', 'galleri.html']   # 📰🖼️ SPEC 276 (admin.html/merch.html hålls MEDVETET utanför)

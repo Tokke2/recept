@@ -6,7 +6,7 @@
 2. Klistra in i valfri AI-chatt (ChatGPT, Claude, Gemini...)
 3. Byt ut ÖNSKEMÅL-raden
 4. Klistra in AI:ns svar på sajten:
-   · Recept → nytt-recept.html (💾 Spara → öppnas direkt ⚡)
+   · Recept → PIN-skyddade /bw-admin/nytt-recept.html (💾 Spara → öppnas direkt ⚡)
    · Maträtt → matratter.html ELLER klistra JSON:en i json/matratter.json
 5. Robotarna + live-kalkylen sköter resten automatiskt.
 
@@ -308,7 +308,7 @@ REGLER:
 
 | Typ | Gör så här |
 |---|---|
-| **Recept (DEL 1)** | Klistra in HELA HTML-svaret i nytt-recept.html → 💾 Spara → öppnas direkt ⚡ (eller spara som fil i recept/) |
+| **Recept (DEL 1)** | I adminpanelen (/bw-admin/nytt-recept.html, PIN-skyddad): klistra in HELA HTML-svaret → 💾 Spara → öppnas direkt ⚡ (eller ladda ner filen) |
 | **Maträtt, enkla vägen** | matratter.html → bygg enligt AI:ns tabell (recept/varor i dropdownen, fria delar i ✍️-sektionen, servering i dropdownen) → 💾 Spara → egen sida öppnas direkt |
 | **Maträtt, snabba vägen** | Klistra AI:ns JSON-post in i "ratter"-listan i json/matratter.json på GitHub → självläkningsroboten bygger sidan (~30 sek) |
 

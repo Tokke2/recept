@@ -726,7 +726,7 @@ window.addEventListener('hashchange', oppnaFranHash);
     el.innerHTML = lista.length
       ? `<div class="mrec-rubrik">📖 Recept med denna maskin <span class="mrec-antal">${lista.length}</span></div>
          ${katrad}<div class="mrec-rad">${lista.map(chip).join('')}</div>`
-      : `<div class="mrec-rubrik" style="opacity:.6;">📭 Inga recept för denna maskin ännu – <a href="nytt-recept.html">skapa det första</a></div>`;
+      : `<div class="mrec-rubrik" style="opacity:.6;">📭 Inga recept för denna maskin ännu – <a href="onskelista.html">önska ett recept</a></div>`;
     el.dataset.mrecKarta = '1';   /* kartan äger kortet – reservlistan skriver inte över */
     const valjKat = v => {
       el.querySelectorAll('.mrec-kat').forEach(x => x.classList.toggle('on', x.dataset.kval === v));

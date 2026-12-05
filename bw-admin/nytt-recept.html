@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<!-- PLATS: /bw-admin/nytt-recept.html (PIN-skyddad receptskapare i adminpanelen; site.js laddas aldrig här) -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍳 Receptskapare – Mitt Maskinkök Admin</title>
+<meta name="description" content="PIN-skyddad receptskapare i Mitt Maskinkök admin.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mitt Maskinkök">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="📝 Nytt recept – Mitt Maskinkök">
+<meta property="og:description" content="Klistra in ett recept som text eller HTML och få en färdig standardsida kopplad till maskindatabasen i Mitt Maskinkök.">
+<meta property="og:url" content="https://tokke2.github.io/recept/bw-admin/nytt-recept.html">
+<meta property="og:image" content="https://tokke2.github.io/recept/images/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg:#f6f3ee; --card:#fff; --accent:#c0392b; --accent2:#e67e22;
+    --dark:#2c3e50; --muted:#5f6e70; --green:#27ae60; --blue:#2980b9; --teal:#00897b;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 8% 6%, rgba(39,174,96,.07), transparent 32%),
+      radial-gradient(circle at 92% 12%, rgba(230,126,34,.07), transparent 30%),
+      radial-gradient(circle at 50% 96%, rgba(41,128,185,.05), transparent 40%),
+      var(--bg);
+    color:var(--dark); padding:24px; max-width:980px; margin:0 auto;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position:relative; overflow:hidden;
+    background:linear-gradient(120deg,#00897b 0%,#27ae60 45%,#e67e22 100%);
+    color:#fff; border-radius:20px; padding:28px 30px 24px; margin-bottom:18px;
+    box-shadow:0 10px 30px rgba(39,174,96,.25);
+  }
+  header::before {
+    content:'📝 🍳 ✨ 🥣 📝 🍳 ✨ 🥣 📝 🍳 ✨ 🥣';
+    position:absolute; inset:auto -20px -16px -20px;
+    font-size:1.9rem; opacity:.14; letter-spacing:14px; white-space:nowrap; pointer-events:none;
+  }
+  header h1 { font-size:1.55rem; margin-bottom:5px; text-shadow:0 2px 6px rgba(0,0,0,.15); }
+  header p { opacity:.95; font-size:.92rem; max-width:640px; }
+  header a { color:#fff; opacity:.9; text-decoration:none; font-size:.9rem; }
+  .stegrad { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .steg {
+    display:flex; align-items:center; gap:7px;
+    background:rgba(255,255,255,.16); border:1.5px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:6px 15px; font-size:.82rem; font-weight:700;
+  }
+  .steg .nr {
+    background:#fff; color:#00897b; width:20px; height:20px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:800;
+  }
+
+  /* ===== KORT (färgkodad toppkant per steg) ===== */
+  .card {
+    background:var(--card); border-radius:16px; padding:20px 24px; margin-bottom:16px;
+    box-shadow:0 3px 12px rgba(0,0,0,.07); border-top:5px solid var(--tc,#e67e22);
+  }
+  .card h2 { font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .knr {
+    background:var(--tc,#e67e22); color:#fff; width:26px; height:26px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0;
+  }
+
+  textarea {
+    width:100%; min-height:220px; padding:14px; border:2px solid #e8e2d8; border-radius:12px;
+    font-family:Consolas,monospace; font-size:.85rem; resize:vertical; background:#fbfaf8;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea:focus, input:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 4px rgba(39,174,96,.12); }
+  input[type=text] {
+    padding:11px 13px; border:2px solid #e8e2d8; border-radius:12px; font-size:.95rem; font-family:inherit;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; }
+  .row > div { flex:1; min-width:180px; }
+  label { display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
+
+  .btn {
+    background:var(--green); color:#fff; border:none; border-radius:12px; padding:13px 22px;
+    font-weight:700; font-size:.95rem; cursor:pointer; font-family:inherit; margin-top:10px; margin-right:8px;
+    box-shadow:0 4px 12px rgba(0,0,0,.12); transition:transform .12s, opacity .15s;
+  }
+  .btn:hover { opacity:.92; transform:translateY(-2px); }
+  .btn:active { transform:translateY(0); }
+  .btn.sec { background:var(--dark); }
+  .btn.orange { background:linear-gradient(135deg,#e67e22,#d35400); }
+
+  /* 🔍 Analysknappen – stjärnan på sidan */
+  .analysbtn {
+    display:block; width:100%;
+    background:linear-gradient(120deg,#00897b,#27ae60 55%,#e67e22);
+    color:#fff; border:none; border-radius:14px; padding:16px 22px;
+    font-size:1.05rem; font-weight:800; cursor:pointer; font-family:inherit; margin-top:12px;
+    box-shadow:0 8px 22px rgba(39,174,96,.35);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .analysbtn:hover { transform:translateY(-2px) scale(1.005); box-shadow:0 12px 28px rgba(39,174,96,.45); }
+  .analysbtn .sub { display:block; font-weight:400; font-size:.8rem; opacity:.9; margin-top:2px; }
+
+  .hint { background:#fff8ec; border-left:4px solid var(--accent2); border-radius:10px; padding:12px 16px; font-size:.88rem; margin-top:12px; }
+  .stat { display:inline-block; background:#eaf7ef; color:var(--green); border-radius:999px; padding:5px 15px; font-size:.85rem; font-weight:700; margin:4px 6px 0 0; }
+  .stat.warn { background:#fdf6ee; color:var(--accent2); }
+
+  /* Maskinrader: kort-stil med hover */
+  .mrow {
+    display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px;
+    border:1.5px solid #f0ebe3; margin-bottom:8px; background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .mrow:hover { border-color:#e2d9cb; box-shadow:0 3px 10px rgba(0,0,0,.06); }
+  .mrow img { width:46px; height:46px; object-fit:contain; border-radius:8px; background:#faf7f2; flex-shrink:0; }
+  .mrow input[type=checkbox] { width:22px; height:22px; accent-color:var(--green); flex-shrink:0; cursor:pointer; }
+  .mrow .prog { color:var(--green); font-weight:700; }
+  .mrow .why { color:var(--muted); font-size:.82rem; }
+
+  /* ➕ extra-maskinpanelen */
+  .expanel {
+    display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;
+    background:linear-gradient(135deg,#f4fbf6,#eef7fb); border:1.5px solid #d9ede2;
+    border-radius:14px; padding:14px;
+  }
+  .expanel select, .expanel input {
+    width:100%; padding:10px; border:2px solid #e8e2d8; border-radius:10px; font-family:inherit; font-size:.88rem;
+    background:#fff;
+  }
+  .expanel .exlabel { display:block; font-size:.75rem; font-weight:700; margin-bottom:3px; text-transform:none; letter-spacing:0; }
+  .exbtn {
+    background:linear-gradient(135deg,#27ae60,#1e8449); color:#fff; border:none; border-radius:10px;
+    padding:11px 20px; font-weight:700; cursor:pointer; font-family:inherit;
+    box-shadow:0 3px 10px rgba(39,174,96,.25); transition:transform .12s;
+  }
+  .exbtn:hover { transform:translateY(-1px); }
+
+  iframe { width:100%; height:520px; border:2px solid #e8e2d8; border-radius:14px; background:#fff; }
+  #resBox { display:none; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:20px; }
+  @keyframes pop { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+  #resBox.visad { display:block; animation:pop .3s ease; }
+
+  /* ===== 📱 MOBIL ===== */
+  @media (max-width:640px) {
+    body { padding:14px; }
+    header { padding:20px 18px 18px; border-radius:16px; }
+    header h1 { font-size:1.25rem; }
+    .steg { font-size:.74rem; padding:5px 11px; }
+    .card { padding:16px 16px; }
+    .btn { width:100%; margin-right:0; }
+    .analysbtn { font-size:.95rem; padding:14px 16px; }
+    iframe { height:420px; }
+    .mrow { flex-wrap:wrap; }
+    textarea { min-height:180px; font-size:.8rem; }
+  }
+
+  /* 📐 FULLBREDD men CENTRERAT (användarens regel): innehållet växer
+     med skärmen upp till 1460px och ligger alltid i mitten */
+  body { max-width: min(1460px, 95vw) !important; margin-left: auto !important; margin-right: auto !important; }
+</style>
+</head>
+<body>
+<script>
+/* 🕵️ Admin-editorn använder inte site.js (standing ägarregel).
+   Ange bara de små data-/väg-hjälpare som receptbyggaren behöver. */
+window.__MK_ROOT = '../';
+window.__MK_ROT = '../';
+window.__MK_UNDERKAT = { sas: [['dipp', '🫕 Dipp']], glass: [['sorbet', '🧊 Sorbet']], brod: [['sota', '🍩 Söta bröd']] };
+window.__MK_KORT_TYP = function (typ) { return String(typ || '').split('/')[0].replace(/\([^)]*\)/g, '').trim(); };
+window.__MK_MED_TYP = function (namn, typ) {
+  namn = String(namn || '').trim(); var t = window.__MK_KORT_TYP(typ);
+  if (!t || !namn || namn.toLowerCase().indexOf(t.toLowerCase()) !== -1) return namn;
+  return namn + ' (' + t + ')';
+};
+</script>
+
+<header>
+  <div class="no-print" style="margin-bottom:8px;"><a href="index.html">← Till adminpanelen</a></div>
+  <h1>📝 Nytt recept – klistra in text eller HTML</h1>
+  <p>Klistra in ett recept precis som det är (från en AI-chatt, hemsida eller anteckning) → sidan bygger en färdig receptfil och föreslår vilka av dina maskiner som klarar receptet – steg för steg.</p>
+  <div class="stegrad">
+    <span class="steg"><span class="nr">1</span> Klistra in</span>
+    <span class="steg"><span class="nr">2</span> 🔍 Analysera</span>
+    <span class="steg"><span class="nr">3</span> Justera &amp; 💾 spara</span>
+  </div>
+</header>
+
+<div class="card" style="--tc:#00897b;">
+  <h2><span class="knr" style="background:#00897b;">1</span>📋 Klistra in receptet <span style="font-weight:400;font-size:.85rem;color:var(--muted);">(text eller HTML-kod – spelar ingen roll)</span></h2>
+  <div style="margin:4px 0 10px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="rostRecept" style="background:#2c3e50;color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit;display:none;">🎤 Diktera receptet</button><button type="button" onclick="openImport()" style="background:#f0ebe3;color:#2c3e50;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit;">📥 Har du redan en färdig receptfil? Importera (.html/.pdf)</button></div>
+  <textarea id="src" placeholder="Våfflor
+
+Ingredienser
+3 dl vetemjöl
+2 tsk bakpulver
+3 dl mjölk
+2 ägg
+75 g smör
+
+Gör så här
+1. Blanda mjöl och bakpulver.
+2. Vispa i mjölken och äggen.
+3. Smält smöret och rör ner.
+4. Grädda i våffeljärnet tills gyllene."></textarea>
+  <button class="analysbtn no-print" onclick="analyze()">🔍 Analysera receptet
+    <span class="sub">hittar namn · ingredienser · steg · maskiner &amp; program automatiskt</span></button>
+  <div class="hint">💡 Funkar med vanlig text (rubrik + Ingredienser + Gör så här) OCH med inklistrad HTML-kod. Kopieringsskräp städas bort automatiskt. Näringstabeller slängs – live-kalkylen räknar om.</div>
+</div>
+
+<div class="card" id="resBox" style="--tc:#e67e22;">
+  <h2><span class="knr">2</span>✏️ Kontrollera &amp; justera</h2>
+  <div id="stats"></div>
+  <div class="row">
+    <div><label>Receptnamn</label><input type="text" id="fNamn" oninput="rebuild()"></div>
+    <div style="max-width:110px;"><label>Emoji</label><input type="text" id="fEmoji" oninput="rebuild()"></div>
+    <div><label>Filnamn</label><input type="text" id="fFil" oninput="rebuild()"></div>
+  </div>
+  <div class="row">
+    <div><label>Beskrivning (visas på receptkortet)</label><input type="text" id="fBeskr" oninput="rebuild()"></div>
+    <div style="max-width:220px;"><label>📁 Kategori (mapp)</label>
+      <select id="fKat" onchange="rebuild()" style="width:100%;padding:11px 13px;border:2px solid #e8e2d8;border-radius:12px;font-size:.95rem;font-family:inherit;background:var(--card,#fff);color:var(--dark,#2c3e50);"></select></div>
+  </div>
+
+  <h2 style="margin-top:20px;">🔧 Föreslagna maskiner <span style="font-weight:400;font-size:.85rem;color:var(--muted);">(bocka i de som ska ingå)</span></h2>
+  <p style="color:var(--muted);font-size:.85rem;margin-bottom:8px;">Matchade automatiskt mot din maskindatabas. 👣 <b>Steg-märkta</b> maskiner hittades i ett specifikt steg (med rätt program &amp; tid) · ❓ = osäkert program, välj själv i listan.</p>
+  <div id="mList"><em style="color:var(--muted);">Inga maskiner matchade – receptet fungerar ändå, maskiner kan läggas till senare med ✏️.</em></div>
+
+  <h2 style="margin-top:20px;">➕ Koppla fler maskiner <span style="font-weight:400;font-size:.85rem;color:var(--muted);">(bläddra bland alla)</span></h2>
+  <p style="color:var(--muted);font-size:.85rem;margin-bottom:8px;">Recept kan använda FLERA maskiner i kedja – t.ex. blenda glassbasen i Ninja Detect → frys 24 h → spinn i CREAMi. Välj maskin + program + moment och lägg till, hur många som helst.</p>
+  <div class="expanel">
+    <div style="flex:2;min-width:180px;">
+      <label class="exlabel">🔧 Maskin</label>
+      <select id="exMaskin" onchange="exFyllProgram()"></select>
+    </div>
+    <div style="flex:2;min-width:180px;">
+      <label class="exlabel">🎛️ Program</label>
+      <select id="exProg"></select>
+    </div>
+    <div style="flex:2;min-width:150px;">
+      <label class="exlabel">✍️ Moment (t.ex. "Blenda basen")</label>
+      <input type="text" id="exMoment" placeholder="Tillagning">
+    </div>
+    <button type="button" class="exbtn" onclick="exLaggTill()">➕ Lägg till</button>
+  </div>
+  <div id="exList" style="margin-top:8px;"></div>
+
+  <h2 style="margin-top:20px;"><span class="knr" style="background:#27ae60;">3</span>👀 Förhandsgranskning &amp; spara</h2>
+  <iframe id="prev"></iframe>
+  <button class="btn orange" onclick="saveDirect()" id="saveBtn">💾 Spara direkt på sajten</button>
+  <button class="btn" onclick="download()">⬇️ Ladda ner receptfilen</button>
+  <a class="btn sec" style="display:inline-block;text-decoration:none;text-align:center;" href="https://github.com/Tokke2/recept/upload/main/recept" target="_blank" rel="noopener">📤 GitHub-uppladdning (recept/)</a>
+  <div class="hint" id="saveHint">✅ <b>💾 Spara direkt</b> lägger filen i recept-mappen på GitHub åt dig – ingen nedladdning/uppladdning! (Första gången: en 2-minuters engångsinställning med GitHub-nyckel.) Filen är redan i standardutformningen (mk-std-v4) – roboten rör den inte. ⚡ Receptet kan öppnas DIREKT efter sparning.</div>
+  <div id="saveResult"></div>
+</div>
+
+<footer>Allt sker i din webbläsare – inget skickas någonstans förrän du själv sparar eller laddar upp filen.</footer>
+
+<script>
+/* ============================================================
+   PARSER: text ELLER html → {namn, ingredienser, steg, övrigt}
+   Samma logik som robotens konvertera.py, fast direkt på sidan.
+   ============================================================ */
+let PARSED = null, MACHINES = [], SUGGESTED = [];
+const SITE_ROOT = window.__MK_ROOT || '../';
+
+/* PRIORITERAD lista – specifika ord först (samma logik som assets/emoji.js):
+   sylt→🫙 saft→🧃 kött→🥩 osv. Första träffen vinner. */
+const EMOJI_MAP = [
+  ['sylt','🫙'],['marmelad','🫙'],['chutney','🫙'],['saft','🧃'],['juice','🧃'],
+  ['smoothie','🥤'],['proteinshake','🥤'],['shake','🥤'],['slush','🍹'],['drink','🍹'],['cocktail','🍸'],
+  ['hundglass','🐶'],['mjukglass','🍦'],['glass','🍦'],['sorbet','🍧'],
+  ['köttbulle','🧆'],['köttfärs','🥩'],['biff','🥩'],['stek','🥩'],['kött','🥩'],['fläsk','🥓'],
+  ['bacon','🥓'],['korv','🌭'],['hamburg','🍔'],['kyckling','🍗'],['revben','🍖'],
+  ['lax','🐟'],['torsk','🐟'],['fisk','🐟'],['räk','🦐'],
+  ['pizzadeg','🍕'],['pizza','🍕'],['pitabröd','🫓'],['pita','🫓'],['tortilla','🫓'],
+  ['toastbröd','🍞'],['majsbröd','🍞'],['bröd','🍞'],['limpa','🍞'],['baguette','🥖'],['deg','🥖'],
+  ['bulle','🥐'],['croissant','🥐'],['smulpaj','🥧'],['smuldeg','🥧'],['paj','🥧'],['tårta','🎂'],
+  ['muffin','🧁'],['kladdkaka','🍫'],['brownie','🍫'],['kaka','🍰'],['kex','🍪'],['cookie','🍪'],
+  ['våffl','🧇'],['pannkak','🥞'],
+  ['soppa','🍲'],['gryta','🍲'],['curry','🍛'],['risotto','🍚'],['ris','🍚'],['gröt','🥣'],
+  ['pasta','🍝'],['lasagne','🍝'],['makaron','🍝'],['nudl','🍜'],['taco','🌮'],['sushi','🍣'],
+  ['omelett','🍳'],['ägg','🍳'],['potatis','🥔'],['pommes','🍟'],['toast','🥪'],['macka','🥪'],['sallad','🥗'],
+  ['chips','🥨'],['snacks','🥨'],['popcorn','🍿'],['granola','🥣'],['yoghurt','🥛'],['sås','🥫'],
+  ['ananas','🍍'],['äpple','🍎'],['jordgubb','🍓'],['blåbär','🫐'],['banan','🍌'],['citron','🍋'],['mango','🥭'],['hund','🐶']];
+
+const MATORD = ['kaka','bröd','deg','pizza','glass','slush','soppa','gryta','kyckling','fisk','ris',
+  'pasta','sallad','shake','smoothie','chips','snacks','efterrätt','fika','protein','airfryer',
+  'drink','frukost','vegetarisk','bakning','grill','våfflor','pannkakor'];
+
+const ALIAS = {'airfryer':'cosori-twinfry-10l','air fryer':'cosori-twinfry-10l','bakmaskin':'clatronic-bba3774',
+  'brödmaskin':'clatronic-bba3774','riskokare':'midea-mb-fs5017','multikokare':'midea-mb-fs5017',
+  'crockpot':'crock-csc063x','crock pot':'crock-csc063x','crock-pot':'crock-csc063x',
+  'slowcooker':'crock-csc063x','slow cooker':'crock-csc063x',
+  'köttslicer':'vevor-sus420','skärmaskin':'vevor-sus420','slicer':'vevor-sus420',
+  'torkautomat':'wmf-snacktogo','dehydrator':'wmf-snacktogo',
+  'glassmaskin':'greenpan-frost','slushmaskin':'greenpan-frost','greenpan':'greenpan-frost','frost':'greenpan-frost',
+  'pizzaugn':'klaif-pizzaugn','ismaskin':'silonn-ismaskin',
+  'smörgåsgrill':'krups-fdk452','våffeljärn':'krups-fdk452','kaffekvarn':'linkchef-grinder'};
+
+const GENERIC = ['efterrätt','dessert','fika','fest','snack','mat'];
+
+/* 📁 KATEGORIER = mappar i recept/ (samma id:n som recept.html).
+   Gissas av titel+taggar (prioriterad ordlista) – användaren kan ändra. */
+const KATTER = [
+  ['husdjur','🐶 Husdjur'],['sas','🥣 Sås & dressing'],['sylt','🫙 Sylt & marmelad'],['saft','🧃 Saft & dryck'],
+  ['glass','🍦 Glass & fryst'],['snacks','🥨 Snacks'],['brod','🍞 Bröd'],['deg','🥖 Deg'],
+  ['bakning','🍰 Bakning & fika'],['efterratt','🍮 Efterrätt'],['varmratt','🍲 Varmrätter'],['ovrigt','🍽️ Övrigt']];
+const KAT_ORD = [
+  ['hund','husdjur'],['husdjur','husdjur'],['katt','husdjur'],['dipp','sas:dipp'],['dressing','sas'],['ketchup','sas'],
+  ['sylt','sylt'],['marmelad','sylt'],['chutney','sylt'],
+  ['smulpaj','bakning'],['paj','bakning'],
+  ['glass','glass'],['sorbet','glass'],['frozen','glass'],
+  ['shake','saft'],['smoothie','saft'],['slush','saft'],['drink','saft'],['saft','saft'],['juice','saft'],['dryck','saft'],
+  ['snacks','snacks'],['chips','snacks'],['popcorn','snacks'],['jerky','snacks'],
+  ['pizzadeg','deg'],['smuldeg','deg'],['jäsning','deg'],
+  ['bröd','brod'],['limpa','brod'],['pita','brod'],['tortilla','brod'],['baguette','brod'],['toast','brod'],
+  ['deg','deg'],
+  ['kaka','bakning'],['tårta','bakning'],['muffin','bakning'],['bulle','bakning'],['kex','bakning'],['bakning','bakning'],['fika','bakning'],['våffl','bakning'],['pannkak','bakning'],
+  ['efterrätt','efterratt'],['dessert','efterratt'],['pudding','efterratt'],
+  ['gryta','varmratt'],['soppa','varmratt'],['sås','varmratt'],['curry','varmratt'],['kött','varmratt'],['kyckling','varmratt'],['fisk','varmratt'],['pasta','varmratt'],['ris','varmratt'],['pizza','varmratt']];
+function gissaKat(text) {
+  text = String(text).toLowerCase();
+  for (const [ord, kat] of KAT_ORD) {
+    if (new RegExp('(^|[^a-zåäö])' + ord).test(text) ||
+        text.split(/[^a-zåäö]+/).some(o => o.length > ord.length && o.slice(-ord.length) === ord)) return kat;
+  }
+  return 'ovrigt';
+}
+function valdKat() { return (document.getElementById('fKat') || {}).value || 'ovrigt'; }
+/* 🫕 UNDERKATEGORI (SPEC-punkt 185): "sas:dipp" → mappen/kategorin är sas,
+   underkategorin dipp skrivs som egen meta (recept:underkategori). */
+function valdKatMapp() { return valdKat().split(':')[0]; }
+function valdUnder() { return valdKat().split(':')[1] || ''; }
+
+const ING_RE = /^\s*[-•*·]?\s*((?:\d+[\d.,\/½¼¾]*|en|ett|några)\s*(?:g|kg|dl|cl|ml|l|msk|tsk|krm|st|påse|burk|kruka|skivor?|klyftor?)?)\s+([a-zåäöA-ZÅÄÖ].{1,60})$/;
+const ING_REV_RE = /^\s*[-•*·]?\s*([a-zåäöA-ZÅÄÖ].{1,45}?)[\s:]+(\d+[\d.,\/]*)\s*(g|kg|dl|cl|ml|l|msk|tsk|krm|st)\.?\s*$/i;
+const STEP_RE = /^\s*(?:\d+[.)]\s*|steg\s*\d+:?\s*)(.+)$/i;
+
+function clean(s) {
+  /* kopieringsartefakter: [x](http://...), **fet**, &lt; m.m. */
+  return s.replace(/\[([^\]]*)\]\((?:https?:\/\/)[^)]*\)/g, '$1')
+          .replace(/\*\*([^*]+)\*\*/g, '$1')
+          .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+          .replace(/[ \t]+/g, ' ');
+}
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function slug(s) {
+  return s.toLowerCase().replace(/å/g,'a').replace(/ä/g,'a').replace(/ö/g,'o')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+
+/* ---------- HTML-inklistring ---------- */
+function parseHtml(raw) {
+  const doc = new DOMParser().parseFromString(raw, 'text/html');
+  const namn = (doc.querySelector('h1') || doc.querySelector('title') || {}).textContent || 'Nytt recept';
+  const ings = [], steps = [], others = [];
+
+  /* 🧮 Näringstabell? (kcal/protein/fett-etiketter) → HOPPAS ÖVER helt.
+     Näringen tas BORT ur inklistrade recept – live-kalkylen räknar
+     alltid om mot ingrediensdatabasen (användarens regel). */
+  /* 🧮 EXAKT näringsrads-igenkänning (delas av tabellklassning + radfilter):
+     "Salt 10 g" och "Proteinpulver (whey)" är INGREDIENSER – bara exakta
+     etiketter (kcal/Protein/Fett/"Salt: ca"...) räknas som näring. */
+  const NAR_RE = /^(kcal|energi|kalorier)\b|^(protein|fett|fiber|kolhydrater?|socker)\s*$|^salt\s*:/i;
+  function arNaringstabell(rows) {
+    let nar = 0, riktiga = 0;
+    rows.forEach(r => {
+      const et = (r[0] || '').trim();
+      if (NAR_RE.test(et)) nar++;
+      else if (!/^(ingrediens|mängd|totalt|summa|total)/i.test(et) &&
+               r.some(c => /\d+\s*(g|kg|dl|cl|ml|l|msk|tsk|krm|st)\b/i.test(c))) riktiga++;
+    });
+    /* REN näringstabell = näringsetiketter utan riktiga ingrediensrader.
+       Blandtabell (gamla print-formatet) behålls – radfiltret städar. */
+    return nar >= 2 && riktiga < 2;
+  }
+
+  /* Ingredienser: tabell med mängder, annars ul-lista med mängder */
+  let found = false;
+  doc.querySelectorAll('table').forEach(tbl => {
+    if (found) return;
+    const rows = [...tbl.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(c => c.textContent.trim()));
+    if (arNaringstabell(rows)) return;   /* 🧮 näringstabell → släng */
+    const withAmount = rows.filter(r => r.some(c => /\d+\s*(g|kg|dl|cl|ml|l|msk|tsk|krm|st)\b/i.test(c)));
+    if (withAmount.length >= 2) {
+      found = true;
+      rows.forEach(r => {
+        if (r.length < 2) return;
+        if (/^(ingrediens|mängd|totalt|summa|total)/i.test(r[0])) return;  // rubrik- & summeringsrader bort
+        if (NAR_RE.test(r[0].trim())) return;  // 🧮 näringsrad (exakt – Salt/Proteinpulver behålls)
+        ings.push([r[0], r[1]]);  // endast mängd-kolumnen (ev. kostnadskolumn ignoreras)
+      });
+    }
+  });
+  if (!found) doc.querySelectorAll('ul').forEach(ul => {
+    if (found) return;
+    const lis = [...ul.querySelectorAll('li')].map(li => li.textContent.trim());
+    if (lis.filter(t => /\d+\s*(g|kg|dl|cl|ml|l|msk|tsk|krm|st)\b/i.test(t)).length >= 2) {
+      found = true;
+      lis.forEach(t => {
+        const m = t.match(ING_RE) || t.match(ING_REV_RE);
+        if (m && t.match(ING_RE)) ings.push([m[2].trim(), m[1].trim()]);
+        else if (m) ings.push([m[1].trim(), m[2] + ' ' + m[3]]);
+        else ings.push([t, '']);
+      });
+    }
+  });
+
+  /* 🥣 STEG – ALLA listor + A/B-alternativ + maskinrubriker i
+     DOKUMENTORDNING. 🐛 Fix "analyserar endast delar": tidigare
+     lästes ENDAST första <ol> – recept med flera moment (deg-steg +
+     gräddningsalternativ A/B) tappade allt efter första listan. */
+  const gorCard = [...doc.querySelectorAll('.card')].find(c =>
+    /gör så här|gor sa har/i.test((c.querySelector('h2') || {}).textContent || ''));
+  const zon = gorCard || doc.body;
+  const mbox = [];   /* 🧩 maskindirektiv: {i: stegposition, text} – källan är sanningen */
+  zon.querySelectorAll('.machine-step h3, ol li, p > b, .alt > b').forEach(el => {
+    if (el.closest('.tip')) return;
+    const t = el.textContent.replace(/^⚙️\s*/, '').trim();
+    if (t.length < 4) return;
+    if (el.matches('.machine-step h3')) {
+      /* maskin+program-rubrik ("Clatronic · 12. Bake · 18–20 min")
+         → MASKINDIREKTIV med position (användarens regel: hela
+         receptet läses – SAMMA maskin får förekomma FLERA gånger,
+         Clatronic Dough + Clatronic Bake = TVÅ rutor) + matchnings-
+         text; rubriker utan program ("Välj gräddning") är steg */
+      if (t.includes('·')) { others.push(t); mbox.push({ i: steps.length, text: t }); }
+      else if (!steps.includes(t)) steps.push(t);
+    } else if (!steps.includes(t)) {
+      steps.push(t);           /* li-steg + "A)/B)"-etiketter i ordning */
+    }
+  });
+  zon.querySelectorAll('.machine-step .why').forEach(w => others.push(w.textContent.trim()));
+  if (!steps.length) {         /* reträtt: gamla beteendet för udda format */
+    const ol = doc.querySelector('ol');
+    if (ol) [...ol.querySelectorAll('li')].forEach(li => steps.push(li.textContent.trim()));
+  }
+  /* 💡 tips/varningar + fristående stycken → matchningstext */
+  doc.querySelectorAll('.tip li, .warn').forEach(el => {
+    const t = el.textContent.trim();
+    if (t.length > 12) others.push(t);
+  });
+  doc.querySelectorAll('p').forEach(p => {
+    if (p.closest('.machine-step, .tip, .alt')) return;
+    const t = p.textContent.trim();
+    if (t.length > 12 && !steps.includes(t)) others.push(t);
+  });
+
+  return { namn: namn.replace(/ – Recept.*$/i,'').replace(/^[\u{1F000}-\u{1FAFF}\u2600-\u27BF]\s*/u,'').trim(), ings, steps, others, mbox };
+}
+
+/* ---------- Text-inklistring ---------- */
+function parseText(raw) {
+  const lines = raw.split('\n').map(l => clean(l).trim()).filter(Boolean)
+    /* Markdown-städning: |---|-rader bort, # ur rubriker */
+    .filter(l => !/^\|?[\s|:-]+\|?$/.test(l))
+    .map(l => l.replace(/^#+\s*/, ''));
+  if (!lines.length) return null;
+  const namn = lines[0].replace(/^#+\s*/, '').replace(/^[\u{1F000}-\u{1FAFF}\u2600-\u27BF]\s*/u, '');
+  const ings = [], steps = [], others = [];
+  let section = '';
+  for (const l of lines.slice(1)) {
+    const low = l.toLowerCase().replace(/[:#]+/g, '').trim();
+    if (/ingredien/.test(low) && low.length < 40) { section = 'ing'; continue; }
+    if (/^(gör så här|gor sa har|steg|instruktion|tillagning|gör)$/.test(low) && low.length < 40) { section = 'steg'; continue; }
+    /* 🔧 MASKIN-RUBRIK var som helst i texten ("Bakmaskin – 1,5 h",
+       "🔥 Air Fryer", "Crockpot 11 h på låg") → allt som följer är STEG
+       för den maskinen, ALDRIG ingredienser. Rubrikraden blir ett eget
+       steg så maskinmatchningen (stegMaskiner) hittar maskin+tid. */
+    if (low.length < 45 && !/[.!?]$/.test(l) &&
+        /(bakmaskin|brödmaskin|air ?fryer|airfryer|riskokare|multikokare|crock ?-?pot|slow ?cooker|pizzaugn|glassmaskin|slushmaskin|ismaskin|torkautomat|dehydrator|smörgåsgrill|våffeljärn|kaffekvarn|köttslicer|skärmaskin|blender|mixer|ugn(en)?)\b/i.test(low)) {
+      section = 'steg';
+      steps.push(l.replace(/^[-•*·🔥⚙️🥣♨️\s]+/, ''));
+      continue;
+    }
+    /* 🧮 Näringssektion → HELA sektionen slängs (live-kalkylen räknar om
+       mot ingrediensdatabasen). "Näringsvärde", "Näring per portion"... */
+    if (/^(näringsvärde|naringsvarde|näring|naring|nutrition)/.test(low) && low.length < 45) { section = 'naring'; continue; }
+    if (section === 'naring') {
+      /* stanna i näringsläget tills nästa rubrik – näringsrader slängs */
+      if (/^(kcal|energi|kalorier|protein|kolhydrat|fett|fiber|salt|socker)/i.test(low) ||
+          /^\|/.test(l) || /\d+\s*(kcal|kj|g)\b/i.test(low)) continue;
+      section = '';   /* ny icke-näringsrad → lämna läget och tolka nedan */
+    }
+    /* 📝 Beskrivningssektion: uttrycklig rubrik → others (ALDRIG ingrediens) */
+    if (/^(beskrivning|om receptet|intro)$/.test(low) && low.length < 30) { section = 'beskr'; continue; }
+    if (section === 'beskr') {
+      if (/ingredien|^gör|^steg/i.test(low) && low.length < 40) { section = ''; }
+      else { others.push(l); continue; }
+    }
+    /* Markdown-tabellrad: | Vetemjöl (Garant) | 450 g | 3,40 kr | */
+    if (l.startsWith('|')) {
+      const celler = l.split('|').map(c => c.trim()).filter(Boolean);
+      if (celler.length >= 2 && !/^total/i.test(celler[0]) && !/ingrediens|mängd/i.test(celler[0])) {
+        ings.push([celler[0], celler[1]]);   /* ev. priskolumn (celler[2]) ignoreras */
+        continue;
+      }
+      if (celler.length >= 2) continue;      /* rubrik-/totalrad – hoppa */
+    }
+    const mi = l.match(ING_RE), mr = l.match(ING_REV_RE), ms = l.match(STEP_RE);
+    /* 📝 Beskrivande MENING ≠ ingrediens: verb/lång text/skiljetecken →
+       others även om den råkar innehålla en mängd ("Häll i 200 g mjöl
+       och rör om." är ett steg/beskrivning, inte en ingrediensrad) */
+    const serUtSomMening = /[.!?]$/.test(l) || l.split(' ').length > 7 ||
+      /\b(häll|blanda|rör|vispa|tillsätt|låt|servera|koka|stek|grädda|mixa|är|blir|ger|passar|serveras)\b/i.test(l);
+    /* 🧮 UTBYTES-/SUMMARAD ≠ ingrediens: "Deg – ca 700 g", "Sats: 1000 g" */
+    const arSummaRad = /^(deg(en)?|sats(en)?|totalt?|summa|ger)\b.*\d+\s*g?$/i.test(low) || /–\s*ca\b|-\s*ca\b/i.test(l);
+    if (section === 'ing') {
+      if (serUtSomMening) { others.push(l); continue; }   /* 📝 mening i ing-sektionen → beskrivning */
+      if (arSummaRad) { others.push(l); continue; }        /* 🧮 "Deg – ca 700 g" → aldrig tabellen */
+      if (mi) ings.push([mi[2].trim(), mi[1].trim()]);
+      else if (mr) ings.push([mr[1].trim(), mr[2] + ' ' + mr[3]]);
+      else ings.push([l.replace(/^[-•*·]\s*/, ''), '']);
+    } else if (section === 'steg') {
+      /* 🔁 DUBBLETT-SKYDD: ingrediensrader som UPPREPAS i stegen
+         ("Lägg i: vatten 245 g...") buntas till ETT steg istället
+         för skräprader – och hamnar ALDRIG i ingredienstabellen. */
+      const ingLik = (mi && [mi[2].trim(), mi[1].trim()]) || (mr && [mr[1].trim(), mr[2] + ' ' + mr[3]]);
+      if (ingLik && !serUtSomMening) {
+        const norm = s => s.toLowerCase().replace(/[^a-zåäö]/g, '');
+        const dubblett = ings.some(i => norm(i[0]).includes(norm(ingLik[0])) || norm(ingLik[0]).includes(norm(i[0])));
+        if (dubblett) {
+          /* bunta ihop: föregående steg är "Lägg i..."-aktigt → append */
+          if (steps.length && /lägg i|i ordning|tillsätt i|^lägg/i.test(steps[steps.length - 1])) {
+            steps[steps.length - 1] += (steps[steps.length - 1].endsWith(':') ? ' ' : ', ') + ingLik[0].toLowerCase();
+          }
+          continue;
+        }
+      }
+      steps.push(ms ? ms[1].trim() : l.replace(/^[-•*·]\s*/, ''));
+    } else if (mi && l.length < 65 && !serUtSomMening && !arSummaRad) ings.push([mi[2].trim(), mi[1].trim()]);
+    else if (mr && !serUtSomMening && !arSummaRad) ings.push([mr[1].trim(), mr[2] + ' ' + mr[3]]);
+    else if (ms) steps.push(ms[1].trim());
+    else others.push(l);
+  }
+  return { namn, ings, steps, others };
+}
+
+/* ---------- Maskinförslag ---------- */
+async function loadMachines() {
+  if (MACHINES.length) return MACHINES;
+  try {
+    const idx = await (await fetch(SITE_ROOT + 'json/maskiner-index.json')).json();
+    await Promise.all(idx.map(async f => {
+      try {
+        const mj = await (await fetch(SITE_ROOT + 'json/maskiner/' + f)).json();
+        /* 🚫 SPÄRRADE PROGRAM (SPEC 225): ägarmärkta anvands_ej-program
+           ska ALDRIG föreslås i nya recept – filtreras bort vid källan. */
+        mj.program = (mj.program || []).filter(pr => !pr.anvands_ej);
+        if (mj.bild && !/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(mj.bild)) mj.bild = SITE_ROOT + mj.bild;
+        MACHINES.push(mj);
+      } catch (e) {}
+    }));
+  } catch (e) {}
+  return MACHINES;
+}
+function wordHit(text, k) {
+  k = k.toLowerCase().trim();
+  if (k.length < 3 || GENERIC.includes(k)) return false;
+  return new RegExp('(^|[^a-zåäö])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-zåäö])').test(text);
+}
+function progName(p) {
+  /* "8. Dough (Deg)" → "dough" – siffra och parentes bort */
+  return String(p.namn || '').split('(')[0].replace(/^\s*\d+[.)]\s*/, '').trim();
+}
+/* 🎯 PROGRAMVAL (användarens regel): matcha ALDRIG mot ingredienslistan.
+   Endast TITELN avgör – eller EXPLICIT programnamn i stegen ("GRÄDDNING:
+   Midea – Kaka (Cake)"). Allt annat = osäkert → ANVÄNDAREN FÅR FRÅGAN. */
+function titelHit(titel, k) {
+  k = String(k).toLowerCase().trim();
+  if (k.length < 3) return false;
+  return new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-zåäö])').test(titel);
+}
+function suggestMachines(text, titel) {
+  titel = (titel || '').toLowerCase();
+  const hits = [];
+  MACHINES.forEach(m => {
+    let best = null, bs = 0;
+    const kandidater = [];   /* alla program med poäng → osäkert = fråga */
+    (m.program || []).forEach(p => {
+      if (/reng|clean|extrude/i.test(p.namn || '')) return;
+      let s = 0, sTitel = 0, sExplicit = 0;
+      (p.nyckelord || []).forEach(k => {
+        if (titelHit(titel, k)) { s += 5; sTitel += 5; }
+        else if (wordHit(text, k)) s += 1;   /* steg/beskrivning = svag ledtråd */
+      });
+      /* Programmets NAMN: i TITELN (även sammansatt: ananasKAKA) eller
+         EXPLICIT utskrivet i stegen → säkert */
+      const pn = progName(p);
+      if (pn.length > 3 && titelHit(titel, pn)) { s += 6; sTitel += 6; }
+      else if (pn.length > 3 && wordHit(text, pn)) { s += 4; sExplicit += 4; }
+      if (s > 0) kandidater.push({ p, s, sTitel, sExplicit });
+      if (s > bs) { bs = s; best = p; }
+    });
+    /* ❓ Säkert ENDAST om titeln pekar ut programmet ELLER programnamnet
+       står ordagrant i stegen – annars fråga så fort det finns
+       konkurrerande kandidater */
+    kandidater.sort((a, b) => b.s - a.s);
+    const saker = kandidater.length &&
+      (kandidater[0].sTitel >= 5 || kandidater[0].sExplicit >= 4);
+    m.__val = (!saker && kandidater.length > 1)
+      ? kandidater.slice(0, 3) : null;
+    /* Alias: "bakmaskinen"/"airfryern" (även bestämd form) → stark träff */
+    for (const [w, id] of Object.entries(ALIAS)) {
+      const re = new RegExp('(^|[^a-zåäö])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|n|en|ern)?($|[^a-zåäö])');
+      if (m.id === id && re.test(text)) {
+        bs += 3;
+        if (!best && (m.program || []).length) best = m.program[0];
+      }
+    }
+    /* Nämns maskinen vid namn? Stark träff */
+    if ((m.varumarke && wordHit(text, m.varumarke)) || (m.modellnamn && wordHit(text, String(m.modellnamn)))) bs += 3;
+    if (bs >= 1 && best) hits.push({ m, p: best, score: bs, val: m.__val });
+  });
+  hits.sort((a, b) => b.score - a.score);
+  return hits.slice(0, 5);
+}
+
+/* ============================================================
+   👣 STEG-FÖR-STEG-MASKINVAL (användarens regel)
+   Ett recept kan använda FLERA maskiner i olika steg:
+   "koka kyckling i crockpot 11 h på låg" → Midea · Långkok · 11 h
+   "koka potatis och morötter i riskokare" → riskokare · ca 15 min
+   Varje steg som NÄMNER en maskin (modellnamn eller vardagsord som
+   "crockpotten"/"riskokaren") får sin EGEN maskin + program + tid.
+   Fel som förhindras: riskokaren får ALDRIG 11-timmarssteget –
+   maskinen kopplas bara till steget där den faktiskt nämns.
+   ============================================================ */
+/* Vardagsord som i sig AVGÖR programmet (en crockpot ÄR ett långkok) */
+const ALIAS_PROG = {'crockpot':'långkok','crock pot':'långkok','crock-pot':'långkok',
+  'slowcooker':'långkok','slow cooker':'långkok'};
+
+/* ⏱ Tid ur ett steg: "totalt 11 h"/"totaltiden blir 11 h" vinner,
+   annars första tidsangivelsen. {tid, total}
+   🐛 Klockformat stöds ("3:00 h"/"1:30 h") – tidigare åt regexen
+   bara upp minutdelen ("3:00 h" → "00 h", rostbröds-buggen). */
+function stegTidUt(s) {
+  const l = s.toLowerCase();
+  let m = l.match(/total\w*[^.\d]{0,14}(\d+(?::[0-5]\d)?(?:[.,]\d+)?)\s*(h|tim)/);
+  if (m) return { tid: m[1] + ' h', total: true };
+  m = l.match(/(\d+(?::[0-5]\d)?(?:[.,]\d+)?)\s*(?:h|tim(?:me|mar|mars)?)\b/);
+  if (m) return { tid: m[1] + ' h', total: false };
+  m = l.match(/(?:ca\s*)?(\d+)\s*min\b/);
+  if (m) return { tid: m[1] + ' min', total: false };
+  return { tid: '', total: false };
+}
+function stegTimmar(tid) {
+  const k = String(tid).match(/(\d+):([0-5]\d)\s*h/);          /* "3:00 h" → 3.0 */
+  if (k) return parseInt(k[1], 10) + parseInt(k[2], 10) / 60;
+  const m = String(tid).match(/([\d.,]+)\s*h/);
+  return m ? parseFloat(m[1].replace(',', '.')) : 0;
+}
+/* Programnamnets delar: "Långkok (Slow cook)" → ["långkok","slow cook"] */
+function progDelar(p) {
+  return String(p.namn || '').toLowerCase()
+    .split(/[()\/·]/).map(t => t.replace(/^\s*\d+[.)]\s*/, '').replace(/[^\wåäö% -]/g, '').trim())
+    .filter(t => t.length > 3);
+}
+function stegMaskiner(steps) {
+  /* 1) Hitta ANKARE: steg där en maskin nämns (modellnamn eller
+     vardagsord). Ankarets SEGMENT = det steget + alla följande steg
+     tills nästa maskin nämns ("lägg i multikokaren" → "starta Långkok
+     ... totalt 11 h" hör till samma maskin). */
+  const ankare = [], upptagna = [];
+  steps.forEach((steg, idx) => {
+    const low = ' ' + String(steg).toLowerCase() + ' ';
+    let m = null, viaAlias = '';
+    /* Modellnamn/varumärke utskrivet i steget = starkast */
+    for (const mm of MACHINES) {
+      const vm = (mm.varumarke || '').toLowerCase(), mn = String(mm.modellnamn || '').toLowerCase();
+      if ((vm.length > 2 && low.includes(vm)) || (mn.length > 2 && low.includes(mn))) { m = mm; break; }
+    }
+    /* Vardagsord: "crockpotten", "riskokaren", "airfryern"...
+       (suffix täcker bestämd form: -en/-n/-ten/-ern/-erna/-arna) */
+    if (!m) for (const [w, id] of Object.entries(ALIAS)) {
+      const re = new RegExp('(^|[^a-zåäö])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|n|en|et|t|ten|er|ern|erna|arna)?($|[^a-zåäö])');
+      if (re.test(low)) { m = MACHINES.find(x => x.id === id) || null; viaAlias = w; if (m) break; }
+    }
+    if (!m) return;
+    /* 🔁 Två maskiner av samma typ (Midea + Yum Asia är båda riskokare):
+       är den redan upptagen av ett tidigare steg → ta nästa lediga syskon */
+    if (viaAlias && upptagna.includes(m.id)) {
+      const typLow = (m.typ || '').toLowerCase();
+      const syskon = MACHINES.find(x => x.id !== m.id && !upptagna.includes(x.id) &&
+        (x.typ || '').toLowerCase().split(/[^a-zåäö]+/).some(w => w.length > 4 && typLow.includes(w)));
+      if (syskon) m = syskon;
+    }
+    upptagna.push(m.id);
+    ankare.push({ idx, m, viaAlias });
+  });
+
+  /* 2) Program + tid per SEGMENT */
+  return ankare.map((a, ai) => {
+    const slut = (ai + 1 < ankare.length) ? ankare[ai + 1].idx : steps.length;
+    const segSteg = steps.slice(a.idx, slut);
+    const segLow = ' ' + segSteg.join(' ').toLowerCase() + ' ';
+    /* ⏱ Tid: "totalt 11 h" NÅGONSTANS i segmentet vinner – annars
+       ankarstegets egen tid (så "5 min prep" i steg 1 inte gäller
+       om steg 2 säger totaltiden) – annars FÖRSTA tiden i segmentet
+       ("Lägg i crockpotten." + "Kör 11 h på låg." = 11 h) */
+    let tid = '';
+    for (const s of segSteg) { const t = stegTidUt(s); if (t.total) { tid = t.tid; break; } }
+    if (!tid) tid = stegTidUt(steps[a.idx]).tid;
+    if (!tid) for (const s of segSteg) { const t = stegTidUt(s); if (t.tid) { tid = t.tid; break; } }
+    const timmar = stegTimmar(tid);
+    /* Program: EXPLICIT programnamn i segmentet = säkert. Vardagsord
+       som avgör (crockpot ÄR långkok) = säkert. Annars ❓ – ANVÄNDAREN
+       väljer. ⏱-rimlighet: 3+ h får ALDRIG hamna på snabbprogram. */
+    const kand = [];
+    (a.m.program || []).forEach(pr => {
+      if (/reng|clean|extrude/i.test(pr.namn || '')) return;
+      let s = 0, expl = false;
+      if (progDelar(pr).some(d => segLow.includes(d))) { s += 6; expl = true; }
+      if (a.viaAlias && ALIAS_PROG[a.viaAlias] &&
+          String(pr.namn || '').toLowerCase().includes(ALIAS_PROG[a.viaAlias])) { s += 6; expl = true; }
+      (pr.nyckelord || []).forEach(k => { if (wordHit(segLow, k)) s += 1; });
+      if (timmar >= 3) {
+        if (/långkok|slow/i.test(pr.namn || '')) s += 3;
+        else { s -= 2; if (expl) { expl = false; } }   /* 11 h ris = orimligt → fråga */
+      }
+      if (s > 0) kand.push({ p: pr, s, expl });
+    });
+    kand.sort((b, c) => c.s - b.s);
+    let p, val = null, saker = false;
+    if (kand.length && kand[0].expl) { p = kand[0].p; saker = true; }
+    else {
+      p = kand.length ? kand[0].p : (a.m.program || [{ namn: 'Manuellt läge' }])[0];
+      val = (kand.length > 1 ? kand : (a.m.program || []).map(x => ({ p: x, s: 0 })))
+        .slice(0, 6).map(k => ({ p: k.p }));
+    }
+    return { i: a.idx, m: a.m, p, saker, val, tid, score: 99, moment: 'Steg ' + (a.idx + 1) };
+  });
+}
+
+/* ---------- Analys ---------- */
+/* ⚠️ Inline-felruta under textarean (aldrig alert – blockeras i vissa
+   webbläsare och ser trist ut). Försvinner vid nästa lyckade analys. */
+function visaFel(msg) {
+  var el = document.getElementById('srcFel');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'srcFel';
+    el.className = 'hint no-print';
+    el.style.cssText = 'border-left-color:#c0392b;background:#fdecea;animation:pop .25s ease;';
+    document.getElementById('src').parentNode.appendChild(el);
+  }
+  el.innerHTML = '⚠️ ' + msg;
+  el.style.display = 'block';
+}
+function doljFel() {
+  var el = document.getElementById('srcFel');
+  if (el) el.style.display = 'none';
+}
+
+async function analyze() {
+  const raw = document.getElementById('src').value.trim();
+  if (!raw) { visaFel('<b>Klistra in ett recept först!</b> Rutan ovanför är tom.'); return; }
+  PARSED = /<\s*(html|body|table|ol|ul|h1|p|div)[\s>]/i.test(raw) ? parseHtml(raw) : parseText(raw);
+  if (!PARSED || (!PARSED.ings.length && !PARSED.steps.length)) {
+    visaFel('<b>Hittade varken ingredienser eller steg</b> 🤔 Kontrollera att receptet har rader som "3 dl mjölk" och numrerade steg.');
+    return;
+  }
+  doljFel();
+  await loadMachines();
+  /* 🎯 ANVÄNDARENS REGEL: ingredienslistan är ALDRIG med i matchningen
+     ("Turkisk yoghurt" som vara får inte ge Yoghurt-programmet).
+     Matchningstext = titel + beskrivning + steg – INTE ings. */
+  const allText = (PARSED.namn + ' ' + PARSED.others.join(' ') + ' ' + PARSED.steps.join(' ')).toLowerCase();
+  /* 👣 1) STEG-FÖR-STEG: maskiner som nämns i ENSKILDA steg får varsin
+     rad med rätt program + tid ("Steg 1: crockpotten 11 h" ≠ "Steg 3:
+     riskokaren 15 min"). 2) Helhetsmatchning fyller på med maskiner
+     som inte redan tagits av ett steg. */
+  /* 🧩 MASKINDIREKTIV ur inklistrad HTML (användarens regel: hela
+     receptet läses – samma maskin läggs till så många gånger den
+     används): varje maskinrubrik i källan blir en EGEN ruta på sin
+     stegposition, med explicit program ur rubriken. */
+  const direkta = (PARSED.mbox || []).map(b => {
+    const low = ' ' + b.text.toLowerCase() + ' ';
+    let m = MACHINES.find(x => {
+      const vm = (x.varumarke || '').toLowerCase(), mn = String(x.modellnamn || '').toLowerCase();
+      return (vm.length > 2 && low.includes(vm)) || (mn.length > 2 && low.includes(mn));
+    });
+    if (!m) for (const [w, id] of Object.entries(ALIAS)) {
+      if (low.includes(w)) { m = MACHINES.find(x => x.id === id) || null; if (m) break; }
+    }
+    if (!m) return null;
+    const progTxt = ' ' + b.text.split('·').slice(1).join('·').toLowerCase() + ' ';
+    let p = null;
+    (m.program || []).forEach(pr => { if (!p && progDelar(pr).some(d => progTxt.includes(d))) p = pr; });
+    const tid = stegTidUt(b.text).tid || (p && p.standardtid) || '';
+    const saker = !!p;
+    const val = p ? null : (m.program || []).slice(0, 6).map(x => ({ p: x }));
+    if (!p) p = (m.program || [{ namn: 'Manuellt läge' }])[0];
+    const i = Math.min(b.i, Math.max(0, PARSED.steps.length - 1));
+    return { i, m, p, saker, val, tid, score: 99, moment: 'Steg ' + (i + 1) };
+  }).filter(Boolean);
+
+  const gissade = stegMaskiner(PARSED.steps).filter(h =>
+    !direkta.some(d => d.m.id === h.m.id || d.i === h.i));
+  const stegHits = direkta.concat(gissade).sort((a, b) => a.i - b.i);
+  const ovriga = suggestMachines(allText, PARSED.namn)
+    .filter(h => !stegHits.some(sh => sh.m.id === h.m.id));
+  SUGGESTED = stegHits.concat(ovriga);
+
+  /* Fyll i fälten – finns recept:-metadata i inklistrad HTML återanvänds den */
+  const srcRaw = document.getElementById('src').value;
+  const metaOf = n => { const m = srcRaw.match(new RegExp('name="recept:' + n + '" content="([^"]*)"')); return m ? m[1].replace(/&amp;/g, '&') : ''; };
+  document.getElementById('fNamn').value = metaOf('namn') || PARSED.namn;
+  /* Emoji: 1) TITELN vinner, även sammansatta ord ("lantBRÖD" → 🍞,
+     "ananasKAKA" → 🍰) via suffixmatch per ord. 2) annars ordSTART-
+     matchning i hela texten ("kaka" får inte träffa "skaka"). */
+  const titelOrd = PARSED.namn.toLowerCase().split(/[^a-zåäö]+/).filter(Boolean);
+  const titelHitE = EMOJI_MAP.find(e => titelOrd.some(o => o === e[0] || (o.length > e[0].length && o.slice(-e[0].length) === e[0])));
+  const emojiHit = titelHitE || EMOJI_MAP.find(e => new RegExp('(^|[^a-zåäö])' + e[0]).test(allText));
+  document.getElementById('fEmoji').value = metaOf('emoji') || (emojiHit ? emojiHit[1] : '🍽️');
+  document.getElementById('fFil').value = slug(PARSED.namn) + '.html';
+  /* 📁 kategori-gissning (titel+taggar) – dropdownen byggs med gissningen vald */
+  const gKat = metaOf('kategori') || gissaKat(PARSED.namn + ' ' + allText);
+  /* 🏷️ UNDERKATEGORIERNA (SPEC 190): expanderas ur centrala __MK_UNDERKAT */
+  const UK = window.__MK_UNDERKAT || { sas: [['dipp', '🫕 Dipp']] };
+  const KATTER_ALLA = [];
+  KATTER.forEach(k => {
+    KATTER_ALLA.push(k);
+    (UK[k[0]] || []).forEach(u => KATTER_ALLA.push([k[0] + ':' + u[0], k[1] + ' → ' + u[1]]));
+  });
+  document.getElementById('fKat').innerHTML = KATTER_ALLA.map(k =>
+    '<option value="' + k[0] + '"' + (k[0] === gKat ? ' selected' : '') + '>' + k[1] + '</option>').join('');
+  document.getElementById('fBeskr').value = metaOf('beskrivning') ||
+    PARSED.others.find(o => o.length > 20 && o.length < 160) ||
+    (PARSED.ings.length + ' ingredienser · ' + PARSED.steps.length + ' steg');
+
+  document.getElementById('stats').innerHTML =
+    '<span class="stat">🧾 ' + PARSED.ings.length + ' ingredienser</span>' +
+    '<span class="stat">👣 ' + PARSED.steps.length + ' steg</span>' +
+    (SUGGESTED.length ? '<span class="stat">🔧 ' + SUGGESTED.length + ' maskinförslag</span>'
+                      : '<span class="stat warn">🔧 inga maskinträffar</span>');
+
+  document.getElementById('mList').innerHTML = SUGGESTED.length ? SUGGESTED.map((h, i) => {
+    const name = (window.__MK_MED_TYP || (n => n))(((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn, h.m.typ);
+    /* ❓ OSÄKER programmatchning → dropdown så ANVÄNDAREN väljer
+       (t.ex. Kaka vs Yoghurt på Midea när båda orden finns i texten) */
+    const valHtml = h.val
+      ? '<div style="margin-top:4px;"><span style="color:#e67e22;font-weight:700;font-size:.8rem;">❓ Osäker – vilket program menas?</span> ' +
+        '<select id="mv' + i + '" data-vi="' + i + '" ' +
+        'style="padding:4px 8px;border:1.5px solid #e67e22;border-radius:8px;font-family:inherit;font-size:.82rem;">' +
+        h.val.map(v => '<option>' + esc(v.p.namn || '') + (v.p.standardtid ? ' · ' + esc(v.p.standardtid) : '') + '</option>').join('') +
+        '</select></div>'
+      : '';
+    /* 👣 Steg-koppling: grön etikett + receptets EGEN tid ("11 h") vinner
+       över programmets standardtid. Steg-hittade maskiner förbockas alltid. */
+    const stegHtml = h.moment && /^Steg \d+/.test(h.moment)
+      ? '<span style="background:#eaf7ef;color:#27ae60;border-radius:6px;padding:1px 8px;font-size:.75rem;font-weight:700;margin-right:6px;">👣 ' + esc(h.moment) + '</span>'
+      : '';
+    const tidVisad = h.tid || h.p.standardtid || '';
+    return '<div class="mrow"' + (stegHtml ? ' style="border-left:4px solid #27ae60;padding-left:8px;"' : '') + '>' +
+      '<input type="checkbox" id="mk' + i + '" ' + ((i === 0 || stegHtml) ? 'checked' : '') + ' onchange="rebuild()">' +
+      (h.m.bild ? '<img src="' + h.m.bild + '" onerror="this.remove()">' : '') +
+      '<div>' + stegHtml + '<b>' + esc(name) + '</b> · <span class="prog">' + esc(h.p.namn || '') +
+      (tidVisad ? ' · ' + esc(tidVisad) : '') + '</span>' +
+      (h.p.beskrivning ? '<div class="why">' + esc(h.p.beskrivning) + '</div>' : '') +
+      valHtml +
+      '</div></div>';
+  }).join('') : '<em style="color:var(--muted);">Inga maskiner matchade – receptet fungerar ändå, maskiner kan läggas till senare med ✏️.</em>';
+
+  /* ❓ koppla program-väljarna (riktiga lyssnare – inte inline-onchange) */
+  document.querySelectorAll('#mList select[data-vi]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const h = SUGGESTED[+sel.getAttribute('data-vi')];
+      if (h && h.val && h.val[sel.selectedIndex]) { h.p = h.val[sel.selectedIndex].p; rebuild(); }
+    });
+  });
+
+  var rb = document.getElementById('resBox');
+  rb.style.display = 'block';
+  rb.classList.remove('visad'); void rb.offsetWidth; rb.classList.add('visad');  /* pop-animation vid varje analys */
+  exFyllValjare();   /* ➕ bläddra bland ALLA maskiner */
+  rebuild();
+  try { rb.scrollIntoView({ behavior: 'smooth' }); } catch (e) {}
+}
+
+/* ---------- ➕ Extra maskiner: bläddra bland ALLA + koppla i kedja ---------- */
+let EXTRA = [];   /* [{m, p, moment}] */
+function exFyllValjare() {
+  const sel = document.getElementById('exMaskin');
+  if (!sel || !MACHINES.length) return;
+  const sorterade = [...MACHINES].sort((a, b) => (a.namn || '').localeCompare(b.namn || '', 'sv'));
+  sel.innerHTML = sorterade.map(m => `<option value="${m.id}">${(window.__MK_MED_TYP || (n => n))((m.varumarke || '') + ' ' + (m.modellnamn || m.namn || m.id), m.typ)}</option>`).join('');
+  exFyllProgram();
+}
+function exFyllProgram() {
+  const sel = document.getElementById('exMaskin');
+  const m = MACHINES.find(x => x.id === sel.value);
+  const ps = (m && m.program) || [];
+  document.getElementById('exProg').innerHTML = ps.length
+    ? ps.map((p, i) => `<option value="${i}">${p.namn}${p.standardtid ? ' (' + p.standardtid + ')' : ''}</option>`).join('')
+    : '<option value="-1">– inga program (manuellt läge) –</option>';
+}
+function exLaggTill() {
+  const m = MACHINES.find(x => x.id === document.getElementById('exMaskin').value);
+  if (!m) return;
+  const pi = +document.getElementById('exProg').value;
+  const p = (m.program && pi >= 0) ? m.program[pi] : { namn: 'Manuellt läge', standardtid: '', beskrivning: '' };
+  const moment = document.getElementById('exMoment').value.trim() || 'Tillagning';
+  EXTRA.push({ m, p, moment });
+  document.getElementById('exMoment').value = '';
+  exRita();
+  rebuild();
+}
+function exTaBort(i) { EXTRA.splice(i, 1); exRita(); rebuild(); }
+function exRita() {
+  document.getElementById('exList').innerHTML = EXTRA.map((e, i) => {
+    const name = (window.__MK_MED_TYP || (n => n))(((e.m.varumarke || '') + ' ' + (e.m.modellnamn || '')).trim() || e.m.namn, e.m.typ);
+    return '<div class="mrow" style="border-left:4px solid #27ae60;">' +
+      '<span style="font-weight:800;color:#27ae60;">' + (i + 1) + '.</span>' +
+      (e.m.bild ? '<img src="' + e.m.bild + '" onerror="this.remove()">' : '') +
+      '<div style="flex:1;"><b>' + esc(e.moment) + ':</b> ' + esc(name) + ' · <span class="prog">' + esc(e.p.namn || '') +
+      (e.p.standardtid ? ' · ' + esc(e.p.standardtid) : '') + '</span></div>' +
+      '<button type="button" onclick="exTaBort(' + i + ')" style="background:#fdecea;color:#c0392b;border:none;border-radius:8px;padding:5px 11px;font-weight:700;cursor:pointer;">✕</button></div>';
+  }).join('');
+}
+
+/* ---------- Bygg standard-HTML ---------- */
+function chosenMachines() {
+  const valda = SUGGESTED.filter((h, i) => {
+    const c = document.getElementById('mk' + i);
+    return c && c.checked;
+  });
+  /* ➕ extra kopplade maskiner läggs EFTER förslagen, i kedje-ordning.
+     Dubbletter (samma maskin+program) hoppar över förslags-versionen. */
+  EXTRA.forEach(e => {
+    const dubbel = valda.some(h => h.m.id === e.m.id && (h.p.namn || '') === (e.p.namn || ''));
+    if (!dubbel) valda.push({ m: e.m, p: e.p, moment: e.moment });
+  });
+  return valda;
+}
+function buildHtml() {
+  const namn = document.getElementById('fNamn').value.trim() || 'Nytt recept';
+  const emoji = document.getElementById('fEmoji').value.trim() || '🍽️';
+  const fil = document.getElementById('fFil').value.trim() || 'nytt-recept.html';
+  const beskr = document.getElementById('fBeskr').value.trim();
+  const base = fil.replace(/\.html?$/i, '');
+  const machines = chosenMachines();
+
+  /* Taggar: ordet måste BÖRJA på ordgräns ("glass" träffar "glassmaskin",
+     men "ris" träffar inte "frisk"). Ingredienser räknas med. */
+  const taggText = (namn + ' ' + beskr + ' ' + PARSED.steps.join(' ') + ' ' +
+    PARSED.ings.map(i => i[0]).join(' ')).toLowerCase();
+  let taggar = MATORD.filter(w => new RegExp('(^|[^a-zåäö])' + w).test(taggText)).slice(0, 6);
+  if (!taggar.length) taggar = [namn.toLowerCase().split(' ')[0]];
+  const metaMask = machines.map((h, i) => {
+    const name = ((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn;
+    /* Eget moment ("Blenda basen") vinner – annars Tillagning/Alternativ */
+    const moment = h.moment || (i === 0 ? 'Tillagning' : 'Alternativ');
+    /* 👣 Receptets egen tid ("11 h" ur steget) vinner över standardtiden */
+    const tid = h.tid || h.p.standardtid || '';
+    return moment + ': ' + name + ' · ' + (h.p.namn || '') + (tid ? ' ' + tid : '');
+  }).join(' | ');
+  const chips = machines.map(h => {
+    const name = ((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn;
+    return '<span style="background:rgba(255,255,255,.25); border-radius:6px; padding:2px 10px; font-size:.85rem;">' + esc(name) + ' · ' + esc(h.p.namn || '') + '</span>';
+  }).join(' ');
+
+  const ingRows = PARSED.ings.map(i => '    <tr><td>' + esc(i[0]) + '</td><td>' + esc(i[1]) + '</td></tr>').join('\n');
+  const boxFor = h => {
+    /* 🏷️ typ i rubriken – "Clatronic BBA 3774 (Bakmaskin)" (användarens regel) */
+    const name = (window.__MK_MED_TYP || (n => n))(((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn, h.m.typ);
+    /* Momentet visas i rutan ("Blenda basen: Ninja Detect · BlendSense") */
+    const momPrefix = h.moment ? esc(h.moment) + ': ' : '';
+    /* 👣 Receptets egen tid vinner över programmets standardtid */
+    const tid = h.tid || h.p.standardtid || '';
+    return '  <div class="machine-step">\n    <h3>⚙️ ' + momPrefix + esc(name) + ' · <span class="prog">' + esc(h.p.namn || '') +
+      (tid ? ' · ' + esc(tid) : '') + '</span></h3>\n' +
+      (h.p.beskrivning ? '    <div class="why">' + esc(h.p.beskrivning) + '</div>\n' : '') + '  </div>';
+  };
+  /* 👣 TYDLIGARE LAYOUT (användarens regel): steg-kopplade maskiner får
+     sin ruta VID SITT STEG – <ol> delas (start=N+1 så numreringen
+     fortsätter, samma mönster som 📍-placeringen i redigera.js).
+     Maskiner utan steg-koppling hamnar överst som förut. */
+  const stegvisa = machines.filter(h => typeof h.i === 'number');
+  const ovrigaBox = machines.filter(h => typeof h.i !== 'number').map(boxFor).join('\n');
+  let stepItems = '';
+  if (stegvisa.length && PARSED.steps.length) {
+    let html = '', open = false;
+    PARSED.steps.forEach((s, idx) => {
+      const här = stegvisa.filter(h => h.i === idx);
+      if (här.length) {
+        if (open) { html += '\n  </ol>\n'; open = false; }
+        html += här.map(boxFor).join('\n') + '\n';
+      }
+      if (!open) { html += '  <ol' + (idx > 0 ? ' start="' + (idx + 1) + '"' : '') + '>\n'; open = true; }
+      html += '    <li>' + esc(s) + '</li>\n';
+    });
+    if (open) html += '  </ol>';
+    stepItems = html;
+  } else {
+    stepItems = '  <ol>\n' + PARSED.steps.map(s => '    <li>' + esc(s) + '</li>').join('\n') + '\n  </ol>';
+  }
+  const machineBoxes = ovrigaBox;
+
+  /* 🏷️ SEO-titel (roadmap 1): maskinmodellerna in i <title> –
+     nischord med maskinnamn vinner gratis i Google. Bara maskiner
+     som användaren själv valt – inget hittas på. */
+  const seoMod = machines.map(h => ((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn)
+    .filter((n, i, a) => n && a.indexOf(n) === i && namn.toLowerCase().indexOf(n.toLowerCase()) === -1)
+    .slice(0, 2);
+  const seoTitel = namn + (seoMod.length ? ' – ' + seoMod.join(' & ') : '');
+
+  return '<!DOCTYPE html>\n' +
+'<!-- PLATS: /recept/' + valdKatMapp() + '/' + fil + '  (kategorimapp - läses in automatiskt) -->\n' +
+'<!-- mk-std-v4 : skapad via Mitt Maskinkök adminpanelen -->\n' +
+'<html lang="sv">\n<head>\n<meta charset="UTF-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+'<title>' + emoji + ' ' + esc(seoTitel) + ' | Mitt Maskinkök</title>\n\n' +
+'<!-- ===== RECEPT-METADATA ===== -->\n' +
+'<meta name="recept:namn" content="' + esc(namn) + '">\n' +
+'<meta name="recept:emoji" content="' + emoji + '">\n' +
+'<meta name="recept:beskrivning" content="' + esc(beskr) + '">\n' +
+'<meta name="recept:taggar" content="' + esc(taggar.join(', ')) + '">\n' +
+'<meta name="recept:kategori" content="' + valdKatMapp() + '">\n' +
+(valdUnder() ? '<meta name="recept:underkategori" content="' + valdUnder() + '">\n' : '') +
+'<meta name="recept:maskiner" content="' + esc(metaMask) + '">\n' +
+'<!-- =========================== -->\n\n' +
+'<link rel="stylesheet" href="../../assets/print.css">\n<style>\n' + STD_STYLE + '\n</style>\n</head>\n<body>\n\n' +
+'<header>\n  <h1>' + emoji + ' ' + esc(namn) + '</h1>\n  <p>' + esc(beskr) + '</p>\n' +
+(chips ? '  <p style="margin-top:6px;">' + chips + '</p>\n' : '') +
+'</header>\n\n' +
+'<img class="hero-img" src="../../images/recept/' + base + '.jpg" alt="' + esc(namn) + '" onerror="this.style.display=\'none\'">\n\n' +
+'<div class="card">\n  <h2>🧾 Ingredienser</h2>\n  <table>\n    <tr><th>Ingrediens</th><th>Mängd</th></tr>\n' +
+ingRows + '\n  </table>\n</div>\n\n' +
+'<div class="card">\n  <h2>🥣 Gör så här</h2>\n' +
+(machineBoxes ? machineBoxes + '\n' : '') +
+stepItems + '\n</div>\n\n' +
+'<footer>Recept kopplat till Maskindatabas · skapat via adminpanelen</footer>\n\n' +
+'<script src="../../assets/site.js"><\/script>\n</body>\n</html>\n';
+}
+
+const STD_STYLE = `  :root { --bg:#f6f3ee; --card:#fff; --accent:#c0392b; --accent2:#e67e22; --dark:#2c3e50; --muted:#5f6e70; --green:#27ae60; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--dark); padding:24px; max-width:900px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#c0392b,#e67e22); color:#fff; border-radius:16px; padding:26px 30px; margin-bottom:20px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+  header h1 { font-size:1.6rem; margin-bottom:4px; }
+  header p { opacity:.95; font-size:.92rem; }
+  .hero-img { width:100%; max-height:340px; object-fit:cover; border-radius:14px; margin-bottom:16px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+  .card { background:var(--card); border-radius:14px; padding:20px 24px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  h2 { font-size:1.1rem; margin-bottom:10px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th { text-align:left; padding:8px 10px; background:#f0ebe3; font-size:.78rem; text-transform:uppercase; color:var(--muted); }
+  td { padding:7px 10px; border-bottom:1px solid #eee; }
+  tr:last-child td { border-bottom:none; }
+  ol { padding-left:22px; line-height:1.7; }
+  .machine-step { border-left:5px solid var(--green); background:#f4fbf6; border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+  .machine-step h3 { font-size:1rem; margin-bottom:4px; }
+  .machine-step .prog { color:var(--green); font-weight:700; }
+  .machine-step .why { color:var(--muted); font-size:.87rem; margin-top:4px; }
+  .warn { border-left:5px solid var(--accent2); background:#fdf6ee; border-radius:10px; padding:12px 16px; margin-bottom:12px; font-size:.9rem; }
+  .tip { border-left:5px solid #f1c40f; background:#fefbea; border-radius:10px; padding:12px 16px; margin-bottom:12px; font-size:.9rem; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:20px; }`;
+
+function rebuild() {
+  if (!PARSED) return;
+  const html = buildHtml();
+  /* Förhandsgranskning: site.js-raden tas bort (relativa sökvägar funkar ej i iframe) */
+  document.getElementById('prev').srcdoc = html.replace(/<script src="\.\.\/\.\.\/assets\/site\.js"><\/script>/, '')
+                                               .replace('../../assets/print.css', SITE_ROOT + 'assets/print.css')
+                                               .replace(/\.\.\/\.\.\/images\//g, SITE_ROOT + 'images/');
+}
+
+function download() {
+  if (!PARSED) return;
+  const fil = document.getElementById('fFil').value.trim() || 'nytt-recept.html';
+  const blob = new Blob([buildHtml()], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fil;
+  a.click();
+}
+
+/* ============================================================
+   💾 SPARA DIREKT PÅ SAJTEN (via assets/spara.js → GitHub API)
+   ============================================================ */
+/* ⚡ DIREKTÖPPNING: lägg nybyggda HTML:en i service workerns sid-
+   cache → receptet kan öppnas OMEDELBART efter sparning, utan att
+   vänta på att GitHub Pages bygger om (~1 min). SW:n serverar den
+   cachade versionen direkt (stale-while-revalidate) och uppdaterar
+   från nätet i bakgrunden när Pages är klar. */
+async function cachaDirekt(fil, html) {
+  try {
+    if (!('caches' in window)) return false;
+    const keys = await caches.keys();
+    const namn = keys.find(k => /-pages$/.test(k));
+    if (!namn) return false;
+    const c = await caches.open(namn);
+    const url = new URL(SITE_ROOT + 'recept/' + valdKatMapp() + '/' + encodeURIComponent(fil), location.href).href;
+    await c.put(new Request(url), new Response(html, {
+      status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' }
+    }));
+    return true;
+  } catch (e) { return false; }
+}
+
+async function saveDirect() {
+  if (!PARSED) return;
+  if (!window.__MK_SPARA) {
+    document.getElementById('saveResult').innerHTML =
+      '<div class="hint" style="border-left-color:#c0392b;background:#fdecea;">⚠️ Spara-modulen kunde inte laddas – ladda om sidan eller använd ⬇️ Ladda ner istället.</div>';
+    return;
+  }
+  const fil = (document.getElementById('fFil').value.trim() || 'nytt-recept.html').replace(/[^a-zA-Z0-9åäöÅÄÖ._ -]/g, '');
+  const btn = document.getElementById('saveBtn');
+  const out = document.getElementById('saveResult');
+  btn.disabled = true; btn.textContent = '⏳ Sparar...';
+  const html = buildHtml();
+  const res = await __MK_SPARA.save('recept/' + valdKatMapp() + '/' + fil, html,
+    'Nytt recept via sajten: ' + (document.getElementById('fNamn').value || fil));
+  btn.disabled = false; btn.textContent = '💾 Spara direkt på sajten';
+  if (res.ok) {
+    const direkt = await cachaDirekt(fil, html);
+    const msg = '<div class="hint" style="border-left-color:#27ae60;background:#eaf7ef;">🎉 <b>Sparat!</b> ' +
+      (direkt
+        ? '⚡ Receptet kan öppnas <b>DIREKT</b> (lokalt cachad kopia – nätet tar över inom ~1 min när Pages byggt om).'
+        : 'Receptet dyker upp i <a href="recept.html">receptsamlingen</a> inom ~1 minut (GitHub Pages bygger om).') +
+      '<br>📄 <a href="' + SITE_ROOT + 'recept/' + valdKatMapp() + '/' + encodeURIComponent(fil) + '" target="_blank" rel="noopener"><b>Öppna receptet nu</b></a>' +
+      (res.url ? ' · <a href="' + res.url + '" target="_blank" rel="noopener">Visa på GitHub</a>' : '') +
+      '<br>🧹 <b>Formuläret är tömt</b> – klistra in nästa recept direkt!</div>';
+    if (direkt) {
+      /* öppna receptet automatiskt i ny flik */
+      try { window.open(SITE_ROOT + 'recept/' + valdKatMapp() + '/' + encodeURIComponent(fil), '_blank'); } catch (e) {}
+    }
+    /* 🧹 TÖM FORMULÄRET för nästa recept (användarens regel 2026-11-01)
+       – bekräftelsen flyttas upp till inklistringsrutan så den syns. */
+    tomFormular(msg);
+  } else {
+    out.innerHTML = '<div class="hint" style="border-left-color:#c0392b;background:#fdecea;">⚠️ <b>Kunde inte spara:</b> ' +
+      res.error + '<br>Prova igen, eller använd ⬇️ Ladda ner receptfilen som reserv.</div>';
+  }
+}
+
+/* 🧹 Nollställ hela skapa-flödet efter lyckad sparning – redo för
+   nästa recept. Bekräftelsebannern (med länk till det sparade
+   receptet) visas ovanför inklistringsrutan. */
+function tomFormular(bannerHtml) {
+  ['src', 'fNamn', 'fEmoji', 'fBeskr', 'fFil'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  const k = document.getElementById('fKat'); if (k) k.value = '';
+  PARSED = null; SUGGESTED = []; EXTRA = [];
+  ['mList', 'stats', 'prev', 'exList', 'saveResult'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.innerHTML = '';
+  });
+  const rb = document.getElementById('resBox');
+  if (rb) rb.classList.remove('visad');
+  doljFel();
+  let banner = document.getElementById('nyttKlar');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'nyttKlar';
+    const src = document.getElementById('src');
+    if (src && src.parentNode) src.parentNode.insertBefore(banner, src);
+    else document.body.insertBefore(banner, document.body.firstChild);
+  }
+  banner.innerHTML = bannerHtml || '';
+  try { document.getElementById('src').focus(); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+<script>
+/* 🎤 DIKTERA RECEPTET v2 (SPEC-punkt 186 – "funka och kunna koppla
+   ingredienser"): varje taluttag blir en EGEN RAD så radparsern
+   (parseText) hittar ingredienserna → de hamnar i tabellen och
+   kopplas automatiskt till ingrediensdatabasen (pris/kcal/butiks-
+   länkar) på den färdiga sidan, precis som inklistrad text.
+   · Röstkommandon: säg "ingredienser" resp. "gör så här" ENSAMT
+     → egna rubrikrader. "ny rad" → radbrytning mitt i ett uttag.
+   · Talade enheter normaliseras: "2 deciliter" → "2 dl",
+     "en halv" → "0,5" osv – så ING_RE matchar raden. */
+(function () {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var btn = document.getElementById('rostRecept');
+  if (!SR || !btn) return;
+  btn.style.display = '';
+  btn.title = 'Varje paus blir en ny rad. Säg "ingredienser" och "gör så här" som rubriker, "ny rad" för radbrytning.';
+  var rec = null;
+
+  function fixaEnheter(t) {
+    /* talade enheter efter ett tal → receptenheter (parsern kräver dem) */
+    t = t.replace(/\ben halv\b/gi, '0,5').replace(/\ben kvarts?\b/gi, '0,25');  /* FÖRE enhetsbytet: "en halv tesked" → "0,5 tsk" */
+    return t
+      .replace(/(\d[\d.,]*)\s*deciliter/gi, '$1 dl')
+      .replace(/(\d[\d.,]*)\s*centiliter/gi, '$1 cl')
+      .replace(/(\d[\d.,]*)\s*milliliter/gi, '$1 ml')
+      .replace(/(\d[\d.,]*)\s*liter/gi, '$1 l')
+      .replace(/(\d[\d.,]*)\s*matsked(?:ar)?/gi, '$1 msk')
+      .replace(/(\d[\d.,]*)\s*tesked(?:ar)?/gi, '$1 tsk')
+      .replace(/(\d[\d.,]*)\s*kryddmått/gi, '$1 krm')
+      .replace(/(\d[\d.,]*)\s*kilo(?:gram)?/gi, '$1 kg')
+      .replace(/(\d[\d.,]*)\s*gram/gi, '$1 g')
+      .replace(/(\d[\d.,]*)\s*stycken?/gi, '$1 st');
+  }
+  function tolka(t) {
+    t = fixaEnheter(String(t || '').trim());
+    if (/^(ingredienser|ingredienslista)[:,.!]?$/i.test(t)) return 'Ingredienser';
+    if (/^(gör så här|instruktioner|tillagning|stegen|steg för steg)[:,.!]?$/i.test(t)) return 'Gör så här';
+    /* "ny rad" mitt i uttaget → riktig radbrytning */
+    return t.replace(/\s*\b(ny rad|nästa rad|radbrytning)\b\s*/gi, '\n').trim();
+  }
+
+  btn.onclick = function () {
+    if (rec) { try { rec.stop(); } catch (e) {} rec = null; btn.style.background = '#2c3e50'; btn.textContent = '🎤 Diktera receptet'; return; }
+    rec = new SR();
+    rec.lang = 'sv-SE'; rec.continuous = true; rec.interimResults = false;
+    var ta = document.getElementById('src');
+    rec.onresult = function (e) {
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (!e.results[i].isFinal) continue;
+        var rad = tolka(e.results[i][0].transcript);
+        if (!rad) continue;
+        /* varje uttag = egen rad (parseText är radbaserad) */
+        ta.value = (ta.value ? ta.value.replace(/\s+$/, '') + '\n' : '') + rad;
+      }
+    };
+    rec.onerror = rec.onend = function () { if (rec) { rec = null; btn.style.background = '#2c3e50'; btn.textContent = '🎤 Diktera receptet'; } };
+    btn.style.background = '#c0392b'; btn.textContent = '⏹ Stoppa dikteringen – säg "ingredienser" / "gör så här" som rubriker';
+    try { rec.start(); } catch (e) { rec = null; }
+  };
+})();
+</script>
+<script src="../assets/spara.js"></script>
+<script src="../assets/varianter.js"></script>
+
+<!-- ============ IMPORT-MODAL (flyttad hit från recept.html, punkt 123) ============ -->
+<style>
+  #impBg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:300; overflow:auto; padding:20px; }
+  #impBg .imp-modal { background:#fff; border-radius:16px; max-width:560px; margin:40px auto; padding:24px 26px; position:relative; }
+  #impBg .imp-close { position:absolute; top:12px; right:12px; background:#ecf0f1; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer; font-family:inherit; }
+  #impDrop { border:2.5px dashed #d5cbb8; border-radius:12px; padding:30px 16px; text-align:center; color:#5f6e70; cursor:pointer; margin:12px 0; }
+  #impDrop.over { border-color:#e67e22; background:#fdf6ee; }
+  .imp-result { display:none; border-radius:10px; padding:12px 14px; font-size:.9rem; margin-top:10px; }
+  .imp-result.ok { display:block; background:#eafaf1; border:1.5px solid #27ae60; }
+  .imp-result.warn { display:block; background:#fdf3e6; border:1.5px solid #e67e22; }
+  .imp-result .btn { margin-top:10px; }
+</style>
+<div id="impBg" onclick="if(event.target===this)closeImport()">
+  <div class="imp-modal">
+    <button class="imp-close" onclick="closeImport()">✕ Stäng</button>
+    <h2>📥 Importera recept</h2>
+    <p style="font-size:.92rem;color:#5f6e70;margin:6px 0 4px;">
+      Släpp en receptfil (.html eller .pdf) här – HTML kontrolleras och lagas automatiskt
+      (site.js-raden, metadata) innan du laddar upp den till rätt receptkategori.</p>
+    <div id="impDrop" onclick="document.getElementById('impFile').click()">
+      📄 Släpp .html- eller .pdf-fil här<br>eller klicka för att välja
+    </div>
+    <input type="file" id="impFile" accept=".html,.htm,.pdf" style="display:none;" onchange="handleImportFile(this.files[0])">
+    <div class="imp-result" id="impRes"></div>
+    <p style="font-size:.85rem;color:#5f6e70;margin-top:14px;">💡 Vanlig text eller HTML-kod? Stäng rutan och klistra in direkt i fältet – det är huvudvägen!</p>
+  </div>
+</div>
+<script>
+/* ============ IMPORT: kontrollera & laga en receptfil (från recept.html) ============ */
+function openImport() { document.getElementById('impBg').style.display = 'block'; }
+function closeImport() { document.getElementById('impBg').style.display = 'none'; }
+(function () {
+  var drop = document.getElementById('impDrop');
+  ['dragover', 'dragenter'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f) handleImportFile(f); });
+})();
+function handleImportFile(file) {
+  if (!file) return;
+  var res = document.getElementById('impRes');
+  if (/\.pdf$/i.test(file.name)) {
+    res.className = 'imp-result ok';
+    res.innerHTML = '<b>✅ PDF-recept!</b> PDF:er behöver ingen kontroll – ladda upp direkt till recept-mappen så visas den automatiskt som kort på startsidan.' +
+      '<br><a class="btn sec" style="display:inline-block;text-decoration:none;margin-top:10px;" href="https://github.com/Tokke2/recept/upload/main/recept" target="_blank" rel="noopener">📤 Öppna GitHub-uppladdning</a>';
+    return;
+  }
+  if (!/\.html?$/i.test(file.name)) {
+    res.className = 'imp-result warn';
+    res.innerHTML = '⚠️ Välj en .html- eller .pdf-fil.';
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var t = reader.result;
+    var fixes = [], warns = [];
+    if (t.indexOf('assets/site.js') === -1) {
+      var snippet = '<script src="../../assets/site.js"><\/script>';
+      t = t.indexOf('</body>') !== -1 ? t.replace('</body>', snippet + '\n</body>') : t + '\n' + snippet;
+      fixes.push('La till site.js-raden (utskrift/delning/kockläge/energi)');
+    }
+    ['namn', 'emoji', 'beskrivning', 'taggar', 'maskiner'].forEach(function (n) {
+      if (t.indexOf('name="recept:' + n + '"') === -1) warns.push('Saknar metadata: recept:' + n);
+    });
+    if (t.indexOf('PLATS:') === -1) {
+      t = t.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- PLATS: /recept/' + file.name + '  (recept-mappen – läses in automatiskt) -->');
+      fixes.push('La till PLATS-märkning');
+    }
+    if (!/<ol[\s>]/i.test(t)) warns.push('Inga <ol>-steg hittades – kockläget får inga steg');
+    res.className = 'imp-result ' + (warns.length ? 'warn' : 'ok');
+    res.innerHTML = '<b>' + (warns.length ? '⚠️ Kontrollerad med anmärkningar' : '✅ Filen ser komplett ut!') + '</b>' +
+      (fixes.length ? '<ul>' + fixes.map(function (f) { return '<li>🔧 ' + f + '</li>'; }).join('') + '</ul>' : '') +
+      (warns.length ? '<ul>' + warns.map(function (w) { return '<li>⚠️ ' + w + ' <span style="color:#5f6e70;">(auto-fixas ej – visas utan detta på startsidan)</span></li>'; }).join('') + '</ul>' : '') +
+      '<button class="btn" id="impDl">⬇️ Ladda ner ' + (fixes.length ? 'lagad' : 'kontrollerad') + ' fil</button> ' +
+      '<a class="btn sec" style="display:inline-block;text-decoration:none;" href="https://github.com/Tokke2/recept/upload/main/recept" target="_blank" rel="noopener">📤 Öppna GitHub-uppladdning</a>';
+    document.getElementById('impDl').onclick = function () {
+      var blob = new Blob([t], { type: 'text/html' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = file.name;
+      a.click();
+    };
+  };
+  reader.readAsText(file);
+}
+</script>
+</body>
+</html>

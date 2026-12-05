@@ -93,6 +93,53 @@ kolla('design.css: morka faltregler med !important kvar (SPEC 339)',
 kolla('design.css: inline-vit-fangaren kvar (SPEC 340)',
       'html.mk-dark [style*="background:#fff"]' in dc)
 
+# ---------- 5) receptskaparen ar admin-only (SPEC 345) ----------
+try:
+    offentlig = open('nytt-recept.html', encoding='utf-8').read()
+except Exception:
+    offentlig = ''
+try:
+    admin_recept = open('bw-admin/nytt-recept.html', encoding='utf-8').read()
+except Exception:
+    admin_recept = ''
+try:
+    admin_index = open('bw-admin/index.html', encoding='utf-8').read()
+except Exception:
+    admin_index = ''
+sp2 = open('assets/spara.js', encoding='utf-8').read()
+site = open('assets/site.js', encoding='utf-8').read()
+kolla('publika nytt-recept.html saknar skapa-/uppladdningsfunktion',
+      not re.search(r'id=["\'](?:src|saveBtn|impFile)["\']|function\s+(?:analyze|saveDirect)\s*\(|type=["\']file["\']|github\.com/Tokke2/recept/upload', offentlig, re.I))
+kolla('receptskaparen finns under /bw-admin/ och ar noindex',
+      'id="src"' in admin_recept and 'id="saveBtn"' in admin_recept and
+      'name="robots" content="noindex, nofollow"' in admin_recept)
+kolla('adminens receptskapare laddar spara.js men inte site.js',
+      '<script src="../assets/spara.js"></script>' in admin_recept and
+      not re.search(r'<script\s+src=["\'](?:\.\./)*assets/site\.js["\']\s*>\s*</script>', admin_recept, re.I))
+kolla('receptflik finns i PIN-skyddade adminpanelen',
+      'data-sida="nytt-recept.html"' in admin_index)
+kolla('PIN-grinden omfattar alla /bw-admin/-undersidor',
+      'bw-admin(?:\\/.*)?$' in sp2)
+kolla('offentlig toppmeny listar inte receptskaparen',
+      "file: 'nytt-recept.html'" not in site)
+
+# Ocksa statiska sidor och PWA/sitemap far inte exponera den gamla URL:en.
+oppna_lankar = []
+for f in filer:
+    if not f.endswith('.html') or f.startswith('bw-admin/'):
+        continue
+    try:
+        inneh = open(f, encoding='utf-8', errors='ignore').read()
+    except Exception:
+        continue
+    if re.search(r'<a\b[^>]*href=["\'][^"\']*nytt-recept\.html', inneh, re.I):
+        oppna_lankar.append(f)
+kolla('inga publika HTML-lankar till receptskaparen', not oppna_lankar)
+if oppna_lankar:
+    print('  Publika lankar i: ' + ', '.join(oppna_lankar))
+kolla('PWA-genvag listar inte receptskaparen', './nytt-recept.html' not in open('manifest.json', encoding='utf-8').read())
+kolla('sitemap listar inte den gamla offentliga URL:en', 'https://tokke2.github.io/recept/nytt-recept.html' not in open('sitemap.xml', encoding='utf-8').read())
+
 if fel:
     print('\nGRINDTESTET RODT: %d fel - bygget stoppas.' % len(fel))
     sys.exit(1)

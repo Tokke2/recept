@@ -31,13 +31,6 @@
       "description": "Program och tider för alla maskiner",
       "url": "./maskindatabas.html?source=shortcut",
       "icons": [{ "src": "images/icon-192.png?v=2", "sizes": "192x192" }]
-    },
-    {
-      "name": "Skapa nytt recept",
-      "short_name": "Generator",
-      "description": "Bygg recept av ingredienser",
-      "url": "./nytt-recept.html?source=shortcut",
-      "icons": [{ "src": "images/icon-192.png?v=2", "sizes": "192x192" }]
     }
   ]
 }

@@ -13,7 +13,7 @@
      varianter visas med "ej verifierad ännu". Ägaren kan alltid
      testa, och ✅-verifierar via knapp i upplåst läge.
    · 1194: valfri bild per variant (URL, t.ex. ur galleriet).
-   · 1188: på nytt-recept.html bevakas receptnamnet – liknar det
+   · 1188: i adminens receptskapare bevakas receptnamnet – liknar det
      ett befintligt recept föreslås en VARIANT i stället.
 
    Data: json/varianter.json { varianter: { "recept/kat/fil.html":
@@ -24,6 +24,7 @@
 
   var MASKINORD = /\s*[–—-]?\s*\b(bakmaskin(en)?|airfryer(n)?|glassmaskin(en)?|matberedare(n)?|blender(n)?|mixer(n)?|riskokare(n)?|maskin(en)?)\b\s*/gi;
   var JSONFIL = 'json/varianter.json';
+  var ROOT = window.__MK_ROOT || './';
   var TESTKEY = 'mk-variant-test';
 
   function esc(t) {
@@ -65,7 +66,7 @@
       }
       if (!hit) { if (gammalt) gammalt.remove(); return; }
       var visat = tvattaNamn(hit.fil.replace(/^.*\//, '').replace(/\.html$/, '').replace(/-/g, ' '));
-      var html = '🧬 <b>Liknar ett recept som redan finns:</b> <a href="recept/' + esc(hit.fil) + '" target="_blank" rel="noopener" style="color:#8e44ad;font-weight:700;">' + esc(visat) + '</a>.' +
+      var html = '🧬 <b>Liknar ett recept som redan finns:</b> <a href="' + esc(ROOT + 'recept/' + hit.fil) + '" target="_blank" rel="noopener" style="color:#8e44ad;font-weight:700;">' + esc(visat) + '</a>.' +
         '<br>Gör hellre en <b>variant</b>: öppna receptet → lås upp ✏️ → <b>➕ Ny variant</b> – så slipper du dubbletter.';
       if (gammalt) { gammalt.innerHTML = html; return; }
       var tips = document.createElement('div');
@@ -79,7 +80,7 @@
     function startaNy() {
       var falt = document.getElementById('fNamn');
       if (!falt) { setTimeout(startaNy, 500); return; }
-      fetch('json/recept-index.json?x=' + Date.now(), { cache: 'no-store' })
+      fetch(ROOT + 'json/recept-index.json?x=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (d) { index = (d && d.recept) || []; falt.addEventListener('input', kolla); kolla(); })
         .catch(function () {});

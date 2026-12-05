@@ -99,7 +99,7 @@
 <body>
 
 <h1>🕵️ Adminpanelen</h1>
-<p class="under">Hemlig ägarsida – inlägg, galleri, sociala medier, merch och inkorg. Allt sparas direkt till repot (synligt live inom ~2 min).</p>
+<p class="under">Hemlig ägarsida – recept, inlägg, galleri, sociala medier, merch och inkorg. Receptskaparen och uppladdningen är PIN-skyddade.</p>
 <div style="display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 10px;">
   <span class="mini" id="adm-lage" style="align-self:center;"></span>
   <a class="knapp ghost" href="../index.html" style="font-size:.8rem;text-decoration:none;display:inline-block;">🏠 Till sajten</a>
@@ -108,6 +108,7 @@
 
 <div class="flikar" role="tablist">
   <button data-flik="inlagg" class="on">📝 Inlägg</button>
+  <button type="button" data-sida="nytt-recept.html">🍳 Recept</button>
   <button data-flik="galleri">🖼️ Galleri</button>
   <button data-flik="some">📣 Sociala medier</button>
   <button data-flik="shorts">🎬 Shorts</button>
@@ -359,6 +360,8 @@
   /* ---------- flikväxlingen ---------- */
   document.querySelectorAll('.flikar button').forEach(function (b) {
     b.onclick = function () {
+      var sida = b.getAttribute('data-sida');
+      if (sida) { location.href = sida; return; }
       document.querySelectorAll('.flikar button').forEach(function (x) { x.classList.toggle('on', x === b); });
       document.querySelectorAll('.panel').forEach(function (p) {
         p.classList.toggle('on', p.id === 'panel-' + b.getAttribute('data-flik'));
