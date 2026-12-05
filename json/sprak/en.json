@@ -3738,7 +3738,27 @@
   "– butiksdiskar eller inköpslista": "– shop counters or shopping list",
   "🥣 Sås": "🥣 Sauce",
   "Syn & läsbarhet: textstorlek och hög kontrast": "Vision & readability: text size and high contrast",
-  "Syn och läsbarhet": "Sight and readability"
+  "Syn och läsbarhet": "Sight and readability",
+  ". Nya recept läggs in och granskas av administratören.": ". New recipes are entered and reviewed by the administrator.",
+  "Alla recept sorterade i flikar per maskin. Sök, filtrera och betygsätt.": "All recipes sorted into tabs per machine. Search, filter and rate.",
+  "Bläddra per maskin, sök, filtrera och hitta recept till dina maskiner.": "Browse by machine, search, filter and find recipes for your machines.",
+  "Den här gamla sidan innehåller inte längre något formulär eller någon uppladdningsfunktion.": "This old page no longer contains a form or upload function.",
+  "Har du ett önskemål? Skicka in idén via": "Do you have a request? Submit the idea via",
+  "Lämna önskemål →": "Leave wishes →",
+  "Receptgeneratorn har flyttats – Mitt Maskinkök": "The recipe generator has been moved – My Machine Kitchen",
+  "Receptskapande och uppladdning är nu tillgängligt endast i den PIN-skyddade adminpanelen.": "Recipe creation and uploading is now only available in the PIN protected admin panel.",
+  "Receptskaparen har flyttats – Mitt Maskinkök": "The recipe creator has been moved – My Machine Kitchen",
+  "Skapa och ladda upp nya recept görs nu endast från den PIN-skyddade adminpanelen.": "Creating and uploading new recipes is now done only from the PIN-protected admin panel.",
+  "Skicka in idéer till kommande recept": "Submit ideas for upcoming recipes",
+  "Skicka in receptidéer. Nya recept läggs in och granskas av administratören.": "Submit recipe ideas. New recipes are entered and reviewed by the administrator.",
+  "Till Mitt Maskinkök": "To My Machine Kitchen",
+  "receptönskelistan": "the recipe wish list",
+  "Önska ett recept": "Request a recipe",
+  "Önska nya recept": "Want new recipes",
+  "önska ett nytt recept": "wish for a new prescription",
+  "🍳 Receptskaparen har flyttats": "🍳 The recipe creator has been moved",
+  "💌 Receptönskelistan": "💌 The recipe wish list",
+  "📝 Receptgeneratorn har flyttats": "📝 The recipe generator has been moved"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3748,7 +3768,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3737,
+ "_auto_genererade": 3757,
  "_senast_robot": "2026-12-05",
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
