@@ -2,20 +2,11 @@
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
   "rader": 266,
-  "osynkade": 42,
+  "osynkade": 41,
   "tvetydiga": 0,
-  "oanvanda": 29
+  "oanvanda": 28
  },
  "osynkade": [
-  {
-   "namn": "Majsmjöl finmalt",
-   "antal": 3,
-   "recept": [
-    "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
-    "brod/majsfrallor-bakmaskin.html",
-    "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html"
-   ]
-  },
   {
    "namn": "Bakpulver",
    "antal": 3,
@@ -328,7 +319,6 @@
   "Kyckling Filé Fryst",
   "Laxfilé",
   "Lök Vit Stor Klass 1",
-  "Majsmjöl Finmalet",
   "Mango Fryst",
   "Nötfärs 12%",
   "Olivolja Classico Extra Virgin",
