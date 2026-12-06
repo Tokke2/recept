@@ -111,10 +111,7 @@
       "kalla": "willys.se (jamforpris kr/kg) · redigerad 2026-11-29 · redigerad 2026-11-29",
       "lank": "https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST",
       "uppdaterad": "2026-11-08",
-      "noll_ok": true,
-      "alias": [
-        "Bakpulver"
-      ]
+      "noll_ok": true
     },
     {
       "id": "salt",
@@ -515,7 +512,10 @@
       "fiber": 0,
       "lank": "https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST",
       "kalla": "willys.se (jamforpris kr/kg)",
-      "uppdaterad": "2026-11-08"
+      "uppdaterad": "2026-11-08",
+      "alias": [
+        "Riven ost (Hushållsost/Gouda)🛒"
+      ]
     },
     {
       "id": "hushallsost-26",
