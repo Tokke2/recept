@@ -3829,7 +3829,23 @@
   "➕ Ny variant (ägare)": "➕ New variant (owner)",
   "🥓 Baconmuffins med Turkisk yoghurt i airfryer": "🥓 Bacon muffins with Turkish yogurt in air fryer",
   "🥓 Baconmuffins med Turkisk yoghurt i airfryer – Ninja AF500EUCP (koppar/svart) & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🥓 Bacon muffins with Turkish yogurt in airfryer - Ninja AF500EUCP (copper/black) & COSORI CAF-TF101S (Dual Blaze TwinFry) | My Machine Kitchen",
-  "🧬 Varianter av receptet": "🧬 Variants of the recipe"
+  "🧬 Varianter av receptet": "🧬 Variants of the recipe",
+  "1 påse": "1 bag",
+  "Baconmuffins med Turkisk yoghurt – receptet har flyttat": "Bacon muffins with Turkish yogurt - the recipe has moved",
+  "Justera program & tid för denna maskindel (uppdaterar recept:maskiner-metan så samlingen visar rätt tid)": "Adjust program & time for this machine part (updates recipe:machines-meta so collection shows correct time)",
+  "Välj samling": "Select collection",
+  "admin ska kunna koppla receptet till rätt del": "admin must be able to link the recipe to the right part",
+  "admin vid redigering ska kunna justera tid för maskin t.ex. Steg 6: COSORI ... Bake (Baka) · 17 min": "admin when editing must be able to adjust time for machine e.g. Step 6: COSORI ... Bake · 17 min",
+  "byter man recept eller lämnar sidan utan att spara ska man frågas": "if you change recipes or leave the page without saving, you must be asked",
+  "clatronic-bba3774: 8. Dough (Deg) · 1:30 h (Timer OK) (verifierad 2026-07-05)": "clatronic-bba3774: 8. Dough (Dough) · 1:30 h (Timer OK) (verified 2026-07-05)",
+  "färska": "fresh",
+  "i variant ska man kunna göra pizzatoppning, så man kan se total kcal för deg + toppning": "in a variant, you should be able to make pizza toppings, so you can see the total kcal for dough + topping",
+  "när en gång verifierad ska den tas bort och ej synas": "once verified it should be removed and not visible",
+  "påse": "bag",
+  "⏱️ Program & tid uppdaterade – spara receptet för att fastna på sajten": "⏱️ Program & time updated - save the recipe to stick to the site",
+  "🔥 kcal kan inte beräknas – ingredienserna matchar inte databasen": "🔥 kcal cannot be calculated - the ingredients do not match the database",
+  "🥓 Baconmuffins med Turkisk yoghurt har flyttat till": "🥓 Bacon muffins with Turkish yogurt have moved to",
+  "🥔 Tillbehör": "🥔 Accessories"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3839,7 +3855,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3828,
+ "_auto_genererade": 3844,
  "_senast_robot": "2026-12-06",
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
