@@ -1160,17 +1160,94 @@
       });
       if (!stegKort || stegKort.querySelector('.mk-addmaskin')) return;
 
-      /* ✕ på befintliga maskinsteg-rutor */
+      /* ✕ på befintliga maskinsteg-rutor + ⏱️ tid-justering
+         (användarens order: "admin vid redigering ska kunna justera
+         tid för maskin t.ex. Steg 6: COSORI ... Bake (Baka) · 17 min") */
       document.querySelectorAll('.machine-step').forEach(function (ms) {
-        if (ms.querySelector('.mk-rowbtn')) return;
-        var del = document.createElement('button');
-        del.className = 'mk-rowbtn del no-print';
-        del.textContent = '✕';
-        del.title = 'Ta bort maskinrutan';
-        del.contentEditable = 'false';
-        del.onclick = function () { ms.remove(); markDirty(); };
-        ms.appendChild(del);
+        if (!ms.querySelector('.mk-rowbtn')) {
+          var del = document.createElement('button');
+          del.className = 'mk-rowbtn del no-print';
+          del.textContent = '✕';
+          del.title = 'Ta bort maskinrutan';
+          del.contentEditable = 'false';
+          del.onclick = function () { ms.remove(); markDirty(); };
+          ms.appendChild(del);
+        }
+        if (!ms.querySelector('.mk-tidbtn') && ms.querySelector('.prog')) {
+          var tb = document.createElement('button');
+          tb.className = 'mk-rowbtn mk-tidbtn no-print';
+          tb.textContent = '⏱️';
+          tb.title = 'Justera program & tid för denna maskindel (uppdaterar recept:maskiner-metan så samlingen visar rätt tid)';
+          tb.contentEditable = 'false';
+          tb.onclick = function () { justeraMaskintid(ms); };
+          ms.appendChild(tb);
+        }
       });
+
+      /* ⏱️ dialogen: program & tid fritt redigerbart – ändrar
+         .prog-span i rutan OCH motsvarande rad i recept:maskiner-metan */
+      function justeraMaskintid(ms) {
+        if (document.getElementById('mk-tid-bg')) return;
+        var prog = ms.querySelector('.prog');
+        var h3 = ms.querySelector('h3');
+        var bg = document.createElement('div');
+        bg.id = 'mk-tid-bg';
+        bg.className = 'no-print';
+        bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:330;display:flex;align-items:center;justify-content:center;padding:16px;';
+        bg.innerHTML =
+          '<div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:22px 26px;font-family:Segoe UI,system-ui,sans-serif;color:#2c3e50;">' +
+            '<h3 style="margin:0 0 6px;">⏱️ Justera program &amp; tid</h3>' +
+            '<p style="font-size:.8rem;color:#5f6e70;margin:0 0 12px;">' + (h3 ? h3.textContent.split('·')[0].trim() : '') + '</p>' +
+            '<label style="display:block;font-size:.75rem;font-weight:700;color:#5f6e70;text-transform:uppercase;margin-bottom:4px;">Program &amp; tid (visas i receptet och i metan)</label>' +
+            '<input id="mk-tid-prog" type="text" style="width:100%;padding:10px 12px;border:2px solid #e8e2d8;border-radius:10px;font-size:.92rem;font-family:inherit;" value="' + String(prog.textContent || '').replace(/"/g, '&quot;') + '">' +
+            '<div style="font-size:.75rem;color:#5f6e70;margin-top:6px;">Skriv t.ex. "Bake (Baka) · 17 min" eller "8. Dough (Deg) · 1:30 h". Texten hamnar också i recept:maskiner-metan så receptsamlingen visar rätt tid.</div>' +
+            '<div style="display:flex;gap:10px;margin-top:14px;">' +
+              '<button id="mk-tid-ok" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-family:inherit;">💾 Spara ändringen</button>' +
+              '<button id="mk-tid-nej" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-family:inherit;">Avbryt</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(bg);
+        var ned = false;
+        bg.addEventListener('mousedown', function (e) { ned = (e.target === bg); });
+        bg.addEventListener('click', function (e) { if (e.target === bg && ned) bg.remove(); });
+        bg.querySelector('#mk-tid-nej').onclick = function () { bg.remove(); };
+        bg.querySelector('#mk-tid-ok').onclick = function () {
+          var ny = bg.querySelector('#mk-tid-prog').value.replace(/\s+/g, ' ').trim();
+          if (!ny) return;
+          prog.textContent = ny;
+          uppdateraMaskinMeta(ms, ny);
+          markDirty();
+          if (window.__MK_TOAST) window.__MK_TOAST('⏱️ Program & tid uppdaterade – spara receptet för att fastna på sajten');
+          bg.remove();
+        };
+        bg.querySelector('#mk-tid-prog').focus();
+      }
+
+      /* metaraden recept:maskiner: hitta raden för DENNA maskinruta
+         (matchar rubrik-texten före '·' mot radens head) och byt ut
+         program/tid-delen */
+      function uppdateraMaskinMeta(ms, nyProg) {
+        var mEl = document.querySelector('meta[name="recept:maskiner"]');
+        if (!mEl) return;
+        var h3 = ms.querySelector('h3');
+        var progEl = ms.querySelector('.prog');
+        if (!h3 || !progEl) return;
+        var full = h3.textContent.replace(/\s+/g, ' ');
+        var progTxt = progEl.textContent.replace(/\s+/g, ' ');
+        var ix = full.indexOf(progTxt);
+        var prefix = (ix > 0 ? full.slice(0, ix) : full.replace(progTxt, '')).replace(/[\s·]+$/, '').trim();
+        var norm = function (s) { return s.replace(/\s+/g, ' ').toLowerCase(); };
+        var delar = String(mEl.getAttribute('content') || '').split('|');
+        var pre = norm(prefix), idx = -1;
+        for (var i = 0; i < delar.length; i++) {
+          var head = norm(delar[i].trim().split('·')[0]);
+          if (head && (pre.indexOf(head) !== -1 || head.indexOf(pre) !== -1)) { idx = i; break; }
+        }
+        if (idx === -1) return;   /* ingen metarad hittad – sidan ändras ändå */
+        var headOrig = delar[idx].trim().split('·')[0].trim();
+        delar[idx] = headOrig + ' · ' + nyProg;
+        mEl.setAttribute('content', delar.join(' | '));
+      }
 
       var add = document.createElement('button');
       add.className = 'mk-addrow mk-addmaskin no-print';
@@ -1417,7 +1494,7 @@
 
     /* 🗂️ Kategorier (samma lista som recept.html) + nuvarande värden ur meta */
     var KATTER = [
-      ['', '🤖 Auto (gissas)'], ['husdjur', '🐶 Husdjur'], ['sas', '🥣 Sås & dressing'], ['sylt', '🫙 Sylt & marmelad'],
+      ['', '🤖 Auto (gissas)'], ['tillbehor', '🥔 Tillbehör'], ['husdjur', '🐶 Husdjur'], ['sas', '🥣 Sås & dressing'], ['sylt', '🫙 Sylt & marmelad'],
       ['saft', '🧃 Saft & dryck'], ['glass', '🍦 Glass & fryst'], ['snacks', '🥨 Snacks'],
       ['brod', '🍞 Bröd'], ['deg', '🥖 Deg'], ['bakning', '🍰 Bakning & fika'],
       ['efterratt', '🍮 Efterrätt'], ['varmratt', '🍲 Varmrätter'], ['ovrigt', '🍽️ Övrigt']
@@ -1505,6 +1582,11 @@
   function warnUnload(e) {
     if (editing && dirty) { e.preventDefault(); e.returnValue = ''; }
   }
+  /* 🔗 HOOKAR för receptnav.js (användarens order "byter man recept
+     eller lämnar sidan utan att spara ska man frågas"): osparat-
+     status + spara-funktion exponeras, gaTill() frågar innan bytet. */
+  window.__MK_EDI_UNSAVED = function () { return !!(editing && dirty); };
+  window.__MK_EDI_SAVE = function () { return saveToSite(); };
 
   /* Avsluta kräver sparning först (eller uttryckligt "släng ändringarna") */
   function tryStopEdit() {

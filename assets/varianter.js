@@ -172,6 +172,88 @@
     return /^https?:\/\//i.test(u) ? u : ROT + u.replace(/^\/+/, '');
   }
 
+  /* 🔥 KCAL FÖR VARIANTEN (användarens order: "i variant ska man
+     kunna göra pizzatoppning, så man kan se total kcal för deg +
+     toppning"): varje variants extraingredienser räknas mot
+     ingrediensdatabasen + grundreceptets kcal ur sidans egen
+     ingredienslängd. ÄRLIGHET: bara ingredienser som matchar
+     databasen räknas – alltid märkt ungefärligt. */
+  var KDB = null;
+  function laddaKdb() {
+    if (KDB) return Promise.resolve(KDB);
+    return fetch(ROOT + 'json/ingredienser.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { KDB = d.ingredienser || []; return KDB; })
+      .catch(function () { KDB = []; return KDB; });
+  }
+  function matchaIng(namn) {
+    var n = String(namn || '').toLowerCase().replace(/[\u{1F300}-\u{1FAFF}🧬]/gu, '').trim();
+    if (!n) return null;
+    var STOP = ['med', 'och', 'finmalt', 'riven', 'rivna', 'färsk', 'färska', 'fryst', 'frysta', 'klass'];
+    var ord = n.split(/[^a-zåäö0-9%]+/).filter(function (w) { return w.length > 3 && STOP.indexOf(w) === -1; });
+    var bast = null, bastP = 0;
+    KDB.forEach(function (d) {
+      var dn = String(d.namn || '').toLowerCase();
+      var alias = [dn].concat((d.alias || []).map(function (a) { return String(a).toLowerCase(); }));
+      alias.forEach(function (pn) {
+        var p = 0;
+        if (pn === n) p = 100;
+        else if (pn.indexOf(n) === 0 || n.indexOf(pn) === 0) p = 70;
+        else if (pn.indexOf(n) !== -1 || n.indexOf(pn) !== -1) p = 60;
+        else if (ord.length) {
+          var pOrd = pn.split(/[^a-zåäö0-9%]+/);
+          var tr = ord.filter(function (w) { return pOrd.some(function (x) { return x === w || x.indexOf(w) === 0 || w.indexOf(x) === 0; }); }).length;
+          if (tr) p = 20 + tr * 15;
+        }
+        if (p > bastP) { bastP = p; bast = d; }
+      });
+    });
+    return bastP >= 35 ? bast : null;
+  }
+  function gramAvText(text) {
+    var m = String(text || '').match(/([\d.,]+)\s*g\b/i);
+    return m ? parseFloat(m[1].replace(',', '.')) : 0;
+  }
+  /* grundreceptets kcal (hela satsen) ur ingredienskartan + databasen */
+  var DEG_KCAL = null;
+  function raknaDeg() {
+    if (DEG_KCAL !== null) return Promise.resolve(DEG_KCAL);
+    return laddaKdb().then(function () {
+      var tbl = ingTabell();
+      if (!tbl) { DEG_KCAL = 0; return 0; }
+      var kcal = 0, gTot = 0;
+      tbl.querySelectorAll('tr').forEach(function (tr) {
+        if (tr.classList.contains('tot') || tr.classList.contains('total')) return;
+        var tds = tr.querySelectorAll('td');
+        if (tds.length < 2) return;
+        var namn = (tr.getAttribute('data-namn') || tds[0].textContent || '').trim();
+        var g = gramAvText(tr.getAttribute('data-mangd') || tds[1].textContent || '');
+        if (!namn || !g) return;
+        var d = matchaIng(namn);
+        gTot += g;
+        if (d) kcal += (+d.kcal || 0) * g / 100;
+      });
+      DEG_KCAL = (gTot >= 50) ? kcal : 0;
+      return DEG_KCAL;
+    });
+  }
+  function variantKcal(v) {
+    return raknaDeg().then(function (deg) {
+      var tk = 0;
+      (v.ingredienser || []).forEach(function (rad) {
+        var d = delaRad(rad);
+        var g = gramAvText(d.mangd);
+        if (!g) return;
+        var ing = matchaIng(d.namn);
+        if (ing) tk += (+ing.kcal || 0) * g / 100;
+      });
+      var tot = (deg || 0) + tk;
+      var pm = ((document.querySelector('meta[name="recept:portioner"]') || {}).content || '').match(/(\d+)/);
+      var st = (pm && +pm[1] >= 2) ? tot / +pm[1] : 0;
+      return { deg: deg || 0, topp: tk, tot: tot, st: st };
+    });
+  }
+
   function rita(lista) {
     var agare = arUpplast();
     var test = aktivTest();
@@ -187,7 +269,7 @@
     if (lista.length) {
       h += '<div style="margin-top:9px;display:flex;flex-direction:column;gap:11px;">' + lista.map(function (v, i) {
         var kor = test && test.namn === v.namn;
-        var rad = '<div style="border-left:3px solid #8e44ad;padding:2px 0 2px 11px;">' +
+        var rad = '<div style="border-left:3px solid #8e44ad;padding:2px 0 2px 11px;" data-var-i="' + i + '">' +
           '<b>' + esc(v.namn) + '</b> ' +
           (v.verifierad
             ? '<span style="font-size:.72rem;background:rgba(39,174,96,.12);color:#27ae60;border:1px solid #27ae60;border-radius:999px;padding:2px 9px;font-weight:700;">✅ Verifierad ' + esc(v.verifierad) + '</span>'
@@ -199,6 +281,7 @@
         }
         if (v.ingredienser && v.ingredienser.length) {
           rad += '<div style="font-size:.8rem;margin-top:5px;color:var(--dark,#2c3e50);">🥕 <b>Extra:</b> ' + v.ingredienser.map(esc).join(' · ') + '</div>';
+          rad += '<div class="mk-var-kcal" style="font-size:.8rem;margin-top:3px;color:var(--muted,#5f6e70);">🔥 räknar kcal …</div>';
         }
         if (v.verifierad || agare) {
           rad += '<button class="mk-var-testa no-print" data-i="' + i + '" style="margin-top:8px;background:' + (kor ? '#27ae60' : '#8e44ad') + ';color:#fff;border:none;border-radius:9px;padding:8px 14px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;">' +
@@ -232,6 +315,24 @@
       var vald = lista.filter(function (v) { return v.namn === test.namn; })[0];
       if (vald) laggIngRader(vald);
     }
+    /* 🔥 fyll i kcal-raderna i bakgrunden (deg + toppning = total) */
+    lista.forEach(function (v, i) {
+      if (!v.ingredienser || !v.ingredienser.length) return;
+      variantKcal(v).then(function (k) {
+        var cell = el.querySelector('[data-var-i="' + i + '"] .mk-var-kcal');
+        if (!cell) return;
+        var delar = [];
+        if (k.deg) delar.push('deg ≈ ' + Math.round(k.deg) + ' kcal');
+        if (k.topp) delar.push('toppning ≈ ' + Math.round(k.topp) + ' kcal');
+        if (k.deg || k.topp) {
+          delar.push('<b>totalt ≈ ' + Math.round(k.tot) + ' kcal</b>');
+          if (k.st) delar.push('≈ ' + Math.round(k.st) + ' kcal/portion');
+          cell.innerHTML = '🔥 ' + delar.join(' · ') + ' <span style="opacity:.75;">(ungefärligt – bara ingredienser som finns i databasen räknas)</span>';
+        } else {
+          cell.textContent = '🔥 kcal kan inte beräknas – ingredienserna matchar inte databasen';
+        }
+      });
+    });
   }
 
   function vaxlaTest(lista, i) {

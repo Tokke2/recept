@@ -57,6 +57,13 @@
   section.recept > h2 { font-size:1.45rem; margin-bottom:18px; }
 
   /* 🎨 SPEC 314: inramade flikar (samma stil som adminpanelens SPEC 291-flikar) */
+  .collectionbar { display:flex; gap:8px; flex-wrap:wrap; background:var(--card); border:2px solid #e5ddd0;
+                   border-radius:16px; padding:8px; box-shadow:0 2px 12px rgba(0,0,0,.06); margin-bottom:10px; }
+  .collection-tab { display:flex; align-items:center; gap:8px; min-height:44px; background:var(--bg); border:2px solid #e5ddd0;
+                    border-radius:12px; padding:10px 16px; color:var(--dark); font-family:inherit; font-size:.95rem; font-weight:700; cursor:pointer; }
+  .collection-tab:hover { border-color:var(--dark); transform:translateY(-1px); }
+  .collection-tab.active { background:var(--dark); border-color:var(--dark); color:#fff; box-shadow:0 3px 10px rgba(44,62,80,.25); }
+  .collection-tab .n { opacity:.75; font-size:.8rem; }
   .tabbar { display:flex; gap:8px; flex-wrap:wrap; background:var(--card); border:2px solid #e5ddd0;
             border-radius:16px; padding:10px; box-shadow:0 2px 12px rgba(0,0,0,.06); margin-bottom:10px; }
   .katbar { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px; }
@@ -240,7 +247,8 @@
 
   <!-- ================= RECEPT MED FLIKAR ================= -->
   <section class="recept" id="recept">
-    <h2>📖 Recept</h2>
+    <h2>📖 Receptsamlingen</h2>
+    <div class="collectionbar no-print" id="collectionbar" role="tablist" aria-label="Välj samling"></div>
     <div class="tabbar" id="tabbar"></div>
     <div class="katbar no-print" id="katbar"></div>
     <div class="toolrow no-print">
@@ -313,12 +321,13 @@ window.__MK_AIBILD = function (img) {
    Recept läses ENBART från main/recept/*.html
    Flikar: Alla recept + en flik per maskin (byggs automatiskt)
    ============================================================ */
-let DB = { maskiner: [] }, RECIPES = [], activeTab = 'all', activeKat = 'all';
+let DB = { maskiner: [] }, RECIPES = [], activeTab = 'all', activeKat = 'all', activeCollection = 'recipes';
 
 /* ============ KATEGORIER (central prioriterad lista) ============
    Första träffen (taggar + namn) vinner – specifikt före generellt. */
 const KATEGORIER = [
   { id:'matratt',   namn:'Maträtter',       emoji:'🍽️' },
+  { id:'tillbehor', namn:'Tillbehör',       emoji:'🥔' },
   { id:'husdjur',   namn:'Husdjur',         emoji:'🐶' },
   { id:'sas',       namn:'Sås & dressing',  emoji:'🥣' },
   { id:'sylt',      namn:'Sylt & marmelad', emoji:'🫙' },
@@ -335,6 +344,7 @@ const KATEGORIER = [
 /* PRIORITERAD ordlista (som emoji.js): första träffen vinner.
    Specifikt före generellt: smulpaj→bakning FÖRE deg, pizzadeg→deg FÖRE pizza→varmrätt. */
 const KAT_ORD = [
+  ['kokt ris','tillbehor'],['kokt potatis','tillbehor'],['kokta potatis','tillbehor'],['kokt pasta','tillbehor'],['tillbehör','tillbehor'],['tillbehor','tillbehor'],
   ['hund','husdjur'],['husdjur','husdjur'],['katt','husdjur'],
   ['dressing','sas'],['ketchup','sas'],['majonnäs','sas'],['aioli','sas'],['dipp','sas'],
   ['sylt','sylt'],['marmelad','sylt'],['chutney','sylt'],['inlagd','sylt'],
@@ -465,7 +475,7 @@ async function init() {
         namn: r.namn,
         emoji: r.emoji || '🍽️',
         beskrivning: 'Komplett maträtt: ' + r.delar.map(d =>
-          d.fil.replace(/^ing:/, '').replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').slice(0, 30) + ' ' + d.g + ' g').join(' · '),
+          d.fil.replace(/^ing:/, '').replace(/^.*\//, '').replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').slice(0, 30) + ' ' + d.g + ' g').join(' · '),
         taggar: ['maträtt'],
         kategori: 'matratt',
         maskiner: [],
@@ -478,8 +488,10 @@ async function init() {
   } catch (e) {}
 
   RECIPES.sort((a, b) => a.namn.localeCompare(b.namn, 'sv'));
+  const dishCount = RECIPES.filter(r => r.arRatt).length;
   document.getElementById('heroStats').innerHTML =
-    `<span class="stat">📖 ${RECIPES.length} recept</span>` +
+    `<span class="stat">📖 ${RECIPES.length - dishCount} recept</span>` +
+    `<span class="stat">🍽️ ${dishCount} maträtter</span>` +
     `<span class="stat">🔧 ${DB.maskiner.length} maskiner</span>` +
     `<span class="stat">👨‍🍳 Kockläge på alla recept</span>`;
 
@@ -568,7 +580,8 @@ function lasUrlFiltren() {
     const p = new URLSearchParams(location.search);
     if (p.get('q')) document.getElementById('q').value = p.get('q');
     if (p.get('m')) activeTab = p.get('m');
-    if (p.get('k')) activeKat = p.get('k');
+    if (p.get('c') === 'matratter' || p.get('k') === 'matratt') activeCollection = 'matratter';
+    if (p.get('k') && p.get('k') !== 'matratt') activeKat = p.get('k');
     if (p.get('tid') && ['30', '60', '120'].includes(p.get('tid'))) document.getElementById('tidFilter').value = p.get('tid');
     if (p.get('sort')) { const so = document.getElementById('sort'); if ([...so.options].some(o => o.value === p.get('sort'))) so.value = p.get('sort'); }
     (p.get('f') || '').split(',').forEach(f => {
@@ -648,6 +661,34 @@ async function loadGlobalRatings() {
 /* 🔧 MASKINVÄLJAREN (punkt 148, användarens designorder): flikraden
    ersatt med filter – "Alla recept" är standard, skalar hur många
    maskiner som helst och tar en rad på mobilen. */
+function buildCollectionTabs() {
+  const bar = document.getElementById('collectionbar');
+  if (!bar) return;
+  const recipeCount = RECIPES.filter(r => !r.arRatt).length;
+  const dishCount = RECIPES.filter(r => r.arRatt).length;
+  bar.innerHTML =
+    `<button type="button" class="collection-tab${activeCollection === 'recipes' ? ' active' : ''}" role="tab" aria-selected="${activeCollection === 'recipes'}" onclick="setCollection('recipes')">📖 Recept <span class="n">${recipeCount}</span></button>` +
+    `<button type="button" class="collection-tab${activeCollection === 'matratter' ? ' active' : ''}" role="tab" aria-selected="${activeCollection === 'matratter'}" onclick="setCollection('matratter')">🍽️ Maträtter <span class="n">${dishCount}</span></button>`;
+  const recipesView = activeCollection !== 'matratter';
+  document.getElementById('tabbar').style.display = recipesView ? '' : 'none';
+  document.getElementById('katbar').style.display = recipesView ? '' : 'none';
+  ['fProt', 'fLatt', 'fVerif', 'tidFilter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = recipesView ? '' : 'none';
+  });
+  const search = document.getElementById('q');
+  if (search) search.placeholder = activeCollection === 'matratter' ? '🔍 Sök bland maträtterna...' : '🔍 Sök i receptsamlingen...';
+}
+function setCollection(id) {
+  activeCollection = id === 'matratter' ? 'matratter' : 'recipes';
+  activeTab = 'all';
+  activeKat = 'all';
+  const tid = document.getElementById('tidFilter');
+  if (tid) tid.value = '0';
+  Object.keys(MAKRO).forEach(k => { MAKRO[k] = false; ritaMakroKnapp(k); });
+  buildTabs();
+  apply();
+}
 function buildTabs() {
   RECIPES.forEach(r => { r.kat = (r.kategori && KATEGORIER.some(k => k.id === r.kategori)) ? r.kategori : kategoriFor(r); });
   /* 🫕 UNDERKATEGORI (punkt 185): endast "dipp" under Sås just nu.
@@ -659,12 +700,13 @@ function buildTabs() {
       /* namngissning endast för dipp (visningssida – metan vinner alltid) */
       : (r.kat === 'sas' && /(^|[^a-zåäö])dipp/i.test(r.namn + ' ' + r.taggar.join(' ')) ? 'dipp' : '');
   });
+  buildCollectionTabs();
   buildKats();
   const used = new Set();
   RECIPES.forEach(r => r.maskin_ids.forEach(id => used.add(id)));
   let h = `<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;flex-wrap:wrap;">🔧 Maskin:
     <select id="maskinVal" onchange="setTabSel(this.value)" style="padding:10px 14px;border:2px solid #e0d9cd;border-radius:10px;font-size:1rem;font-family:inherit;max-width:100%;background:var(--card,#fff);color:var(--dark,#2c3e50);cursor:pointer;">
-    <option value="all">🍽️ Alla recept (${RECIPES.length})</option>` +
+    <option value="all">🍽️ Alla recept (${RECIPES.filter(r => !r.arRatt).length})</option>` +
     DB.maskiner.filter(m => used.has(m.id)).map(m => {
       const n = RECIPES.filter(r => r.maskin_ids.includes(m.id)).length;
       return `<option value="${m.id}">${m.varumarke} ${m.modellnamn || ''} (${n})</option>`;
@@ -678,7 +720,7 @@ function setTab(id) { setTabSel(id); const sel = document.getElementById('maskin
 
 /* ============ Kategoripiller ============ */
 /* 🏷️ Kategorifärgerna – samma palett som hero.js kortbilder */
-const KAT_FARG = { matratt:'#e6a817', husdjur:'#8e6e53', sas:'#b03a2e', sylt:'#8e2f4f', saft:'#d35400',
+const KAT_FARG = { matratt:'#e6a817', tillbehor:'#8e6e53', husdjur:'#8e6e53', sas:'#b03a2e', sylt:'#8e2f4f', saft:'#d35400',
   glass:'#2980b9', snacks:'#b7950b', brod:'#a0622d', deg:'#9c7b4f', bakning:'#c2185b',
   efterratt:'#7d3c98', varmratt:'#286e46', ovrigt:'#c0392b' };
 function buildKats() {
@@ -687,9 +729,9 @@ function buildKats() {
      skärmar"): chipsen ersatta av en <select> (samma stil som
      maskinväljaren – krymper naturligt på alla skärmar). Dipp ligger
      som indragen underpunkt under Sås (punkt 185). */
-  let opts = `<option value="all">🍽️ Alla kategorier (${RECIPES.length})</option>`;
-  KATEGORIER.forEach(k => {
-    const n = RECIPES.filter(r => r.kat === k.id).length;
+  let opts = `<option value="all">🍽️ Alla kategorier (${RECIPES.filter(r => !r.arRatt).length})</option>`;
+  KATEGORIER.filter(k => k.id !== 'matratt').forEach(k => {
+    const n = RECIPES.filter(r => !r.arRatt && r.kat === k.id).length;
     if (!n) return;
     opts += `<option value="${k.id}">${k.emoji} ${k.namn} (${n})</option>`;
     ((window.__MK_UNDERKAT || {})[k.id] || []).forEach(([uid, unamn]) => {
@@ -708,7 +750,10 @@ function buildKats() {
   if (sel && [...sel.options].some(o => o.value === activeKat)) sel.value = activeKat;
   mVyKnappar();
 }
-function setKatSel(id) { activeKat = id; apply(); }
+function setKatSel(id) {
+  if (id === 'matratt') { setCollection('matratter'); return; }
+  activeKat = id; apply();
+}
 
 /* 🖼️ MINIATYRVYN (SPEC 229, användarens order "visa recepten som
    thumbnails"): kompakta bildrutor – bild + namn + ★. Växeln sparas
@@ -782,7 +827,9 @@ function apply() {
   const q = (document.getElementById('q').value || '').trim().toLowerCase();
   const sort = document.getElementById('sort').value;
   const TIDMAX = +((document.getElementById('tidFilter') || {}).value || 0);
-  let list = [...RECIPES];
+  const collection = RECIPES.filter(r => activeCollection === 'matratter' ? !!r.arRatt : !r.arRatt);
+  const collectionTotal = collection.length;
+  let list = [...collection];
   if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
   else if (sort === 'new') list.reverse();
   else if (sort === 'nameRev') list.sort((a, b) => b.namn.localeCompare(a.namn, 'sv'));
@@ -795,8 +842,8 @@ function apply() {
 
   const filtered = list.filter(r => {
     const text = (r.namn + ' ' + r.beskrivning + ' ' + r.taggar.join(' ') + ' ' + r.maskiner.join(' ')).toLowerCase();
-    return (!q || text.includes(q)) && (activeTab === 'all' || r.maskin_ids.includes(activeTab)) &&
-           (activeKat === 'all' || (activeKat.includes(':') ? (r.kat === activeKat.split(':')[0] && r.under === activeKat.split(':')[1]) : r.kat === activeKat)) &&
+    return (!q || text.includes(q)) && (activeCollection === 'matratter' || activeTab === 'all' || r.maskin_ids.includes(activeTab)) &&
+           (activeCollection === 'matratter' || activeKat === 'all' || (activeKat.includes(':') ? (r.kat === activeKat.split(':')[0] && r.under === activeKat.split(':')[1]) : r.kat === activeKat)) &&
            (!MAKRO.prot || (r.makro && r.makro.prot100 >= 8)) &&
            (!MAKRO.latt || (r.makro && r.makro.kcal100 <= 150)) &&
            (!MAKRO.verif || r.verifierad) &&
@@ -807,10 +854,10 @@ function apply() {
   document.getElementById('grid').classList.toggle('mini', VY === 'mini');
 
   /* Alla kategorier + namnsortering → GRUPPERAT med rubriker per kategori */
-  if (activeKat === 'all' && sort === 'name' && !q) {
+  if (activeCollection === 'recipes' && activeKat === 'all' && sort === 'name' && !q) {
     let h = '';
-    KATEGORIER.forEach(k => {
-      const inK = filtered.filter(r => r.kat === k.id);
+    KATEGORIER.filter(k => k.id !== 'matratt').forEach(k => {
+      const inK = filtered.filter(r => !r.arRatt && r.kat === k.id);
       if (!inK.length) return;
       h += `<div class="kat-rubrik">${k.emoji} ${k.namn} <small>${inK.length} recept</small></div>`;
       h += inK.map(rita).join('');
@@ -819,9 +866,14 @@ function apply() {
   } else {
     document.getElementById('grid').innerHTML = filtered.map(rita).join('');
   }
-  document.getElementById('noHit').style.display = filtered.length ? 'none' : 'block';
+  const noHit = document.getElementById('noHit');
+  noHit.innerHTML = activeCollection === 'matratter'
+    ? '<span class="e">🤔</span>Inga maträtter matchade i denna flik.'
+    : '<span class="e">🤔</span>Inga recept matchade i denna flik.';
+  noHit.style.display = filtered.length ? 'none' : 'block';
+  const label = activeCollection === 'matratter' ? 'maträtter' : 'recept';
   document.getElementById('count').textContent =
-    filtered.length === RECIPES.length ? `${RECIPES.length} recept` : `${filtered.length} av ${RECIPES.length} recept`;
+    filtered.length === collectionTotal ? `${collectionTotal} ${label}` : `${filtered.length} av ${collectionTotal} ${label}`;
 
   /* 🏷️ SPEC 327: aktiva filterchips + delbar länk */
   try {
@@ -842,8 +894,9 @@ function apply() {
     /* delbar länk: filtren speglas i adressraden (utan omladdning) */
     const prm = new URLSearchParams();
     if (q) prm.set('q', q);
-    if (activeTab !== 'all') prm.set('m', activeTab);
-    if (activeKat !== 'all') prm.set('k', activeKat);
+    if (activeCollection === 'matratter') prm.set('c', 'matratter');
+    if (activeCollection === 'recipes' && activeTab !== 'all') prm.set('m', activeTab);
+    if (activeCollection === 'recipes' && activeKat !== 'all') prm.set('k', activeKat);
     if (TIDMAX) prm.set('tid', String(TIDMAX));
     const fl = Object.keys(MAKRO).filter(k => MAKRO[k]).concat(FAV ? ['fav'] : []);
     if (fl.length) prm.set('f', fl.join(','));
