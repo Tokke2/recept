@@ -67,98 +67,6 @@
     "emoji": "🧃"
    }
   ],
-  "clatronic-bba3774": [
-   {
-    "fil": "brod/brod-med-rivet-apple-bakmaskin.html",
-    "namn": "Bröd med rivet äpple (limpa, bakmaskin)",
-    "emoji": "🧃"
-   },
-   {
-    "fil": "bakning/kanellimpa.html",
-    "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "deg/klassisk-havresmuldeg-lagom-sot.html",
-    "namn": "Klassisk havresmuldeg – lagom söt – Bakmaskin",
-    "emoji": "🍽️"
-   },
-   {
-    "fil": "brod/krispigt-grekiskt-lantbrod-bakmaskin.html",
-    "namn": "Krispigt grekiskt lantbröd (limpa) i bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/lokbrod-i-bakmaskin.html",
-    "namn": "Lökbröd (limpa) i bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/majsfrallor-bakmaskin.html",
-    "namn": "Majsfrallor – Bakmaskin",
-    "emoji": "🌽"
-   },
-   {
-    "fil": "brod/mjukt-protein-ostbrod-med-turkisk-yoghurt.html",
-    "namn": "Mjukt protein-ostbröd (limpa) med turkisk yoghurt – Bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html",
-    "namn": "Mjukt toastbröd (limpa) med turkisk yoghurt &amp; hemgjord sylt – utan margarin – Bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/ostfyllda-frallor-bakmaskin.html",
-    "namn": "Ostfyllda frallor – Bakmaskin",
-    "emoji": "🧀"
-   },
-   {
-    "fil": "bakning/pajdeg-i-bakmaskin.html",
-    "namn": "Pajdeg i bakmaskin",
-    "emoji": "🥧"
-   },
-   {
-    "fil": "brod/recept_pitabrod_airfryer.html",
-    "namn": "Pitabröd segt (Airfryer, 5 × 150 g)",
-    "emoji": "🫓"
-   },
-   {
-    "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
-    "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
-    "emoji": "🍕"
-   },
-   {
-    "fil": "deg/pizzadeg-bakmaskin-4x250g.html",
-    "namn": "Pizzadeg – Bakmaskin",
-    "emoji": "🍕"
-   },
-   {
-    "fil": "deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html",
-    "namn": "Proteinrik Biscoff-smuldeg för pizza – bakmaskinsanpassad",
-    "emoji": "🍕"
-   },
-   {
-    "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
-    "namn": "Rostbröd (limpa) för smörgåsgrill – Bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/saft-wheybrod.html",
-    "namn": "Saft- &amp; wheybröd (limpa) – Bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/snabba-frallor-bakmaskin.html",
-    "namn": "Snabb limpa – Bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "sylt/svartvinbarssylt-klassiskt-recept.html",
-    "namn": "Svartvinbärssylt – klassiskt recept – Bakmaskin",
-    "emoji": "🫙"
-   }
-  ],
   "cosori-twinfry-10l": [
    {
     "fil": "bakning/baconmuffins-med-turkisk-yoghurt.html",
@@ -298,6 +206,98 @@
     "emoji": "🧇"
    }
   ],
+  "clatronic-bba3774": [
+   {
+    "fil": "brod/brod-med-rivet-apple-bakmaskin.html",
+    "namn": "Bröd med rivet äpple (limpa, bakmaskin)",
+    "emoji": "🧃"
+   },
+   {
+    "fil": "bakning/kanellimpa.html",
+    "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "deg/klassisk-havresmuldeg-lagom-sot.html",
+    "namn": "Klassisk havresmuldeg – lagom söt – Bakmaskin",
+    "emoji": "🍽️"
+   },
+   {
+    "fil": "brod/krispigt-grekiskt-lantbrod-bakmaskin.html",
+    "namn": "Krispigt grekiskt lantbröd (limpa) i bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "brod/lokbrod-i-bakmaskin.html",
+    "namn": "Lökbröd (limpa) i bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "brod/majsfrallor-bakmaskin.html",
+    "namn": "Majsfrallor – Bakmaskin",
+    "emoji": "🌽"
+   },
+   {
+    "fil": "brod/mjukt-protein-ostbrod-med-turkisk-yoghurt.html",
+    "namn": "Mjukt protein-ostbröd (limpa) med turkisk yoghurt – Bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html",
+    "namn": "Mjukt toastbröd (limpa) med turkisk yoghurt &amp; hemgjord sylt – utan margarin – Bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "brod/ostfyllda-frallor-bakmaskin.html",
+    "namn": "Ostfyllda frallor – Bakmaskin",
+    "emoji": "🧀"
+   },
+   {
+    "fil": "bakning/pajdeg-i-bakmaskin.html",
+    "namn": "Pajdeg i bakmaskin",
+    "emoji": "🥧"
+   },
+   {
+    "fil": "brod/recept_pitabrod_airfryer.html",
+    "namn": "Pitabröd segt (Airfryer, 5 × 150 g)",
+    "emoji": "🫓"
+   },
+   {
+    "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
+    "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
+    "emoji": "🍕"
+   },
+   {
+    "fil": "deg/pizzadeg-bakmaskin-4x250g.html",
+    "namn": "Pizzadeg – Bakmaskin",
+    "emoji": "🍕"
+   },
+   {
+    "fil": "deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html",
+    "namn": "Proteinrik Biscoff-smuldeg för pizza – bakmaskinsanpassad",
+    "emoji": "🍕"
+   },
+   {
+    "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
+    "namn": "Rostbröd (limpa) för smörgåsgrill – Bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "brod/saft-wheybrod.html",
+    "namn": "Saft- &amp; wheybröd (limpa) – Bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "brod/snabba-frallor-bakmaskin.html",
+    "namn": "Snabb limpa – Bakmaskin",
+    "emoji": "🍞"
+   },
+   {
+    "fil": "sylt/svartvinbarssylt-klassiskt-recept.html",
+    "namn": "Svartvinbärssylt – klassiskt recept – Bakmaskin",
+    "emoji": "🫙"
+   }
+  ],
   "klaif-pizzaugn": [
    {
     "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
@@ -364,5 +364,11 @@
    }
   ]
  },
- "utan_maskin": []
+ "utan_maskin": [
+  {
+   "fil": "saft/baconmuffins-med-turkisk-yoghurt.html",
+   "namn": "baconmuffins med turkisk yoghurt",
+   "emoji": "🍽️"
+  }
+ ]
 }

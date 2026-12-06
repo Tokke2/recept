@@ -3966,14 +3966,30 @@
   "➕ Ny variant (ägare)": "➕ Neue Variante (Eigentümer)",
   "🥓 Baconmuffins med Turkisk yoghurt i airfryer": "🥓 Speckmuffins mit türkischem Joghurt in der Heißluftfritteuse",
   "🥓 Baconmuffins med Turkisk yoghurt i airfryer – Ninja AF500EUCP (koppar/svart) & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🥓 Speckmuffins mit türkischem Joghurt im Airfryer – Ninja AF500EUCP (Kupfer/Schwarz) & COSORI CAF-TF101S (Dual Blaze TwinFry) | Meine Maschinenküche",
-  "🧬 Varianter av receptet": "🧬 Varianten des Rezepts"
+  "🧬 Varianter av receptet": "🧬 Varianten des Rezepts",
+  "1 påse": "1 Beutel",
+  "Baconmuffins med Turkisk yoghurt – receptet har flyttat": "Speckmuffins mit türkischem Joghurt – das Rezept ist umgezogen",
+  "Justera program & tid för denna maskindel (uppdaterar recept:maskiner-metan så samlingen visar rätt tid)": "Passen Sie Programm und Zeit für dieses Maschinenteil an (aktualisiert „recipe:machines-meta“, sodass die Sammlung die richtige Zeit anzeigt)",
+  "Välj samling": "Sammlung auswählen",
+  "admin ska kunna koppla receptet till rätt del": "Der Administrator muss in der Lage sein, das Rezept mit dem richtigen Teil zu verknüpfen",
+  "admin vid redigering ska kunna justera tid för maskin t.ex. Steg 6: COSORI ... Bake (Baka) · 17 min": "Der Administrator muss beim Bearbeiten in der Lage sein, die Zeit für die Maschine anzupassen, z. B. Schritt 6: COSORI ... Backen · 17 Min",
+  "byter man recept eller lämnar sidan utan att spara ska man frågas": "Wenn Sie Rezepte ändern oder die Seite verlassen, ohne zu speichern, müssen Sie gefragt werden",
+  "clatronic-bba3774: 8. Dough (Deg) · 1:30 h (Timer OK) (verifierad 2026-07-05)": "clatronic-bba3774: 8. Teig (Teig) · 1:30 h (Timer OK) (verifiziert 05.07.2026)",
+  "färska": "frisch",
+  "i variant ska man kunna göra pizzatoppning, så man kan se total kcal för deg + toppning": "In einer Variante sollten Sie in der Lage sein, Pizzabeläge zuzubereiten, sodass Sie die Gesamtkcal für Teig + Belag sehen können",
+  "när en gång verifierad ska den tas bort och ej synas": "Nach der Überprüfung sollte es entfernt und nicht mehr sichtbar sein",
+  "påse": "Tasche",
+  "⏱️ Program & tid uppdaterade – spara receptet för att fastna på sajten": "⏱️ Programm und Zeit aktualisiert – Speichern Sie das Rezept, um es auf der Website zu speichern",
+  "🔥 kcal kan inte beräknas – ingredienserna matchar inte databasen": "🔥 kcal kann nicht berechnet werden - die Inhaltsstoffe stimmen nicht mit der Datenbank überein",
+  "🥓 Baconmuffins med Turkisk yoghurt har flyttat till": "🥓 Speckmuffins mit türkischem Joghurt sind umgezogen",
+  "🥔 Tillbehör": "🥔 Zubehör"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3965,
+ "_auto_genererade": 3981,
  "_senast_robot": "2026-12-06",
  "_handfixade": [
   "Auto",

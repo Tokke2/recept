@@ -260,7 +260,10 @@
       "fiber": 2.4,
       "lank": "https://www.willys.se/produkt/Jasminris-101220577_ST",
       "kalla": "willys.se (jamforpris kr/kg)",
-      "uppdaterad": "2026-11-08"
+      "uppdaterad": "2026-11-08",
+      "alias": [
+        "Ris Långkornigt"
+      ]
     },
     {
       "id": "risgryn",
