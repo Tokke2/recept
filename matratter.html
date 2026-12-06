@@ -235,10 +235,38 @@ function matcha(namn) {
   return bast;
 }
 
+/* Kategorisökvägar är kanoniska ("tillbehor/fil.html"), men äldre
+   maträtter kan fortfarande innehålla bara filnamnet. Lös upp sådana
+   referenser mot recept-index när basnamnet är unikt. */
+function normRecipePath(ref) {
+  let s = String(ref || '').trim().replace(/\\/g, '/');
+  try { s = s.split('/').map(decodeURIComponent).join('/'); } catch (e) {}
+  return s.replace(/^\/+|\/+$/g, '').replace(/^recept\//i, '').toLowerCase();
+}
+function canonicalRecipeFile(ref) {
+  if (!ref || /^(?:ing:|fri:)/i.test(String(ref))) return ref;
+  const key = normRecipePath(ref);
+  if (!key) return null;
+  const exact = RECEPT.find(x => normRecipePath(x.fil) === key);
+  if (exact) return exact.fil;
+  const base = key.split('/').pop();
+  const hits = RECEPT.filter(x => normRecipePath(x.fil).split('/').pop() === base);
+  return hits.length === 1 ? hits[0].fil : null;
+}
+function findRecipe(ref) {
+  const fil = canonicalRecipeFile(ref);
+  return fil ? RECEPT.find(x => x.fil === fil) || null : null;
+}
+function recipeHref(fil) {
+  return 'recept/' + String(fil).split('/').map(encodeURIComponent).join('/');
+}
+
 /* Läs ett recepts totala näring → per gram */
 async function receptPerGram(fil) {
   try {
-    const html = await (await fetch('recept/' + String(fil).split('/').map(encodeURIComponent).join('/'))).text();
+    const htmlRes = await fetch(recipeHref(fil), { cache: 'no-store' });
+    if (!htmlRes.ok) return null;
+    const html = await htmlRes.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     let tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0 };
     let rader = 0;
@@ -264,8 +292,14 @@ async function receptPerGram(fil) {
       } else if (g) { tot.g += g; }
     });
     if (rader < 1 || tot.g < 50) return null;
-    return { kcal: tot.kcal / tot.g, prot: tot.prot / tot.g, kolh: tot.kolh / tot.g,
-             fett: tot.fett / tot.g, kr: tot.kr / tot.g };
+    /* 🏷️ riktiga receptnamnet ur recept:namn-metan (fallback: filnamn).
+       BUGGFIX: rNamn definierades aldrig i bunden → ReferenceError
+       vid varje recept → hela dropdownen blev tom. */
+    const namnEl = doc.querySelector('meta[name="recept:namn"]');
+    const rNamn = namnEl ? namnEl.getAttribute('content')
+      : fil.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ');
+    return { namn: rNamn, perG: { kcal: tot.kcal / tot.g, prot: tot.prot / tot.g, kolh: tot.kolh / tot.g,
+             fett: tot.fett / tot.g, kr: tot.kr / tot.g } };
   } catch (e) { return null; }
 }
 
@@ -296,10 +330,10 @@ async function init() {
   const sel = document.getElementById('valRecept');
   sel.innerHTML = '<option value="">Välj recept...</option>';
   await Promise.all(files.map(async f => {
-    const perG = await receptPerGram(f);
-    if (!perG) return;
-    const namn = f.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ');
-    RECEPT.push({ fil: f, namn, perG });
+    const stats = await receptPerGram(f);
+    if (!stats) return;
+    const namn = stats.namn || f.split('/').pop().replace(/\.html?$/i, '').replace(/[-_]+/g, ' ');
+    RECEPT.push({ fil: f, namn, perG: stats.perG });
   }));
   /* 🍽️ MAT-MARKERADE INGREDIENSER (t.ex. tacosås, färdigris) blir
      också valbara delar – näringen direkt ur databasen per gram */
@@ -395,7 +429,7 @@ function redigeraRatt(id) {
   DELAR = [];
   const saknade = [];
   r.delar.forEach(d => {
-    const rec = RECEPT.find(x => x.fil === d.fil);
+    const rec = findRecipe(d.fil);
     if (rec) { DELAR.push({ fil: rec.fil, namn: rec.namn, g: d.g, perG: rec.perG }); return; }
     const fri = tolkaFri(d.fil);   /* ✍️ fri del utan recept */
     if (fri) { DELAR.push({ fil: d.fil, namn: fri.namn, g: d.g, perG: fri.perG }); return; }
@@ -554,7 +588,7 @@ async function laddaRatter(direkt) {
   ut.innerHTML = RATTER.map(r => {
     let tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0 };
     const delRader = r.delar.map(d => {
-      const rec = RECEPT.find(x => x.fil === d.fil);
+      const rec = findRecipe(d.fil);
       if (rec) {
         tot.g += d.g; tot.kcal += rec.perG.kcal * d.g; tot.prot += rec.perG.prot * d.g;
         tot.kolh += rec.perG.kolh * d.g; tot.fett += rec.perG.fett * d.g; tot.kr += rec.perG.kr * d.g;
@@ -562,7 +596,7 @@ async function laddaRatter(direkt) {
         if (rec.arIngrediens) {
           return '<a href="ingredienser.html" style="color:var(--accent2);">' + rec.namn + '</a> ' + d.g + ' g';
         }
-        return '<a href="recept/' + encodeURIComponent(d.fil) + '" style="color:var(--accent);">' + rec.namn + '</a> ' + d.g + ' g';
+        return '<a href="' + recipeHref(rec.fil) + '" style="color:var(--accent);">' + rec.namn + '</a> ' + d.g + ' g';
       }
       const fri = tolkaFri(d.fil);   /* ✍️ fri del utan recept */
       if (fri) {
