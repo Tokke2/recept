@@ -234,7 +234,14 @@
   var prevFile = null, nextFile = null;
   /* 🧭 SPEC 328: EN länkbyggare med rätt rot – sidopilarna/tangenterna
      byggde tidigare relativa länkar som 404:ade mellan kategorimappar */
-  function gaTill(fil) {
+  /* ✏️ OSPARADE ÄNDRINGAR (användarens order): byter man recept
+     (pilar/knappar) medan redigeringsläget har osparat innehåll
+     ska sidan fråga om ändringarna ska sparas först. */
+  async function gaTill(fil) {
+    if (window.__MK_EDI_UNSAVED && window.__MK_EDI_UNSAVED()) {
+      if (!confirm('Du har OSPARADE ändringar.\n\nOK = 💾 Spara på sajten först och byt sedan recept.\nAvbryt = stanna kvar och spara själv.')) return;
+      try { await window.__MK_EDI_SAVE(); } catch (e) { return; }
+    }
     location.href = (window.__MK_ROT || '../') + 'recept/' + fil.split('/').map(encodeURIComponent).join('/');
   }
 
@@ -316,6 +323,9 @@
   /* ---------- Piltangenter (när inget kockläge/dialog är öppet) ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    /* ✏️ användarens order: när man REDIGERAR ett recept ska
+       tangentbordet INTE byta recept – piltangenterna är avstängda */
+    if (document.body.classList && document.body.classList.contains('mk-editing')) return;
     if (document.querySelector('[style*="z-index:1000"], #mk-pd-bg')) return; // overlay öppet
     if (e.key === 'ArrowLeft' && prevFile) gaTill(prevFile);
     if (e.key === 'ArrowRight' && nextFile) gaTill(nextFile);

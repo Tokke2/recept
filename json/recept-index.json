@@ -10,6 +10,10 @@
    "kategori": "bakning"
   },
   {
+   "fil": "bakning/baconmuffins-med-turkisk-yoghurt.html",
+   "kategori": "bakning"
+  },
+  {
    "fil": "bakning/kanellimpa.html",
    "kategori": "bakning"
   },
@@ -106,10 +110,6 @@
    "kategori": "saft"
   },
   {
-   "fil": "saft/baconmuffins-med-turkisk-yoghurt.html",
-   "kategori": "saft"
-  },
-  {
    "fil": "saft/recept_proteinshake_saft.html",
    "kategori": "saft"
   },
@@ -146,15 +146,15 @@
    "kategori": "sylt"
   },
   {
+   "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
+   "kategori": "tillbehor"
+  },
+  {
    "fil": "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
    "kategori": "varmratt"
   },
   {
    "fil": "varmratt/helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html",
-   "kategori": "varmratt"
-  },
-  {
-   "fil": "varmratt/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
    "kategori": "varmratt"
   },
   {

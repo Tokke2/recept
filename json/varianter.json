@@ -1,4 +1,84 @@
 {
-  "_info": "🧬 SPEC 293: receptvarianter – nyckel = recept/<kategori>/<fil>.html. Läggs till av ägaren via ➕ Ny variant på receptsidan (upplåst läge + PIN).",
-  "varianter": {}
+ "_info": "🧬 SPEC 293: receptvarianter – nyckel = recept/<kategori>/<fil>.html. Läggs till av ägaren via ➕ Ny variant på receptsidan (upplåst läge + PIN).",
+ "varianter": {
+  "recept/deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html": [
+   {
+    "namn": "🍕 Toppning 1 – Margherita",
+    "beskrivning": "Klassisk toppning: passerade tomater, hushållsost och en skvätt olivolja. Läggs till i ingredienserna med 🧪 Testa varianten – kcal visas för deg + toppning.",
+    "datum": "2026-12-06",
+    "verifierad": false,
+    "ingredienser": [
+     "200 g passerade tomater",
+     "150 g hushållsost",
+     "15 g olivolja",
+     "1 krm salt"
+    ]
+   },
+   {
+    "namn": "🌶️ Toppning 2 – Pepperoni",
+    "beskrivning": "Passerade tomater, ost och runda pepperoniskivor – den hetta favoriten.",
+    "datum": "2026-12-06",
+    "verifierad": false,
+    "ingredienser": [
+     "200 g passerade tomater",
+     "150 g hushållsost",
+     "100 g pepperoni",
+     "15 g olivolja"
+    ]
+   },
+   {
+    "namn": "🥓 Toppning 3 – Pizzasalami & lök",
+    "beskrivning": "Pizzasalami med strössel från gul lök och riven gouda.",
+    "datum": "2026-12-06",
+    "verifierad": false,
+    "ingredienser": [
+     "200 g passerade tomater",
+     "150 g gouda riven 28%",
+     "100 g pizzasalami",
+     "60 g gul lök",
+     "15 g olivolja"
+    ]
+   },
+   {
+    "namn": "🍍 Toppning 4 – Skinka & ananas",
+    "beskrivning": "Rökt skinka och krossad ananas – sötman möter det salta. Vill du ha det extra gott: toppa med mer ost.",
+    "datum": "2026-12-06",
+    "verifierad": false,
+    "ingredienser": [
+     "200 g passerade tomater",
+     "150 g hushållsost",
+     "120 g rökt skinka strimlad",
+     "100 g krossad ananas",
+     "15 g olivolja"
+    ]
+   },
+   {
+    "namn": "🌱 Toppning 5 – Vegetarisk zucchini",
+    "beskrivning": "Tunt skivad zucchini, lök och ost – enkel vegetarisk toppning.",
+    "datum": "2026-12-06",
+    "verifierad": false,
+    "ingredienser": [
+     "200 g passerade tomater",
+     "150 g hushållsost",
+     "150 g zucchini",
+     "50 g gul lök",
+     "20 g olivolja",
+     "1 krm salt"
+    ]
+   },
+   {
+    "namn": "🥩 Toppning 6 – Nötfärs Bolognese",
+    "beskrivning": "Stekt nötfärs (bryn snabbt på pannan först), passerade tomater och riven gouda.",
+    "datum": "2026-12-06",
+    "verifierad": false,
+    "ingredienser": [
+     "200 g passerade tomater",
+     "150 g gouda riven 28%",
+     "150 g nötfärs 12%",
+     "40 g gul lök",
+     "15 g olivolja"
+    ]
+   }
+  ]
+ }
 }

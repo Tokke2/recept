@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+# ============================================================
+# tests/test_food_sections.py – 🗂️ receptsektionerna & index
+# Krav 25–29: baconmuffins under recept/bakning/ (gamla adressen =
+# omdirigering, inte i index/sitemap), ris under recept/tillbehor/
+# med båda ananaskaka-länkarna rätta, index 40 aktiva recept,
+# sitemap 56 adresser, omslagsbild till ALLA recept.
+# Kör: python3 tests/test_food_sections.py
+# ============================================================
+import json
+import os
+import re
+import sys
+
+FEL = 0
+
+
+def krav(namn, ok):
+    global FEL
+    print(('  ✓ ' if ok else '  ✗ ') + namn)
+    if not ok:
+        FEL += 1
+
+
+print('test_food_sections.py')
+
+# ── krav 25: baconmuffins kanoniskt under recept/bakning/ ──
+NY_BACON = 'recept/bakning/baconmuffins-med-turkisk-yoghurt.html'
+GAM_BACON = 'recept/saft/baconmuffins-med-turkisk-yoghurt.html'
+krav('baconmuffins finns på recept/bakning/', os.path.exists(NY_BACON))
+h = open(NY_BACON, encoding='utf-8') if os.path.exists(NY_BACON) else []
+html_b = open(NY_BACON, encoding='utf-8').read() if os.path.exists(NY_BACON) else ''
+krav('baconmuffins har kategori=bakning',
+     'name="recept:kategori" content="bakning"' in html_b)
+krav('baconmuffins PLATS-kommentar pekar på bakning',
+     'PLATS: /recept/bakning/baconmuffins-med-turkisk-yoghurt.html' in html_b)
+
+# ── krav 26: gamla adressen = omdirigering, inte i index/sitemap ──
+stub = open(GAM_BACON, encoding='utf-8').read() if os.path.exists(GAM_BACON) else ''
+krav('gamla baconmuffins-adressen är en stub/omdirigering',
+     'STUB - receptet har flyttat' in stub and 'bakning/baconmuffins' in stub)
+idx = json.load(open('json/recept-index.json', encoding='utf-8'))
+filer = [r['fil'] for r in idx['recept']]
+krav('gamla baconmuffins-adressen finns INTE i index',
+     'saft/baconmuffins-med-turkisk-yoghurt.html' not in filer)
+sm = open('sitemap.xml', encoding='utf-8').read()
+krav('gamla baconmuffins-adressen finns INTE i sitemap',
+     'saft/baconmuffins' not in sm)
+krav('nya baconmuffins-adressen finns i sitemap',
+     'recept/bakning/baconmuffins-med-turkisk-yoghurt.html' in sm)
+
+# ── krav 28: ris under recept/tillbehor/ + ananaskaka-länkarna ──
+RIS = 'recept/tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html'
+krav('risreceptet finns under recept/tillbehor/', os.path.exists(RIS))
+krav('risreceptet ligger INTE kvar i varmratt',
+     not os.path.exists('recept/varmratt/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html'))
+hr = open(RIS, encoding='utf-8').read()
+krav('risreceptet har kategori=tillbehor',
+     'name="recept:kategori" content="tillbehor"' in hr)
+ananaskaka = re.findall(r'href="[^"]*ananaskaka[^"]*"', hr)
+krav('risreceptet har två ananaskaka-länkar', len(ananaskaka) == 2)
+krav('båda ananaskaka-länkarna → ../bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html',
+     len(ananaskaka) == 2 and all('../bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html' in a for a in ananaskaka))
+krav('trasiga "ananaskaka.html"-länkar borta', 'href="ananaskaka.html"' not in hr)
+
+# maträttskopplingen (admin kan koppla riset till rätt del)
+mj = json.load(open('json/matratter.json', encoding='utf-8'))
+delar = {d['fil'] for r in mj['ratter'] for d in r['delar']}
+krav('maträtten pekar riset på tillbehor-sökvägen',
+     'tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html' in delar)
+ratt = open('ratter/ris-med-flaskytterfille.html', encoding='utf-8').read()
+krav('ratter-sidans ratt:delar-meta pekar på tillbehor-sökvägen',
+     'tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html' in ratt)
+
+# ── krav 28: index 40 aktiva recept, sitemap 56 adresser ──
+krav('index har 40 aktiva recept', len(filer) == 40)
+krav('index pekar baconmuffins på bakning',
+     'bakning/baconmuffins-med-turkisk-yoghurt.html' in filer)
+krav('index pekar riset på tillbehor',
+     'tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html' in filer)
+krav('sitemap har 56 adresser', sm.count('<loc>') == 56)
+
+# ── krav 29: omslagsbild till ALLA recept (samma filnamn i images/recept/) ──
+saknar = [f for f in filer
+          if not os.path.exists('images/recept/%s.jpg' % os.path.splitext(os.path.basename(f))[0])]
+krav('alla %d aktiva recept har omslagsbild i images/recept/ (saknas: %s)' % (len(filer), saknar),
+     not saknar)
+mj_ids = [r['id'] for r in mj['ratter']]
+saknar_m = [i for i in mj_ids if not os.path.exists('images/recept/%s.jpg' % i)]
+krav('alla maträtter har omslagsbild', not saknar_m)
+
+# og:bilder – inga trasiga referenser på receptsidorna
+trasiga = []
+for f in filer:
+    p = os.path.join('recept', f)
+    hh = open(p, encoding='utf-8').read()
+    o = re.search(r'property="og:image" content="([^"]+)"', hh)
+    if not o:
+        continue
+    lok = o.group(1).replace('https://tokke2.github.io/recept/', '').lstrip('/')
+    if not os.path.exists(lok):
+        trasiga.append(f)
+krav('inga trasiga og:bilder på receptsidorna (%s)' % trasiga, not trasiga)
+
+print()
+if FEL:
+    print('❌ %d fel i test_food_sections.py' % FEL)
+    sys.exit(1)
+print('✅ test_food_sections.py – alla krav passerade')

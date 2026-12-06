@@ -805,6 +805,12 @@
           return;
         }
 
+        /* 🧹 ANVÄNDARENS REGEL: "när en gång verifierad ska den tas
+           bort och ej synas" – verifierad maskindel får ALDRIG ha
+           en kvarvarande ✅-verifieraknapp (t.ex. efter omladdning
+           av sidan). Knappen finns bara överifierade delar. */
+        if (delKlar && box) box.querySelectorAll('.mk-verifdel').forEach(function (b2) { b2.remove(); });
+
         /* ✅ bocken + klartexten (en gång per ruta) */
         if (box && !box.querySelector('.mk-verifmask')) {
           var bock = document.createElement('span');

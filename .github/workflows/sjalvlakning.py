@@ -391,6 +391,7 @@ def steg7_receptindex():
 
 
 KAT_ORD = [
+    ('kokt ris', 'tillbehor'), ('kokt potatis', 'tillbehor'), ('kokta potatis', 'tillbehor'), ('kokt pasta', 'tillbehor'), ('tillbehör', 'tillbehor'), ('tillbehor', 'tillbehor'),
     ('hund', 'husdjur'), ('husdjur', 'husdjur'),
     ('dressing', 'sas'), ('ketchup', 'sas'), ('majonnäs', 'sas'), ('aioli', 'sas'),
     ('sylt', 'sylt'), ('marmelad', 'sylt'),
@@ -405,7 +406,8 @@ KAT_ORD = [
     ('kaka', 'bakning'), ('muffin', 'bakning'), ('bulle', 'bakning'), ('bakning', 'bakning'),
     ('efterrätt', 'efterratt'), ('dessert', 'efterratt'),
     ('gryta', 'varmratt'), ('soppa', 'varmratt'), ('sås', 'varmratt'), ('sas', 'varmratt'),
-    ('kyckling', 'varmratt'), ('kött', 'varmratt'), ('fisk', 'varmratt'), ('ris', 'varmratt'),
+    ('kyckling', 'varmratt'), ('kött', 'varmratt'), ('fisk', 'varmratt'),
+    ('risotto', 'varmratt'), ('risgrynsgröt', 'varmratt'), ('ris', 'tillbehor'),
 ]
 
 
@@ -820,7 +822,7 @@ def steg13_kategorivakt():
     från steg8). Ägaren byter kategori genom att ändra metan (eller
     ✏️-väljaren) – roboten verkställer. Ogiltig kategori ignoreras."""
     import re as _re
-    GILTIGA = {'matratt', 'husdjur', 'sas', 'sylt', 'saft', 'glass', 'snacks',
+    GILTIGA = {'matratt', 'tillbehor', 'husdjur', 'sas', 'sylt', 'saft', 'glass', 'snacks',
                'brod', 'deg', 'bakning', 'efterratt', 'varmratt', 'ovrigt'}
     for f in sorted(glob.glob('recept/*/*.html')):
         namn = os.path.basename(f)

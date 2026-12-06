@@ -64,8 +64,26 @@
     return bast;
   }
 
+  /* 🔗 DEL-UPPSLAG (användarens order "admin ska kunna koppla
+     receptet till rätt del"): referenser med HELA sökvägen
+     ("tillbehor/kokt-ris....html") används direkt; bart filnamn
+     slås upp i json/recept-index.json så receptet hittas i vilken
+     kategorimapp den nu ligger i – ingen död länk vid flytt. */
+  var INDEX = null;
+  async function hittaReceptfil(fil) {
+    if (fil.indexOf('/') !== -1) return fil;
+    try {
+      if (!INDEX) INDEX = (await (await fetch(root + 'json/recept-index.json', { cache: 'no-store' })).json()).recept || [];
+      for (var i = 0; i < INDEX.length; i++) {
+        if (INDEX[i].fil.split('/').pop().toLowerCase() === fil.toLowerCase()) return INDEX[i].fil;
+      }
+    } catch (e) {}
+    return fil;
+  }
+
   async function receptPerGram(fil, DB) {
     try {
+      fil = await hittaReceptfil(fil);
       var html = await (await fetch(root + 'recept/' + fil.split('/').map(encodeURIComponent).join('/'))).text();
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0 }, rader = 0;
@@ -142,10 +160,11 @@
                  kolh: (+ing.kolhydrat || 0) / 100, fett: (+ing.fett || 0) / 100,
                  kr: (+ing.pris_kr_per_kg || 0) / 1000 };
       } else {
-        var r = await receptPerGram(d.ref, DB);
+        var rfil = await hittaReceptfil(d.ref);
+        var r = await receptPerGram(rfil, DB);
         if (!r) { rader.push({ namn: d.ref.replace(/\.html?$/i, ''), g: d.g, saknas: true }); continue; }
         namn = r.namn;
-        lank = root + 'recept/' + d.ref.split('/').map(encodeURIComponent).join('/');
+        lank = root + 'recept/' + rfil.split('/').map(encodeURIComponent).join('/');
         perG = r.perG;
       }
       tot.g += d.g; tot.kcal += perG.kcal * d.g; tot.prot += perG.prot * d.g;
