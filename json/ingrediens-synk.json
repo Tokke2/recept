@@ -1,7 +1,7 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 256,
+  "rader": 266,
   "osynkade": 42,
   "tvetydiga": 0,
   "oanvanda": 29
@@ -17,6 +17,33 @@
    ]
   },
   {
+   "namn": "Bakpulver",
+   "antal": 3,
+   "recept": [
+    "bakning/applekaka-i-riskokare.html",
+    "bakning/potatismuffins.html",
+    "saft/baconmuffins-med-turkisk-yoghurt.html"
+   ]
+  },
+  {
+   "namn": "Svartpeppar (mald)",
+   "antal": 3,
+   "recept": [
+    "bakning/potatismuffins.html",
+    "saft/baconmuffins-med-turkisk-yoghurt.html",
+    "sas/klassisk-hamburgdressing.html"
+   ]
+  },
+  {
+   "namn": "Paprikapulver (rosenpaprika)",
+   "antal": 3,
+   "recept": [
+    "bakning/potatismuffins.html",
+    "saft/baconmuffins-med-turkisk-yoghurt.html",
+    "sas/klassisk-hamburgdressing.html"
+   ]
+  },
+  {
    "namn": "Rivet äpple (egna)",
    "antal": 2,
    "recept": [
@@ -25,35 +52,11 @@
    ]
   },
   {
-   "namn": "Bakpulver",
-   "antal": 2,
-   "recept": [
-    "bakning/applekaka-i-riskokare.html",
-    "bakning/potatismuffins.html"
-   ]
-  },
-  {
    "namn": "kcal + äpple",
    "antal": 2,
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "brod/brod-med-rivet-apple-bakmaskin.html"
-   ]
-  },
-  {
-   "namn": "Svartpeppar (mald)",
-   "antal": 2,
-   "recept": [
-    "bakning/potatismuffins.html",
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Paprikapulver (rosenpaprika)",
-   "antal": 2,
-   "recept": [
-    "bakning/potatismuffins.html",
-    "sas/klassisk-hamburgdressing.html"
    ]
   },
   {
@@ -104,13 +107,6 @@
    "antal": 1,
    "recept": [
     "bakning/kanellimpa.html"
-   ]
-  },
-  {
-   "namn": "Riven ost (Hushållsost/Gouda)",
-   "antal": 1,
-   "recept": [
-    "bakning/potatismuffins.html"
    ]
   },
   {
@@ -174,6 +170,13 @@
    "antal": 1,
    "recept": [
     "ovrigt/squashraggmunk-med-protein.html"
+   ]
+  },
+  {
+   "namn": "Torkad/lufttorkad bacon (färdig, strimlad eller i bitar)",
+   "antal": 1,
+   "recept": [
+    "saft/baconmuffins-med-turkisk-yoghurt.html"
    ]
   },
   {

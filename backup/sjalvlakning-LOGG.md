@@ -743,3 +743,17 @@
 | recept/bakning/potatismuffins.html | 📝 meta description ur receptets egna metadata (steg12) |
 | sitemap.xml | 🗺️ omgenererad (55 adresser) |
 | json/recept-index.json | 📁 omgenererad (39 recept) |
+
+**2026-12-06**
+
+| baconmuffins-med-turkisk-yoghurt.html | ⚡ energidata skapad: ninja-af500eucp 23 min, cosori-twinfry-10l 17 min, ninja-af500eucp 19 min |
+| recept/saft/baconmuffins-med-turkisk-yoghurt.html | 🍽️ recept:portioner "9 st" ur receptets text (steg11) |
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 0 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 42 osynkade, 0 tvetydiga, 29 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/saft/baconmuffins-med-turkisk-yoghurt.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (56 adresser) |
+| json/recept-index.json | 📁 omgenererad (40 recept) |
