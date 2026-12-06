@@ -804,3 +804,15 @@
 
 | recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+
+**2026-12-06**
+
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| baconmuffins-med-turkisk-yoghurt.jpg | 🖼️ bild krympt 236 → 179 kB |
+| kanellimpa.jpg | 🖼️ bild krympt 214 → 161 kB |
+| ostfyllda-frallor-bakmaskin.jpg | 🖼️ bild krympt 178 → 135 kB |
+| potatismuffins.jpg | 🖼️ bild krympt 201 → 151 kB |
+| ris-med-flaskytterfille.jpg | 🖼️ bild krympt 259 → 196 kB |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 1 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 41 osynkade, 0 tvetydiga, 28 oanvända |
