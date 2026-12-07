@@ -2,9 +2,9 @@
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
   "rader": 266,
-  "osynkade": 41,
+  "osynkade": 40,
   "tvetydiga": 0,
-  "oanvanda": 28
+  "oanvanda": 27
  },
  "osynkade": [
   {
@@ -276,13 +276,6 @@
    ]
   },
   {
-   "namn": "Ris Långkornigt",
-   "antal": 1,
-   "recept": [
-    "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html"
-   ]
-  },
-  {
    "namn": "Squash, egen, med skal",
    "antal": 1,
    "recept": [
@@ -310,7 +303,6 @@
   "Blåbär Frysta",
   "Falukorv",
   "Grötris",
-  "Jasminris",
   "Jordgubbar frysta",
   "Jordnötssmör Creamy",
   "Jordnötssmör Crunchy",
