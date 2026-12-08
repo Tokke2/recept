@@ -841,3 +841,8 @@
 | pommesskarare.jpg | 🖼️ bild krympt 131 → 102 kB |
 | vevor-sus420.jpg | 🖼️ bild krympt 104 → 78 kB |
 | yashe-food-dehydrator.jpg | 🖼️ bild krympt 94 → 69 kB |
+
+**2026-12-08**
+
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
