@@ -98,6 +98,17 @@
   /* 📐 FULLBREDD men CENTRERAT (användarens regel): innehållet växer
      med skärmen upp till 1460px och ligger alltid i mitten */
   body { max-width: min(1460px, 95vw) !important; margin-left: auto !important; margin-right: auto !important; }
+
+  /* 📲 PADDA (641–1199px): egen nivå – luftigare kort & större tabell */
+  @media (min-width:641px) and (max-width:1199px) {
+    body { padding: 18px !important; }
+    header { padding: 22px 24px !important; }
+    .card { padding: 18px 22px; }
+    table { font-size: .92rem; }
+    th, td { padding: 8px 10px !important; }
+    .ratt { padding: 15px 17px; }
+    input[type=text], select { min-height: 44px; }
+  }
 </style>
 </head>
 <body>

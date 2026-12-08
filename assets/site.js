@@ -195,6 +195,54 @@ window.__MK_UNDERKAT = {
   })();
 
   /* ============================================================
+     📱🖥️ SKÄRMANPASSNINGEN (användarens order: "bättre på både
+     dator, mobil och padda"): EN global stilmall för recept- och
+     maträttssidor (samma mk-std-design). Tre nivåer:
+     · DATOR ≥1200px: något bredare läsvinkel (1040px) + större
+       hero-bild – 900px-kortet utnyttjar stora skärmar bättre.
+     · PADDA 641–1199px: EGEN nivå (saknades helt) – luftigare
+       kort, tabellstorlek .92rem, centrerad maxbredd.
+     · MOBIL ≤640px: tabeller skrollar INUTI kortet (aldrig klippta
+       kolumner), korta avstånd, mindre hero-bild, stora träffytor.
+     ============================================================ */
+  (function skarmvag() {
+    if (!document.querySelector('meta[name="recept:namn"], meta[name="ratt:namn"]')) return;
+    if (document.getElementById('mk-skarm-style')) return;
+    var st = document.createElement('style');
+    st.id = 'mk-skarm-style';
+    st.textContent =
+      /* 🖥️ DATOR */
+      '@media (min-width:1200px){' +
+        'body{max-width:1040px!important;}' +
+        '.card{padding:22px 28px;}' +
+        '.hero-img{max-height:400px;}}' +
+      /* 📲 PADDA */
+      '@media (min-width:641px) and (max-width:1199px){' +
+        'body{padding:28px;max-width:960px;}' +
+        'header{padding:24px 26px;}' +
+        '.card{padding:18px 22px;}' +
+        '.card h2{font-size:1.15rem;}' +
+        'table{font-size:.92rem;}' +
+        'th,td{padding:8px 10px;}' +
+        '.hero-img{max-height:320px;}}' +
+      /* 📱 MOBIL */
+      '@media (max-width:640px){' +
+        'body{padding:12px!important;}' +
+        'header{padding:18px 14px;border-radius:14px;}' +
+        'header h1{font-size:1.3rem!important;}' +
+        '.card{padding:13px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;}' +
+        'table{font-size:.84rem;}' +
+        'th,td{padding:6px 5px;}' +
+        '.hero-img{max-height:210px;border-radius:11px;}' +
+        '.machine-step{padding:10px 12px;}' +
+        '.machine-step h3{font-size:.92rem;line-height:1.45;}' +
+        '.mk-ing2 td.matt,.mk-ing2 td.pris{white-space:nowrap;}' +
+        '.card button,.card .mk-rowbtn{min-height:40px;min-width:40px;}' +
+        'ol,ul{padding-left:20px;line-height:1.65;}}';
+    document.head.appendChild(st);
+  })();
+
+  /* ============================================================
      CENTRAL FAVICON (logotypmärket – alla sidor från EN fil)
      ============================================================ */
   (function favicon() {
