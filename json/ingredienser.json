@@ -620,6 +620,7 @@
     },
     {
       "id": "taco-sauce-hot",
+      "mat": true,
       "namn": "Taco Sauce Hot",
       "pris_kr_per_kg": 62.38,
       "kcal": 34,
