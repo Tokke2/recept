@@ -862,3 +862,9 @@
 | json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 2 recept utan koppling) |
 | json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
 | sitemap.xml | 🗺️ omgenererad (56 adresser) |
+
+**2026-12-10**
+
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| sitemap.xml | 🗺️ omgenererad (56 adresser) |
