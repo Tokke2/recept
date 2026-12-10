@@ -3983,15 +3983,17 @@
   "🔥 kcal kan inte beräknas – ingredienserna matchar inte databasen": "🔥 kcal kann nicht berechnet werden - die Inhaltsstoffe stimmen nicht mit der Datenbank überein",
   "🥓 Baconmuffins med Turkisk yoghurt har flyttat till": "🥓 Speckmuffins mit türkischem Joghurt sind umgezogen",
   "🥔 Tillbehör": "🥔 Zubehör",
-  "bättre på både dator, mobil och padda": "besser auf Computer, Handy und Pad"
+  "bättre på både dator, mobil och padda": "besser auf Computer, Handy und Pad",
+  "Kokt ris i riskokare – receptet har flyttat": "Gekochter Reis im Reiskocher – das Rezept ist umgezogen",
+  "🍚 Kokt ris i riskokare har flyttat till": "🍚 Gekochter Reis im Reiskocher ist umgezogen"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 3982,
- "_senast_robot": "2026-12-09",
+ "_auto_genererade": 3984,
+ "_senast_robot": "2026-12-10",
  "_handfixade": [
   "Auto",
   "A–Ö",
