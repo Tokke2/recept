@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 FEL = 0
 
@@ -52,8 +53,10 @@ krav('nya baconmuffins-adressen finns i sitemap',
 # ── krav 28: ris under recept/tillbehor/ + ananaskaka-länkarna ──
 RIS = 'recept/tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html'
 krav('risreceptet finns under recept/tillbehor/', os.path.exists(RIS))
-krav('risreceptet ligger INTE kvar i varmratt',
-     not os.path.exists('recept/varmratt/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html'))
+GAM_RIS = 'recept/varmratt/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html'
+gam_ris = open(GAM_RIS, encoding='utf-8').read() if os.path.exists(GAM_RIS) else ''
+krav('gamla ris-adressen är en stub/omdirigering (som baconmuffins)',
+     'STUB - receptet har flyttat' in gam_ris and 'tillbehor/kokt-ris' in gam_ris)
 hr = open(RIS, encoding='utf-8').read()
 krav('risreceptet har kategori=tillbehor',
      'name="recept:kategori" content="tillbehor"' in hr)
@@ -98,7 +101,7 @@ for f in filer:
     if not o:
         continue
     lok = o.group(1).replace('https://tokke2.github.io/recept/', '').lstrip('/')
-    if not os.path.exists(lok):
+    if not os.path.exists(urllib.parse.unquote(lok)):
         trasiga.append(f)
 krav('inga trasiga og:bilder på receptsidorna (%s)' % trasiga, not trasiga)
 

@@ -55,7 +55,7 @@ def bygg(titel, ut):
     f2 = ImageFont.truetype(FONT2, 30)
     d.text((x, y + 18), 'MITT MASKINKOK  ·  tokke2.github.io/recept', font=f2, fill=(165, 150, 126))
     os.makedirs(os.path.dirname(ut), exist_ok=True)
-    im.save(ut, 'PNG', optimize=True)
+    im.save(ut, 'JPEG', quality=82, optimize=True)   # 🗜️ JPG – PNG var 3× tyngre
 
 def kor():
     byggda = 0
@@ -67,14 +67,14 @@ def kor():
         if 'STUB - receptet har flyttat' in html[:400]:
             continue
         slug = f.split('/')[1] + '--' + bn[:-5]
-        ut = 'images/og/' + slug + '.png'
+        ut = 'images/og/' + slug + '.jpg'
         mt = re.search(r'<title>(.*?)</title>', html, re.S)
         titel = rensa(mt.group(1)) if mt else bn[:-5].replace('-', ' ')
         if not os.path.exists(ut):
             bygg(titel, ut)
             byggda += 1
         if 'property="og:image"' not in html and '</head>' in html:
-            url = BAS + 'images/og/' + slug + '.png'
+            url = BAS + 'images/og/' + slug + '.jpg'
             taggar = ('<meta property="og:image" content="%s">\n'
                       '<meta property="og:image:width" content="1200">\n'
                       '<meta property="og:image:height" content="630">\n'
