@@ -38,6 +38,11 @@
    "orsak": "svenska tecken kvar i engelskan"
   },
   {
+   "k": "✉️ Skicka till Mitt Maskinkök",
+   "v": "✉️ Send to Mitt Maskinkök",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
    "k": "Sätt på kylskåpsdörren · från Mitt Maskinkök",
    "v": "Put the refrigerator door on · from Mitt Maskinkök",
    "orsak": "svenska tecken kvar i engelskan"
@@ -130,6 +135,11 @@
   {
    "k": "Mitt Maskinkök är gratis, reklamfritt och öppen källkod. Din gåva håller recepten, robotarna och maskindatabasen vid liv. Valfritt belopp via Swish, PayPal eller Ko-fi. Tack!",
    "v": "Mitt Maskinkök is free, ad-free and open source. Your gift keeps the recipes, robots and machine database alive. Any amount via Swish, PayPal or Ko-fi. Thanks!",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Sajten drivs av Rickard Längkvist som privatperson – maskinerna kommer från egna inköp, utan tillverkarpåverkan. Därför är informationen opartisk, och därför är den trovärdig.",
+   "v": "The site is run by Rickard Längkvist as a private individual - the machines come from his own purchases, without manufacturer influence. Therefore, the information is unbiased, and therefore it is credible.",
    "orsak": "svenska tecken kvar i engelskan"
   },
   {
