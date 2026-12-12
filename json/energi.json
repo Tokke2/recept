@@ -428,6 +428,23 @@
     "min": 19,
     "moment": "Steg 9 (🤖 auto ur receptets meta)"
    }
+  ],
+  "morotsbrod-med-protein-majsmjol.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 35,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 38,
+    "moment": "Steg 15 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }

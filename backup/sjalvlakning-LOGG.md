@@ -899,3 +899,16 @@
 | json/some-utkast.json | 📣 0 nya some-utkast, 1 städade (roboten publicerar aldrig själv) |
 | sitemap.xml | 🗺️ omgenererad (56 adresser) |
 | json/recept-index.json | 📁 omgenererad (40 recept) |
+
+**2026-12-12**
+
+| morotsbrod-med-protein-majsmjol.html | ⚡ energidata skapad: clatronic-bba3774 90 min, cosori-twinfry-10l 35 min, ninja-af500eucp 38 min |
+| recept/saft/morotsbrod-med-protein-majsmjol.html | 🍽️ recept:portioner "12 skivor" ur receptets text (steg11) |
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 2 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 40 osynkade, 0 tvetydiga, 27 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/saft/morotsbrod-med-protein-majsmjol.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (57 adresser) |
+| json/recept-index.json | 📁 omgenererad (41 recept) |
