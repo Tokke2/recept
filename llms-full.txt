@@ -4,7 +4,7 @@
 av seo-roboten. Maskinsteg, program och tider finns på respektive
 receptsida (fältet "recept:maskiner") och i maskindatabasen.
 
-## Recept (41)
+## Recept (42)
 
 - [Ananaskaka med svartvinbärssylt i riskokare](https://tokke2.github.io/recept/recept/bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html) (Bakning): Saftig kaka med ananas och svartvinbärssylt som gräddas i riskokaren. 10 bitar.
 - [Äpplekaka i riskokare](https://tokke2.github.io/recept/recept/bakning/applekaka-i-riskokare.html) (Bakning): Äpplekaka i riskokare. 45 ingredienser · 0 steg. Lagas i Yum Asia YUM-EN15EU (Sakura).
@@ -35,6 +35,7 @@ receptsida (fältet "recept:maskiner") och i maskindatabasen.
 - [Ananas & Rom Yoghurt Slush](https://tokke2.github.io/recept/recept/saft/Ananas_Rom_Yoghurt_Slush.html) (Drycker & shakes): Krämig rom-slush med yoghurt – som frozen piña colada möter lassi. 6 portioner, 201 kcal/port, ~56 kr. OBS: innehåller alkohol!
 - [Morotsbröd med protein och majsmjöl](https://tokke2.github.io/recept/recept/saft/morotsbrod-med-protein-majsmjol.html) (Drycker & shakes): Morotsbröd med protein och majsmjöl. Matigt, saftigt morotsbröd med rivna morötter, proteinpulver och majsmjöl. Mer vetemjöl + extra yoghurt och olja…
 - [Proteinshake med saft (utbytbar) – Glassmaskin](https://tokke2.github.io/recept/recept/saft/recept_proteinshake_saft.html) (Drycker & shakes): Proteinshake med saft (utbytbar) – Glassmaskin. Frusen proteinshake med valfri saft – ingen förfrysning, klar på ~15 min i GreenPan Frost. 2 portioner, ~210…
+- [Dipp med AI-fil som bas och Philadelphia](https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html) (Såser & dressinger): Dipp med AI-fil som bas och Philadelphia. Krämig dipp där AI-fil (crème fraiche/gräddfil) är basen som ger mild, syrlig konsistens, och Philadelphia…
 - [Grön tomatketchup – Riskokare](https://tokke2.github.io/recept/recept/sas/gron-tomatketchup.html) (Såser & dressinger): Grön tomatketchup – Riskokare. Syrlig grön ketchup på gröna tomater, perfekt till korv och hamburgare. Mixas slät i blender. 8 portioner. Lagas i Midea MB-FS5017.
 - [Klassisk hamburgdressing – Blender](https://tokke2.github.io/recept/recept/sas/klassisk-hamburgdressing.html) (Såser & dressinger): Klassisk hamburgdressing – Blender. Klassisk, krämig hamburgdressing med sötma från gurka och en touch av vitlök – passar till hamburgare, pommes, dipp…
 - [Makaronichips (Airfryer, salt &amp; peppar)](https://tokke2.github.io/recept/recept/snacks/a4-makaronichips-airfryer-salt--peppar.html) (Snacks): Makaronichips (Airfryer, salt &amp; peppar). Krispiga makaronichips i airfryern – billigt snacks av kokt pasta. 4 portioner, ~162 kcal/port, 3,36…
