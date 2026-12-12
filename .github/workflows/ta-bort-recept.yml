@@ -1,0 +1,43 @@
+# ============================================================
+# PLATS: /.github/workflows/ta-bort-recept.yml
+# 🗑️ BORTTAGNINGSROBOTEN (ta-bort-recept.py) – körs när ägaren
+# trycker 🗑️ i adminpanelen (repository_dispatch event_type:
+# ta-bort-recept, client_payload.fil = receptfilen) eller manuellt
+# via workflow_dispatch. Ersätter receptet med en "borttaget"-stub
+# (gamla länkar slutar inte fungera) och städar recept-index,
+# sitemap, galleri-kopplingar + bumpar sw-cachen.
+# GITHUB_TOKEN-pushar triggar inte nya workflows → ingen loop.
+# ============================================================
+name: Ta bort recept
+
+on:
+  repository_dispatch:
+    types: [ta-bort-recept]
+  workflow_dispatch:
+    inputs:
+      fil:
+        description: 'Receptfil, t.ex. bakning/kanellimpa.html'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  ta-bort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ta bort receptet (stub + städning)
+        run: python3 .github/workflows/ta-bort-recept.py
+      - name: Committa borttagningen
+        run: |
+          git config user.name  "Borttagningsroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A recept/ json/recept-index.json json/galleri.json sitemap.xml sw.js
+          if git diff --cached --quiet; then
+            echo "Inget att ändra (redan borttaget eller fel – se steget ovan)."
+          else
+            git commit -m "🗑️ Borttagningsroboten: recept borttaget via adminpanelen"
+            git pull --rebase origin main
+            git push
+          fi

@@ -259,6 +259,99 @@ Gör så här
   <div id="saveResult"></div>
 </div>
 
+<div class="card" id="taBortBox" style="--tc:#c0392b; margin-top:20px;">
+  <h2>🗑️ Ta bort recept <span style="font-weight:400;font-size:.85rem;color:var(--muted);">(roboten städar index, sitemap &amp; galleri)</span></h2>
+  <p style="font-size:.92rem;color:var(--muted);margin:6px 0 10px;">Välj receptet i listan → bekräfta. Roboten ersätter det med en liten &quot;borttaget&quot;-sida (gamla länkar från Facebook/utskrifter slutar inte fungera), tar bort det ur receptsamlingen, maskindatabasen, sitemap.xml och galleri-kopplingar – klart inom ca en minut. Bildfilerna lämnas (de kan vara delade). <b>Kan inte ångras härifrån.</b></p>
+  <select id="taBortVal" style="width:100%;max-width:520px;padding:12px 14px;font-size:16px;border:2px solid #e0d9cd;border-radius:10px;background:#fff;color:#2c3e50;">
+    <option value="">⏳ Läser in recepten…</option>
+  </select>
+  <div style="margin-top:12px;">
+    <button class="btn" style="background:#c0392b;" onclick="taBortRecept()" id="taBortBtn">🗑️ Ta bort receptet</button>
+  </div>
+  <div id="taBortResult"></div>
+</div>
+
+<script>
+/* ============================================================
+   🗑️ TA BORT RECEPT (robot: .github/workflows/ta-bort-recept.yml)
+   Panelen skickar bara ordern (repository_dispatch) – roboten
+   gör städningen på GitHub och committar. PIN + GitHub-nyckel
+   krävs (samma lås som övriga adminfunktioner).
+   ============================================================ */
+(function laddaTaBortLista() {
+  var sel = document.getElementById('taBortVal');
+  var ROT = window.__MK_ROOT || '../';
+  fetch(ROT + 'json/recept-index.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var grupper = {};
+      (d.recept || []).forEach(function (r) {
+        var kat = r.kategori || 'ovrigt';
+        (grupper[kat] = grupper[kat] || []).push(r.fil);
+      });
+      function lasbart(f) {
+        var n = f.split('/').pop().replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim();
+        return n.charAt(0).toUpperCase() + n.slice(1);
+      }
+      sel.innerHTML = '<option value="">– välj recept –</option>';
+      Object.keys(grupper).sort().forEach(function (kat) {
+        var og = document.createElement('optgroup');
+        og.label = kat;
+        grupper[kat].sort().forEach(function (f) {
+          var o = document.createElement('option');
+          o.value = f;
+          o.textContent = lasbart(f);
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+    })
+    .catch(function () {
+      sel.innerHTML = '<option value="">⚠️ Kunde inte läsa recept-index – ladda om sidan</option>';
+    });
+})();
+
+async function taBortRecept() {
+  var sel = document.getElementById('taBortVal');
+  var out = document.getElementById('taBortResult');
+  var btn = document.getElementById('taBortBtn');
+  function ruta(html, farg) {
+    out.innerHTML = '<div class="hint" style="border-left-color:' + farg + ';margin-top:12px;">' + html + '</div>';
+  }
+  if (!sel.value) { ruta('⚠️ Välj ett recept i listan först.', '#e67e22'); return; }
+  var namn = sel.options[sel.selectedIndex].textContent;
+  if (!confirm('🗑️ Ta bort "' + namn + '"?\n\n' +
+      'Receptet försvinner ur receptsamlingen, maskindatabasen och sitemap.xml.\n' +
+      'Gamla länkar visar en "borttaget"-sida. Roboten gör jobbet inom ca en minut.\n\n' +
+      'Detta kan inte ångras härifrån.')) return;
+  if (!window.__MK_SPARA) { ruta('⚠️ Spara-modulen kunde inte laddas – ladda om sidan.', '#c0392b'); return; }
+  if (!(await __MK_SPARA.requireUnlock())) return;
+  if (!__MK_SPARA.hasToken()) {
+    ruta('⚠️ <b>GitHub-nyckeln saknas i webbläsaren.</b> Spara ett recept först (💾 Spara direkt – då frågas nyckeln fram) och försök ta bort igen.', '#c0392b');
+    return;
+  }
+  var token = '';
+  try { token = localStorage.getItem('mk-gh-token') || ''; } catch (e) {}
+  btn.disabled = true; btn.textContent = '⏳ Skickar ordern till roboten…';
+  try {
+    var r = await fetch('https://api.github.com/repos/Tokke2/recept/dispatches', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' },
+      body: JSON.stringify({ event_type: 'ta-bort-recept', client_payload: { fil: sel.value } })
+    });
+    if (r.status === 204) {
+      ruta('🤖 <b>Roboten är igång!</b> "' + namn + '" är borttagen inom ca en minut.<br>' +
+        'Ladda om <a href="' + (window.__MK_ROOT || '../') + 'recept.html" target="_blank" rel="noopener">receptsamlingen</a> efteråt – receptet ska inte synas där.', '#27ae60');
+    } else {
+      ruta('❌ GitHub svarade ' + r.status + ' – kontrollera nyckelns behörighet eller kör manuellt via GitHub → Actions → "Ta bort recept".', '#c0392b');
+    }
+  } catch (e) {
+    ruta('❌ Nätverksfel: ' + e.message, '#c0392b');
+  }
+  btn.disabled = false; btn.textContent = '🗑️ Ta bort receptet';
+}
+</script>
+
 <footer>Allt sker i din webbläsare – inget skickas någonstans förrän du själv sparar eller laddar upp filen.</footer>
 
 <script>

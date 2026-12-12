@@ -71,7 +71,7 @@ for f in idx:
         utan_fp.append(f)
     if 'rel="preload" as="image"' not in s:
         utan_preload.append(f)
-krav('alla 40 aktiva recept har hero-bild', not utan_bild, str(utan_bild[:4]))
+krav('alla %d aktiva recept har hero-bild' % len(idx), not utan_bild, str(utan_bild[:4]))
 krav('alla hero-bilder har width/height (ingen layout-hopp/CLS)', not utan_wh, str(utan_wh[:4]))
 krav('alla hero-bilder har fetchpriority="high" (LCP)', not utan_fp, str(utan_fp[:4]))
 krav('alla recept preloader sin hero-bild', not utan_preload, str(utan_preload[:4]))
