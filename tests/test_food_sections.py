@@ -7,6 +7,7 @@
 # sitemap 56 adresser, omslagsbild till ALLA recept.
 # Kör: python3 tests/test_food_sections.py
 # ============================================================
+import glob
 import json
 import os
 import re
@@ -75,13 +76,22 @@ ratt = open('ratter/ris-med-flaskytterfille.html', encoding='utf-8').read()
 krav('ratter-sidans ratt:delar-meta pekar på tillbehor-sökvägen',
      'tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html' in ratt)
 
-# ── krav 28: index 40 aktiva recept, sitemap 56 adresser ──
-krav('index har 40 aktiva recept', len(filer) == 40)
+# ── krav 28: index & sitemap följer receptfilerna (robotarnas antal – inga fasta tal) ──
+aktiva = []
+for f in sorted(glob.glob('recept/*.html') + glob.glob('recept/*/*.html')):
+    if os.path.basename(f).upper().startswith('MALL'):
+        continue
+    if 'STUB - receptet har flyttat' not in open(f, encoding='utf-8').read(400):
+        aktiva.append(f.split('/', 1)[1] if '/' in f else f)
+krav('recept-index innehåller exakt de %d aktiva recepten' % len(aktiva),
+     sorted(filer) == sorted(aktiva))
 krav('index pekar baconmuffins på bakning',
      'bakning/baconmuffins-med-turkisk-yoghurt.html' in filer)
 krav('index pekar riset på tillbehor',
      'tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html' in filer)
-krav('sitemap har 56 adresser', sm.count('<loc>') == 56)
+sm_rec = sum(1 for u in re.findall(r'<loc>([^<]+)</loc>', sm) if '/recept/recept/' in u)
+krav('sitemap har en recept-post per aktivt recept (%d)' % sm_rec,
+     sm_rec == len(aktiva))
 
 # ── krav 29: omslagsbild till ALLA recept (samma filnamn i images/recept/) ──
 saknar = [f for f in filer
