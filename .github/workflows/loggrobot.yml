@@ -1,0 +1,45 @@
+# ============================================================
+# PLATS: /.github/workflows/loggrobot.yml
+# 📔 DEN AVANCERADE DAGLIGA LOGGROBOTEN (loggrobot.py)
+# ------------------------------------------------------------
+# Håller loggar/ i ordning:
+#   · 3 dagens-filer LIGGA DIREKT i loggar/ (dagens-logg,
+#     fel-logg, robotar-logg) – dagsbyte flyttar dem till
+#     undermappen loggar/arkiv/<dag>/.
+#   · Arkiv behålls i 7 dagar – äldre raderas.
+#   · samlad-fel-logg.md (persistent) rensas automatiskt från
+#     åtgärdade fel (Status ÅTGÄRDAD eller passerande Kontroll).
+# Kör på varje push (GITHUB_TOKEN-pushar triggar inte nya
+# workflows → ingen loop) + nattligt säkerhetsnät 00:05 UTC.
+# ============================================================
+name: Loggrobot (dagliga loggar)
+
+on:
+  push: {}
+  schedule:
+    - cron: '5 0 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  logg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # robotar-sammanfattningen läser 24 h av historik
+      - name: Rotera, fyll på och rensa loggarna
+        run: python .github/workflows/loggrobot.py kör
+      - name: Committa loggarna
+        run: |
+          git config user.name  "Loggroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add loggar/
+          if git diff --cached --quiet; then
+            echo "Loggarna oförändrade."
+          else
+            git commit -m "📔 Loggroboten: dagens loggar uppdaterade"
+            git push
+          fi
