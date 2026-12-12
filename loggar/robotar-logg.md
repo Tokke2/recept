@@ -4,3 +4,4 @@
 Vad robotarna gjorde idag (commits sen 24 h + loggrobotens steg).
 - 15:04 · commits sen 24 h: Merge branch 'arena/10d8c174-recept' of https ×1 · 📔 Avancerad daglig loggrobot ×1 · 🩹 Självläkning ×1 · 🌐 Språkrobot ×1 · 📈 Nattlig besokslogg ×1
 - 15:06 · commits sen 24 h: Merge branch 'arena/10d8c174-recept' of https ×2 · 🔀 Synk med main (robotdata) ×1 · 📔 Loggroboten ×1 · 📔 Avancerad daglig loggrobot ×1 · 🩹 Självläkning ×1 · 🌐 Språkrobot ×1 · 📈 Nattlig besokslogg ×1
+- 16:56 · commits sen 24 h: Merge branch 'arena/10d8c174-recept' of https ×3 · 📔 Loggroboten ×2 · 🧭 404-sidan bjuder vidare fel-skrivna admin-adresser till /recept/bw-admin/ ×1 · 🔀 Synk med main (robotdata) ×1 · 📔 Avancerad daglig loggrobot ×1 · 🩹 Självläkning ×1 · 🌐 Språkrobot ×1 · 📈 Nattlig besokslogg ×1
