@@ -20,3 +20,5 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-11/.
 - 18:03 · manuell: loggkörning · senaste commit: 8876f6e 🔀 Merge main: loggrader union
 - 18:03 · Pages-bygget: built @ 2c864b3
 - 17:41 · push: loggkörning · senaste commit: 8876f6e 🔀 Merge main: loggrader union
+- 17:41 · push: loggkörning · senaste commit: ac3330d Merge pull request #8 from Tokke2/arena/10d8c174-recept
+- 17:45 · push: loggkörning · senaste commit: 3d52c8f Nytt recept via sajten: Dipp med AI-fil som bas och Philadelphia

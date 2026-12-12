@@ -1,8 +1,8 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 276,
-  "osynkade": 40,
+  "rader": 280,
+  "osynkade": 42,
   "tvetydiga": 0,
   "oanvanda": 27
  },
@@ -48,6 +48,14 @@
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "brod/brod-med-rivet-apple-bakmaskin.html"
+   ]
+  },
+  {
+   "namn": "Svartpeppar",
+   "antal": 2,
+   "recept": [
+    "sas/dipp-med-ai-fil-philadelphia.html",
+    "snacks/a4-makaronichips-airfryer-salt--peppar.html"
    ]
   },
   {
@@ -192,6 +200,20 @@
    ]
   },
   {
+   "namn": "AI-fil naturell (eller gräddfil)",
+   "antal": 1,
+   "recept": [
+    "sas/dipp-med-ai-fil-philadelphia.html"
+   ]
+  },
+  {
+   "namn": "Philadelphia naturell (färskost)",
+   "antal": 1,
+   "recept": [
+    "sas/dipp-med-ai-fil-philadelphia.html"
+   ]
+  },
+  {
    "namn": "Vitlöksklyftor",
    "antal": 1,
    "recept": [
@@ -242,13 +264,6 @@
   },
   {
    "namn": "Makaroner (torra)",
-   "antal": 1,
-   "recept": [
-    "snacks/a4-makaronichips-airfryer-salt--peppar.html"
-   ]
-  },
-  {
-   "namn": "Svartpeppar",
    "antal": 1,
    "recept": [
     "snacks/a4-makaronichips-airfryer-salt--peppar.html"
