@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- PLATS: /tillverkare.html – "För tillverkare": kontaktvägen för
+     maskintillverkare som vill vara med på Mitt Maskinkök. Formuläret
+     mejlar via Web3Forms (nyckeln i json/forslag.json) precis som
+     förslagslådan. Indexeras & sitemapas MEDVETET (tillverkare som
+     söker ska hitta den). -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 För tillverkare – finns din maskin på Mitt Maskinkök?</title>
+<meta name="description" content="Maskintillverkare: Mitt Maskinkök presenterar dina maskiner med verifierade programtider och recept för tiotusentals köksfeler. Kontakta oss för samarbete, korrigeringar eller utökad närvaro.">
+<link rel="icon" href="images/favicon-32.png">
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --accent:#c0392b; --accent2:#e67e22; --dark:#2c3e50; --muted:#5f6e70; --green:#27ae60; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--dark); padding:24px; max-width:860px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#c0392b,#e67e22); color:#fff; border-radius:16px; padding:30px; text-align:center; margin-bottom:18px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+  header h1 { font-size:1.6rem; margin-bottom:6px; }
+  header p { opacity:.95; font-size:.95rem; }
+  .siffror { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:18px 0 6px; }
+  .siffror div { background:rgba(255,255,255,.18); border-radius:12px; padding:10px 18px; font-size:.9rem; }
+  .siffror b { display:block; font-size:1.5rem; }
+  .card { background:var(--card); border-radius:14px; padding:22px 26px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .card h2 { font-size:1.15rem; margin-bottom:10px; }
+  .card ul { margin:0 0 0 18px; line-height:1.75; font-size:.95rem; }
+  .card p { font-size:.95rem; line-height:1.7; margin:6px 0; }
+  .mini { color:var(--muted); font-size:.85rem; }
+  label { display:block; font-size:.9rem; font-weight:600; margin:12px 0 4px; }
+  input, textarea { width:100%; padding:12px 14px; font-size:16px; border:2px solid #e0d9cd; border-radius:10px; font-family:inherit; background:#fff; color:var(--dark); }
+  input:focus, textarea:focus { border-color:var(--accent2); outline:none; }
+  button { background:var(--green); color:#fff; border:none; border-radius:10px; padding:14px 26px; font-weight:700; font-size:1rem; cursor:pointer; margin-top:14px; font-family:inherit; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #result { margin-top:12px; font-size:.92rem; }
+  footer { text-align:center; color:var(--muted); font-size:.82rem; padding:16px 0 6px; }
+  footer a { color:var(--accent); }
+  .hp { position:absolute; left:-9999px; }   /* honungsfält för botar */
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎁 För tillverkare</h1>
+  <p>Din maskin finns kanske redan här – med verifierade programtider, recept och köksnära data.</p>
+  <div class="siffror">
+    <div><b id="antRec">…</b>recept</div>
+    <div><b id="antMask">…</b>maskiner</div>
+    <div><b>0 kr</b>för recepten – provlagade för egen hand</div>
+  </div>
+</header>
+
+<div class="card">
+  <h2>🔎 Om sajten</h2>
+  <p><b>Mitt Maskinkök</b> är en oberoende svensk receptsamling byggd för specifika
+  köksmaskiner: bakmaskin, airfryer, riskokare, slow cooker, glassmaskin, pizzaugn m.fl.
+  Programval och tider är provlagade i det egna köket och verifierade mot officiella
+  bruksanvisningar. Kostnad och näring per portion räknas live ur en central
+  ingrediensdatabas med svenska butikspriser.</p>
+  <p class="mini">Sajten drivs av Rickard Längkvist som privatperson – maskinerna kommer från
+  egna inköp, utan tillverkarpåverkan. Därför är informationen opartisk, och därför är den
+  trovärdig.</p>
+</div>
+
+<div class="card">
+  <h2>🤝 Vad en tillverkare kan få</h2>
+  <ul>
+    <li><b>Korrigeringar &amp; uppdateringar</b> – ser ni fel i programdata för er maskin? Hört av er, så rättas det mot aktuell dokumentation.</li>
+    <li><b>Verifieringssamarbete</b> – skicka bruksanvisningar/specifikationer så verifieras programtabellerna fortlöpande.</li>
+    <li><b>Utökad närvaro</b> – fördjupad maskinsida, "tillverkare-verifierad"-markering och prioriterade nya recept för er maskin, efter överenskommelse.</li>
+    <li><b>Synlighet i AI-svar</b> – sajten är öppen för sökmotorer och AI-assistenter med strukturerad data (schema.org Recipe) och färdiga maskinfakta (<a href="llms.txt">llms.txt</a>), vilket ökar chansen att era maskiner nämns i AI-genererade svar.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>✉️ Kontakta oss</h2>
+  <p>Fyll i formuläret – det landar direkt i ägarens inkorg (via mejl, inga konton behövs).</p>
+  <form id="tillverkForm">
+    <label for="fForetag">Företag / märke</label>
+    <input id="fForetag" required maxlength="120" placeholder="t.ex. Ninja / SharkNinja Nordic">
+    <label for="fNamn">Kontaktperson</label>
+    <input id="fNamn" required maxlength="120" placeholder="Namn &amp; roll">
+    <label for="fEpost">E-post</label>
+    <input id="fEpost" type="email" required maxlength="160" placeholder="namn@foretag.se">
+    <label for="fMaskin">Maskin / modell(er) det gäller</label>
+    <input id="fMaskin" maxlength="200" placeholder="t.ex. AF500EUCP, CAF-TF101S">
+    <label for="fMedd">Meddelande</label>
+    <textarea id="fMedd" rows="5" maxlength="4000" placeholder="Vad vill ni? Korrigering, verifiering, utökad närvaro…"></textarea>
+    <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" id="skickaBtn">✉️ Skicka till Mitt Maskinkök</button>
+    <div id="result"></div>
+  </form>
+</div>
+
+<footer>
+  🍳 <a href="index.html">Mitt Maskinkök</a> · <a href="maskindatabas.html">Maskindatabasen</a> ·
+  <a href="recept.html">Receptsamlingen</a> · oberoende &amp; provlagat
+</footer>
+
+<script>
+(async function () {
+  /* 📊 live-siffror i headern */
+  try {
+    var rec = (await (await fetch('json/recept-index.json', { cache: 'no-store' })).json()).recept.length;
+    var mask = (await (await fetch('json/maskiner-index.json', { cache: 'no-store' })).json()).length;
+    document.getElementById('antRec').textContent = rec;
+    document.getElementById('antMask').textContent = mask;
+  } catch (e) {
+    document.getElementById('antRec').textContent = '41';
+    document.getElementById('antMask').textContent = '17';
+  }
+
+  /* ✉️ Web3Forms – samma väg som förslagslådan (nyckeln i json/forslag.json) */
+  var NYCKEL = '';
+  try { NYCKEL = String((await (await fetch('json/forslag.json', { cache: 'no-store' })).json()).web3forms_nyckel || '').trim(); } catch (e) {}
+
+  document.getElementById('tillverkForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var ut = document.getElementById('result');
+    var btn = document.getElementById('skickaBtn');
+    if (!NYCKEL) { ut.innerHTML = '⚠️ Mejlkopplingen saknas – försök igen senare.'; return; }
+    var medd = document.getElementById('fMedd').value.trim();
+    var rader = [
+      'Företag: ' + document.getElementById('fForetag').value.trim(),
+      'Kontakt: ' + document.getElementById('fNamn').value.trim(),
+      'E-post: ' + document.getElementById('fEpost').value.trim(),
+      'Maskin/modell: ' + document.getElementById('fMaskin').value.trim(),
+      '',
+      medd,
+      '',
+      '(Skickat från /tillverkare.html)'
+    ].join('\n');
+    btn.disabled = true; btn.textContent = '⏳ Skickar…';
+    try {
+      var r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: NYCKEL,
+          subject: '🎁 TILLVERKARE-intresse: ' + document.getElementById('fForetag').value.trim(),
+          from_name: 'Tillverkare-kontakt - Mitt Maskinkok',
+          botcheck: document.querySelector('[name=botcheck]').value,
+          message: rader
+        })
+      });
+      var d = await r.json().catch(function () { return {}; });
+      ut.innerHTML = (r.ok && d.success)
+        ? '🎉 <b>Tack!</b> Meddelandet är skickat – svar brukar komma inom några dagar.'
+        : '⚠️ Något gick fel (' + r.status + '). Försök igen om en stund.';
+      if (r.ok && d.success) { document.getElementById('tillverkForm').reset(); }
+    } catch (e) {
+      ut.innerHTML = '⚠️ Nätverksfel: ' + e.message;
+    }
+    btn.disabled = false; btn.textContent = '✉️ Skicka till Mitt Maskinkök';
+  });
+})();
+</script>
+</body>
+</html>

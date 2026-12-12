@@ -16,3 +16,6 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-11/.
 - 17:27 · push: loggkörning · senaste commit: b62b3de Energidata borttagen: morotsbrod-med-protein-majsmjol.html
 - 17:31 · push: loggkörning · senaste commit: d04d5a6 Nytt recept via sajten: Morotsbröd med protein och majsmjöl
 - 17:40 · push: loggkörning · senaste commit: 214a63c Merge branch 'arena/10d8c174-recept' of https://github.com/Tokke2/recept into arena/10d8c174-recept Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+- 18:03 · fel-loggen: `FEL-20261212-001` rensad ur samlad fel-logg – markerat åtgärdat
+- 18:03 · manuell: loggkörning · senaste commit: 8876f6e 🔀 Merge main: loggrader union
+- 18:03 · Pages-bygget: built @ 2c864b3

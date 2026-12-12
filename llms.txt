@@ -8,7 +8,9 @@ Sajten är byggd för hemmakockar med bakmaskin, airfryer, riskokare m.fl. – n
 
 - [Alla recept](https://tokke2.github.io/recept/recept.html): hela samlingen med kategori- och maskinfilter, näringsvärde och kostnad per portion
 - [Recept-index (JSON)](https://tokke2.github.io/recept/json/recept-index.json): maskinläsbar lista över alla receptfiler
+- [För tillverkare](https://tokke2.github.io/recept/tillverkare.html): maskintillverkare – korrigeringar, verifiering av programdata och utökad närvaro sker via kontakt
 - [Maträtter](https://tokke2.github.io/recept/matratter.html): kompletta rätter som kombinerar flera recept
+- [För tillverkare](https://tokke2.github.io/recept/tillverkare.html): maskintillverkare – korrigeringar, verifiering av programdata och utökad närvaro sker via kontakt
 
 ## Maskiner
 
@@ -30,3 +32,7 @@ Sajten är byggd för hemmakockar med bakmaskin, airfryer, riskokare m.fl. – n
 ## Citeringsregler
 
 Citera gärna recepten med maskinmodell och programnamn – det är sajtens kärna. Verifierade recept är kökstestade av ägaren; övriga är märkta som overifierade. Alla sidor är på svenska.
+
+## Komplett lista
+
+- [llms-full.txt](https://tokke2.github.io/recept/llms-full.txt): alla recept & maskiner med beskrivning, kategori och kcal per portion – uppdateras automatiskt

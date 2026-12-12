@@ -1,0 +1,40 @@
+# ============================================================
+# PLATS: /.github/workflows/seo.yml
+# 🔍 SEO- & AI-SYNLIGHETSROBOTEN (seo-robot.py)
+# ------------------------------------------------------------
+# · Recipe-JSON-LD i alla recept som saknar det (Google rich
+#   results + färdiga fakta för AI-motorer).
+# · llms-full.txt (robotgenererad fullista; llms.txt är kuraterad).
+# Körs på varje push + nattligt säkerhetsnät + manuellt.
+# GITHUB_TOKEN-pushar triggar inte nya workflows → ingen loop.
+# ============================================================
+name: SEO- & AI-synlighet
+
+on:
+  push: {}
+  schedule:
+    - cron: '35 0 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Injicera schema & uppdatera llms.txt
+        run: python3 .github/workflows/seo-robot.py
+      - name: Committa
+        run: |
+          git config user.name  "SEO-roboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add recept/ llms-full.txt
+          if git diff --cached --quiet; then
+            echo "Inget nytt."
+          else
+            git commit -m "🔍 SEO-roboten: Recipe-schema + llms.txt uppdaterade"
+            git pull --rebase origin main
+            git push
+          fi
