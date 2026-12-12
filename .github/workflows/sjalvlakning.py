@@ -298,7 +298,8 @@ def steg6_sitemap():
                 'ingredienser.html', 'maskin-import.html',
                 'forslag.html', 'status.html', 'stod.html', 'kopguide.html', 'printables.html',
                 'kokbok.html',   # 📔 e-kokboken (SPEC 251)
-                'nyheter.html', 'galleri.html']   # 📰🖼️ SPEC 276 (admin.html/merch.html hålls MEDVETET utanför)
+                'nyheter.html', 'galleri.html',   # 📰🖼️ SPEC 276 (admin.html/merch.html hålls MEDVETET utanför)
+                'tillverkare.html']   # 🎁 för tillverkare (kontaktvägen)
 
     def gitdatum(path):
         try:
