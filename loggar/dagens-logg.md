@@ -1,0 +1,9 @@
+<!-- LOGGDAG: 2026-12-12 · FIL: dagens-logg.md · robotägd, roteras av loggroboten -->
+# 📔 Dagens logg – 2026-12-12
+
+Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
+underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-11/.
+- 15:03 · manuell: loggkörning · senaste commit: b9587fa 🔀 Synk med main (robot-logg) – append-konflikt löst med båda rader
+- 15:03 · Pages-bygget: built @ dc5987a
+- 15:03 · fel-loggen: `FEL-20261212-001` registrerat (granskning (omgång 5))
+- 15:04 · push: loggkörning · senaste commit: 6e67d86 Merge branch 'arena/10d8c174-recept' of https://github.com/Tokke2/recept into arena/10d8c174-recept Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
