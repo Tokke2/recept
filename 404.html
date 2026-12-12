@@ -35,6 +35,24 @@
 </head>
 <body>
 
+<script>
+/* 🔐 VÄGEN TILL PANELEN: fel-skrivna admin-adresser bjuds direkt
+   vidare till den hemliga panelen. Fungerar t.ex. för
+   · /recept/index.html/bw-admin        (fil + mapp i samma adress)
+   · /recept/bw-admin                   (saknar avslutande /)
+   · /recept/bw-admin/nytt-recept       (saknar .html)
+   404-sidan visas bara en blinkning – PIN-låset på panelen gäller som vanligt. */
+(function () {
+  var p;
+  try { p = decodeURIComponent(location.pathname).toLowerCase(); }
+  catch (e) { p = location.pathname.toLowerCase(); }
+  if (p.indexOf('bw-admin') === -1) return;
+  var mal = p.indexOf('nytt-recept') !== -1
+    ? '/recept/bw-admin/nytt-recept.html'
+    : '/recept/bw-admin/';
+  location.replace(mal);
+})();
+</script>
 <header>
   <img src="/recept/images/logo.png" alt="Mitt Maskinkök" onerror="this.outerHTML='<div style=&quot;font-size:3rem&quot;>🍳</div>'">
   <h1>Hoppsan – den här sidan finns inte! 🔍</h1>

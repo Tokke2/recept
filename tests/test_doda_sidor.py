@@ -100,6 +100,13 @@ saknade_sm = [u for u in lok if u and not os.path.exists(unquote(u))]
 krav('alla %d sitemap-adresser finns som filer' % len(lok), not saknade_sm,
      'saknas: %s' % saknade_sm[:6])
 
+# 404-sidan bjuder vidare fel-skrivna admin-adresser till den hemliga panelen
+fyra = open('404.html', encoding='utf-8').read()
+krav('404.html vidarebefordrar bw-admin-adresser (t.ex. index.html/bw-admin)',
+     "p.indexOf('bw-admin')" in fyra and "location.replace(mal)" in fyra)
+krav('vidarebefordran pekar på /recept/bw-admin/ (panelen är PIN-låst som vanligt)',
+     "'/recept/bw-admin/'" in fyra)
+
 print()
 if FEL:
     print('❌ %d fel i test_doda_sidor.py' % FEL)
