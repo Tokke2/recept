@@ -934,3 +934,9 @@
 | recept/sas/dipp-med-ai-fil-philadelphia.html | 📝 meta description ur receptets egna metadata (steg12) |
 | sitemap.xml | 🗺️ omgenererad (58 adresser) |
 | json/recept-index.json | 📁 omgenererad (42 recept) |
+
+**2026-12-12**
+
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| sitemap.xml | 🗺️ omgenererad (59 adresser) |
