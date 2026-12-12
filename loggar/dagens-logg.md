@@ -19,3 +19,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-11/.
 - 18:03 · fel-loggen: `FEL-20261212-001` rensad ur samlad fel-logg – markerat åtgärdat
 - 18:03 · manuell: loggkörning · senaste commit: 8876f6e 🔀 Merge main: loggrader union
 - 18:03 · Pages-bygget: built @ 2c864b3
+- 17:41 · push: loggkörning · senaste commit: 8876f6e 🔀 Merge main: loggrader union
