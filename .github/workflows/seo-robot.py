@@ -107,6 +107,7 @@ def recept_schema(rel, s):
     if not namn:
         return None
     kat = _meta(s, 'recept:kategori')
+    url = BAS + '/'.join(quote(x) for x in rel.split('/'))
     d = {
         '@context': 'https://schema.org',
         '@type': 'Recipe',
@@ -141,9 +142,14 @@ def recept_schema(rel, s):
 MARKER = '<!-- Recipe-JSON-LD auto av seo-robot.py -->'
 
 
-def _ld_block(d):
-    return (MARKER + '\n<script type="application/ld+json">\n'
+def _ld(d):
+    return ('<script type="application/ld+json">\n'
             + json.dumps(d, ensure_ascii=False, indent=1) + '\n</script>')
+
+
+def _ld_block(d):
+    """Ett markerat block (kompatibilitet – index.html-web-schemat)."""
+    return MARKER + '\n' + _ld(d)
 
 
 def aktiv_recept():
@@ -169,14 +175,74 @@ def aktiv_recept():
     return ut
 
 
+def _breadcrumb(rel, namn):
+    """BreadcrumbList: Hem → Receptsamlingen (kategori) → Receptet.
+    rel innehåller redan 'recept/'-prefixet (glob utgår från repo-roten)."""
+    delar = rel.split('/')
+    kat = delar[1] if delar[0] == 'recept' and len(delar) > 2 else (delar[0] if '/' in rel else '')
+    items = [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Hem', 'item': BAS},
+        {'@type': 'ListItem', 'position': 2, 'name': KATEGORI.get(kat, kat or 'Recept'),
+         'item': BAS + 'recept.html' + ('#' + kat if kat else '')},
+        {'@type': 'ListItem', 'position': 3, 'name': namn},
+    ]
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}
+
+
+def _web_organisation():
+    """WebSite + Organization för startsidan (index.html)."""
+    org = {'@type': 'Organization', 'name': 'Mitt Maskinkök', 'url': BAS,
+           'logo': {'@type': 'ImageObject', 'url': BAS + 'images/logo.png'}}
+    web = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Mitt Maskinkök',
+           'url': BAS, 'inLanguage': 'sv',
+           'description': 'Svensk receptsamling med verifierade recept för specifika '
+                          'köksmaskiner – bakmaskin, airfryer, riskokare, glassmaskin m.fl.',
+           'publisher': org}
+    orgd = dict(org)
+    orgd['@context'] = 'https://schema.org'
+    return [web, orgd]
+
+
+def _satt_block(rot, fil, block_html):
+    """Ersätter/sätter det markerade blocket i filen (idempotent, indexbaserad)."""
+    full = os.path.join(rot, fil)
+    try:
+        s = open(full, encoding='utf-8').read()
+    except OSError:
+        return False
+    i = s.find(MARKER)
+    if i >= 0:
+        j = s.find('</head>', i)
+        if j < 0:
+            return False
+        ny = s[:i] + block_html + '\n' + s[j:]
+    else:
+        ny = s.replace('</head>', block_html + '\n</head>', 1)
+    if ny != s:
+        open(full, 'w', encoding='utf-8').write(ny)
+        return True
+    return False
+
+
 def injecera_schema():
-    """Sätter Recipe-JSON-LD i recept som saknar det. → antal + loggrader."""
+    """Sätter Recipe-JSON-LD + BreadcrumbList i recept som saknar/är markerade.
+    → antal ändrade recept."""
     antal = 0
     for rel, s in aktiv_recept():
         d = recept_schema(rel, s)
         if not d:
             continue
-        ny = s.replace('</head>', _ld_block(d) + '\n</head>', 1)
+        m = re.search(r'<meta name="recept:namn" content="([^"]+)"', s)
+        region = (MARKER + '\n' + _ld(d) + '\n'
+                  + _ld(_breadcrumb(rel, m.group(1) if m else rel)))
+        # allt från MARKER fram till </head> är robotägt → byts HELT (tar
+        # bort ev. dubbletter från äldre körningar)
+        i = s.find(MARKER)
+        j = s.find('</head>')
+        if i >= 0 and j > i:
+            ny = s[:i] + region + '\n' + s[j:]
+        else:
+            ny = s.replace('</head>', region + '\n</head>', 1)
         if ny != s:
             open(os.path.join(ROT, rel), 'w', encoding='utf-8').write(ny)
             antal += 1
@@ -257,9 +323,14 @@ def skriv_llms():
 
 def kör():
     ändrade = injecera_schema()
+    # WebSite + Organization på startsidan (markerat block – idempotent)
+    block = '\n'.join(_ld_block(d) for d in _web_organisation())
+    index_fixad = _satt_block(ROT, 'index.html',
+                              '<!-- SEO-JSON-LD auto av seo-robot.py -->\n' + block)
     n_rec, n_mask = skriv_llms()
-    print('🔍 SEO-roboten: schema i %d recept · llms.txt (%d recept, %d maskiner)'
-          % (ändrade, n_rec, n_mask))
+    print('🔍 SEO-roboten: schema i %d recept · WebSite-schema på index: %s · '
+          'llms-full (%d recept, %d maskiner)'
+          % (ändrade, 'uppdaterad' if index_fixad else 'orörd', n_rec, n_mask))
     return ändrade
 
 

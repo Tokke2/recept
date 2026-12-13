@@ -127,6 +127,35 @@ krav('sjalvlakning lägger tillverkare.html i sitemap-rotsidorna',
      "'tillverkare.html'" in open('.github/workflows/sjalvlakning.py',
                                   encoding='utf-8').read())
 
+# ── 4b) breadcrumb + WebSite-schema (robotägda) ─────────────
+utan_bc, fel_kat = [], []
+for f in aktiva:
+    sc = open(f, encoding='utf-8').read()
+    if 'Recipe-JSON-LD auto av seo-robot.py' not in sc:
+        continue
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>\s*\n<script type="application/ld\+json">(.*?)</script>', sc, re.S)
+    if not m:
+        utan_bc.append(f)
+        continue
+    d = json.loads(m.group(2))
+    if d.get('@type') != 'BreadcrumbList':
+        utan_bc.append(f)
+        continue
+    kat = d['itemListElement'][1]
+    if kat['name'] == 'recept' or kat['name'].islower():
+        fel_kat.append((f, kat['name']))
+krav('robotrecepten har BreadcrumbList direkt efter Recipe',
+     not utan_bc, str(utan_bc[:3]))
+krav('breadcrumbs har riktiga kategorinamn (inte "recept")', not fel_kat,
+     str(fel_kat[:3]))
+idx_html = open('index.html', encoding='utf-8').read()
+typer = [json.loads(b).get('@type')
+         for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                             idx_html, re.S)]
+krav('index.html har WebSite + Organization JSON-LD (markerat block)',
+     'WebSite' in typer and 'Organization' in typer and
+     'SEO-JSON-LD auto av seo-robot.py' in idx_html)
+
 # ── 5) seo-roboten ──────────────────────────────────────────
 try:
     py_compile.compile('.github/workflows/seo-robot.py', doraise=True)
