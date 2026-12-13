@@ -124,11 +124,6 @@
     "emoji": "🥕"
    },
    {
-    "fil": "saft/morotssockerkaka-med-ai-fil-protein.html",
-    "namn": "Morotssockerkaka med AI-fil och proteinpulver",
-    "emoji": "🧃"
-   },
-   {
     "fil": "brod/ostfyllda-frallor-bakmaskin.html",
     "namn": "Ostfyllda frallor – Bakmaskin",
     "emoji": "🧀"
@@ -216,11 +211,6 @@
     "emoji": "🥕"
    },
    {
-    "fil": "saft/morotssockerkaka-med-ai-fil-protein.html",
-    "namn": "Morotssockerkaka med AI-fil och proteinpulver",
-    "emoji": "🧃"
-   },
-   {
     "fil": "brod/ostfyllda-frallor-bakmaskin.html",
     "namn": "Ostfyllda frallor – Bakmaskin",
     "emoji": "🧀"
@@ -286,11 +276,6 @@
     "fil": "bakning/morotssockerkaka-med-ai-fil-protein.html",
     "namn": "Morotssockerkaka med AI-fil och proteinpulver",
     "emoji": "🥕"
-   },
-   {
-    "fil": "saft/morotssockerkaka-med-ai-fil-protein.html",
-    "namn": "Morotssockerkaka med AI-fil och proteinpulver",
-    "emoji": "🧃"
    },
    {
     "fil": "brod/ostfyllda-frallor-bakmaskin.html",
@@ -428,6 +413,11 @@
   {
    "fil": "saft/morotsbrod-med-protein-majsmjol.html",
    "namn": "morotsbrod med protein majsmjol",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "saft/morotssockerkaka-med-ai-fil-protein.html",
+   "namn": "morotssockerkaka med ai fil protein",
    "emoji": "🍽️"
   }
  ]

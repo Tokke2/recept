@@ -1,7 +1,7 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 302,
+  "rader": 292,
   "osynkade": 46,
   "tvetydiga": 0,
   "oanvanda": 27
@@ -9,13 +9,12 @@
  "osynkade": [
   {
    "namn": "Bakpulver",
-   "antal": 5,
+   "antal": 4,
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "bakning/baconmuffins-med-turkisk-yoghurt.html",
     "bakning/morotssockerkaka-med-ai-fil-protein.html",
-    "bakning/potatismuffins.html",
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
+    "bakning/potatismuffins.html"
    ]
   },
   {
@@ -50,22 +49,6 @@
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "brod/brod-med-rivet-apple-bakmaskin.html"
-   ]
-  },
-  {
-   "namn": "AI-fil naturell",
-   "antal": 2,
-   "recept": [
-    "bakning/morotssockerkaka-med-ai-fil-protein.html",
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
-   "namn": "Kanel (mald)",
-   "antal": 2,
-   "recept": [
-    "bakning/morotssockerkaka-med-ai-fil-protein.html",
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
    ]
   },
   {
@@ -131,6 +114,20 @@
    "antal": 1,
    "recept": [
     "bakning/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "AI-fil naturell",
+   "antal": 1,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html"
+   ]
+  },
+  {
+   "namn": "Kanel (mald)",
+   "antal": 1,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html"
    ]
   },
   {
