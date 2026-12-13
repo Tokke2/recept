@@ -559,3 +559,103 @@ button, .btn {
   .card, .rcard, .mcard { padding: 14px 12px !important; }
   .hero-img { max-height: 180px !important; }
 }
+
+/* ============================================================
+   🔘 KNAPPAR & IKONER-LAGRET (ägarorder 2026-12-13: "knappar
+   och ikoner bättrer oxå" – fortsättning på 🌤️ LUFTIG & REN)
+   Sist i filen = vinner. Färgregler ÄR MEDVETET svaga här:
+   knappar med inline-färg behåller den (inline slår stylesheet),
+   så gradienten tillfaller bara knappar utan egen färg.
+   ============================================================ */
+
+/* --- Knappar: en gemensam, mjuk bas --- */
+button, .btn, .link-btn, .knapp, a.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.25;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  box-shadow: 0 1px 2px rgba(44, 62, 80, .10), 0 3px 10px rgba(44, 62, 80, .08);
+  text-decoration: none;
+}
+/* primära knappar utan egen färg får sajtens gradient */
+button:not([style]):not(.sec):not(.secx),
+.btn:not([style]):not(.sec) {
+  background: var(--grad);
+  color: #fff;
+}
+/* sekundära/outline-varianter */
+.btn.sec, button.sec, .link-btn {
+  background: var(--card);
+  color: var(--dark);
+  border: 1.5px solid #e0d9cd;
+  box-shadow: none;
+}
+html.mk-dark .btn.sec, html.mk-dark button.sec, html.mk-dark .link-btn {
+  border-color: rgba(255, 255, 255, .14);
+}
+
+/* hover: liten lyft + ljusare; touch: inget hovrande */
+@media (hover: hover) {
+  button:hover, .btn:hover, .link-btn:hover, .knapp:hover, a.cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(44, 62, 80, .12), 0 8px 20px rgba(44, 62, 80, .14);
+    filter: brightness(1.04);
+  }
+}
+button:active, .btn:active, .link-btn:active, .knapp:active, a.cta:active {
+  transform: translateY(0) scale(.985);
+  box-shadow: 0 1px 2px rgba(44, 62, 80, .10);
+}
+button:disabled, .btn:disabled, .btn[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* --- Ikoner (emoji/svg) i knappar, flikar & chips: jämna raden --- */
+button > *, .btn > * { flex: 0 1 auto; }
+.flikar button, .chip, .mrec-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+img[alt=""], svg { vertical-align: middle; }
+
+/* flytande hjälpknappar: tydligare ikonlyft */
+#mk-top, #mk-fab {
+  box-shadow: 0 3px 6px rgba(44, 62, 80, .18), 0 10px 26px rgba(44, 62, 80, .16);
+  border: none;
+}
+@media (hover: hover) {
+  #mk-top:hover, #mk-fab:hover { transform: translateY(-2px); }
+}
+
+/* korthornets CTA-pil glider ut vid hover (dator) */
+.rcard .cta { transition: transform .15s ease; }
+@media (hover: hover) {
+  .rcard:hover .cta { transform: translateX(3px); }
+}
+
+/* --- 📱 Pekskärmar: rejäla knappar & ikonytor --- */
+@media (pointer: coarse) {
+  button, .btn, .link-btn, .knapp, a.cta {
+    min-height: 48px;
+    padding: 13px 18px;
+  }
+  .flikar button, .chip, .mrec-chip { min-height: 44px; padding: 10px 14px; }
+  #mk-top, #mk-fab { min-width: 56px; min-height: 56px; font-size: 1.3rem; }
+}
+@media (max-width: 640px) {
+  button, .btn, .link-btn, .knapp, a.cta { padding: 12px 16px; border-radius: 13px; }
+  .flikar button { font-size: .92rem; }
+}

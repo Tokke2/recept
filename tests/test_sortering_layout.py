@@ -105,12 +105,39 @@ krav('mobilblock ≤640 (mer rum: padding 16, grid-gap 14, hero 210px)',
      '@media (max-width: 640px)' in dc.split('LUFTIG')[-1] and
      'padding: 16px !important' in dc and 'gap: 14px' in dc and 'max-height: 210px' in dc)
 krav('mobilblock ≤380 finns', dc.rstrip().endswith('}') and
-     '@media (max-width: 380px)' in dc.split('LUFTIG')[-1])
+     '@media (max-width: 380px)' in dc.split('LUFTIG', 1)[-1])
 krav('ingen vild universal-regel (* { margin/padding:0 } saknas i nya lagret)',
      '* { margin' not in dc.split('LUFTIG')[-1])
 sj = open('assets/site.js', encoding='utf-8').read()
 krav('site.js laddar design.css centralt på alla sidor',
      'design.css' in sj)
+
+# ── 🔘 KNAPPAR & IKONER-lagret (ägarorder "knappar och ikoner bättrar oxå") ──
+ki = dc.split('KNAPPAR & IKONER-LAGRET', 1)[-1]
+krav('KNAPPAR & IKONER-lagret ligger sist (efter LUFTIG-lagret)',
+     dc.rindex('KNAPPAR & IKONER-LAGRET') > dc.index('🌤️ LUFTIG & REN-POLISHEN'))
+krav('knappar: inline-flex med ikongap + mjuk skugga',
+     'inline-flex' in ki and 'gap: 7px' in ki and 'box-shadow' in ki)
+krav('hover-lyft bara på hovrande enheter (@media hover:hover)',
+     ki.count('@media (hover: hover)') >= 2 and 'translateY(-1px)' in ki)
+krav('gradient bara för knappar UTAN inline-färg (inline-färger bevaras)',
+     'button:not([style])' in ki and ':not(.sec)' in ki)
+krav('sekundära knappar = outline-varianter (card-bakgrund + kant)',
+     '.btn.sec' in ki and 'border: 1.5px solid #e0d9cd' in ki)
+krav('disabled-knappar: dämpade, inga hover-effekter',
+     'button:disabled' in ki and 'not-allowed' in ki)
+krav('flikar/chips: inline-flex + ikongap',
+     '.flikar button, .chip, .mrec-chip' in ki and 'gap: 6px' in ki)
+krav('flytande knappar: tydligare skugga + hover-lyft',
+     '#mk-top, #mk-fab' in ki and 'translateY(-2px)' in ki)
+krav('korts CTA-pilen glider vid hover',
+     '.rcard:hover .cta' in ki and 'translateX(3px)' in ki)
+krav('pekskärm: min-height 48px på knappar, 44 på flikar/chips',
+     'min-height: 48px' in ki and 'min-height: 44px' in ki)
+krav('mobil: kompaktare padding men kvar luftigt (12px/16px)',
+     'padding: 12px 16px' in ki)
+krav('mörkt läge: sekundära knappar får mörk kant',
+     'html.mk-dark .btn.sec' in ki)
 
 print()
 if FEL:
