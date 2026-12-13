@@ -445,6 +445,33 @@
     "min": 38,
     "moment": "Steg 15 (🤖 auto ur receptets meta)"
    }
+  ],
+  "morotssockerkaka-med-ai-fil-protein.html": [
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 3 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 6,
+    "moment": "Steg 7 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 32,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 35,
+    "moment": "Steg 15 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }
