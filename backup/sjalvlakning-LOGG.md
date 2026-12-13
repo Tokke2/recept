@@ -647,3 +647,11 @@
 | https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | json/recept-index.json | 📁 omgenererad (43 recept) |
+
+**2026-12-13**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 4 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 44 osynkade, 0 tvetydiga, 27 oanvända |
