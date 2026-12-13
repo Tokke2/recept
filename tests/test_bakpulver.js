@@ -55,6 +55,19 @@ krav('"behör syra för att jäsa" förklaras (krav 14)',
   () => /behöver syra för att jäsa/i.test(src));
 krav('"namn ensamma bevisar inte att syran räcker" (krav 15)',
   () => /bevisar inte att syran räcker/i.test(src));
+krav('SJÄLVLÄKNING: panelen återstår när tabellen byggs om (parentNode-koll)',
+     () => /box\.parentNode !== card/.test(src));
+krav('SJÄLVLÄKNING: MutationObserver bevakar hela sidan',
+     () => src.includes('new MutationObserver') && src.includes('childList: true, subtree: true'));
+krav('SJÄLVLÄKNING: signatur-guard – panelen skrivs bara vid ändring (ingen loop)',
+     () => src.includes('dataset.sig === sig') && src.includes('box.dataset.sig = sig'));
+krav('SJÄLVLÄKNING: REKALKYL-hook exponerad', () => src.includes('__MK_BAKP_REKALKYL = ensure'));
+krav('JÄST: samma självläkning (observer + sig + parentNode)',
+     () => { const j = require('fs').readFileSync('assets/jast.js', 'utf8');
+       return /box\.parentNode !== card/.test(j) && j.includes('new MutationObserver')
+         && j.includes('dataset.sig === sig') && j.includes('__MK_JAST_REKALKYL = ensure'); });
+krav('bakpulver.js laddas på alla receptsidor (site.js)',
+     () => require('fs').readFileSync('assets/site.js', 'utf8').includes("'bakpulver.js'"));
 krav('påsgissning förbjuds i texten (krav 11)',
   () => /påse\/paket.*översätts inte/i.test(src));
 

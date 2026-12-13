@@ -138,54 +138,70 @@
     });
   }
 
-  function bygg() {
-    if (document.getElementById('mk-bakp')) return;
-    var rader = bakpRader();
-    if (!rader.length) return;
-    var tbl = ingTable();
-    var card = tbl.closest('.card') || tbl.parentNode;
-
+  /* 🛠️ Panelen skapas på AKTUELLT kort – kalkyl-roboten (och mängdmenyer)
+     bygger om ingrediens-tabellen asynkront (.mk-ing2), och sker det
+     efteråt följde panelen med den gamla tabellen i sopornas. ensure()
+     är SJÄLVLÄKANDE: ser den att panelen inte hänger på rätt tabell
+     skapas den om (jfr jästhjälpen, som alltid syns). */
+  function skapaBox(card) {
     var box = document.createElement('div');
     box.id = 'mk-bakp';
     box.className = 'no-print';
     box.style.cssText = 'margin-top:10px;padding:12px 16px;background:linear-gradient(135deg,#fdf6ee,#f4fbf6);' +
       'border:1.5px solid #ead9c2;border-radius:12px;font-size:.88rem;';
     card.appendChild(box);
-
-    function mala() {
-      var r = bakpRader();
-      if (!r.length) { box.style.display = 'none'; return; }
-      radTips(r);
-      var g = r.reduce(function (s, x) { return s + gramAv(qcText(x.tr)); }, 0);
-      if (!g) { box.style.display = 'none'; return; }
-      var bik = g * FAKTOR_BIK;
-      var syra = bik * FAKTOR_SYRA;
-      var harSyra = syraITabellen();
-      var syraRad = harSyra
-        ? '🤍 Receptet innehåller <b>sura ingredienser</b> (t.ex. yoghurt/citron/vinägersläkt) – det talar för att syran redan finns, men <b>ingrediensnamn ensamma bevisar inte att syran räcker</b> – kontrollera mängden. <b>Citronsyra vid behov:</b> ≈ ' + fmtG(syra) + '.'
-        : '⚠️ <b>Bikarbonat behöver syra för att jäsa.</b> Receptet saknar tydlig syra – <b>citronsyra vid behov: ≈ ' + fmtG(syra) + '</b> (lös i degvätskan).';
-      box.innerHTML =
-        '<b>🧁 Bakpulver → bikarbonat + citronsyra</b> <span style="color:#5f6e70;font-size:.8rem;">(ungefärligt · endast gram · rådgivande)</span>' +
-        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
-          '<span>Receptet just nu: <b>' + fmtG(g) + ' bakpulver</b> ≈ <b style="color:#27ae60;">' + fmtG(bik) + ' bikarbonat</b>' +
-          ' + citronsyra vid behov ≈ ' + fmtG(syra) + '</span>' +
-        '</div>' +
-        '<div style="margin-top:7px;font-size:.85rem;line-height:1.55;">' + syraRad + '</div>' +
-        '<div style="margin-top:7px;font-size:.76rem;color:#5f6e70;line-height:1.5;">⚖️ Ungefärliga riktvärden: 1 tsk bakpulver ≈ 4 g · 1 tsk bikarbonat ≈ 6 g · 1 tsk citronsyra ≈ 5 g. Standardblandning 50/50 (Samarin-regeln). ' +
-        'Hjälpen är <b>endast rådgivande</b> – receptets originalmängder ändras aldrig, och mängder som bara anges som "påse/paket" översätts inte.</div>';
-    }
-    function qcText(tr) { var qc = qtyCell(tr); return qc ? qc.textContent : ''; }
-    mala();
-
-    /* tabellen kan byggas om av andra moduler – mala() är idempotent */
-    var forsok = 0;
-    var iv = setInterval(function () {
-      forsok++;
-      if (document.getElementById('mk-bakp') || forsok > 10) { clearInterval(iv); return; }
-      if (ingTable()) mala();
-    }, 400);
-    document.body.addEventListener('input', function () { mala(); }, true);   /* mängdmenyer kan ändra celler */
+    return box;
   }
+
+  function ensure() {
+    var tbl = ingTable();
+    if (!tbl) return;
+    var rader = bakpRader();
+    var card = tbl.closest('.card') || tbl.parentNode;
+    var box = document.getElementById('mk-bakp');
+    if (!rader.length) {                     /* inget bakpulver just nu */
+      if (box) box.style.display = 'none';
+      return;
+    }
+    if (box && box.parentNode !== card) {    /* gamla tabellen byttes ut */
+      box.remove();
+      box = null;
+    }
+    if (!box) box = skapaBox(card);
+    mala(box, rader);
+    radTips(rader);
+    stegTips();
+  }
+
+  function bygg() { ensure(); }              /* bakåtkompatibelt namn */
+
+  /* Skriver om panelen ENDAST när innehållet ändrats (signatur) –
+     vår egen uppdatering får aldrig trigga observatören i nytt jobb. */
+  function mala(box, rader) {
+    var g = rader.reduce(function (s, x) { return s + gramAv(qcText(x.tr)); }, 0);
+    if (!g) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    var bik = g * FAKTOR_BIK;
+    var syra = bik * FAKTOR_SYRA;
+    var harSyra = syraITabellen();
+    var sig = fmtG(g) + '|' + fmtG(bik) + '|' + (harSyra ? 's' : 'n');
+    if (box.dataset.sig === sig) return;     /* inget ändrat → inga skrivningar */
+    box.dataset.sig = sig;
+    var syraRad = harSyra
+      ? '🤍 Receptet innehåller <b>sura ingredienser</b> (t.ex. yoghurt/citron/vinägersläkt) – det talar för att syran redan finns, men <b>ingrediensnamn ensamma bevisar inte att syran räcker</b> – kontrollera mängden. <b>Citronsyra vid behov:</b> ≈ ' + fmtG(syra) + '.'
+      : '⚠️ <b>Bikarbonat behöver syra för att jäsa.</b> Receptet saknar tydlig syra – <b>citronsyra vid behov: ≈ ' + fmtG(syra) + '</b> (lös i degvätskan).';
+    box.innerHTML =
+      '<b>🧁 Bakpulver → bikarbonat + citronsyra</b> <span style="color:#5f6e70;font-size:.8rem;">(ungefärligt · endast gram · rådgivande)</span>' +
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
+        '<span>Receptet just nu: <b>' + fmtG(g) + ' bakpulver</b> ≈ <b style="color:#27ae60;">' + fmtG(bik) + ' bikarbonat</b>' +
+        ' + citronsyra vid behov ≈ ' + fmtG(syra) + '</span>' +
+      '</div>' +
+      '<div style="margin-top:7px;font-size:.85rem;line-height:1.55;">' + syraRad + '</div>' +
+      '<div style="margin-top:7px;font-size:.76rem;color:#5f6e70;line-height:1.5;">⚖️ Ungefärliga riktvärden: 1 tsk bakpulver ≈ 4 g · 1 tsk bikarbonat ≈ 6 g · 1 tsk citronsyra ≈ 5 g. Standardblandning 50/50 (Samarin-regeln). ' +
+      'Hjälpen är <b>endast rådgivande</b> – receptets originalmängder ändras aldrig, och mängder som bara anges som "påse/paket" översätts inte.</div>';
+  }
+
+  function qcText(tr) { var qc = qtyCell(tr); return qc ? qc.textContent : ''; }
 
   /* 🧑‍🍳 KOCKLÄGETS HJÄLPARE (recept.js anropar): returnerar
      ' (≈ 3 g bikarbonat)' för bakpulverrader som går att läsa –
@@ -217,10 +233,30 @@
     });
   }
 
+  /* 🔁 SJÄLVLÄKNING: tabellen kan byggas om NÄR SOM HELST (kalkyl-roboten,
+     mängdmenyer, språkroboten) – observatören ser till att panelen,
+     radtipsen och stegtipsen alltid sitter på den rådande tabellen.
+     ensure() skriver inget när allt redan står rätt → ingen loop. */
+  var koKopplad = false, koVantar = 0;
+  function observera() {
+    if (koKopplad || typeof MutationObserver === 'undefined') return;
+    var ko = new MutationObserver(function () {
+      if (koVantar) return;
+      koVantar = setTimeout(function () {
+        koVantar = 0;
+        try { ensure(); } catch (e) {}
+      }, 250);
+    });
+    ko.observe(document.body, { childList: true, subtree: true });
+    koKopplad = true;
+  }
   var forsok = 0;
   var iv3 = setInterval(function () {
     forsok++;
-    if (forsok > 10) { clearInterval(iv3); return; }
-    if (ingTable()) { clearInterval(iv3); bygg(); stegTips(); }
+    try { ensure(); } catch (e) {}
+    var box = document.getElementById('mk-bakp');
+    if (box && box.parentNode) { observera(); clearInterval(iv3); }
+    else if (forsok > 20) { observera(); clearInterval(iv3); }
   }, 400);
+  window.__MK_BAKP_REKALKYL = ensure;   /* andra moduler kan be om en rensning */
 })();

@@ -167,8 +167,26 @@ def aktiv_recept():
         if STUB_MÄRK in s[:400]:
             continue
         if MARKER in s:
-            s = re.sub(re.escape(MARKER) + r'\n?<script type="application/ld\+json">.*?</script>\n?',
-                       '', s, flags=re.S)
+            # robotägd REGION: från markern till </head> tas bort HELT, plus
+            # ev. föräldrade robotblock från äldre buggiga körningar (block
+            # med @type Recipe/BreadcrumbList utan markern före sig).
+            j = s.find('</head>')
+            if j > s.find(MARKER):
+                s = s[:s.find(MARKER)] + s[j:]
+            droppa = []
+            for m2 in re.finditer(r'<script type="application/ld\+json">(.*?)</script>\n?', s, re.S):
+                try:
+                    d2 = json.loads(m2.group(1))
+                except Exception:
+                    continue
+                if d2.get('@type') in ('Recipe', 'BreadcrumbList'):
+                    droppa.append(m2.span())
+            if droppa:
+                ut2, sist = [], 0
+                for a, b in droppa:
+                    ut2.append(s[sist:a]); sist = b
+                ut2.append(s[sist:])
+                s = ''.join(ut2)
         elif LD in s:
             continue                     # främmande schema – rör inte
         ut.append((f, s))
