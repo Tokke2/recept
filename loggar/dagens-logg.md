@@ -13,3 +13,5 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-12/.
 - 10:19 · push: loggkörning · senaste commit: 42bd13a 🔘 KNAPPAR & IKONER-lager: bättre knappar & ikoner på hela sajten (ägarorder)
 - 10:19 · push: loggkörning · senaste commit: cc327e4 Merge pull request #14 from Tokke2/arena/10d8c174-recept
 - 12:49 · push: loggkörning · senaste commit: c106f34 Nytt recept via sajten: Morotssockerkaka med AI-fil och proteinpulver
+- 12:51 · push: loggkörning · senaste commit: a6089f5 Merge branch 'arena/10d8c174-recept' of https://github.com/Tokke2/recept into arena/10d8c174-recept Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+- 12:52 · push: loggkörning · senaste commit: 84dba5f 🔀 Merge branch-logg: union
