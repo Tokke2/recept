@@ -1,8 +1,8 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 292,
-  "osynkade": 46,
+  "rader": 290,
+  "osynkade": 44,
   "tvetydiga": 0,
   "oanvanda": 27
  },
@@ -188,20 +188,6 @@
   },
   {
    "namn": "Kanel (mald)",
-   "antal": 1,
-   "recept": [
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
-   "namn": "Vaniljsocker",
-   "antal": 1,
-   "recept": [
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
-   "namn": "Valnötter (hackade, valfritt)",
    "antal": 1,
    "recept": [
     "saft/morotssockerkaka-med-ai-fil-protein.html"
