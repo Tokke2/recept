@@ -139,6 +139,23 @@ krav('mobil: kompaktare padding men kvar luftigt (12px/16px)',
 krav('mörkt läge: sekundära knappar får mörk kant',
      'html.mk-dark .btn.sec' in ki)
 
+# ── 🤝 steg7-exilens: sjalvlakning.py får inte radera robotens fält ──
+print()
+print('🤝 sjalvlakning steg7 vs kategoriroboten (robot-mot-robot-fix 2026-12-14):')
+sjal = open('.github/workflows/sjalvlakning.py', encoding='utf-8').read()
+krav('steg7 skriver inte längre över filen med minimala poster (omgenererad borta)',
+     '| 📁 omgenererad' not in sjal)
+krav('steg7: bootstrap bara när filen saknas/är trasig',
+     'skapad (bootstrap' in sjal and 'not isinstance(gammal, dict)' in sjal)
+krav('steg7: saknade poster läggs till, fält + ordning bevaras',
+     'fält + ordning bevarade' in sjal)
+krav('steg7: inga PDF-poster i indexet (inga konsumenter läser dem)',
+     "glob.glob('recept/*.pdf')" not in sjal)
+krav('indexet har inga pdf-poster',
+     not [p for p in poster if p['fil'].endswith('.pdf')])
+krav('indexet är sorterat av kategoriroboten (_plats nämner KATEGORIROBOTEN)',
+     'KATEGORIROBOTEN' in idx.get('_plats', ''))
+
 print()
 if FEL:
     print('❌ %d fel i test_sortering_layout.py' % FEL)

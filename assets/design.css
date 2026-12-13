@@ -424,11 +424,15 @@ html.mk-dark #mk-nav a.lnk:hover, html.mk-dark .topnav a.link:hover { background
 /* temaknappen (runda, nere till vänster) följer också med in i mörkret */
 html.mk-dark .mk-tema-knapp { background: #27313c !important; border-color: #3a4654 !important; color: #e8e2d6 !important; }
 
-/* --- bottenkrocken: Fortsätt-pillret får egen våning på mobilen --- */
+/* --- bottenkrocken: Fortsätt-pillret får egen våning på mobilen ---
+   🐛 BUGGFIX (2026-12-14): pillret låg på SAMMA våning som till-toppen-
+   knappen (#mk-top, 56px hög: 76-128 / 152-208) → knappen skuggade pillrets
+   vänsterkant, gömde recept-emojin och tog emot trycken där. Nu ligger
+   pillret en trappa upp, ovanför knappen i alla tre lägena. */
 @media (max-width: 640px) {
-  .mk-fortsatt { bottom: 92px !important; max-width: 86vw !important; }
+  .mk-fortsatt { bottom: 138px !important; max-width: 86vw !important; }  /* mk-top 76+56=132 */
 }
-body.mk-has-bottomnav .mk-fortsatt { bottom: 158px !important; }
+body.mk-has-bottomnav .mk-fortsatt { bottom: 214px !important; }  /* mk-top 152+56=208 */
 body.mk-has-bottomnav .mk-tema-knapp { bottom: 92px !important; }
 
 /* ============================================================
@@ -473,7 +477,7 @@ body.mk-has-bottomnav #mkDelaIng { bottom: calc(162px + env(safe-area-inset-bott
 body.mk-kb-val .mk-tema-knapp { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
 body.mk-kb-val #mk-top { bottom: calc(154px + env(safe-area-inset-bottom, 0px)) !important; }
 body.mk-kb-val #mk-fab { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
-body.mk-kb-val .mk-fortsatt { bottom: 160px !important; }
+body.mk-kb-val .mk-fortsatt { bottom: 216px !important; }  /* mk-top 154+56=210 */
 
 /* --- språkflaggan: aldrig ovanpå menyflikar på mobilen --- */
 @media (max-width: 640px) {
