@@ -615,3 +615,13 @@
 | dipp-med-ai-fil-philadelphia.jpg | 🖼️ bild krympt 183 → 145 kB |
 | json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
 | sitemap.xml | 🗺️ omgenererad (59 adresser) |
+
+**2026-12-13**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 4 recept utan koppling) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 1 städade (roboten publicerar aldrig själv) |
+| sitemap.xml | 🗺️ omgenererad (59 adresser) |
+| json/recept-index.json | 📁 omgenererad (42 recept) |

@@ -114,7 +114,7 @@
     "emoji": "🍞"
    },
    {
-    "fil": "saft/morotsbrod-med-protein-majsmjol.html",
+    "fil": "brod/morotsbrod-med-protein-majsmjol.html",
     "namn": "Morotsbröd med protein och majsmjöl",
     "emoji": "🥕"
    },
@@ -196,7 +196,7 @@
     "emoji": "🥨"
    },
    {
-    "fil": "saft/morotsbrod-med-protein-majsmjol.html",
+    "fil": "brod/morotsbrod-med-protein-majsmjol.html",
     "namn": "Morotsbröd med protein och majsmjöl",
     "emoji": "🥕"
    },
@@ -258,7 +258,7 @@
     "emoji": "🍞"
    },
    {
-    "fil": "saft/morotsbrod-med-protein-majsmjol.html",
+    "fil": "brod/morotsbrod-med-protein-majsmjol.html",
     "namn": "Morotsbröd med protein och majsmjöl",
     "emoji": "🥕"
    },
@@ -393,6 +393,11 @@
   {
    "fil": "varmratt/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
    "namn": "kokt ris i riskokare 500 g ris 1000 g vatten",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "saft/morotsbrod-med-protein-majsmjol.html",
+   "namn": "morotsbrod med protein majsmjol",
    "emoji": "🍽️"
   }
  ]
