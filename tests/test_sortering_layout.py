@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# ============================================================
+# tests/test_sortering_layout.py – 🧹 kategoriroboten + 🌤️
+# luftig/ren-layouten (ägarorder 2026-12-13)
+# 1) robot finns, kompilerar, kör på push + natt; sorterar
+#    recept-index: per kategori → senast verifierad/tillagd
+#    överst → nyast → A–Ö; rättar kategori-meta mot mappen
+#    (mappen = sanningen, flyttar ALDRIG filer)
+# 2) recept.html: robotens ordning gäller (ingen blank name-sort),
+#    toppJmf för name/new, verif med datum, 🆕-märke, IDX-metadata
+# 3) design.css: LUFTIG & REN-lagret med mobilblock (≤640 + ≤380);
+#    site.js laddar design.css på alla sidor
+# Kör: python3 tests/test_sortering_layout.py
+# ============================================================
+import json
+import py_compile
+import re
+import sys
+
+FEL = 0
+
+
+def krav(namn, ok, extra=''):
+    global FEL
+    print(('  ✓ ' if ok else '  ✗ ') + namn + ((' ' + extra) if extra and not ok else ''))
+    if not ok:
+        FEL += 1
+
+
+print('test_sortering_layout.py')
+
+KAT_ORDNING = ['tillbehor', 'husdjur', 'sas', 'sylt', 'saft', 'glass',
+               'snacks', 'brod', 'deg', 'bakning', 'efterratt', 'varmratt', 'ovrigt']
+
+# ── 1) kategoriroboten ──────────────────────────────────────
+try:
+    py_compile.compile('.github/workflows/kategori-sort.py', doraise=True)
+    krav('kategori-sort.py kompilerar', True)
+except Exception as e:
+    krav('kategori-sort.py kompilerar', False, str(e))
+py = open('.github/workflows/kategori-sort.py', encoding='utf-8').read()
+krav('roboten flyttar aldrig filer (mappen = sanningen)',
+     'flyttar aldrig' in py.lower() and 'shutil.move' not in py and 'os.rename' not in py)
+krav('roboten rättar kategori-meta mot mappen',
+     'kat_meta != kat_mapp' in py and '_satt_meta' in py)
+yml = open('.github/workflows/kategori-sort.yml', encoding='utf-8').read()
+krav('kategori-sort.yml: push-trigger + nattlig cron + fetch-depth',
+     'push:' in yml and 'cron:' in yml and 'fetch-depth: 0' in yml)
+krav('yml committar recept-index + recept/', 'json/recept-index.json' in yml and 'recept/' in yml)
+
+# ── recept-index: sorterad per kategori, senast överst ──────
+idx = json.load(open('json/recept-index.json', encoding='utf-8'))
+poster = idx['recept']
+krav('index-posterna har namn/laggd/verifierad/verif_datum',
+     all(k in p for p in poster for k in ('fil', 'kategori', 'namn', 'laggd', 'verifierad', 'verif_datum')))
+katter = [p['kategori'] for p in poster]
+krav('kategorigrupperna ligger i flikordningen (matratt saknas)',
+     katter == sorted(katter, key=lambda k: KAT_ORDNING.index(k) if k in KAT_ORDNING else 99))
+
+
+def senast(p):
+    return max(p.get('verif_datum') or '', p.get('laggd') or '')
+
+
+fel_ordning = []
+from collections import defaultdict
+grupper = defaultdict(list)
+for p in poster:
+    grupper[p['kategori']].append(p)
+for kat, rs in grupper.items():
+    for a, b in zip(rs, rs[1:]):
+        if senast(a) < senast(b):
+            fel_ordning.append('%s: %s < %s' % (kat, a['fil'], b['fil']))
+krav('inom varje kategori: senast verifierade/tillagda överst', not fel_ordning,
+     str(fel_ordning[:3]))
+verif = [p for p in poster if p['verifierad']]
+krav('verifierade recept finns och bär verif_datum (%d st)' % len(verif),
+     bool(verif) and all(p['verif_datum'] for p in verif))
+krav('inga stubbar i indexet', not any('kokt-ris-i-riskokare' in p['fil'] and 'varmratt' in p['fil'] for p in poster))
+
+# ── 2) recept.html ──────────────────────────────────────────
+rh = open('recept.html', encoding='utf-8').read()
+krav('recept.html läser IDX-metadata ur recept-index',
+     'IDX[r.fil] = r' in rh and "(IDX[f] || {}).laggd" in rh)
+krav('ingen blank A–Ö-sortering längre (robotens ordning gäller)',
+     "RECIPES.sort((a, b) => a.namn.localeCompare(b.namn, 'sv'));" not in rh)
+krav('toppJmf: senast verif/tillagd överst',
+     'const toppJmf' in rh and 'senast(b).localeCompare(senast(a))' in rh)
+krav("sort 'name' + 'new' använder toppJmf",
+     "sort === 'new') list.sort(toppJmf)" in rh and "sort === 'name') list.sort(toppJmf)" in rh)
+krav("sort 'verif' sorterar på verif-datum",
+     "b.verifDatum || '').localeCompare(a.verifDatum" in rh)
+krav('🆕-märke för recept ≤ 14 dagar gamla',
+     '🆕 Ny' in rh and '14 * 86400000' in rh)
+krav('r.verifDatum läses ur recept:verifierad-meta',
+     "verifDatum: get('verifierad')" in rh)
+
+# ── 3) design.css ───────────────────────────────────────────
+dc = open('assets/design.css', encoding='utf-8').read()
+krav('LUFTIG & REN-lagret finns sist i design.css',
+     dc.rstrip().rindex('LUFTIG') > dc.index('SPEC 288'))
+krav('mjukare kort: luft + tunn kant + sammansatt skugga',
+     'rgba(44, 62, 80, .07)' in dc and 'margin-bottom: 18px' in dc)
+krav('mobilblock ≤640 (mer rum: padding 16, grid-gap 14, hero 210px)',
+     '@media (max-width: 640px)' in dc.split('LUFTIG')[-1] and
+     'padding: 16px !important' in dc and 'gap: 14px' in dc and 'max-height: 210px' in dc)
+krav('mobilblock ≤380 finns', dc.rstrip().endswith('}') and
+     '@media (max-width: 380px)' in dc.split('LUFTIG')[-1])
+krav('ingen vild universal-regel (* { margin/padding:0 } saknas i nya lagret)',
+     '* { margin' not in dc.split('LUFTIG')[-1])
+sj = open('assets/site.js', encoding='utf-8').read()
+krav('site.js laddar design.css centralt på alla sidor',
+     'design.css' in sj)
+
+print()
+if FEL:
+    print('❌ %d fel i test_sortering_layout.py' % FEL)
+    sys.exit(1)
+print('✅ test_sortering_layout.py – kategorirobot + luftig layout på plats')

@@ -408,11 +408,17 @@ async function init() {
   } catch (e) {}
 
   let files = [];
+  let IDX = {};
   /* 📁 recept-index.json FÖRST (kategorimapps-säker: "deg/pizzadeg...html"),
-     GitHub-API:t som reserv (platt listning) */
+     GitHub-API:t som reserv (platt listning). Posterna bär kategorirobotens
+     ordning (verifierade/senaste först per kategori) + fält namn/laggd/
+     verifierad/verif_datum som sorteringen och 🆕-märket använder. */
   try {
     const d = await (await fetch('json/recept-index.json', { cache: 'no-store' })).json();
-    if (d && d.recept && d.recept.length) files = d.recept.map(r => r.fil);
+    if (d && d.recept && d.recept.length) {
+      files = d.recept.map(r => r.fil);
+      d.recept.forEach(r => { IDX[r.fil] = r; });
+    }
   } catch (e) {}
   if (!files.length) try {
     const parts = location.pathname.split('/').filter(Boolean);
@@ -439,6 +445,8 @@ async function init() {
         maskin_ids: [],
         bild: 'images/recept/' + base + '.jpg',
         rating: (JSON.parse(localStorage.getItem('recept-' + f) || '{}').rating) || 0,
+        laggd: (IDX[f] || {}).laggd || '',
+        verifDatum: (IDX[f] || {}).verif_datum || '',
         isPdf: true
       });
       return;
@@ -483,7 +491,9 @@ async function init() {
           html.toLowerCase().includes((m.modellnamn || '§').toLowerCase())
         ).map(m => m.id),
         bild: 'images/recept/' + f.split('/').pop().replace(/\.html?$/i, '') + '.jpg',
-        rating: (JSON.parse(localStorage.getItem('recept-' + f) || '{}').rating) || 0
+        rating: (JSON.parse(localStorage.getItem('recept-' + f) || '{}').rating) || 0,
+        laggd: get('laggd') || (IDX[f] || {}).laggd || '',   /* 🧹 kategorirobotens tilläggsdatum */
+        verifDatum: get('verifierad') || (IDX[f] || {}).verif_datum || ''
       });
     } catch (e) {}
   }));
@@ -510,7 +520,9 @@ async function init() {
     });
   } catch (e) {}
 
-  RECIPES.sort((a, b) => a.namn.localeCompare(b.namn, 'sv'));
+  /* 🧹 ORDNINGEN: recept-index (kategoriroboten) styr redan – per kategori
+     ligger senast verifierade/tillagda överst. Inga extra om-sorteringar
+     här: 'name'-sorten i apply() tillämpar samma regel om indexet är gammalt. */
   const dishCount = RECIPES.filter(r => r.arRatt).length;
   document.getElementById('heroStats').innerHTML =
     `<span class="stat">📖 ${RECIPES.length - dishCount} recept</span>` +
@@ -825,7 +837,7 @@ function card(r) {
       ${r.makro ? `<div class="mline" style="color:#27ae60;font-weight:700;">🔥 ${Math.round(r.makro.kcal100)} kcal · 💪 ${r.makro.prot100.toFixed(1).replace('.', ',')} g protein /100 g${r.makro.st ? ` · ${Math.round(r.makro.st.kcal)} kcal/st` : ''}</div>` : ''}
       ${r.ampel && window.__MK_AMPEL ? __MK_AMPEL.kortHtml(r.ampel) : ''}
       ${r.maskiner.slice(0,3).map(m => `<div class="mline">${m.replace(/^([^:]+):/, '<b>$1:</b>')}</div>`).join('')}
-      <div class="tags">${r.taggar.slice(0,5).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="tags">${(r.laggd && (Date.now() - Date.parse(r.laggd)) < 14 * 86400000) ? '<span class="tag" style="background:#27ae60;color:#fff;font-weight:700;">🆕 Ny</span>' : ''}${r.taggar.slice(0,5).map(t => `<span class="tag">${t}</span>`).join('')}</div>
       <div class="cta">${r.isPdf ? '📄 Öppna PDF →' : 'Öppna receptet →'}</div>
     </div></a>`;
 }
@@ -853,12 +865,20 @@ function apply() {
   const collection = RECIPES.filter(r => activeCollection === 'matratter' ? !!r.arRatt : !r.arRatt);
   const collectionTotal = collection.length;
   let list = [...collection];
+  /* 🧹 toppJmf: senast verifierade/tillagda överst (kategorirobotens regel) */
+  const toppJmf = (a, b) => {
+    const senast = r => ((r.verifDatum || '') > (r.laggd || '') ? r.verifDatum : (r.laggd || '')) || '';
+    return senast(b).localeCompare(senast(a)) ||
+           ((b.verifDatum ? 1 : 0) - (a.verifDatum ? 1 : 0)) ||
+           a.namn.localeCompare(b.namn, 'sv');
+  };
   if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
-  else if (sort === 'new') list.reverse();
+  else if (sort === 'new') list.sort(toppJmf);            /* 🆕 Nyast = senast verif/tillagd */
+  else if (sort === 'name') list.sort(toppJmf);           /* standard = robotens ordning */
   else if (sort === 'nameRev') list.sort((a, b) => b.namn.localeCompare(a.namn, 'sv'));
   else if (sort === 'billig') list.sort((a, b) => (prisUr(a) ?? 1e9) - (prisUr(b) ?? 1e9));
   else if (sort === 'snabb') list.sort((a, b) => (tidUr(a) ?? 1e9) - (tidUr(b) ?? 1e9));
-  else if (sort === 'verif') list.sort((a, b) => (b.verifierad ? 1 : 0) - (a.verifierad ? 1 : 0) || b.rating - a.rating || a.namn.localeCompare(b.namn, 'sv'));
+  else if (sort === 'verif') list.sort((a, b) => (b.verifDatum || '').localeCompare(a.verifDatum || '') || (b.laggd || '').localeCompare(a.laggd || '') || a.namn.localeCompare(b.namn, 'sv'));
   else if (sort === 'random') { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } }
   else if (sort === 'protein') list.sort((a, b) => ((b.makro ? b.makro.prot100 : -1)) - ((a.makro ? a.makro.prot100 : -1)));
   else if (sort === 'kcallag') list.sort((a, b) => ((a.makro ? a.makro.kcal100 : 1e9)) - ((b.makro ? b.makro.kcal100 : 1e9)));

@@ -1,0 +1,45 @@
+# ============================================================
+# PLATS: /.github/workflows/kategori-sort.yml
+# 🧹 KATEGORIROBOTEN (kategori-sort.py)
+# ------------------------------------------------------------
+# · Rättar recept:kategori-meta mot mappen (mappen = sanningen,
+#   filer flyttas aldrig – adresserna ska bestå).
+# · Sorterar json/recept-index.json: per kategori, INOM kategorin
+#   senast verifierade/tillagda överst → nyast → A–Ö. Posterna
+#   får namn/laggd/verifierad/verif_datum som receptsamlingen
+#   sorterar och 🆕-märker efter.
+# Körs på varje push + nattligt + manuellt. GITHUB_TOKEN-pushar
+# triggar inte nya workflows → ingen loop.
+# ============================================================
+name: Kategoriroboten (sortering)
+
+on:
+  push: {}
+  schedule:
+    - cron: '55 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sortera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # tilläggsdatumet (laggd) läser git-historiken
+      - name: Sortera kategorier & recept-index
+        run: python3 .github/workflows/kategori-sort.py
+      - name: Committa
+        run: |
+          git config user.name  "Kategoriroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/recept-index.json recept/
+          if git diff --cached --quiet; then
+            echo "Redan rätt sortering – inget att committa."
+          else
+            git commit -m "🧹 Kategoriroboten: sorterad recept-index (verifierade/senaste först per kategori)"
+            git pull --rebase origin main
+            git push
+          fi

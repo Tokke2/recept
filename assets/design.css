@@ -494,3 +494,68 @@ body.mk-kb-val .mk-fortsatt { bottom: 160px !important; }
   .card iframe, .card video { max-width: 100%; }
 }
 
+
+/* ============================================================
+   🌤️ LUFTIG & REN-POLISHEN (ägarorder 2026-12-13: "bättra upp
+   allt + luftigt och rent + bra på små skärmar/mobiler")
+   Sist i filen = vinner över tidigare lager. ADDITIV & försiktig:
+   mer luft, mjukare kort, renare kanter, bättre mobilrum.
+   ============================================================ */
+
+/* --- Allmän luft & läsbarhet (alla skärmar) --- */
+body { line-height: 1.62; }
+
+.card, .rcard, .mcard {
+  border: 1px solid rgba(44, 62, 80, .07);
+  box-shadow: 0 1px 3px rgba(44, 62, 80, .05), 0 6px 18px rgba(44, 62, 80, .06);
+  margin-bottom: 18px;
+}
+html.mk-dark .card, html.mk-dark .rcard, html.mk-dark .mcard {
+  border-color: rgba(255, 255, 255, .07);
+}
+
+.card h2, .rcard h2 { margin-bottom: 12px; line-height: 1.35; }
+h1 { letter-spacing: -.01em; }
+
+table { border-collapse: collapse; }
+.card td, .card th { padding: 9px 10px; }
+.card tr + tr td, .card tr + tr th { border-top: 1px solid rgba(44, 62, 80, .06); }
+html.mk-dark .card tr + tr td, html.mk-dark .card tr + tr th {
+  border-top-color: rgba(255, 255, 255, .06);
+}
+
+button, .btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+.chip, .flikar button, .tag { border-radius: 999px; }
+
+.hero-img, .rcard .media img { border-radius: 12px; }
+
+/* Luftigare kortgrid i receptsamlingen */
+.grid { gap: 26px; }
+.grid .rcard .body { padding: 14px 16px 16px; }
+
+/* --- 📱 Mobiler (≤640px): mer rum, inget trängt --- */
+@media (max-width: 640px) {
+  body { padding: 16px !important; line-height: 1.58; }
+  header { padding: 22px 18px !important; margin-bottom: 16px; }
+  .card, .rcard, .mcard { padding: 16px 15px !important; margin-bottom: 14px; }
+  .card h2, .rcard h2 { font-size: 1.02rem; margin-bottom: 10px; }
+  .grid { gap: 14px; }
+  .grid .rcard .body { padding: 11px 12px 13px; }
+  .hero-img { max-height: 210px !important; margin-bottom: 14px; }
+  table { font-size: .86rem; }
+  .card td, .card th { padding: 8px 7px; }
+  ol, ul { padding-left: 20px !important; }
+  .warn, .tip { margin: 12px 0; }
+  footer { padding-top: 12px; line-height: 1.6; }
+}
+
+/* --- 🤏 Små mobiler (≤380px): ändå luftigt, aldrig kvavyt --- */
+@media (max-width: 380px) {
+  body { padding: 12px !important; }
+  .card, .rcard, .mcard { padding: 14px 12px !important; }
+  .hero-img { max-height: 180px !important; }
+}
