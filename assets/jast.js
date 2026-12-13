@@ -159,76 +159,99 @@
     });
   }
 
-  function bygg() {
-    if (document.getElementById('mk-jast')) return;
-    var rader = jastRader();
-    if (!rader.length) return;
-    var tbl = ingTable();
-    var card = tbl.closest('.card') || tbl.parentNode;
-
+  /* 🛠️ Panelen skapas på AKTUELLT kort – kalkyl-roboten kan bygga om
+     ingrediens-tabellen (.mk-ing2) när som helst, och sker det efteråt
+     följde panelen med den gamla tabellen. ensure() är SJÄLVLÄKANDE:
+     ser den att panelen inte hänger på rätt tabell skapas den om. */
+  function skapaBox(card) {
     var box = document.createElement('div');
     box.id = 'mk-jast';
     box.className = 'no-print';
     box.style.cssText = 'margin-top:10px;padding:12px 16px;background:linear-gradient(135deg,#fdf6ee,#f4fbf6);' +
       'border:1.5px solid #ead9c2;border-radius:12px;font-size:.88rem;';
     card.appendChild(box);
+    return box;
+  }
 
-    function mala() {
-      radTips();   /* 🏷️ rad-konverteringen alltid på plats (användarens regel) */
-      var r = jastRader();
-      if (!r.length) { box.style.display = 'none'; return; }
-      var form = aktuellForm(r);
-      var g = r.reduce(function (s, x) { return s + gramAv(x.tr); }, 0);
-      var andra = form === 'torr'
-        ? { form: 'farsk', text: '🧊 ' + fmtG(g * FAKTOR) + ' färsk jäst', knapp: '🔄 Byt till färsk jäst i tabellen' }
-        : { form: 'torr', text: '🥄 ' + fmtG(g / FAKTOR) + ' torrjäst', knapp: '🔄 Byt till torrjäst i tabellen' };
-      box.innerHTML =
-        '<b>🦠 Jästomvandlaren</b> <span style="color:#5f6e70;font-size:.8rem;">(torrjäst = 1/3 av färsk vikt)</span>' +
-        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
-          '<span>Receptet just nu: <b>' + fmtG(g) + ' ' + (form === 'torr' ? 'torrjäst' : 'färsk jäst') + '</b> ≈ <b style="color:#27ae60;">' + andra.text + '</b></span>' +
-        '</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
-          '<button type="button" id="mk-jast-byt" style="background:#27ae60;color:#fff;border:none;border-radius:9px;' +
-            'padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.82rem;">' + andra.knapp + '</button>' +
-          (document.querySelector('[data-mk-jast-orig]')
-            ? '<button type="button" id="mk-jast-reset" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:9px;' +
-              'padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.82rem;">↩️ Receptets original</button>'
-            : '') +
-        '</div>';
-      var byt = box.querySelector('#mk-jast-byt');
-      byt.onclick = function () {
-        jastRader().forEach(function (x) { sattForm(x, andra.form); });
-        try {
-          var origForm = /torr/i.test(JSON.parse((document.querySelector('[data-mk-jast-orig]') || { getAttribute: function () { return '{"namn":""}'; } }).getAttribute('data-mk-jast-orig') || '{"namn":""}').namn) ? 'torr' : 'farsk';
-          if (andra.form === origForm) localStorage.removeItem(NYCKEL);
-          else localStorage.setItem(NYCKEL, andra.form);
-        } catch (e) {}
-        mala();
-      };
-      var reset = box.querySelector('#mk-jast-reset');
-      if (reset) reset.onclick = function () {
-        document.querySelectorAll('[data-mk-jast-orig]').forEach(function (tr) {
-          var o = JSON.parse(tr.getAttribute('data-mk-jast-orig'));
-          var nc = tr.querySelector('td'), qc = tr.querySelector('.mg') || tr.querySelectorAll('td')[1];
-          if (nc) nc.textContent = o.namn;
-          if (qc) qc.textContent = o.mangd;
-          tr.removeAttribute('data-mk-jast-orig');
-        });
-        try { localStorage.removeItem(NYCKEL); } catch (e) {}
-        if (window.__MK_KALKYL_REFRESH) window.__MK_KALKYL_REFRESH();
-        mala();
-      };
+  function ensure() {
+    var tbl = ingTable();
+    if (!tbl) return;
+    var rader = jastRader();
+    var card = tbl.closest('.card') || tbl.parentNode;
+    var box = document.getElementById('mk-jast');
+    if (!rader.length) {                    /* ingen jäst just nu */
+      if (box) box.style.display = 'none';
+      return;
     }
-    mala();
+    if (box && box.parentNode !== card) {   /* gamla tabellen byttes ut */
+      box.remove();
+      box = null;
+    }
+    if (!box) box = skapaBox(card);
+    mala(box);
+  }
 
-    /* besökarens sparade val återläggs */
+  function bygg() { ensure(); }             /* bakåtkompatibelt namn */
+
+  /* Skriver om panelen ENDAST när innehållet ändrats (signatur) –
+     vår egen uppdatering får aldrig trigga observatören i nytt jobb. */
+  function mala(box) {
+    radTips();   /* 🏷️ rad-konverteringen alltid på plats (användarens regel) */
+    var r = jastRader();
+    if (!r.length) { box.style.display = 'none'; return; }
+    var form = aktuellForm(r);
+    var g = r.reduce(function (s, x) { return s + gramAv(x.tr); }, 0);
+    var sig = fmtG(g) + '|' + form;
+    if (box.dataset.sig === sig) return;    /* inget ändrat → inga skrivningar */
+    box.dataset.sig = sig;
+    box.style.display = '';
+    var andra = form === 'torr'
+      ? { form: 'farsk', text: '🧊 ' + fmtG(g * FAKTOR) + ' färsk jäst', knapp: '🔄 Byt till färsk jäst i tabellen' }
+      : { form: 'torr', text: '🥄 ' + fmtG(g / FAKTOR) + ' torrjäst', knapp: '🔄 Byt till torrjäst i tabellen' };
+    box.innerHTML =
+      '<b>🦠 Jästomvandlaren</b> <span style="color:#5f6e70;font-size:.8rem;">(torrjäst = 1/3 av färsk vikt)</span>' +
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
+        '<span>Receptet just nu: <b>' + fmtG(g) + ' ' + (form === 'torr' ? 'torrjäst' : 'färsk jäst') + '</b> ≈ <b style="color:#27ae60;">' + andra.text + '</b></span>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+        '<button type="button" id="mk-jast-byt" style="background:#27ae60;color:#fff;border:none;border-radius:9px;' +
+          'padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.82rem;">' + andra.knapp + '</button>' +
+        (document.querySelector('[data-mk-jast-orig]')
+          ? '<button type="button" id="mk-jast-reset" style="background:#ecf0f1;color:#2c3e50;border:none;border-radius:9px;' +
+            'padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.82rem;">↩️ Receptets original</button>'
+          : '') +
+      '</div>';
+    var byt = box.querySelector('#mk-jast-byt');
+    byt.onclick = function () {
+      jastRader().forEach(function (x) { sattForm(x, andra.form); });
+      try {
+        var origForm = /torr/i.test(JSON.parse((document.querySelector('[data-mk-jast-orig]') || { getAttribute: function () { return '{"namn":""}'; } }).getAttribute('data-mk-jast-orig') || '{"namn":""}').namn) ? 'torr' : 'farsk';
+        if (andra.form === origForm) localStorage.removeItem(NYCKEL);
+        else localStorage.setItem(NYCKEL, andra.form);
+      } catch (e) {}
+      ensure();
+    };
+    var reset = box.querySelector('#mk-jast-reset');
+    if (reset) reset.onclick = function () {
+      document.querySelectorAll('[data-mk-jast-orig]').forEach(function (tr) {
+        var o = JSON.parse(tr.getAttribute('data-mk-jast-orig'));
+        var nc = tr.querySelector('td'), qc = tr.querySelector('.mg') || tr.querySelectorAll('td')[1];
+        if (nc) nc.textContent = o.namn;
+        if (qc) qc.textContent = o.mangd;
+        tr.removeAttribute('data-mk-jast-orig');
+      });
+      try { localStorage.removeItem(NYCKEL); } catch (e) {}
+      if (window.__MK_KALKYL_REFRESH) window.__MK_KALKYL_REFRESH();
+      ensure();
+    };
+    /* besökarens sparade val återläggs (efter ombyggnad) */
     try {
       var sparad = localStorage.getItem(NYCKEL);
       if (sparad) {
-        var r = jastRader();
-        if (r.length && aktuellForm(r) !== sparad) {
-          r.forEach(function (x) { sattForm(x, sparad); });
-          mala();
+        var r2 = jastRader();
+        if (r2.length && aktuellForm(r2) !== sparad) {
+          r2.forEach(function (x) { sattForm(x, sparad); });
+          box.dataset.sig = '';              /* tvinga en omritning */
         }
       }
     } catch (e) {}
@@ -275,11 +298,29 @@
     });
   }
 
-  /* tabellen kan byggas om av andra moduler – försök lugnt några gånger */
+  /* 🔁 SJÄLVLÄKNING: tabellen kan byggas om NÄR SOM HELST – panelen och
+     radtipsen följer alltid med. ensure() skriver inget när allt redan
+     står rätt → observatören går inte i loop. */
+  var koKopplad = false, koVantar = 0;
+  function observera() {
+    if (koKopplad || typeof MutationObserver === 'undefined') return;
+    var ko = new MutationObserver(function () {
+      if (koVantar) return;
+      koVantar = setTimeout(function () {
+        koVantar = 0;
+        try { ensure(); } catch (e) {}
+      }, 250);
+    });
+    ko.observe(document.body, { childList: true, subtree: true });
+    koKopplad = true;
+  }
   var forsok = 0;
   var iv = setInterval(function () {
     forsok++;
-    if (document.getElementById('mk-jast') || forsok > 10) { clearInterval(iv); return; }
-    if (ingTable()) { clearInterval(iv); bygg(); stegTips(); }
+    try { ensure(); } catch (e) {}
+    var box = document.getElementById('mk-jast');
+    if (box && box.parentNode) { observera(); clearInterval(iv); }
+    else if (forsok > 20) { observera(); clearInterval(iv); }
   }, 400);
+  window.__MK_JAST_REKALKYL = ensure;   /* andra moduler kan be om en rensning */
 })();

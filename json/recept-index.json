@@ -103,6 +103,13 @@
   },
   {
    "fil": "husdjur/annanasglas_hund.html",
+<<<<<<< HEAD
+   "kategori": "husdjur",
+   "namn": "Hundglass – Ananas &amp; Yoghurt – Glassmaskin",
+   "laggd": "2026-12-06",
+   "verifierad": false,
+   "verif_datum": ""
+=======
    "kategori": "husdjur"
   },
   {
@@ -120,6 +127,7 @@
   {
    "fil": "saft/recept_proteinshake_saft.html",
    "kategori": "saft"
+>>>>>>> origin/main
   },
   {
    "fil": "sas/dipp-med-ai-fil-philadelphia.html",
@@ -160,6 +168,14 @@
   {
    "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
    "kategori": "tillbehor"
+  },
+  {
+   "fil": "bakning/morotssockerkaka-med-ai-fil-protein.html",
+   "kategori": "bakning",
+   "namn": "Morotssockerkaka med AI-fil och proteinpulver",
+   "laggd": "",
+   "verifierad": false,
+   "verif_datum": ""
   },
   {
    "fil": "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
