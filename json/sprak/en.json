@@ -3964,7 +3964,22 @@
   "⚙️ Steg 3: Ninja AF500EUCP (koppar/svart) (Airfryer) ·": "⚙️ Step 3: Ninja AF500EUCP (Copper/Black) (Airfryer) ·",
   "⚙️ Steg 7: Clatronic BBA 3774 (Bakmaskin) ·": "⚙️ Step 7: Clatronic BBA 3774 (Baking machine) ·",
   "🥕 Morotssockerkaka med AI-fil och proteinpulver": "🥕 Carrot sugar cake with AI file and protein powder",
-  "🥕 Morotssockerkaka med AI-fil och proteinpulver – Ninja AF500EUCP (koppar/svart) & Clatronic BBA 3774 | Mitt Maskinkök": "🥕 Carrot Sugar Cake with AI File and Protein Powder - Ninja AF500EUCP (Copper/Black) & Clatronic BBA 3774 | My Machine Kitchen"
+  "🥕 Morotssockerkaka med AI-fil och proteinpulver – Ninja AF500EUCP (koppar/svart) & Clatronic BBA 3774 | Mitt Maskinkök": "🥕 Carrot Sugar Cake with AI File and Protein Powder - Ninja AF500EUCP (Copper/Black) & Clatronic BBA 3774 | My Machine Kitchen",
+  "Lägg AI-fil och olja i blendern. Tillsätt socker, vetemjöl, proteinpulver, bakpulver, kanel, vaniljsocker och salt.": "Put AI file and oil in the blender. Add sugar, wheat flour, protein powder, baking powder, cinnamon, vanilla sugar and salt.",
+  "Lägg i bakmaskinen i ordningen: AI-fil, olja, socker, vetemjöl, proteinpulver, bakpulver, kanel, vaniljsocker, salt.": "Place in the baking machine in the following order: AI file, oil, sugar, wheat flour, protein powder, baking powder, cinnamon, vanilla sugar, salt.",
+  "Steg 11 (🤖 auto ur receptets meta)": "Step 11 (🤖 auto out of recipe meta)",
+  "Steg 11:": "Step 11:",
+  "Steg 15 (🤖 auto ur receptets meta)": "Step 15 (🤖 auto out of recipe meta)",
+  "Steg 3 (🤖 auto ur receptets meta)": "Step 3 (🤖 auto out of recipe meta)",
+  "Steg 7 (🤖 auto ur receptets meta)": "Step 7 (🤖 auto out of recipe meta)",
+  "Steg 7:": "Step 7:",
+  "~0,14 kr": "~0.14 SEK",
+  "~11,67 kr": "~ SEK 11.67",
+  "~3,20 kr": "~ SEK 3.20",
+  "~3,60 kr": "~ SEK 3.60",
+  "⚖️ ×1 · 🍽️ 10 port à 79 g · 🔥 226 kcal/port": "⚖️ ×1 · 🍽️ 10 servings of 79 g · 🔥 226 kcal/serving",
+  "🧃 Morotssockerkaka med AI-fil och proteinpulver": "🧃 Carrot sugar cake with AI file and protein powder",
+  "🧃 Morotssockerkaka med AI-fil och proteinpulver – Ninja AF500EUCP (koppar/svart) & Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Carrot Sugar Cake with AI File and Protein Powder - Ninja AF500EUCP (Copper/Black) & Clatronic BBA 3774 | My Machine Kitchen"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3974,7 +3989,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3963,
+ "_auto_genererade": 3978,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
