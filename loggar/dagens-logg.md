@@ -4,3 +4,4 @@
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
 underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-12/.
 - 09:37 · push: loggkörning · senaste commit: 7bec503 🖼️ Omslagsbild + LCP-polish för nya receptet Dipp med AI-fil & Philadelphia (sw v279)
+- 09:50 · push: loggkörning · senaste commit: a8c854d Merge branch 'arena/10d8c174-recept' of https://github.com/Tokke2/recept into arena/10d8c174-recept Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
