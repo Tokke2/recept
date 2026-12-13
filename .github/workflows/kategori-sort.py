@@ -104,8 +104,8 @@ def samla():
             # 2) mappen ser fel ut? (varning i utdata – flyttar aldrig)
             text = (namn + ' ' + _meta(s, 'taggar')).lower()
             gissat = next((k for o, k in NYCKEL if o in text), None)
-            if gissat and gissat != kat_mapp and kat_mapp == 'ovrigt':
-                print('  ⚠️ mappen %s kan vara fel för "%s" (nyckelord säger %s) – flyttar EJ' % (kat_mapp, rel, gissat))
+            if gissat and gissat != kat_mapp:
+                print('  ⚠️ mappen %s kan vara fel för "%s" (nyckelord säger %s) – flyttar EJ, flytta för hand + stub' % (kat_mapp, rel, gissat))
             poster.append({
                 'fil': rel,
                 'kategori': kat_mapp,
