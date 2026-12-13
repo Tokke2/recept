@@ -607,3 +607,11 @@
 | recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | sitemap.xml | 🗺️ omgenererad (59 adresser) |
+
+**2026-12-13**
+
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| dipp-med-ai-fil-philadelphia.jpg | 🖼️ bild krympt 183 → 145 kB |
+| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
+| sitemap.xml | 🗺️ omgenererad (59 adresser) |
