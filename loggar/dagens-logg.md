@@ -4,3 +4,4 @@
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
 underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-12/.
 - 09:37 · push: loggkörning · senaste commit: 7bec503 🖼️ Omslagsbild + LCP-polish för nya receptet Dipp med AI-fil & Philadelphia (sw v279)
+- 09:37 · push: loggkörning · senaste commit: 8c78fbf Merge pull request #11 from Tokke2/arena/10d8c174-recept
