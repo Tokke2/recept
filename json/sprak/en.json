@@ -3929,7 +3929,10 @@
   "🎁 För tillverkare – finns din maskin på Mitt Maskinkök?": "🎁 For manufacturers - is your machine on My Machine Kitchen?",
   "🎁 för tillverkare": "🎁 for manufacturers",
   "🔎 Om sajten": "🔎 About the site",
-  "🤝 Vad en tillverkare kan få": "🤝 What a manufacturer can get"
+  "🤝 Vad en tillverkare kan få": "🤝 What a manufacturer can get",
+  "Morotsbrödet har flyttat till Bröd | Mitt Maskinkök": "Carrot bread has moved to Bread | My Machine Kitchen",
+  "Morotsbrödet med protein och majsmjöl har flyttat till kategorin": "The carrot bread with protein and cornmeal has moved to the category",
+  "Till receptet →": "To the recipe →"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3939,7 +3942,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3928,
+ "_auto_genererade": 3931,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",

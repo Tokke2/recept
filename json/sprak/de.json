@@ -4066,14 +4066,17 @@
   "🎁 För tillverkare – finns din maskin på Mitt Maskinkök?": "🎁 Für Hersteller – ist Ihre Maschine bei My Machine Kitchen?",
   "🎁 för tillverkare": "🎁 für Hersteller",
   "🔎 Om sajten": "🔎 Über die Seite",
-  "🤝 Vad en tillverkare kan få": "🤝 Was ein Hersteller bekommen kann"
+  "🤝 Vad en tillverkare kan få": "🤝 Was ein Hersteller bekommen kann",
+  "Morotsbrödet har flyttat till Bröd | Mitt Maskinkök": "Karottenbrot ist nach Brot | umgezogen Meine Maschinenküche",
+  "Morotsbrödet med protein och majsmjöl har flyttat till kategorin": "Das Karottenbrot mit Protein und Maismehl ist in die Kategorie verschoben",
+  "Till receptet →": "Zum Rezept →"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4065,
+ "_auto_genererade": 4068,
  "_handfixade": [
   "Auto",
   "A–Ö",
