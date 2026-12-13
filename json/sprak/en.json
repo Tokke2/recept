@@ -3981,7 +3981,10 @@
   "🧃 Morotssockerkaka med AI-fil och proteinpulver": "🧃 Carrot sugar cake with AI file and protein powder",
   "🧃 Morotssockerkaka med AI-fil och proteinpulver – Ninja AF500EUCP (koppar/svart) & Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Carrot Sugar Cake with AI File and Protein Powder - Ninja AF500EUCP (Copper/Black) & Clatronic BBA 3774 | My Machine Kitchen",
   "Morotssockerkakan har flyttat till Bakning & fika | Mitt Maskinkök": "The carrot sugar cake has moved to Baking & coffee | My Machine Kitchen",
-  "Morotssockerkakan med AI-fil och proteinpulver har flyttat till kategorin": "The carrot sugar cake with AI file and protein powder has moved to the category"
+  "Morotssockerkakan med AI-fil och proteinpulver har flyttat till kategorin": "The carrot sugar cake with AI file and protein powder has moved to the category",
+  "Fortsätt:": "Continue:",
+  "Stäng fortsätt-raden": "Close the Continue line",
+  "saknade kategorimappen → 404-sida varje gång man tryckte på": "missing category folder → 404 page every time pressed"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -3991,7 +3994,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 3980,
+ "_auto_genererade": 3983,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
