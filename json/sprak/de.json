@@ -4123,14 +4123,18 @@
   "~4.67 kWh": "~4,67 kWh",
   "⚖️ ×1 · 🍽️ 10 port à 79 g · 🔥 226 kcal/port": "⚖️ ×1 · 🍽️ 10 Portionen à 79 g · 🔥 226 kcal/Portion",
   "🧃 Morotssockerkaka med AI-fil och proteinpulver": "🧃 Karotten-Zuckerkuchen mit AI-Feile und Proteinpulver",
-  "🧃 Morotssockerkaka med AI-fil och proteinpulver – Ninja AF500EUCP (koppar/svart) & Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Karottenzuckerkuchen mit AI-Feile und Proteinpulver – Ninja AF500EUCP (Kupfer/Schwarz) & Clatronic BBA 3774 | Meine Maschinenküche"
+  "🧃 Morotssockerkaka med AI-fil och proteinpulver – Ninja AF500EUCP (koppar/svart) & Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Karottenzuckerkuchen mit AI-Feile und Proteinpulver – Ninja AF500EUCP (Kupfer/Schwarz) & Clatronic BBA 3774 | Meine Maschinenküche",
+  ">>>>>>> origin/main": ">>>>>>> Ursprung/Haupt",
+  "HEAD": "KOPF",
+  "Morotssockerkakan har flyttat till Bakning & fika | Mitt Maskinkök": "Der Karotten-Zucker-Kuchen ist zu Backen & Kaffee | umgezogen Meine Maschinenküche",
+  "Morotssockerkakan med AI-fil och proteinpulver har flyttat till kategorin": "Der Karottenzuckerkuchen mit AI-Feile und Proteinpulver ist in die Kategorie verschoben"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4122,
+ "_auto_genererade": 4126,
  "_handfixade": [
   "Auto",
   "A–Ö",
