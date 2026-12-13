@@ -625,3 +625,17 @@
 | json/some-utkast.json | 📣 1 nya some-utkast, 1 städade (roboten publicerar aldrig själv) |
 | sitemap.xml | 🗺️ omgenererad (59 adresser) |
 | json/recept-index.json | 📁 omgenererad (42 recept) |
+
+**2026-12-13**
+
+| morotssockerkaka-med-ai-fil-protein.html | ⚡ energidata skapad: ninja-af500eucp 23 min, ninja-af500eucp 23 min, clatronic-bba3774 6 min, cosori-twinfry-10l 32 min, ninja-af500eucp 35 min |
+| recept/saft/morotssockerkaka-med-ai-fil-protein.html | 🍽️ recept:portioner "10 bitar" ur receptets text (steg11) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 4 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 46 osynkade, 0 tvetydiga, 27 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/saft/morotssockerkaka-med-ai-fil-protein.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| json/recept-index.json | 📁 omgenererad (43 recept) |
