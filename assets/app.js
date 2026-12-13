@@ -287,12 +287,17 @@
      ReferenceError stoppade "Fortsätt laga"-spårningen + install-bannern. */
   var isSubPage = !!document.querySelector('meta[name="recept:namn"]');
 
-  /* ---------- Spåra senast öppnade recept (för Fortsätt laga) ---------- */
+  /* ---------- Spåra senast öppnade recept (för Fortsätt laga) ----------
+     🐛 BUGGFIX (2026-12-14): spåret sparar nu HEL VÄG (path = location.pathname,
+     t.ex. /recept/recept/brod/majsfrallor-bakmaskin.html). Tidigare sparades
+     bara filnamnet (url) → pillrets länk "recept/<filnamn>" saknade
+     kategorimappen → 404-sida varje gång man tryckte på "Fortsätt". */
   if (isSubPage) {
     try {
       var meta = document.querySelector('meta[name="recept:namn"]');
       localStorage.setItem('mk-last-recipe', JSON.stringify({
         url: location.pathname.split('/').pop(),
+        path: location.pathname,
         namn: meta ? meta.content : document.title,
         emoji: (document.querySelector('meta[name="recept:emoji"]') || {}).content || '🍽️',
         tid: Date.now()
@@ -300,7 +305,16 @@
     } catch (e) {}
   }
 
-  /* ---------- "Fortsätt laga"-kort på recept-/startsidor i appläge ---------- */
+  /* ---------- "Fortsätt laga"-kort på recept-/startsidor i appläge ----------
+     🐛 BUGGFIX (2026-12-14), tre fel i ett:
+     1) Länken: last.path (hel väg) först; gamla spår med bara filnamn slås
+        självläkande upp i json/recept-index.json → rätt kategorimapp. Finns
+        receptet inte längre (ta-bort-recept) döljs pillret och spåret rensas.
+     2) Z-ordning: pillret låg UNDER #mk-top (till-toppen-knappen, z 98) som
+        skuggade pillrets vänsterkant och tog emot trycken där (emojin syntes
+        inte) → z-index 118, ovanför alla hjälpknappar (under bottenflikarna).
+     3) ✕-knappen: riktig click-listener (inte inline onclick), rensar spåret
+        så pillret inte dyker upp igen för samma recept. */
   function continueCard() {
     if (!isApp || isSubPage) return;
     var here = location.pathname.split('/').pop() || 'index.html';
@@ -308,20 +322,63 @@
     var last = null;
     try { last = JSON.parse(localStorage.getItem('mk-last-recipe') || 'null'); } catch (e) {}
     if (!last || Date.now() - last.tid > 3 * 24 * 3600 * 1000) return; // max 3 dagar
+    /* ✕-knapp används? dölj för just det här spåret (nytt recept = nytt kort) */
+    if (localStorage.getItem('mk-fortsatt-stangd') === String(last.tid)) return;
     var card = document.createElement('a');
     card.className = 'no-print mk-fortsatt';
-    card.href = 'recept/' + last.url;
+    card.href = last.path || ('recept/' + last.url);
+    card.title = 'Fortsätt: ' + last.namn;
+    card.setAttribute('aria-label', 'Fortsätt: ' + last.namn);
     card.style.cssText =
-      'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:96;' +
+      'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:118;' +
       'display:flex;align-items:center;gap:10px;background:#2c3e50;color:#fff;text-decoration:none;' +
       'border-radius:999px;padding:11px 20px;font-size:.9rem;font-weight:700;font-family:inherit;' +
       'box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:80vw;white-space:nowrap;overflow:hidden;';
     card.innerHTML = '<span style="font-size:1.2rem;">' + last.emoji + '</span>' +
       '<span style="overflow:hidden;text-overflow:ellipsis;">Fortsätt: ' + last.namn + '</span>' +
-      '<span style="background:rgba(255,255,255,.2);border-radius:50%;width:24px;height:24px;' +
-      'display:flex;align-items:center;justify-content:center;flex-shrink:0;" ' +
-      'onclick="event.preventDefault();event.stopPropagation();this.parentNode.remove();">✕</span>';
+      '<span role="button" aria-label="Stäng fortsätt-raden" style="background:rgba(255,255,255,.2);' +
+      'border-radius:50%;width:24px;height:24px;' +
+      'display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;">✕</span>';
+    card.lastChild.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      card.remove();
+      try { localStorage.setItem('mk-fortsatt-stangd', String(last.tid)); } catch (err) {}
+    });
     document.body.appendChild(card);
+
+    /* 🩹 Själväkning 1: gamla spår har bara filnamnet (url) → hitta hel väg i
+       recept-indexet och lita inte på en trasig länk. */
+    if (!last.path && last.url) {
+      var bas = location.pathname.replace(/[^/]*$/, '');
+      fetch(bas + 'json/recept-index.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var fil = null;
+          (d.recept || []).forEach(function (r) {
+            if (!fil && (r.fil || '').split('/').pop() === last.url) fil = r.fil;
+          });
+          if (fil) {
+            card.href = bas + 'recept/' + fil;
+            last.path = bas + 'recept/' + fil;
+            try { localStorage.setItem('mk-last-recipe', JSON.stringify(last)); } catch (err) {}
+          } else {
+            card.remove();  /* receptet finns inte längre → inget dödläge */
+            try { localStorage.removeItem('mk-last-recipe'); } catch (err) {}
+          }
+        })
+        .catch(function () {});
+    } else if (last.path) {
+      /* 🩹 Själväkning 2: recept som tagits bort efteråt → dölj + rensa. */
+      fetch(last.path, { method: 'HEAD' })
+        .then(function (r) {
+          if (!r.ok) {
+            card.remove();
+            try { localStorage.removeItem('mk-last-recipe'); } catch (err) {}
+          }
+        })
+        .catch(function () {});
+    }
   }
 
   /* ---------- Install-inbjudan: diskret banner (max 2 visningar) ---------- */

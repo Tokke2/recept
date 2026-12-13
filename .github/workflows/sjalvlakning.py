@@ -357,7 +357,18 @@ def steg7_receptindex():
     """📁 json/recept-index.json AUTOUNDERHÅLLS: central fillista med
     kategorisökvägar ("deg/pizzadeg...html") som ALLA moduler läser
     (GitHub-API:t är bara reserv). Stubbar/MALL hoppas. Skrivs endast
-    vid ändring."""
+    vid ändring.
+
+    🐛 BUGGFIX (2026-12-14): steg7 skrev tidigare om FILEN HELT med
+    minimala poster (fil+kategori) och raderade därmed kategorirobotens
+    berikade fält (namn/laggd/verifierad/verif_datum) varje natt –
+    robot-mot-robot, och receptsamlingens sortering/🆕 förlorade sina data.
+    Nu (🤝 samexistens):
+    · filen saknas/är trasig → minimal bootstrap-lista skapas
+    · annars: saknade recept LÄGGS TILL (minimal post), poster för
+      borttagna filer RADERAS – övriga fält + ordningen rörs EJ
+      (kategoriroboten kategori-sort.py äger fälten + sorteringen)
+    · PDF-poster tas inte längre med (inga konsumenter läser dem)."""
     poster = []
     for f in sorted(glob.glob('recept/*.html') + glob.glob('recept/*/*.html')):
         namn = os.path.basename(f)
@@ -372,12 +383,6 @@ def steg7_receptindex():
         rel = f.split('/', 1)[1]
         kat = rel.split('/')[0] if '/' in rel else ''
         poster.append({'fil': rel, 'kategori': kat})
-    for f in sorted(glob.glob('recept/*.pdf') + glob.glob('recept/*/*.pdf')):
-        rel = f.split('/', 1)[1]
-        kat = rel.split('/')[0] if '/' in rel else ''
-        poster.append({'fil': rel, 'kategori': kat})
-    ny = {'_plats': '/json/recept-index.json (AUTOGENERERAD av sjalvlakning.py steg7)',
-          'recept': poster}
     gammal = None
     if os.path.exists('json/recept-index.json'):
         try:
@@ -385,10 +390,24 @@ def steg7_receptindex():
                 gammal = json.load(fp)
         except (json.JSONDecodeError, OSError):
             pass
-    if gammal != ny:
+    if not isinstance(gammal, dict) or not isinstance(gammal.get('recept'), list):
+        ny = {'_plats': '/json/recept-index.json (AUTOGENERERAD av sjalvlakning.py steg7)',
+              'recept': poster}
         with open('json/recept-index.json', 'w', encoding='utf-8') as fp:
             json.dump(ny, fp, ensure_ascii=False, indent=1)
-        rader.append('| json/recept-index.json | 📁 omgenererad (%d recept) |' % len(poster))
+        rader.append('| json/recept-index.json | 📁 skapad (bootstrap, %d recept) |' % len(poster))
+        return
+    disk = {p['fil'] for p in poster}
+    antal_före = len(gammal['recept'])
+    befintliga = [p for p in gammal['recept'] if isinstance(p, dict) and p.get('fil') in disk]
+    saknas = [p for p in poster if not any(q.get('fil') == p['fil'] for q in gammal['recept'])]
+    if saknas or len(befintliga) != antal_före:
+        gammal['recept'] = befintliga + saknas
+        with open('json/recept-index.json', 'w', encoding='utf-8') as fp:
+            json.dump(gammal, fp, ensure_ascii=False, indent=1)
+        rader.append('| json/recept-index.json | 🤝 steg7: +%d saknade, -%d borta '
+                     '(fält + ordning bevarade – kategoriroboten sorterar)' %
+                     (len(saknas), antal_före - len(befintliga)))
 
 
 KAT_ORD = [
