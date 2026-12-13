@@ -4127,14 +4127,17 @@
   ">>>>>>> origin/main": ">>>>>>> Ursprung/Haupt",
   "HEAD": "KOPF",
   "Morotssockerkakan har flyttat till Bakning & fika | Mitt Maskinkök": "Der Karotten-Zucker-Kuchen ist zu Backen & Kaffee | umgezogen Meine Maschinenküche",
-  "Morotssockerkakan med AI-fil och proteinpulver har flyttat till kategorin": "Der Karottenzuckerkuchen mit AI-Feile und Proteinpulver ist in die Kategorie verschoben"
+  "Morotssockerkakan med AI-fil och proteinpulver har flyttat till kategorin": "Der Karottenzuckerkuchen mit AI-Feile und Proteinpulver ist in die Kategorie verschoben",
+  "Fortsätt:": "Weiter:",
+  "Stäng fortsätt-raden": "Schließen Sie die Zeile „Weiter“.",
+  "saknade kategorimappen → 404-sida varje gång man tryckte på": "fehlender Kategorieordner → 404-Seite bei jedem Drücken"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4126,
+ "_auto_genererade": 4129,
  "_handfixade": [
   "Auto",
   "A–Ö",
