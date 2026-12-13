@@ -1,18 +1,19 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 290,
-  "osynkade": 44,
+  "rader": 302,
+  "osynkade": 46,
   "tvetydiga": 0,
   "oanvanda": 27
  },
  "osynkade": [
   {
    "namn": "Bakpulver",
-   "antal": 4,
+   "antal": 5,
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "bakning/baconmuffins-med-turkisk-yoghurt.html",
+    "bakning/morotssockerkaka-med-ai-fil-protein.html",
     "bakning/potatismuffins.html",
     "saft/morotssockerkaka-med-ai-fil-protein.html"
    ]
@@ -49,6 +50,22 @@
    "recept": [
     "bakning/applekaka-i-riskokare.html",
     "brod/brod-med-rivet-apple-bakmaskin.html"
+   ]
+  },
+  {
+   "namn": "AI-fil naturell",
+   "antal": 2,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html",
+    "saft/morotssockerkaka-med-ai-fil-protein.html"
+   ]
+  },
+  {
+   "namn": "Kanel (mald)",
+   "antal": 2,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html",
+    "saft/morotssockerkaka-med-ai-fil-protein.html"
    ]
   },
   {
@@ -117,6 +134,20 @@
    ]
   },
   {
+   "namn": "Vaniljsocker",
+   "antal": 1,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html"
+   ]
+  },
+  {
+   "namn": "Valnötter (hackade, valfritt)",
+   "antal": 1,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html"
+   ]
+  },
+  {
    "namn": "Torra kryddor (valfria: oregano, timjan, rosmarin)",
    "antal": 1,
    "recept": [
@@ -177,20 +208,6 @@
    "antal": 1,
    "recept": [
     "ovrigt/squashraggmunk-med-protein.html"
-   ]
-  },
-  {
-   "namn": "AI-fil naturell",
-   "antal": 1,
-   "recept": [
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
-   "namn": "Kanel (mald)",
-   "antal": 1,
-   "recept": [
-    "saft/morotssockerkaka-med-ai-fil-protein.html"
    ]
   },
   {
