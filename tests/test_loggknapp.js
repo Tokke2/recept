@@ -76,8 +76,8 @@ krav('ruta-fallback har Stäng-knapp (ingen dead end)',
   () => /id="mk-loggruta-stang"/.test(adm));
 
 /* ---------- cache ---------- */
-krav('sw-bump: maskinkok-v286 (klientfil bw-admin/index.html ändrad)',
-  () => /maskinkok-v286/.test(sw));
+krav('sw-bump: versionen är minst maskinkok-v286 (klientfil bw-admin/index.html ändrad)',
+  () => { const m = sw.match(/maskinkok-v(\d+)/); return !!m && parseInt(m[1], 10) >= 286; });
 
 /* ---------- loggfilerna som knappen läser finns i repot ---------- */
 const LOGGAR = ['loggar/dagens-logg.md', 'loggar/fel-logg.md',
