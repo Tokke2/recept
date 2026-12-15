@@ -8,3 +8,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-14/.
 - 09:59 · push: loggkörning · senaste commit: 9726922 Merge pull request #18 from Tokke2/arena/10d8c174-recept
 - 14:56 · push: loggkörning · senaste commit: 7f179ec 🌤️ LUFTIG 2.0 – luft & rytm: kategorirubriker som kapitel, luftigare kortfeed, lugnare kanter
 - 14:57 · push: loggkörning · senaste commit: 7620e36 Merge branch 'arena/10d8c174-recept' of https://github.com/Tokke2/recept into arena/10d8c174-recept
+- 14:58 · push: loggkörning · senaste commit: c022f68 Merge pull request #19 from Tokke2/arena/10d8c174-recept
