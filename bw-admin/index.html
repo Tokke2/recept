@@ -103,6 +103,7 @@
 <div style="display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 10px;">
   <span class="mini" id="adm-lage" style="align-self:center;"></span>
   <a class="knapp ghost" href="../index.html" style="font-size:.8rem;text-decoration:none;display:inline-block;">🏠 Till sajten</a>
+  <button class="knapp ghost" id="adm-loggar" style="font-size:.8rem;" title="Kopiera ALL loggtext (dagens filer + samlad fel-logg + 7 dagars arkiv) till urklipp – klistra in i chatten vid felsökning">📋 Kopiera loggar</button>
   <button class="knapp ghost" id="adm-loggaut" style="font-size:.8rem;">🚪 Logga ut</button>
 </div>
 
@@ -881,6 +882,108 @@
     } catch (e) { sattStatus('ik-status', '❌ ' + (e.message || e), false); }
     knapp.disabled = false;
   };
+
+  /* ================= 📋 LOGG-KOPIERARE (ägarens order 2026-12-15:
+     "knapp i appen/adminpanelen för att kopiera all text i loggarna
+     för enkel och snabb felsökning") =================
+     · Hämtar: dagens 3 filer + samlad-fel-logg.md + arkiv/<dag>/ (7 dagar)
+     · Cache-buster på alla fetch (SW är network-first – buster mot CDN ändå)
+     · Urklipp: navigator.clipboard → fallback-ruta med execCommand
+       (Brave/iOS kan blocka clipboard-API:t – samma mönster som PWA-dialogen)
+     · Fil som saknas (404/HTML-svar) hoppas över tyst – arkivet roteras 7 dagar */
+  (function () {
+    var knapp = document.getElementById('adm-loggar');
+    if (!knapp) return;
+    var ROOT = '../loggar/';
+    var DAGENS = ['dagens-logg.md', 'fel-logg.md', 'robotar-logg.md'];
+
+    function filLista() {
+      var lista = DAGENS.slice();
+      lista.push('samlad-fel-logg.md');
+      for (var i = 1; i <= 7; i++) {
+        var dag = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        DAGENS.forEach(function (f) { lista.push('arkiv/' + dag + '/' + f); });
+      }
+      return lista;
+    }
+
+    function hamta() {
+      return Promise.all(filLista().map(function (fil) {
+        return fetch(ROOT + fil + '?t=' + Date.now())
+          .then(function (r) { return r.ok ? r.text() : null; })
+          .then(function (t) {
+            if (!t || t.charAt(0) === '<') return null;   /* 404-sida etc. */
+            return '=== loggar/' + fil + ' ===\n' + t.trim() + '\n';
+          })
+          .catch(function () { return null; });
+      }));
+    }
+
+    function kopiera(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; })
+          .catch(function () { return false; });
+      }
+      return Promise.resolve(false);
+    }
+
+    function visaRuta(text) {
+      var gammal = document.getElementById('mk-loggruta');
+      if (gammal) gammal.remove();
+      var bg = document.createElement('div');
+      bg.id = 'mk-loggruta';
+      bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:460;display:flex;align-items:center;justify-content:center;padding:16px;';
+      bg.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:720px;width:100%;max-height:85vh;display:flex;flex-direction:column;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.4);">' +
+        '<b style="margin-bottom:8px;">📋 Loggtexten (kopiera för hand):</b>' +
+        '<textarea readonly style="flex:1;min-height:300px;font:12px/1.4 monospace;border:1.5px solid #e0d9cd;border-radius:10px;padding:10px;white-space:pre;"></textarea>' +
+        '<div style="display:flex;gap:10px;margin-top:10px;">' +
+        '<button id="mk-loggruta-kop" class="knapp">📋 Kopiera</button>' +
+        '<button id="mk-loggruta-stang" class="knapp ghost">Stäng</button></div></div>';
+      document.body.appendChild(bg);
+      var ta = bg.querySelector('textarea');
+      ta.value = text;
+      ta.focus(); ta.select();
+      bg.querySelector('#mk-loggruta-kop').onclick = function () {
+        ta.focus(); ta.select();
+        try { document.execCommand('copy'); this.textContent = '✅ Kopierat!'; }
+        catch (e) { this.textContent = 'Markera + Ctrl/Cmd-C'; }
+      };
+      bg.querySelector('#mk-loggruta-stang').onclick = function () { bg.remove(); };
+    }
+
+    knapp.onclick = async function () {
+      var gamlaTexten = knapp.textContent;
+      knapp.disabled = true;
+      knapp.textContent = '⏳ Hämtar loggar…';
+      try {
+        var delar = (await hamta()).filter(Boolean);
+        if (!delar.length) {
+          knapp.textContent = '❌ Inga loggar hittades';
+          setTimeout(function () { knapp.textContent = gamlaTexten; knapp.disabled = false; }, 2500);
+          return;
+        }
+        var nu = new Date();
+        var huvud = '🍪 MASKINKÖK – LOGGDUMP FÖR FELSÖKNING\n' +
+          'Hämtad: ' + nu.toLocaleString('sv-SE') + ' (lokal tid)\n' +
+          'Adress: ' + location.href + '\n' +
+          'Webbläsare: ' + navigator.userAgent + '\n' +
+          'Filer: ' + delar.length + ' st (' + (new Blob([delar.join('')]).size / 1024).toFixed(1) + ' kB text)\n' +
+          '============================================================\n\n';
+        var text = huvud + delar.join('\n');
+        var ok = await kopiera(text);
+        if (ok) {
+          knapp.textContent = '✅ Kopierat (' + delar.length + ' filer)';
+          setTimeout(function () { knapp.textContent = gamlaTexten; knapp.disabled = false; }, 2500);
+        } else {
+          knapp.textContent = gamlaTexten; knapp.disabled = false;
+          visaRuta(text);
+        }
+      } catch (e) {
+        knapp.textContent = '❌ ' + (e.message || e);
+        setTimeout(function () { knapp.textContent = gamlaTexten; knapp.disabled = false; }, 3000);
+      }
+    };
+  })();
 
   /* ---------- start ---------- */
   visaInlagg(); visaGalleri(); visaSome(); visaMerch(); visaInkorg(); fyllReceptval();
