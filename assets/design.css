@@ -663,3 +663,91 @@ img[alt=""], svg { vertical-align: middle; }
   button, .btn, .link-btn, .knapp, a.cta { padding: 12px 16px; border-radius: 13px; }
   .flikar button { font-size: .92rem; }
 }
+
+
+/* ============================================================
+   🌤️ LUFTIG 2.0 – LUFT & RYTM (ägarorder 2026-12-15: "kan något
+   göras bättre, bättre luftig layout?") – tredje etagen ovanpå
+   🌤️ LUFTIG & REN + 🔘 KNAPPAR & IKONER. Sist i filen = vinner.
+   ADDITIV & försiktig: större sektionsluft, lugnare kanter,
+   kategorirubriker som riktiga kapitel, luftigare kortfeed.
+   ============================================================ */
+
+/* --- Rytm: korten andas mer (dator/padda/telefon) --- */
+.card, .rcard, .mcard {
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+.card h2, .rcard h2 { margin-bottom: 14px; }
+html.mk-dark .card, html.mk-dark .rcard, html.mk-dark .mcard {
+  border-color: rgba(255, 255, 255, .07);
+}
+
+/* --- receptsamlingens verktygsrader matchar kortens mjuka look --- */
+.collectionbar, .tabbar, .toolrow {
+  border-width: 1.5px;
+  border-color: rgba(44, 62, 80, .10);
+  border-radius: 18px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(44, 62, 80, .05), 0 6px 18px rgba(44, 62, 80, .06);
+}
+.katbar { margin: 18px 0 8px; }
+
+/* --- kategorirubriker: egna "kapitel" med riktig luft --- */
+.kat-rubrik {
+  font-size: 1.32rem;
+  margin-top: 10px;
+  padding: 20px 2px 8px;
+  border-bottom: 1.5px solid rgba(44, 62, 80, .08);
+}
+.kat-rubrik small { font-size: .8rem; letter-spacing: .02em; }
+html.mk-dark .kat-rubrik { border-bottom-color: rgba(255, 255, 255, .10); }
+
+/* --- kortens inre: mer luft kring text, etiketter & CTA --- */
+.grid { gap: 28px; }
+.grid .rcard .body { padding: 16px 18px 18px; }
+.rcard h3 { line-height: 1.35; }
+.rcard .desc { margin-bottom: 12px; line-height: 1.55; }
+.rcard .tag { padding: 4px 12px; font-size: .74rem; }
+.rcard .cta { margin-top: 14px; padding: 11px; border-radius: 12px; }
+.rcard .mline { margin-bottom: 6px; padding: 6px 11px; }
+
+/* --- bildytan: jämn höjd, rena kanter + lugn zoom vid hovring --- */
+.rcard .media { height: 168px; }
+.rcard .media img { border-radius: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .rcard .media img { transition: transform .3s ease; }
+  .rcard:hover .media img { transform: scale(1.045); }
+}
+
+/* --- padda-bandet (641–1199): skärmdumps-fyndet – 2-kolumnsfeeden
+   var klängt (gap 16, plattor 142px). Nu som ett luftigt galleri. --- */
+@media (min-width:641px) and (max-width:1199px) {
+  .rcard .media { height: 160px; }
+  .grid .rcard .body { padding: 14px 16px 16px; }
+  .rcard h3 { font-size: 1.06rem; }
+}
+
+/* --- telefonen (≤640): luftig enkolumns-feed med STOR bildyta --- */
+@media (max-width: 640px) {
+  .rcard .media { height: 200px; }
+  .rcard h3 { font-size: 1.12rem; }
+  .grid { gap: 18px; }
+  .grid .rcard .body { padding: 15px 16px 17px; }
+  .kat-rubrik { font-size: 1.22rem; padding: 16px 2px 8px; }
+}
+
+/* --- receptsidornas maskinsteg: lite mer rum runt texten --- */
+.machine-step { margin-bottom: 14px; padding: 15px 17px; }
+
+/* --- ankare landar UNDER fast toppmeny (aldrig bakom den) --- */
+html { scroll-padding-top: 74px; }
+
+/* --- 🤫 respekt för minskad rörelse: hela sajten lugnar ner --- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* --- foten: avsluta med luft --- */
+footer { padding: 32px 20px 24px; line-height: 1.7; }

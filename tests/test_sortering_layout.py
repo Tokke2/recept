@@ -156,6 +156,31 @@ krav('indexet har inga pdf-poster',
 krav('indexet är sorterat av kategoriroboten (_plats nämner KATEGORIROBOTEN)',
      'KATEGORIROBOTEN' in idx.get('_plats', ''))
 
+# ── 🌤️ LUFTIG 2.0-lagret (ägarorder "bättre luftig layout" 2026-12-15) ──
+print()
+print('🌤️ LUFTIG 2.0 – luft & rytm:')
+l2 = dc.split('LUFTIG 2.0', 1)[-1]
+krav('LUFTIG 2.0-lagret finns sist (efter KNAPPAR-lagret)',
+     dc.rindex('LUFTIG 2.0') > dc.rindex('KNAPPAR & IKONER-LAGRET'))
+krav('kortrytmen: radius 18px + mellanrum 20px',
+     'border-radius: 18px' in l2 and 'margin-bottom: 20px' in l2)
+krav('kategorirubriker som kapitel (1.32rem + mjuk linje)',
+     '1.32rem' in l2 and 'kat-rubrik' in l2)
+krav('kortgrid: gap 28px + body 16/18 (dator/padda)',
+     'gap: 28px' in l2 and 'padding: 16px 18px 18px' in l2)
+krav('telefonen: stor bildyta 200px (luftig enkolumns-feed)',
+     'height: 200px' in l2 and '@media (max-width: 640px)' in l2)
+krav('padda-bandet: plattor 160px + egen kroppspadding (skärmdumps-fyndet)',
+     'height: 160px' in l2)
+krav('bild-hover-zoom bara med riktig pekare (hover + fine)',
+     '@media (hover: hover) and (pointer: fine)' in l2 and 'scale(1.045)' in l2)
+krav('verktygsraderna matchar korten (radius 18 + mjuk skugga)',
+     '.collectionbar, .tabbar, .toolrow' in l2)
+krav('reduced-motion respekteras globalt (sajten lugnar ner)',
+     'prefers-reduced-motion' in l2 and 'transition: none !important' in l2)
+krav('ankare landar under fast meny (scroll-padding-top)',
+     'scroll-padding-top: 74px' in l2)
+
 print()
 if FEL:
     print('❌ %d fel i test_sortering_layout.py' % FEL)
