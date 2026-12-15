@@ -4,3 +4,4 @@
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
 underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-14/.
 - 09:56 · push: loggkörning · senaste commit: bd643a9 📋 Logg-kopierare i adminpanelen: en knapp som hämtar ALL loggtext till urklipp
+- 09:59 · push: loggkörning · senaste commit: c9a357e Merge branch 'arena/10d8c174-recept' of https://github.com/Tokke2/recept into arena/10d8c174-recept Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
