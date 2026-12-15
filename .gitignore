@@ -1,0 +1,4 @@
+
+# Python-bytecode från lokala robotkörningar
+__pycache__/
+*.pyc

@@ -81,8 +81,8 @@ krav('kokboksval: pillret (' + kbPill + 'px) > mk-top-golvet (' + kbTop + 'px + 
 /* ---------- 6) Tillgänglighet + cache ---------- */
 krav('pillret har aria-label med receptnamnet',
   () => /setAttribute\('aria-label', 'Fortsätt: ' \+ last\.namn\)/.test(app));
-krav('sw-bump: maskinkok-v285 (klientfiler ändrade)',
-  () => /maskinkok-v285/.test(sw));
+krav('sw-bump: versionen är minst maskinkok-v285 (klientfiler ändrade)',
+  () => { const m = sw.match(/maskinkok-v(\d+)/); return !!m && parseInt(m[1], 10) >= 285; });
 
 /* ---------- 7) Sanity: själväkningen kan hitta ett riktigt recept ---------- */
 const idx = JSON.parse(fs.readFileSync('json/recept-index.json', 'utf8')).recept;
