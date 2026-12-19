@@ -4130,14 +4130,39 @@
   "Morotssockerkakan med AI-fil och proteinpulver har flyttat till kategorin": "Der Karottenzuckerkuchen mit AI-Feile und Proteinpulver ist in die Kategorie verschoben",
   "Fortsätt:": "Weiter:",
   "Stäng fortsätt-raden": "Schließen Sie die Zeile „Weiter“.",
-  "saknade kategorimappen → 404-sida varje gång man tryckte på": "fehlender Kategorieordner → 404-Seite bei jedem Drücken"
+  "saknade kategorimappen → 404-sida varje gång man tryckte på": "fehlender Kategorieordner → 404-Seite bei jedem Drücken",
+  "1 st": "1 Stk",
+  "250 g (ca 2–3 st)": "250 g (ca. 2–3 Stück)",
+  "8. Dough (Deg) · 1:05 h": "8. Teig · 1:05 Std",
+  "Apelsin eller clementiner (skalade, i bitar)": "Orange oder Clementinen (geschält, in Stücken)",
+  "Efter ca 30 minuter kan du öppna locket och skrapa ner eventuellt ris som fastnat på kanterna. Stäng locket och låt programmet köra klart.": "Nach etwa 30 Minuten können Sie den Deckel öffnen und an den Rändern festsitzenden Reis abkratzen. Schließen Sie den Deckel und lassen Sie das Programm zu Ende laufen.",
+  "Fördela i skålar och servera ljummen.": "Auf Schüsseln verteilen und warm servieren.",
+  "Grötris (puddingris)": "Porridge (Puddingreis)",
+  "Häll i Turkisk yoghurt direkt i den varma gröten i bakmaskinen. Rör om ordentligt i 30 sekunder med en träslev eller slickepott tills yoghurten är helt inblandad.": "Geben Sie türkischen Joghurt direkt in den heißen Brei im Backautomaten. 30 Sekunden lang mit einem Holzlöffel oder einer Schöpfkelle gut umrühren, bis der Joghurt vollständig eingearbeitet ist.",
+  "Kanelstång (valfritt)": "Zimtstange (optional)",
+  "Krämig risgrynsgröt på grötris som kokas i bakmaskin på Jam-programmet. ALLT läggs i från början – ris, mandel, apelsin, vatten och mjölk. Turkisk yoghurt och proteinpulver rörs i när programmet är klart. Bakmaskinens slutna miljö betyder mindre ångavgång → mindre vätska behövs jämfört med kastrull/riskokare. 3 portioner à ca 480 g.": "Cremiger Reisbrei auf Brei, gegart im Backautomaten im Jam-Programm. ALLES ist von Anfang an da – Reis, Mandeln, Orange, Wasser und Milch. Nach Abschluss des Programms werden türkischer Joghurt und Proteinpulver eingerührt. Durch die geschlossene Umgebung der Backmaschine entweicht weniger Dampf → im Vergleich zu einem Topf/Reiskocher wird weniger Flüssigkeit benötigt. 3 Portionen à ca. 480 g.",
+  "Lägg i bakmaskinen i ordningen: vatten, mjölk, sköljt ris, hackad mandel, apelsinbitar (med saft), salt och ev. kanelstång. Rör om lätt med en sked innan du sätter på locket.": "In der folgenden Reihenfolge in die Backmaschine geben: Wasser, Milch, abgespülter Reis, gehackte Mandeln, Orangenstücke (mit Saft), Salz und evtl. Zimtstange. Vor dem Aufsetzen des Deckels leicht mit einem Löffel umrühren.",
+  "Mandel (hackad eller flagad)": "Mandeln (gehackt oder geraspelt)",
+  "När programmet piper klart: öppna locket. Rör om ordentligt – apelsinen ska ha mjuknat och gått delvis sönder, gröten ska vara tjock och krämig.": "Wenn das Programm piept, öffnen Sie den Deckel. Gut umrühren – die Orange sollte weich und teilweise zerbrochen sein, der Brei sollte dick und cremig sein.",
+  "Risgrynsgröt i bakmaskin med Turkisk yoghurt, protein, apelsin och mandel": "Reisbrei im Backautomaten mit türkischem Joghurt, Protein, Orange und Mandeln",
+  "Risgrynsgröt i bakmaskin med Turkisk yoghurt, protein, apelsin och mandel. Krämig risgrynsgröt på grötris som kokas i bakmaskin på Jam-programmet. ALLT…": "Reisbrei im Backautomaten mit türkischem Joghurt, Protein, Orange und Mandeln. Cremiger Reisbrei auf Brei, gegart im Backautomaten im Jam-Programm. ALLES…",
+  "Skala apelsin/clementinerna. Dela i halvor eller mindre bitar (behåll saften). Ta bort det mesta av det vita skalet.": "Orange/Clementinen schälen. In Hälften oder kleinere Stücke schneiden (den Saft aufbewahren). Entfernen Sie den größten Teil der weißen Haut.",
+  "Skölj grötriset lätt i kallt vatten så överflödig stärkelse försvinner.": "Spülen Sie den Brei leicht in kaltem Wasser ab, um überschüssige Stärke zu entfernen.",
+  "Steg 3: Clatronic BBA 3774 · 8. Dough (Deg) 1:05 h": "Schritt 3: Clatronic BBA 3774 · 8. Teig 1:05 h",
+  "Strö över proteinpulvret lite i taget under stadig omrörning så det inte bildas klumpar. Fortsätt röra tills smeten är jämn.": "Das Proteinpulver nach und nach unter ständigem Rühren darüber streuen, damit sich keine Klumpen bilden. Rühren Sie weiter, bis der Teig glatt ist.",
+  "Stäng locket och låt gröten vila i ⏱ 10 minuter i eftervärmen så proteinet sväller och smakerna gifter sig.": "Schließen Sie den Deckel und lassen Sie den Brei bei der Nachheizung ⏱ 10 Minuten ruhen, damit das Protein aufquillt und die Aromen sich vermischen.",
+  "Sätt i bakformen, stäng locket och starta Program 9 Jam. ⏱ 1:05 h": "Setzen Sie die Backform ein, schließen Sie den Deckel und starten Sie Programm 9 Marmelade. ⏱ 1:05 Std",
+  "Öppna locket, rör om sista gången. Ta bort kanelstången. Smaka av – tillsätt honung/socker om du vill ha sötare, eller lite extra mjölk om du vill ha lösare gröt.": "Deckel öffnen, ein letztes Mal umrühren. Entfernen Sie die Zimtstange. Abschmecken – fügen Sie Honig/Zucker hinzu, wenn Sie es süßer wünschen, oder etwas mehr Milch, wenn Sie einen lockereren Brei wünschen.",
+  "⚙️ Steg 3: Clatronic BBA 3774 (Bakmaskin) ·": "⚙️ Schritt 3: Clatronic BBA 3774 (Backmaschine) ·",
+  "🍊 Risgrynsgröt i bakmaskin med Turkisk yoghurt, protein, apelsin och mandel": "🍊 Reisbrei im Backautomaten mit türkischem Joghurt, Protein, Orange und Mandeln",
+  "🍊 Risgrynsgröt i bakmaskin med Turkisk yoghurt, protein, apelsin och mandel – Clatronic BBA 3774 | Mitt Maskinkök": "🍊 Reisbrei im Backautomaten mit türkischem Joghurt, Protein, Orange und Mandeln – Clatronic BBA 3774 | Meine Maschinenküche"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4129,
+ "_auto_genererade": 4154,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4169,5 +4194,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-14"
+ "_senast_robot": "2026-12-19"
 }
