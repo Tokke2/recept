@@ -479,6 +479,13 @@
     "min": 65,
     "moment": "Steg 3 (🤖 auto ur receptets meta)"
    }
+  ],
+  "ragbrod-med-yoghurt-protein.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 205,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }

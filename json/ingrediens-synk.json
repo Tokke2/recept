@@ -1,8 +1,8 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 301,
-  "osynkade": 49,
+  "rader": 311,
+  "osynkade": 51,
   "tvetydiga": 0,
   "oanvanda": 26
  },
@@ -205,6 +205,20 @@
    "antal": 1,
    "recept": [
     "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html"
+   ]
+  },
+  {
+   "namn": "Rågmjöl (fint eller grovt)",
+   "antal": 1,
+   "recept": [
+    "saft/ragbrod-med-yoghurt-protein.html"
+   ]
+  },
+  {
+   "namn": "Kummin eller fänkål (valfri brödkrydda)",
+   "antal": 1,
+   "recept": [
+    "saft/ragbrod-med-yoghurt-protein.html"
    ]
   },
   {
