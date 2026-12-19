@@ -472,6 +472,13 @@
     "min": 35,
     "moment": "Steg 15 (🤖 auto ur receptets meta)"
    }
+  ],
+  "risgrynsgrot-i-bakmaskin-allt-kokat-med.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 65,
+    "moment": "Steg 3 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }

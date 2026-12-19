@@ -1,10 +1,10 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 292,
-  "osynkade": 46,
+  "rader": 301,
+  "osynkade": 49,
   "tvetydiga": 0,
-  "oanvanda": 27
+  "oanvanda": 26
  },
  "osynkade": [
   {
@@ -306,6 +306,27 @@
    ]
   },
   {
+   "namn": "Mandel (hackad eller flagad)",
+   "antal": 1,
+   "recept": [
+    "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
+   ]
+  },
+  {
+   "namn": "Apelsin eller clementiner (skalade, i bitar)",
+   "antal": 1,
+   "recept": [
+    "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
+   ]
+  },
+  {
+   "namn": "Kanelstång (valfritt)",
+   "antal": 1,
+   "recept": [
+    "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
+   ]
+  },
+  {
    "namn": "svarta vinbär, rensade",
    "antal": 1,
    "recept": [
@@ -346,7 +367,6 @@
   "Banan Klass 1",
   "Blåbär Frysta",
   "Falukorv",
-  "Grötris",
   "Jordgubbar frysta",
   "Jordnötssmör Creamy",
   "Jordnötssmör Crunchy",
