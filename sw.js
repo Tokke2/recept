@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v292';   /* 📋 näringsdeklaration: kalkyl/ampel/ingredienser uppdaterade */
+const VERSION = 'maskinkok-v293';   /* 📋 deklarationen på ALLA recept: fallback-kort vid <2 träffar + underskattad-märkning */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder

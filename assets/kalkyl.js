@@ -802,10 +802,10 @@
       }
     })();
 
-    if (matched < 2) return;   /* för få träffar → ingen kalkylbox (varningen ovan visas ändå) */
-
     /* 🍽️ Portioner: antal ur beskrivningen ELLER portionsvikt ur
-       sidtexten ("500 g i varje") → BÅDE totalt & per portion visas */
+       sidtexten ("500 g i varje") → BÅDE totalt & per portion visas.
+       (Räknas fram FÖRE matched-kontrollen – deklarationen ska följa
+       med på ALLA recept, även med få databasträffar.) */
     var pinfo = portionsInfo(tot.g);
     var port = pinfo ? pinfo.n : 0;
     /* delare: antal → dela med antalet; vikt → andel av totalvikten */
@@ -853,7 +853,9 @@
       var th = 'text-align:right;padding:4px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;';
       return '<h3 style="margin:14px 0 6px;font-size:.95rem;">📋 Näringsdeklaration ' +
         '<span style="font-weight:400;font-size:.72rem;color:#5f6e70;">(EU-format · per 100 g' +
-        (port ? ' + ' + pinfo.rubrik : '') + ' – räknat ur ingrediensdatabasen)</span></h3>' +
+        (port ? ' + ' + pinfo.rubrik : '') + ' – räknat ur ingrediensdatabasen' +
+        (matched < rows.length ? ' · ⚠️ underskattad: bara ' + matched + ' av ' + rows.length +
+          ' ingredienser finns i databasen' : '') + ')</span></h3>' +
         '<table style="' + css + '">' +
         '<tr><th style="text-align:left;padding:4px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;">Näringsvärde</th>' +
         '<th style="' + th + '">Per 100 g</th>' +
@@ -861,6 +863,35 @@
         rader + '</table>' +
         '<p style="font-size:.72rem;color:#5f6e70;margin-top:6px;">🏛️ Varav-fälten ur databasens matat/socker/salt (Livsmedelsverket/etiketter, se _naring_kalla i json/ingredienser.json) · omättat = fett − mättat · kJ = kcal × 4,184 · värden för ingredienser som saknar databaspost räknas inte med.</p>';
     })();
+
+    if (matched < 2) {
+      /* 📋 ÄGARENS REGEL ("ska följa med i kalkylen på alla recept"):
+         även när <2 ingredienser matchat (ingen full kalkylbox) visas
+         deklarationen som EGET kort – med tydlig underskattning: bara
+         matchade varor räknas med, saknade är 0. Aldrig gissningar. */
+      var liten = document.createElement('div');
+      liten.className = 'card';
+      liten.id = 'mk-kalkyl';   /* samma id → run() river den vid omkörning */
+      liten.innerHTML =
+        '<h2>📋 Näringsdeklaration</h2>' +
+        '<div style="font-size:.8rem;color:#c0392b;background:#fdecea;border-radius:8px;padding:8px 12px;margin-bottom:10px;">⚠️ <b>Ofullständig deklaration:</b> bara ' + matched + ' av ' + rows.length +
+        ' ingredienser finns i databasen – värdena är <b>underskattningar</b> (saknade varor räknas inte med). ' +
+        '<a href="' + (window.__MK_ROT || '../') + 'ingredienser.html" style="color:#c0392b;">Lägg till de saknade</a> så blir deklarationen komplett.</div>' +
+        (missed.length ? '<p style="font-size:.78rem;color:#a5967e;margin:0 0 8px;">Ej i databasen: ' + missed.join(' · ') + '</p>' : '') +
+        DEKL;
+      var ingCardL = document.querySelector('.mk-ing-card') ||
+        (function () {
+          var cs = document.querySelectorAll('.card');
+          for (var i = 0; i < cs.length; i++) {
+            var h = cs[i].querySelector('h2');
+            if (h && /ingrediens/i.test(h.textContent)) return cs[i];
+          }
+          return null;
+        })();
+      if (ingCardL) ingCardL.parentNode.insertBefore(liten, ingCardL.nextSibling);
+      else document.body.appendChild(liten);
+      return;
+    }
 
     var box = document.createElement('div');
     box.className = 'card';

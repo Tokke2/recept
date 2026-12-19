@@ -140,8 +140,8 @@ try:
     _im = _PImage.open(_ex[0])
     krav('og-korten är riktiga 1200x630-JPEG (%d st)' % len(_ex),
          _im.size == (1200, 630) and len(_ex) >= 20)
-except Exception as e:
-    krav('og-korten är riktiga 1200x630-JPEG', False, str(e))
+except Exception as _e:   # 🛠️ PIL saknas i miljön (pip install pillow) eller trasiga kort
+    krav('og-korten är riktiga 1200x630-JPEG (FEL: %s)' % _e, False)
 
 print()
 if FEL:
