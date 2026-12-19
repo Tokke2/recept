@@ -630,7 +630,7 @@ async function beraknaMakron() {
     const db = (await (await fetch('json/ingredienser.json')).json()).ingredienser || [];
     const poster = db.map(p => ({
       n: [String(p.namn || '').toLowerCase()].concat((p.alias || []).map(a => String(a).toLowerCase())),
-      kcal: +p.kcal || 0, prot: +p.protein || 0, fett: +p.fett || 0
+      kcal: +p.kcal || 0, prot: +p.protein || 0, fett: +p.fett || 0, matat: +p.matat || 0
     }));
     const STOP = ['med', 'och', 'stor', 'liten', 'klass', 'hela', 'färsk', 'riven', 'finmalt', 'malen', 'klyftor'];
     const hitta = namn => {
@@ -652,7 +652,7 @@ async function beraknaMakron() {
     };
     RECIPES.forEach(r => {
       if (!r.rader || r.rader.length < 2) return;
-      let g = 0, mg = 0, kcal = 0, prot = 0, fett = 0, saltG = 0, sockerG = 0;
+      let g = 0, mg = 0, kcal = 0, prot = 0, fett = 0, matat = 0, saltG = 0, sockerG = 0;
       r.rader.forEach(([n, gr]) => {
         if (!(gr > 0)) return;
         g += gr;
@@ -661,12 +661,12 @@ async function beraknaMakron() {
         if (/(^|[^a-zåäö])salt($|[^a-zåäö])/.test(ln)) saltG += gr;
         if (/socker|sirap|honung/.test(ln)) sockerG += gr;
         const p = hitta(n);
-        if (p) { mg += gr; kcal += gr * p.kcal / 100; prot += gr * p.prot / 100; fett += gr * p.fett / 100; }
+        if (p) { mg += gr; kcal += gr * p.kcal / 100; prot += gr * p.prot / 100; fett += gr * p.fett / 100; matat += gr * p.matat / 100; }
       });
       if (g < 100) return;
       const tackning = mg / g >= 0.7;
       /* ampeln: salt/socker alltid (exakta), fett endast vid ≥70 % täckning */
-      r.ampel = { salt: saltG / g * 100, socker: sockerG / g * 100, fett: tackning ? fett / g * 100 : null };
+      r.ampel = { salt: saltG / g * 100, socker: sockerG / g * 100, fett: tackning ? fett / g * 100 : null, matat: tackning ? matat / g * 100 : null };
       if (!tackning) return;   /* 🛡️ otillräcklig täckning → inga kcal/protein-siffror */
       const pm = (r.portioner || '').match(/(\d+)/);
       r.makro = {
