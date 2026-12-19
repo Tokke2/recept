@@ -92,28 +92,28 @@
    "namn": "Kardemumma (mald)",
    "antal": 1,
    "recept": [
-    "bakning/kanellimpa.html"
+    "brod/kanellimpa.html"
    ]
   },
   {
    "namn": "🥯 FYLLNING: Kanel (mald)",
    "antal": 1,
    "recept": [
-    "bakning/kanellimpa.html"
+    "brod/kanellimpa.html"
    ]
   },
   {
    "namn": "🎨 DEKORATION: Ägg (uppvispat, till pensling) – valfritt",
    "antal": 1,
    "recept": [
-    "bakning/kanellimpa.html"
+    "brod/kanellimpa.html"
    ]
   },
   {
    "namn": "🎨 DEKORATION: Pärlsocker – valfritt",
    "antal": 1,
    "recept": [
-    "bakning/kanellimpa.html"
+    "brod/kanellimpa.html"
    ]
   },
   {
@@ -204,7 +204,7 @@
    "namn": "Squash (egen, riven, väl urkramad)",
    "antal": 1,
    "recept": [
-    "ovrigt/squashraggmunk-med-protein.html"
+    "varmratt/squashraggmunk-med-protein.html"
    ]
   },
   {
@@ -309,21 +309,21 @@
    "namn": "Mandel (hackad eller flagad)",
    "antal": 1,
    "recept": [
-    "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
+    "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
    ]
   },
   {
    "namn": "Apelsin eller clementiner (skalade, i bitar)",
    "antal": 1,
    "recept": [
-    "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
+    "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
    ]
   },
   {
    "namn": "Kanelstång (valfritt)",
    "antal": 1,
    "recept": [
-    "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
+    "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
    ]
   },
   {
@@ -337,21 +337,21 @@
    "namn": "Sylt (valfri smak, t.ex. hallon/jordgubb/svartvinbär)",
    "antal": 1,
    "recept": [
-    "sylt/syltfyllda-vafflor-i-airfryer.html"
+    "bakning/syltfyllda-vafflor-i-airfryer.html"
    ]
   },
   {
    "namn": "Squash, egen, med skal",
    "antal": 1,
    "recept": [
-    "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
+    "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
    ]
   },
   {
    "namn": "Vitlök",
    "antal": 1,
    "recept": [
-    "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
+    "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
    ]
   },
   {

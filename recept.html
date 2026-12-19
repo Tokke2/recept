@@ -350,7 +350,7 @@ let DB = { maskiner: [] }, RECIPES = [], activeTab = 'all', activeKat = 'all', a
    Första träffen (taggar + namn) vinner – specifikt före generellt. */
 const KATEGORIER = [
   { id:'matratt',   namn:'Maträtter',       emoji:'🍽️' },
-  { id:'tillbehor', namn:'Tillbehör',       emoji:'🥔' },
+  { id:'tillbehor', namn:'Tillbehör & bas',  emoji:'🥔' },
   { id:'husdjur',   namn:'Husdjur',         emoji:'🐶' },
   { id:'sas',       namn:'Sås & dressing',  emoji:'🥣' },
   { id:'sylt',      namn:'Sylt & marmelad', emoji:'🫙' },
@@ -367,11 +367,11 @@ const KATEGORIER = [
 /* PRIORITERAD ordlista (som emoji.js): första träffen vinner.
    Specifikt före generellt: smulpaj→bakning FÖRE deg, pizzadeg→deg FÖRE pizza→varmrätt. */
 const KAT_ORD = [
-  ['kokt ris','tillbehor'],['kokt potatis','tillbehor'],['kokta potatis','tillbehor'],['kokt pasta','tillbehor'],['tillbehör','tillbehor'],['tillbehor','tillbehor'],
+  ['kokt ris','tillbehor'],['kokt potatis','tillbehor'],['kokta potatis','tillbehor'],['kokt pasta','tillbehor'],['tillbehör','tillbehor'],['tillbehor','tillbehor'],['gröt','tillbehor'],
   ['hund','husdjur'],['husdjur','husdjur'],['katt','husdjur'],
   ['dressing','sas'],['ketchup','sas'],['majonnäs','sas'],['aioli','sas'],['dipp','sas'],
   ['sylt','sylt'],['marmelad','sylt'],['chutney','sylt'],['inlagd','sylt'],
-  ['smulpaj','bakning'],['smuldeg','bakning'],['paj','bakning'],
+  ['smulpaj','bakning'],['pajdeg','deg'],['smuldeg','deg'],['paj','bakning'],
   ['glass','glass'],['sorbet','glass'],['frozen','glass'],
   ['milkshake','saft'],['proteinshake','saft'],['shake','saft'],['smoothie','saft'],
   ['slush','saft'],['drink','saft'],['cocktail','saft'],['lemonad','saft'],
@@ -384,7 +384,7 @@ const KAT_ORD = [
   ['kex','bakning'],['cookie','bakning'],['bakning','bakning'],['fika','bakning'],
   ['våffl','bakning'],['pannkak','bakning'],
   ['efterrätt','efterratt'],['dessert','efterratt'],['pudding','efterratt'],['mousse','efterratt'],
-  ['gryta','varmratt'],['soppa','varmratt'],['curry','varmratt'],['kött','varmratt'],
+  ['raggmunk','varmratt'],['gryta','varmratt'],['soppa','varmratt'],['curry','varmratt'],['kött','varmratt'],
   ['kyckling','varmratt'],['fisk','varmratt'],['lax','varmratt'],['pasta','varmratt'],
   ['lasagne','varmratt'],['risotto','varmratt'],['middag','varmratt'],['varmrätt','varmratt'],['pizza','varmratt']
 ];

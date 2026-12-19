@@ -2,8 +2,11 @@
 # PLATS: /.github/workflows/kategori-sort.yml
 # 🧹 KATEGORIROBOTEN (kategori-sort.py)
 # ------------------------------------------------------------
-# · Rättar recept:kategori-meta mot mappen (mappen = sanningen,
-#   filer flyttas aldrig – adresserna ska bestå).
+# · Rättar recept:kategori-meta mot mappen + FLYTTER recept som
+#   ligger i fel kategori (ägarens order 2026-12-15): git mv + stub
+#   på gamla adressen + og-bild + referenser. Ny kategori skapas
+#   automatiskt om den saknas. Gamla adresser lever vidare som
+#   vidarebefordringar – inget raderas.
 # · Sorterar json/recept-index.json: per kategori, INOM kategorin
 #   senast verifierade/tillagda överst → nyast → A–Ö. Posterna
 #   får namn/laggd/verifierad/verif_datum som receptsamlingen
@@ -35,7 +38,7 @@ jobs:
         run: |
           git config user.name  "Kategoriroboten"
           git config user.email "actions@users.noreply.github.com"
-          git add json/recept-index.json recept/
+          git add json/recept-index.json recept/ images/og json/ingrediens-synk.json json/maskin-recept.json json/some-utkast.json
           if git diff --cached --quiet; then
             echo "Redan rätt sortering – inget att committa."
           else
