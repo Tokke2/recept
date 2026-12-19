@@ -4185,14 +4185,15 @@
   "Är degen hård, kompakt och studsar inte: tillsätt 1 msk kallt vatten.": "Wenn der Teig hart und kompakt ist und nicht springt: 1 Esslöffel kaltes Wasser hinzufügen.",
   "Är degen lös och kletig som tjock gröt: strö i 1–2 msk extra vetemjöl, lite i taget.": "Wenn der Teig locker und klebrig ist wie dicker Brei: 1–2 Esslöffel zusätzliches Weizenmehl nach und nach darüberstreuen.",
   "🌾 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin": "🌾 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten",
-  "🌾 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin – Clatronic BBA 3774 | Mitt Maskinkök": "🌾 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten – Clatronic BBA 3774 | Meine Maschinenküche"
+  "🌾 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin – Clatronic BBA 3774 | Mitt Maskinkök": "🌾 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten – Clatronic BBA 3774 | Meine Maschinenküche",
+  "Mitt Maskinkök – receptflöde": "My Machine Kitchen – Rezeptablauf"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4184,
+ "_auto_genererade": 4185,
  "_handfixade": [
   "Auto",
   "A–Ö",
