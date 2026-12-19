@@ -18,3 +18,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-18/.
 - 11:56 · push: loggkörning · senaste commit: c642fb2 Merge pull request #21 from Tokke2/arena/8b3d064d-recept
 - 12:24 · push: loggkörning · senaste commit: cc192de Recept redigerat via sajten: risgrynsgrot-i-bakmaskin-allt-kokat-med.html
 - 12:28 · push: loggkörning · senaste commit: 73d2aa1 Recept redigerat via sajten: risgrynsgrot-i-bakmaskin-allt-kokat-med.html
+- 12:34 · push: loggkörning · senaste commit: 789798c 🗄️📸 Backuproboten (rullande backup, fylls på aldrig nya) + Foto-först og-kort (förslag 11+13)
