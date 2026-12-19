@@ -84,6 +84,10 @@ krav('kJ räknas ur kcal (× 4,184)', '4.184' in kal)
 krav('omättat = fett − mättat (räknas live, lagras inte)', 'fett - tot.matat' in kal)
 krav('recept→ingrediens-posten bär matat/socker/salt vidare',
      'matat: per100(tot.matat), socker: per100(tot.socker), salt: per100(tot.salt)' in kal)
+krav('deklarationen följer med även när <2 ingredienser matchat (ägaren: "på alla recept")',
+     'if (matched < 2) {' in kal and 'Ofullständig deklaration' in kal and 'underskattningar' in kal)
+krav('deklarationen märks underskattad när bara en del av ingredienserna finns i databasen',
+     'underskattad: bara ' in kal)
 
 # ---------- 3) recept.html (ampeln) ----------
 rec = open('recept.html').read()
