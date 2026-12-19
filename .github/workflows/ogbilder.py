@@ -9,6 +9,7 @@
 # Körs av og-bilder.yml (nattligt + när recept ändras). Kräver pillow.
 # ============================================================
 import glob, os, re
+from urllib.parse import quote, unquote
 from PIL import Image, ImageDraw, ImageFont
 
 BAS = 'https://tokke2.github.io/recept/'
@@ -57,8 +58,18 @@ def bygg(titel, ut):
     os.makedirs(os.path.dirname(ut), exist_ok=True)
     im.save(ut, 'JPEG', quality=82, optimize=True)   # 🗜️ JPG – PNG var 3× tyngre
 
+def _lokalt(url):
+    """og:image-URL → lokal filsökväg i repot (None om extern/okänd)."""
+    if not url:
+        return None
+    h = unquote(url)
+    if h.startswith(BAS):
+        return h[len(BAS):]
+    return None
+
+
 def kor():
-    byggda = 0
+    byggda = helade = 0
     for f in sorted(glob.glob('recept/*/*.html')):
         bn = os.path.basename(f)
         if bn.upper().startswith('MALL'):
@@ -73,15 +84,32 @@ def kor():
         if not os.path.exists(ut):
             bygg(titel, ut)
             byggda += 1
-        if 'property="og:image"' not in html and '</head>' in html:
-            url = BAS + 'images/og/' + slug + '.jpg'
+        url = BAS + 'images/og/' + quote(slug) + '.jpg'
+        nu = re.search(r'property="og:image" content="([^"]+)"', html)
+        if nu:
+            # 🩹 SELF-HEAL (ägarens order 2026-12-15, förslag 7): en
+            # og:image-pekare som inte löser sig (receptet flyttat till
+            # ny kategori, bilden omdöpt) pekas om på den AKTUELLA
+            # og-bilden – som genereras om den själv saknas. Tidigare
+            # lämnades gamla pekare trasiga (meta rördes bara när
+            # taggen saknades helt).
+            lop = _lokalt(nu.group(1))
+            if lop and not os.path.exists(lop):
+                if not os.path.exists(ut):
+                    bygg(titel, ut)
+                    byggda += 1
+                if nu.group(1) != url:
+                    html = html.replace(nu.group(1), url)
+                    open(f, 'w', encoding='utf-8').write(html)
+                    helade += 1
+        elif '</head>' in html:
             taggar = ('<meta property="og:image" content="%s">\n'
                       '<meta property="og:image:width" content="1200">\n'
                       '<meta property="og:image:height" content="630">\n'
                       '<meta name="twitter:card" content="summary_large_image">\n'
                       '<meta name="twitter:image" content="%s">\n') % (url, url)
             open(f, 'w', encoding='utf-8').write(html.replace('</head>', taggar + '</head>', 1))
-    print('og-bilder byggda: %d' % byggda)
+    print('og-bilder byggda: %d · självläkta pekare: %d' % (byggda, helade))
 
 if __name__ == '__main__':
     kor()

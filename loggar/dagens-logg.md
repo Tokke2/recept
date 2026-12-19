@@ -8,3 +8,10 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-18/.
 - 10:35 · push: loggkörning · senaste commit: dede097 Merge pull request #20 from Tokke2/arena/b8db1310-recept
 - 11:45 · push: loggkörning · senaste commit: c24f6dd Nytt recept via sajten: Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin
 - 11:48 · push: loggkörning · senaste commit: a7a7e1a Energidata borttagen: ostfyllda-frallor-bakmaskin.html
+- 11:49 · fel-loggen: `FEL-20261219-001` registrerat (Länkvakten)
+- 11:49 · fel-loggen: `FEL-20261219-002` registrerat (Länkvakten)
+- 11:50 · fel-loggen: `FEL-20261219-001` rensad ur samlad fel-logg – AUTO-åtgärdat (kontrollen passerar)
+- 11:50 · fel-loggen: `FEL-20261219-002` rensad ur samlad fel-logg – AUTO-åtgärdat (kontrollen passerar)
+- 11:47 · push: loggkörning · senaste commit: 8c583b7 🔗📰🖼️ Länkvakten + og-self-heal + RSS-flöde + sitemap-bilder + recipeCuisine (förslag 6,7,8,10)
+- 11:52 · push: loggkörning · senaste commit: 389d551 Merge branch 'arena/8b3d064d-recept' of https://github.com/Tokke2/recept into arena/8b3d064d-recept
+- 11:54 · push: loggkörning · senaste commit: f93c604 Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>

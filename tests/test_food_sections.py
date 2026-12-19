@@ -115,6 +115,17 @@ for f in filer:
         trasiga.append(f)
 krav('inga trasiga og:bilder på receptsidorna (%s)' % trasiga, not trasiga)
 
+# ── 🩹 og-robot self-heal (förslag 7, 2026-12-15) ──
+og = open('.github/workflows/ogbilder.py', encoding='utf-8').read()
+krav('og-roboten har self-heal (döda pekare pekas om på aktuell bild)',
+     'SELF-HEAL' in og and '_lokalt' in og)
+krav('self-heal genererar bilden om den själv saknas',
+     og.count('bygg(titel, ut)') >= 2)
+krav('og-URL:er byggs med quote() (mellanslag → %20, giltig URL)',
+     'quote(slug)' in og)
+krav('og-roboten rapporterar självläkta pekare',
+     'självläkta pekare' in og)
+
 print()
 if FEL:
     print('❌ %d fel i test_food_sections.py' % FEL)
