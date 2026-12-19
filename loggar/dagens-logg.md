@@ -21,3 +21,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-18/.
 - 12:34 · push: loggkörning · senaste commit: 789798c 🗄️📸 Backuproboten (rullande backup, fylls på aldrig nya) + Foto-först og-kort (förslag 11+13)
 - 12:35 · push: loggkörning · senaste commit: 5ff3a2a Merge branch 'arena/78480e83-recept' of https://github.com/Tokke2/recept into arena/78480e83-recept
 - 12:36 · push: loggkörning · senaste commit: 3be1608 Merge pull request #22 from Tokke2/arena/78480e83-recept
+- 19:45 · push: loggkörning · senaste commit: 0c24a22 🥣 Risgrynsgröten uppdaterad: apelsin som FÄRSKT tillbehör (inte i koket) + nya mängder + Jam-stegen i detalj

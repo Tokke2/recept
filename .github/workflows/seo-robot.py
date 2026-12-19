@@ -60,7 +60,7 @@ def _ingredienser(s):
     m = re.search(r'🧾 Ingredienser(.*?)(?=<h2|</section>|class="tip"|id="mk-energi"|$)', s, re.S)
     if not m:
         return ut
-    for rad in re.findall(r'<tr>(.*?)</tr>', m.group(0), re.S):
+    for rad in re.findall(r'<tr[^>]*>(.*?)</tr>', m.group(0), re.S):   # tål data-attribut (kalkyl-tabellens data-namn/data-mangd)
         celler = re.findall(r'<td[^>]*>(.*?)</td>', rad, re.S)
         if len(celler) < 2 or '<th' in rad:
             continue
