@@ -16,3 +16,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-18/.
 =======
 - 11:47 · push: loggkörning · senaste commit: 8c583b7 🔗📰🖼️ Länkvakten + og-self-heal + RSS-flöde + sitemap-bilder + recipeCuisine (förslag 6,7,8,10)
 >>>>>>> 205997903b120da2ad4155a88b714b0b987343c1
+- 11:52 · push: loggkörning · senaste commit: 389d551 Merge branch 'arena/8b3d064d-recept' of https://github.com/Tokke2/recept into arena/8b3d064d-recept
