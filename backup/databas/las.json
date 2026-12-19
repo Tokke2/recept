@@ -1,0 +1,12 @@
+{
+ "_plats": "/json/las.json  (central laasfil - PIN-skyddet. Byts via adminpanelen losenord.html, aldrig for hand)",
+ "kommentar": "PIN lagras som PBKDF2-SHA256 (310000 varv, slumpad salt) - SPEC 249. Filen ar publikt lasbar; grinden stoppar nyfikna och haschen tal numera offline-angrepp. Riktiga skrivskyddet ar din personliga GitHub-nyckel i webblasaren. Nytt PIN-val tvingas var 20:e dag.",
+ "pin_kdf": "pbkdf2-sha256",
+ "pin_salt": "3acc6d5ede98550ca29748f4597e2f49",
+ "pin_iter": 310000,
+ "pin_hash": "50629383adc716034a549d5a8e88934ec96f5f40ec33fcbc668b365fa0ef6f85",
+ "pin_datum": "2026-11-29",
+ "egen_pin": true,
+ "epost": "",
+ "las_redigering": true
+}

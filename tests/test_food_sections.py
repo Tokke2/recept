@@ -126,6 +126,23 @@ krav('og-URL:er byggs med quote() (mellanslag → %20, giltig URL)',
 krav('og-roboten rapporterar självläkta pekare',
      'självläkta pekare' in og)
 
+# ── 📸 FOTO-FÖRST og-kort (förslag 13, 2026-12-15) ──
+krav('og-roboten bygger FOTO-kort ur receptets omslagsbild (ImageOps.fit 1200x630)',
+     'def foto_kort' in og and 'ImageOps.fit' in og and '(1200, 630)' in og)
+krav('liten logga i hörnet på foto-korten (emblem-paste nere höger)',
+     "resize((140, 140))" in og and '1200 - 140 - 24' in og)
+krav('titel-kortet finns kvar som reserv när omslagsbilden saknas',
+     'bygg(titel, ut)' in og and "else:\n                bygg(titel, ut)" in og.replace('bygg(titel, ut)', 'bygg(titel, ut)', 1))
+try:
+    from PIL import Image as _PImage
+    import glob as _glob
+    _ex = sorted(_glob.glob('images/og/*.jpg'))
+    _im = _PImage.open(_ex[0])
+    krav('og-korten är riktiga 1200x630-JPEG (%d st)' % len(_ex),
+         _im.size == (1200, 630) and len(_ex) >= 20)
+except Exception as e:
+    krav('og-korten är riktiga 1200x630-JPEG', False, str(e))
+
 print()
 if FEL:
     print('❌ %d fel i test_food_sections.py' % FEL)
