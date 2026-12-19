@@ -50,7 +50,8 @@ krav('alla og-referenser pekar på filer som finns', not ref_trasiga, str(ref_tr
 ob = open('.github/workflows/ogbilder.py', encoding='utf-8').read()
 krav('ogbilder.py sparar JPEG (q82)', "im.save(ut, 'JPEG', quality=82" in ob)
 krav('ogbilder.py skriver .jpg-filer', "images/og/' + slug + '.jpg'" in ob)
-krav('ogbilder.py skriver .jpg-URL:er', "BAS + 'images/og/' + slug + '.jpg'" in ob)
+krav('ogbilder.py skriver .jpg-URL:er (quote-kodade)',
+     "BAS + 'images/og/' + quote(slug) + '.jpg'" in ob)
 
 # ── 2) recept-omslag ≤ 350 KB ──
 tunga = [p for p in glob.glob('images/recept/*.jpg') if os.path.getsize(p) > 350 * 1024]

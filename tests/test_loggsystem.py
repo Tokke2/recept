@@ -125,6 +125,34 @@ try:
 except Exception as e:
     krav('loggrobot.py + loggrobot.yml hela', False, str(e))
 
+# ── 🔗 LÄNKVAKTEN (förslag 6, 2026-12-15): nattlig döda-länkar-robot ──
+print()
+print('🔗 Länkvakten:')
+lank = open('.github/workflows/lankvakt.py', encoding='utf-8').read()
+lank_yml = open('.github/workflows/lankvakt.yml', encoding='utf-8').read()
+try:
+    py_compile.compile('.github/workflows/lankvakt.py', doraise=True)
+    krav('lankvakt.py kompilerar', True)
+except Exception as e:
+    krav('lankvakt.py kompilerar', False, str(e))
+krav('länkvakten registrerar fel via loggrobotens nytt_fel',
+     'import loggrobot' in lank and 'loggrobot.nytt_fel' in lank)
+krav('varje fel har kontroll-kommando (auto-åtgärdas när testet passerar)',
+     "python3 tests/test_doda_sidor.py" in lank)
+krav('dedup: samma döda länk registreras aldrig två gånger',
+     'befintliga_fel' in lank)
+krav('max 20 nyregistreringar per körning (flödar aldrig över)',
+     'MAX_NYTT_PER_KORNING = 20' in lank)
+krav('JS-mallar hoppas (utan_script – inga falska positiva)',
+     'utan_script' in lank)
+krav('roboten rör aldrig recept/sidor (rapporterar bara)',
+     'git mv' not in lank and 'os.remove' not in lank and 'shutil.move' not in lank
+     and 'write(' not in lank.split('if __name__')[0])
+krav('lankvakt.yml: nattlig cron + push + dispatch',
+     "cron: '25 4 * * *'" in lank_yml and 'push:' in lank_yml and 'workflow_dispatch:' in lank_yml)
+krav('lankvakt.yml committar loggar som "Länkvakten"',
+     'git add loggar/' in lank_yml and 'Länkvakten' in lank_yml)
+
 for r in (rot, rot2, rot3, rot4):
     shutil.rmtree(r, ignore_errors=True)
 

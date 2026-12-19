@@ -318,6 +318,8 @@ def steg6_sitemap():
     except Exception:
         pass
     poster = []
+    IMG = {}   # loc → färdig <image:image>-block (receptens og-bilder)
+    from urllib.parse import quote, unquote
     for p in rotsidor:
         fil = p or 'index.html'
         if os.path.exists(fil):
@@ -327,20 +329,37 @@ def steg6_sitemap():
             namn = os.path.basename(f)
             if namn.upper().startswith('MALL'):
                 continue
+            huvud = ''
             try:  # 📁 stubbar (flytt-vidarebefordringar) ska inte indexeras
                 with open(f, encoding='utf-8') as fp2:
-                    if 'STUB - receptet har flyttat' in fp2.read(400):
+                    huvud = fp2.read(2000)
+                    if 'STUB - receptet har flyttat' in huvud[:400]:
                         continue
             except OSError:
                 pass
-            from urllib.parse import quote
             rel = f.split('/', 1)[1]
-            poster.append((bas + mapp + '/' + '/'.join(quote(x) for x in rel.split('/')), gitdatum(f)))
+            u = bas + mapp + '/' + '/'.join(quote(x) for x in rel.split('/'))
+            poster.append((u, gitdatum(f)))
+            # 🖼️ sitemap-bilder (ägarens order 2026-12-15, förslag 10):
+            # receptens og-bilder som <image:image> → Google visar bild
+            # direkt i träfflistan. Bara recept (ratter saknar egna bilder).
+            if mapp == 'recept' and '/' in rel:
+                kat = rel.split('/')[0]
+                slug = kat + '--' + rel.split('/', 1)[1][:-5]
+                if os.path.exists('images/og/%s.jpg' % slug):
+                    m2 = re.search(r'<meta name="recept:namn" content="([^"]+)"', huvud)
+                    tit = (m2.group(1) if m2 else slug.split('--', 1)[1])
+                    tit = tit.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"')
+                    tit = tit.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+                    IMG[u] = ('<image:image><image:loc>%simages/og/%s.jpg</image:loc>'
+                              '<image:title>%s</image:title></image:image>'
+                              % (bas, quote(slug), tit))
 
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<!-- PLATS: /sitemap.xml (AUTOGENERERAD av sjalvlakning.py steg6 - redigera inte for hand) -->\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-           ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, d)
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+           '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+           ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n' % (u, d, IMG.get(u, ''))
                    for u, d in poster) +
            '</urlset>\n')
     gammal = ''
@@ -408,6 +427,95 @@ def steg7_receptindex():
         rader.append('| json/recept-index.json | 🤝 steg7: +%d saknade, -%d borta '
                      '(fält + ordning bevarade – kategoriroboten sorterar)' %
                      (len(saknas), antal_före - len(befintliga)))
+
+
+def steg8_rss():
+    """📰 RSS-FLÖDE (ägarens order 2026-12-15, förslag 8): rss.xml med
+    de 30 senaste recepten (laggd-datum, nyast först) – prenumererbart
+    flöde för besökare + AI/nyhetsläsare. Robot-underhåll: byggs om
+    automatiskt. Idempotent: lastBuildDate härleds ur senaste receptet
+    (aldrig klockslaget) → skrivs ENDAST när recepten ändrats."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    from urllib.parse import quote
+    bas = 'https://tokke2.github.io/recept/'
+    index_laggd = {}
+    try:
+        d = json.load(open('json/recept-index.json', encoding='utf-8'))
+        for p in d.get('recept', []):
+            index_laggd[p.get('fil')] = p.get('laggd') or ''
+    except Exception:
+        pass
+    poster = []
+    for f in sorted(glob.glob('recept/*.html') + glob.glob('recept/*/*.html')):
+        namn_f = os.path.basename(f)
+        if namn_f.upper().startswith('MALL'):
+            continue
+        try:
+            s = open(f, encoding='utf-8').read()
+        except OSError:
+            continue
+        if 'STUB - receptet har flyttat' in s[:400]:
+            continue
+        rel = f.split('/', 1)[1]
+        m = re.search(r'<meta name="recept:namn" content="([^"]+)"', s)
+        titel = m.group(1) if m else namn_f[:-5].replace('-', ' ')
+        m = re.search(r'<meta name="recept:beskrivning" content="([^"]+)"', s)
+        besk = m.group(1) if m else ''
+        poster.append({
+            'titel': titel,
+            'besk': besk[:300],
+            'kat': rel.split('/')[0],
+            'laggd': index_laggd.get(rel) or '',
+            'lank': bas + 'recept/' + '/'.join(quote(x) for x in rel.split('/')),
+        })
+    poster.sort(key=lambda p: p['laggd'] or '', reverse=True)
+    senaste = poster[:30]
+
+    def xml_t(t):
+        return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+    def pub_datum(laggd):
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', laggd or ''):
+            return format_datetime(datetime(*[int(x) for x in laggd.split('-')],
+                                           12, 0, tzinfo=timezone.utc))
+        return ''
+
+    item_rader = []
+    for p in senaste:
+        pub = pub_datum(p['laggd'])
+        item_rader.append(
+            '    <item>\n'
+            '      <title>%s</title>\n'
+            '      <link>%s</link>\n'
+            '      <guid isPermaLink="true">%s</guid>\n'
+            '%s%s'
+            '      <category>%s</category>\n'
+            '    </item>\n'
+            % (xml_t(p['titel']), p['lank'], p['lank'],
+               ('      <description>%s</description>\n' % xml_t(p['besk'])) if p['besk'] else '',
+               ('      <pubDate>%s</pubDate>\n' % pub) if pub else '',
+               xml_t(p['kat'])))
+    byggdatum = pub_datum(senaste[0]['laggd']) if senaste and senaste[0]['laggd'] else \
+        format_datetime(datetime.now(timezone.utc))
+    rss = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<!-- PLATS: /rss.xml (AUTOGENERERAD av sjalvlakning.py steg8 - redigera inte for hand) -->\n'
+           '<rss version="2.0">\n'
+           '  <channel>\n'
+           '    <title>Mitt Maskinkök – recept</title>\n'
+           '    <link>%s</link>\n'
+           '    <description>Verifierade recept för kökets maskiner – bakmaskin, airfryer, riskokare, blender med flera. De 30 senaste recepten.</description>\n'
+           '    <language>sv</language>\n'
+           '    <lastBuildDate>%s</lastBuildDate>\n'
+           '%s'
+           '  </channel>\n'
+           '</rss>\n'
+           % (bas, byggdatum, ''.join(item_rader)))
+    gammal = open('rss.xml', encoding='utf-8').read() if os.path.exists('rss.xml') else ''
+    if rss != gammal:
+        with open('rss.xml', 'w', encoding='utf-8') as fp:
+            fp.write(rss)
+        rader.append('| rss.xml | 📰 RSS-flöde omgenererat (%d recept i flödet) |' % len(senaste))
 
 
 KAT_ORD = [
@@ -1743,6 +1851,7 @@ def main():
     steg12_beskrivningar()
     steg6_sitemap()
     steg7_receptindex()
+    steg8_rss()
 
     os.makedirs('backup', exist_ok=True)
     if not os.path.exists(LOGG):

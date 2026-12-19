@@ -118,6 +118,7 @@ def recept_schema(rel, s):
                                           % os.path.splitext(os.path.basename(rel))[0]),
         'description': _meta(s, 'description') or _meta(s, 'recept:beskrivning')[:300],
         'recipeCategory': KATEGORI.get(kat, kat.capitalize() or 'Recept'),
+        'recipeCuisine': 'svensk',
         'keywords': _meta(s, 'recept:taggar'),
         'isFamilyFriendly': True,
         'inLanguage': 'sv',

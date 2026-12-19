@@ -1,0 +1,40 @@
+# ============================================================
+# PLATS: /.github/workflows/lankvakt.yml
+# 🔗 LÄNKVAKTEN (lankvakt.py): nattlig kontroll av ALLA interna
+# länkar/bilder på sajten. Döda länkar registreras i fel-loggen
+# (auto-åtgärdas när test_doda_sidor passerar igen). Rör inga
+# sidor – skriver bara loggar. GITHUB_TOKEN-pushar triggar inte
+# nya workflows → ingen loop.
+# ============================================================
+name: Länkvakten (döda länkar)
+
+on:
+  push: {}
+  schedule:
+    - cron: '25 4 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  vakt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Kontrollera alla interna länkar
+        run: python3 .github/workflows/lankvakt.py
+      - name: Committa loggar (om länkvakten registrerade fel)
+        run: |
+          git config user.name  "Länkvakten"
+          git config user.email "actions@users.noreply.github.com"
+          git add loggar/
+          if git diff --cached --quiet; then
+            echo "Inga nya döda länkar – inget att committa."
+          else
+            git commit -m "🔗 Länkvakten: döda länkar registrerade i fel-loggen"
+            git pull --rebase origin main
+            git push
+          fi
