@@ -66,6 +66,14 @@
    "verif_datum": ""
   },
   {
+   "fil": "saft/ragbrod-med-yoghurt-protein.html",
+   "kategori": "saft",
+   "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
+   "laggd": "2026-12-19",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "saft/recept_proteinshake_saft.html",
    "kategori": "saft",
    "namn": "Proteinshake med saft (utbytbar) – Glassmaskin",
@@ -142,14 +150,6 @@
    "kategori": "brod",
    "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
    "laggd": "2026-11-29",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
-   "fil": "brod/ostfyllda-frallor-bakmaskin.html",
-   "kategori": "brod",
-   "namn": "Ostfyllda frallor – Bakmaskin",
-   "laggd": "2026-11-15",
    "verifierad": false,
    "verif_datum": ""
   },

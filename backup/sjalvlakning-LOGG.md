@@ -712,3 +712,16 @@
 | risgrynsgrot-i-bakmaskin-allt-kokat-med.jpg | 🖼️ bild krympt 151 → 120 kB |
 | json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
 | json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 49 osynkade, 0 tvetydiga, 26 oanvända |
+
+**2026-12-19**
+
+| ragbrod-med-yoghurt-protein.html | ⚡ energidata skapad: clatronic-bba3774 205 min |
+| recept/saft/ragbrod-med-yoghurt-protein.html | 🍽️ recept:portioner "14 skivor" ur receptets text (steg11) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 51 osynkade, 0 tvetydiga, 26 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/saft/ragbrod-med-yoghurt-protein.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (62 adresser) |
