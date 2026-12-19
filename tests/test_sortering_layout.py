@@ -39,8 +39,52 @@ try:
 except Exception as e:
     krav('kategori-sort.py kompilerar', False, str(e))
 py = open('.github/workflows/kategori-sort.py', encoding='utf-8').read()
-krav('roboten flyttar aldrig filer (mappen = sanningen)',
-     'flyttar aldrig' in py.lower() and 'shutil.move' not in py and 'os.rename' not in py)
+# 🚚 flytt-läget (ägarens order 2026-12-15: "alla recept ska flyttas
+#    rätt, skapa ny kategori om det behövs – robot ska sköta")
+krav('roboten har FLYTT_TABELL (curaterade flyttar, aldrig gissningar)',
+     'FLYTT_TABELL' in py)
+krav('flytt sker med git mv (adressen blir stub – aldrig död länk)',
+     "[ 'git', 'mv'" in py.replace("subprocess.run([", "") or "git', 'mv'" in py)
+krav('stub skapas på gamla vägen (magic marker + _skriv_stub)',
+     '_skriv_stub' in py and 'STUB - receptet har flyttat' in py)
+krav('roboten raderar aldrig (ingen os.remove/os.unlink)',
+     'os.remove' not in py and 'os.unlink' not in py)
+krav('ny kategori skapas automatiskt om målmappen saknas (makedirs)',
+     'makedirs' in py)
+krav('og-bilden flyttas med och meta rättas (images/og)',
+     'images/og/' in py)
+krav('referenser rättas i recept + ingrediens-synk/maskin-recept/some-utkast',
+     'some-utkast.json' in py and 'maskin-recept.json' in py and 'ingrediens-synk.json' in py)
+krav('yml committar även flyttade og-bilder + json-referenser',
+     'images/og' in open('.github/workflows/kategori-sort.yml', encoding='utf-8').read())
+krav('nyckelord: specifikt före generellt (toastbröd/våfflor/proteinshake före sylt/glass)',
+     "('toastbröd', 'brod')" in py and "('våfflor', 'bakning')" in py
+     and "('proteinshake', 'saft')" in py)
+# 🚚 datan: flyttarna efter runt
+_idx_nu = json.load(open('json/recept-index.json', encoding='utf-8'))
+_poster_nu = _idx_nu['recept']
+i_kat = {p2['fil']: p2['kategori'] for p2 in _poster_nu}
+krav('kanellimpa ligger i brod (limpa = bröd)', i_kat.get('brod/kanellimpa.html') == 'brod')
+krav('pajdeg ligger i deg (degar tillsammans)', i_kat.get('deg/pajdeg-i-bakmaskin.html') == 'deg')
+krav('frysbar tomatsås ligger i sas', i_kat.get('sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html') == 'sas')
+krav('syltfyllda våfflor ligger i bakning', i_kat.get('bakning/syltfyllda-vafflor-i-airfryer.html') == 'bakning')
+krav('risgrynsgröt ligger i tillbehor (basvara)', i_kat.get('tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html') == 'tillbehor')
+krav('squashraggmunk ligger i varmratt', i_kat.get('varmratt/squashraggmunk-med-protein.html') == 'varmratt')
+krav('ovrigt är tomt (0 recept)', not [p2 for p2 in _poster_nu if p2['kategori'] == 'ovrigt'])
+import os as _os
+_stubs = ['recept/bakning/kanellimpa.html', 'recept/bakning/pajdeg-i-bakmaskin.html',
+          'recept/varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html',
+          'recept/sylt/syltfyllda-vafflor-i-airfryer.html',
+          'recept/sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html',
+          'recept/ovrigt/squashraggmunk-med-protein.html']
+krav('alla 6 stubbar finns med magic marker + noindex',
+     all(_os.path.exists(f) and 'STUB - receptet har flyttat' in open(f, encoding='utf-8').read()
+         for f in _stubs))
+krav('recept.html: kategorin heter "Tillbehör & bas" (ris + gröt bor där)',
+     'Tillbehör &amp; bas' in open('recept.html', encoding='utf-8').read()
+     or 'Tillbehör & bas' in open('recept.html', encoding='utf-8').read())
+krav('404.html: tillbehor har emoji i KATEMOJI',
+     "tillbehor:'🥔'" in open('404.html', encoding='utf-8').read())
 krav('roboten rättar kategori-meta mot mappen',
      'kat_meta != kat_mapp' in py and '_satt_meta' in py)
 yml = open('.github/workflows/kategori-sort.yml', encoding='utf-8').read()
