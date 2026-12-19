@@ -1,0 +1,233 @@
+{
+ "_plats": "/backup/databas/MANIFEST.json (BACKUPROBOTEN – rullande backup av json/, fylls på: samma vägar skrivs över, inga nya daterade arkiv)",
+ "antal": 45,
+ "filer": [
+  {
+   "byte": 2101,
+   "fil": "affiliate.json",
+   "sha256": "2474769ac764a9dedd0171aef8487bfe09f023d41f27d991db2fc8ea804475ec"
+  },
+  {
+   "byte": 1055,
+   "fil": "besok-historik.json",
+   "sha256": "bfcf3d91b6870644304fe1b89422142725e295edd9f878a38e0965d08d0b0e10"
+  },
+  {
+   "byte": 558,
+   "fil": "donation.json",
+   "sha256": "327edd6fdc883fefd883bd6c92050f11441cdf8161dfee95a649dfbfa6e5890d"
+  },
+  {
+   "byte": 6317,
+   "fil": "en.json",
+   "sha256": "96be254650c883368d5a5b4b130609e55783eca8dcc7c82698e4100a6af12ba3"
+  },
+  {
+   "byte": 10933,
+   "fil": "energi.json",
+   "sha256": "e0e2901cfcb97988637cb003be3bf42f72682cebff269172ab5dfd3a71a2831b"
+  },
+  {
+   "byte": 605,
+   "fil": "forslag-lista.json",
+   "sha256": "1935e4c10dee100007570e2ca5d71a24b4117c3a2ef621785a6ea54d4fecfd49"
+  },
+  {
+   "byte": 1096,
+   "fil": "forslag.json",
+   "sha256": "fa4d192db5483fa2a1b25de47667072336520a0549a3a33a6692de7893210043"
+  },
+  {
+   "byte": 171,
+   "fil": "galleri.json",
+   "sha256": "0dd043736d5d7b9f4f2f132cb221304f2ef8297b838203fe373ea44af0c53b61"
+  },
+  {
+   "byte": 8039,
+   "fil": "ingrediens-synk.json",
+   "sha256": "180f550a5160cee81a05dded070afdc152934882bf5f9e61281f6305e6b09da2"
+  },
+  {
+   "byte": 20369,
+   "fil": "ingredienser.json",
+   "sha256": "d63705e903248953f67736b73056a909363ecc5713ee40164b73b9cceedc3a48"
+  },
+  {
+   "byte": 291,
+   "fil": "inkorg.json",
+   "sha256": "e39922d31a1a90e89080e0a82a85fa075c07b51ce1c200a8db67887e70e3065f"
+  },
+  {
+   "byte": 154,
+   "fil": "inlagg.json",
+   "sha256": "7b2738e47d09d063558ff79f1268bb5896b0f9b1eead1f3411827df76c18fed0"
+  },
+  {
+   "byte": 663,
+   "fil": "las.json",
+   "sha256": "7c0f02993bca4b44623bc26d4ee90a34d2ce7de72e23c498383aa30fbfaf5190"
+  },
+  {
+   "byte": 12944,
+   "fil": "maskin-recept.json",
+   "sha256": "8db965ddc8580a9eceb365d149c5b94bc697356413faddd850f50517b6a6ba40"
+  },
+  {
+   "byte": 1729,
+   "fil": "maskindatabas.json",
+   "sha256": "906161a4f65539abcbc12cfdd613699cd3a60de7abd0bce00e6608fc0508bdff"
+  },
+  {
+   "byte": 425,
+   "fil": "maskiner-index.json",
+   "sha256": "5bc4207a7cf3026079b774e0e5883f99b07b97be1bb3403f49fdbdca7776f883"
+  },
+  {
+   "byte": 7495,
+   "fil": "maskiner/clatronic-bba3774.json",
+   "sha256": "3e2a8187aa43f1bafc864a2854b18f91b1e9509a33af39303d3938d01400b7aa"
+  },
+  {
+   "byte": 3257,
+   "fil": "maskiner/cosori-twinfry-10l.json",
+   "sha256": "18fcd7db85744f1c941aa7d024fe3f0d7794a20ec2535cad19d363d284b9ef88"
+  },
+  {
+   "byte": 2170,
+   "fil": "maskiner/crock-csc063x.json",
+   "sha256": "4ec0219181fcdc30459fbda03241205b03acd6c07f27eebbd77b6c20dc52403b"
+  },
+  {
+   "byte": 3917,
+   "fil": "maskiner/greenpan-frost.json",
+   "sha256": "de0a2086a3da7e3e2495096e75e29fdd636a2badaeeb6203d0e36a18c0c40eff"
+  },
+  {
+   "byte": 1830,
+   "fil": "maskiner/klaif-pizzaugn.json",
+   "sha256": "04ef75c78de0905f957e6de5112072cf135fb03df56e66d9985887da59beb5c2"
+  },
+  {
+   "byte": 1019,
+   "fil": "maskiner/krups-fdk452.json",
+   "sha256": "0750663da67778ff01a93b6219ae91fd9c74bef4483044f46007bdfc4c5e0925"
+  },
+  {
+   "byte": 1439,
+   "fil": "maskiner/linkchef-grinder.json",
+   "sha256": "5c6ad97b0a9ec27b645735589539d4298f46b0f797a8410681cb8ccbddcae287"
+  },
+  {
+   "byte": 4600,
+   "fil": "maskiner/midea-mb-fs5017.json",
+   "sha256": "93bf01d2f8892433ab12d449f074efb5fc70b79a8643511817848a5f746f2c34"
+  },
+  {
+   "byte": 3489,
+   "fil": "maskiner/ninja-af500eucp.json",
+   "sha256": "56df0c76dc4257127fe8cf6805dd091a87a218b99f3e34de910ebecdd381d008"
+  },
+  {
+   "byte": 3453,
+   "fil": "maskiner/ninja-detect-power.json",
+   "sha256": "b275d293cf9a52b2a4e0e02cd9dcd2cace4f65eea945d4767cfaaa6c0fb469fb"
+  },
+  {
+   "byte": 4949,
+   "fil": "maskiner/ninja-nc502eu.json",
+   "sha256": "759d65c1caadab27873eec809aee6a99d593b34b63865ac8577718cdaa044c30"
+  },
+  {
+   "byte": 1252,
+   "fil": "maskiner/pommesskarare.json",
+   "sha256": "9ee4f9ab7059c6c529d2b5998ee70a6fcd6c856473a8f1f02968308d809c8067"
+  },
+  {
+   "byte": 1525,
+   "fil": "maskiner/silonn-ismaskin.json",
+   "sha256": "c448d4e1c56e351a6484cf80785f1e872a49607f61f019b12e1556c147f0a11e"
+  },
+  {
+   "byte": 1641,
+   "fil": "maskiner/vevor-sus420.json",
+   "sha256": "b5abfe0b49a2afde57067a6b450d0e0393aea6fb4a630e8f8ee93bb2dfaf47a5"
+  },
+  {
+   "byte": 2738,
+   "fil": "maskiner/wmf-snacktogo.json",
+   "sha256": "b4827c80532038c6e385e874856e57919ffe8559b29d559f067918c3e6aa8b62"
+  },
+  {
+   "byte": 1325,
+   "fil": "maskiner/yashe-food-dehydrator.json",
+   "sha256": "7a9f419708982b34777513a8e76934f45387a77caffbd6831e2f7df8dc88dae6"
+  },
+  {
+   "byte": 4163,
+   "fil": "maskiner/yumasia-sakura.json",
+   "sha256": "65c8c2fbde96b637275bc7e2935bf8d5918fd77e0542c4035b13ed23551270c7"
+  },
+  {
+   "byte": 642,
+   "fil": "matratter.json",
+   "sha256": "b82ec739daeef89c3a5b85e950c46f619939de0505966f18d29103e2508086b8"
+  },
+  {
+   "byte": 2655,
+   "fil": "merch.json",
+   "sha256": "8bc6ee46f9c772d7b5936d1e8182f983165a34cd9f1f6ccd45c7eb61b4e8de1e"
+  },
+  {
+   "byte": 150,
+   "fil": "onskelista.json",
+   "sha256": "94bce2f3d10de77895da517427eb465d667d5d0aa609507aec26a2ad1db4e064"
+  },
+  {
+   "byte": 8761,
+   "fil": "prishistorik.json",
+   "sha256": "46a4a18ba5011eb6b151e4d6b51febbed949f257ac5ee70dcb01f1961e25141d"
+  },
+  {
+   "byte": 2570,
+   "fil": "radio.json",
+   "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
+  },
+  {
+   "byte": 9916,
+   "fil": "recept-index.json",
+   "sha256": "59abec3b820dbb061a86ed973eea35a3ec7a1fa1d1799106701bee66ef9110e8"
+  },
+  {
+   "byte": 642,
+   "fil": "shorts.json",
+   "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
+  },
+  {
+   "byte": 33054,
+   "fil": "some-utkast.json",
+   "sha256": "16d6c0181655eb1f1f893b66f8072afc270eea9b3ecfb188ee0297da86cd08d7"
+  },
+  {
+   "byte": 510478,
+   "fil": "sprak/de.json",
+   "sha256": "de98e53a1b1cf2ead338b9540da5b6ec671d4ed5e71d7e29aae4eac2857e5656"
+  },
+  {
+   "byte": 471393,
+   "fil": "sprak/en.json",
+   "sha256": "9347f92018905551d4362faa9f444e7f3af1fc40b57f1be01bd77ec94088fde0"
+  },
+  {
+   "byte": 7410,
+   "fil": "sprak/granskning.json",
+   "sha256": "0d313afa5849cf9a1d4bbf7c8e832f1f32070588dabde3634852cf69f6019bc2"
+  },
+  {
+   "byte": 2558,
+   "fil": "varianter.json",
+   "sha256": "3c9b52cabf4db961276d4e52654061b6a99ddc9237e668f6bc06e2328e429074"
+  }
+ ],
+ "kalla": "json/",
+ "totalt_byte": 1167941
+}

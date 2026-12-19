@@ -1,0 +1,110 @@
+{
+ "_plats": "/json/maskiner/ninja-detect-power.json  (en maskinfil per maskin – läses in automatiskt)",
+ "id": "ninja-detect-power",
+ "namn": "Ninja Detect Power Blender & Processor Pro 3-i-1",
+ "typ": "Blender / Mixer",
+ "varumarke": "Ninja",
+ "modellnamn": "TB401EU",
+ "kapacitet": "2 L kanna (max 1,9 L) + 1,8 L matberedarskål (max 1,6 L) + 680 ml bägare",
+ "effekt_w": 1200,
+ "effekt_kalla": "ur produktnamnet",
+ "egenskaper": [
+  "BlendSense-teknik (känner av innehållet och justerar automatiskt)",
+  "20 funktioner: 14 manuella + 6 automatiska lägen",
+  "10 hastigheter · 1200 W motor",
+  "Blad: Total Crushing (kross/mix), hackblad, degblad, skiv-/rivskiva, Hybrid Edge",
+  "Övre hyllan diskmaskinssäker, löstagbara delar"
+ ],
+ "lankar": {
+  "kop": "https://www.amazon.se/dp/B0D8QQ2LY5/",
+  "tillverkare": "https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB401EU_color=363838"
+ },
+ "bild": "images/ninja-detect-power.webp",
+ "asin": "B0D8QQ2LY5",
+ "program": [
+  {
+   "namn": "BlendSense™",
+   "typ": "Automatiskt läge",
+   "standardtid": "auto – stannar själv",
+   "beskrivning": "Standardprogram vid start: känner av innehållet och justerar hastighet/tid automatiskt. Ur manualen (TB401EU).",
+   "bast_for": "smoothies, frysta drinkar, smoothie bowls, dipp, puré, deg, såser",
+   "nyckelord": [
+    "smoothie",
+    "puré",
+    "sås",
+    "dipp",
+    "deg",
+    "milkshake"
+   ]
+  },
+  {
+   "namn": "Mince (Processing Mode)",
+   "typ": "Automatiskt läge",
+   "standardtid": "auto – stannar själv",
+   "beskrivning": "Smart förinställt hackprogram med pausmönster. Kanna & matberedarskål. Ur manualen.",
+   "bast_for": "finhackning av lök, örter, nötter",
+   "nyckelord": [
+    "hacka",
+    "finhacka",
+    "lök",
+    "örter"
+   ]
+  },
+  {
+   "namn": "Small Chop (Processing Mode)",
+   "typ": "Automatiskt läge",
+   "standardtid": "auto – stannar själv",
+   "beskrivning": "Smart förinställt program för mindre bitar. Kanna & matberedarskål. Ur manualen.",
+   "bast_for": "salsa, grönsakshack",
+   "nyckelord": [
+    "hacka",
+    "salsa"
+   ]
+  },
+  {
+   "namn": "Large Chop (Processing Mode)",
+   "typ": "Automatiskt läge",
+   "standardtid": "auto – stannar själv",
+   "beskrivning": "Smart förinställt program för grövre bitar. Kanna & matberedarskål. Ur manualen.",
+   "bast_for": "grovhack, röror",
+   "nyckelord": [
+    "grovhacka",
+    "röra"
+   ]
+  },
+  {
+   "namn": "Disc (Processing Mode)",
+   "typ": "Automatiskt läge",
+   "standardtid": "kontinuerligt",
+   "beskrivning": "Endast matberedarskålen med vändbara skiv-/rivskivan. Ur manualen.",
+   "bast_for": "skiva & riva grönsaker, ost",
+   "nyckelord": [
+    "skiva",
+    "riva",
+    "ost",
+    "grönsaker"
+   ]
+  },
+  {
+   "namn": "Manual (hastighet 1–10)",
+   "typ": "Manuellt läge",
+   "standardtid": "60 sek per körning",
+   "beskrivning": "Full kontroll: hastighet 1–10 i kannan (LOW/MED/HIGH i bägare/skål). Kör 60 sek åt gången. Starta lågt (1–3) och öka. Ur manualen.",
+   "bast_for": "krossa is, cocktails, egen kontroll",
+   "nyckelord": [
+    "is",
+    "cocktail",
+    "mixa",
+    "manuell"
+   ]
+  }
+ ],
+ "viktigt": [
+  "Program verifierade mot officiella manualen (TB401EU, manuals.plus). Manuella program kör 60 sek/körning och kan inte kombineras med BlendSense/Processing Mode."
+ ],
+ "alias": [
+  "Ninja Detect",
+  "Detect Power",
+  "Ninja TB401"
+ ]
+}
