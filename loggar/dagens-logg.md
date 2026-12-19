@@ -25,3 +25,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-18/.
 - 19:46 · push: loggkörning · senaste commit: a8d216d Merge pull request #23 from Tokke2/arena/f0309faf-recept
 - 20:14 · push: loggkörning · senaste commit: 83bfdc2 Merge pull request #24 from Tokke2/arena/d80dcb70-recept
 - 20:26 · push: loggkörning · senaste commit: d451ce4 📋 Deklarationen på ALLA recept: fallback-kort vid <2 träffar + underskattad-märkning
+- 20:26 · push: loggkörning · senaste commit: 389dc44 Merge pull request #25 from Tokke2/arena/fef3a4d6-recept
