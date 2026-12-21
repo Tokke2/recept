@@ -1,6 +1,6 @@
-<!-- LOGGDAG: 2026-12-20 · FIL: dagens-logg.md · robotägd, roteras av loggroboten -->
-# 📔 Dagens logg – 2026-12-20
+<!-- LOGGDAG: 2026-12-21 · FIL: dagens-logg.md · robotägd, roteras av loggroboten -->
+# 📔 Dagens logg – 2026-12-21
 
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
-underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-19/.
-- 04:48 · schedule: loggkörning · senaste commit: 3f8a970 🩹 Självläkning: effekt/energi/bildvägar (2026-12-19)
+underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-20/.
+- 05:22 · schedule: loggkörning · senaste commit: 338037a 🩹 Självläkning: effekt/energi/bildvägar (2026-12-20)
