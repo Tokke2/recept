@@ -957,6 +957,19 @@
       "lank": "https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST",
       "kalla": "willys.se (jamforpris kr/kg) · näring: standardvärden LMV (2026-12-06) · näring: standardvärden LMV (2026-12-06) · näring: standardvärden LMV (2026-12-06)",
       "uppdaterad": "2026-12-06"
+    },
+    {
+      "id": "sotmandel-hel",
+      "namn": "Sötmandel Hel",
+      "pris_kr_per_kg": 94.75,
+      "kcal": 631.0,
+      "protein": 23.0,
+      "kolhydrat": 6.2,
+      "fett": 54.0,
+      "fiber": 0,
+      "lank": "https://www.willys.se/produkt/Sotmandel-Hel-101736612_ST",
+      "kalla": "willys.se (jamforpris kr/kg)",
+      "uppdaterad": "2026-12-22"
     }
   ],
   "_naring_kalla": "matat/socker/salt (varav-fälten i EU-näringsdeklarationen) per 100 g: standardvärden ur Livsmedelsverkets Livsmedelsdatabas + märkesetiketter, satta 2026-12-06. Rätta enskild vara via ingredienser.html (✏️ → 🏛️ Livsmedelsverket eller 🌍 Open Food Facts). Varav omättat fett räknas live som fett − mättat och lagras inte."
