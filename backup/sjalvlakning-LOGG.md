@@ -1147,3 +1147,14 @@
 | https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
 | json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 19 osynkade, 1 tvetydiga, 25 oanvända |
 | json/prishistorik.json | 📉 prishistoriken omkokt (80 ingredienser) |
+
+**2026-12-22**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| rostade-kalrotsstavar.jpg | 🖼️ bild krympt 282 → 229 kB |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 20 osynkade, 1 tvetydiga, 25 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
