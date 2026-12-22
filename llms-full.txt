@@ -4,7 +4,7 @@
 av seo-roboten. Maskinsteg, program och tider finns på respektive
 receptsida (fältet "recept:maskiner") och i maskindatabasen.
 
-## Recept (45)
+## Recept (46)
 
 - [Äpplekaka i riskokare](https://tokke2.github.io/recept/recept/bakning/applekaka-i-riskokare.html) (Bakning): Äpplekaka i riskokare. 45 ingredienser · 0 steg. Lagas i Yum Asia YUM-EN15EU (Sakura).
 - [Baconmuffins med Turkisk yoghurt i airfryer](https://tokke2.github.io/recept/recept/bakning/baconmuffins-med-turkisk-yoghurt.html) (Bakning): Baconmuffins med Turkisk yoghurt i airfryer. Salta, saftiga baconmuffins med färdigtorkad/lufttorkad bacon och Turkisk yoghurt för extra saftighet…
@@ -40,6 +40,7 @@ receptsida (fältet "recept:maskiner") och i maskindatabasen.
 - [Frysbar tomatsås på egna tomater, squash, lök & vitlök – Riskokare](https://tokke2.github.io/recept/recept/sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html) (Såser & dressinger): Frysbar tomatsås på egna tomater, squash, lök & vitlök – Riskokare. En fyllig, mixad grundsås med skal kvar på tomat och squash. Passar både som pizzabas och…
 - [Grön tomatketchup – Riskokare](https://tokke2.github.io/recept/recept/sas/gron-tomatketchup.html) (Såser & dressinger): Grön tomatketchup – Riskokare. Syrlig grön ketchup på gröna tomater, perfekt till korv och hamburgare. Mixas slät i blender. 8 portioner. Lagas i Midea MB-FS5017.
 - [Klassisk hamburgdressing – Blender](https://tokke2.github.io/recept/recept/sas/klassisk-hamburgdressing.html) (Såser & dressinger): Klassisk hamburgdressing – Blender. Klassisk, krämig hamburgdressing med sötma från gurka och en touch av vitlök – passar till hamburgare, pommes, dipp…
+- [Rostade kålrotsstavar i airfryer](https://tokke2.github.io/recept/recept/sas/rostade-kalrotsstavar.html) (Såser & dressinger): Rostade kålrotsstavar i airfryer. Söta, krispiga kålrotsstavar rostadade i airfryer – ett smakrikare alternativ till klyftpotatis. Kålroten blir…
 - [Makaronichips (Airfryer, salt &amp; peppar)](https://tokke2.github.io/recept/recept/snacks/a4-makaronichips-airfryer-salt--peppar.html) (Snacks): Makaronichips (Airfryer, salt &amp; peppar). Krispiga makaronichips i airfryern – billigt snacks av kokt pasta. 4 portioner, ~162 kcal/port, 3,36…
 - [Gröna tomat-chips](https://tokke2.github.io/recept/recept/snacks/grona-tomat-chips.html) (Snacks): Gröna tomat-chips. Krispiga syrliga chips på gröna tomater med salt och lite olja, torkade i mattorken. 2 portioner. Lagas i VEVOR SUS420 + WMF 0415250011.
 - [Squash-chips i torkautomat](https://tokke2.github.io/recept/recept/snacks/squash-chips-i-torkautomat.html) (Snacks): Krispiga squash-chips skivade på längden, 4 mm tjocka, med salt och lite olja – torkade i mattorken. 2 portioner.

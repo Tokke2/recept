@@ -58,6 +58,14 @@
    "verif_datum": ""
   },
   {
+   "fil": "sas/rostade-kalrotsstavar.html",
+   "kategori": "sas",
+   "namn": "Rostade kålrotsstavar i airfryer",
+   "laggd": "",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "sylt/svartvinbarssylt-klassiskt-recept.html",
    "kategori": "sylt",
    "namn": "Svartvinbärssylt – klassiskt recept – Bakmaskin",
@@ -338,6 +346,14 @@
    "verif_datum": ""
   },
   {
+   "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+   "kategori": "varmratt",
+   "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+   "laggd": "2026-12-22",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
    "kategori": "varmratt",
    "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
@@ -350,14 +366,6 @@
    "kategori": "varmratt",
    "namn": "Squashraggmunk med protein – Air Fryer",
    "laggd": "2026-12-22",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
-   "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
-   "kategori": "varmratt",
-   "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
-   "laggd": "",
    "verifierad": false,
    "verif_datum": ""
   }

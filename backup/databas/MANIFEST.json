@@ -23,9 +23,9 @@
    "sha256": "96be254650c883368d5a5b4b130609e55783eca8dcc7c82698e4100a6af12ba3"
   },
   {
-   "byte": 11346,
+   "byte": 11612,
    "fil": "energi.json",
-   "sha256": "55501278898722219056fd3e7d51b884998a0f7398c190f4c20fb04a0e7bc7c0"
+   "sha256": "d1e0a5c125a5b685e27db86fc9fee96810bc794a4b1577ed360f01e6ad360ec9"
   },
   {
    "byte": 605,
@@ -68,9 +68,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13997,
+   "byte": 14247,
    "fil": "maskin-recept.json",
-   "sha256": "b419754fda28a2c3ff5ba86ef66803558b4181e65fa264ff40c569a2b32ee66a"
+   "sha256": "c27dc8e7de4636507805aab1f5c6ec9f25aa0eece877ff1de8d126ce7c1fba02"
   },
   {
    "byte": 1729,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10204,
+   "byte": 10398,
    "fil": "recept-index.json",
-   "sha256": "9597f15bee3e8d380b6b38d865ccfa5232180cbd0413b1afac2625a09e2fe016"
+   "sha256": "8e21a678e42cf8c6d76ab1a0b2dd06eccc926545fb4699681f05f5ffc1675556"
   },
   {
    "byte": 642,
@@ -213,14 +213,14 @@
    "sha256": "c957a841836b08bbdb054c47a0263cc807039c1dee2af2858edc5bac46a0dd4c"
   },
   {
-   "byte": 547290,
+   "byte": 570337,
    "fil": "sprak/de.json",
-   "sha256": "922992957043f21cce3d73722e0290657b6abc42644618b28d1ca46e4ad36377"
+   "sha256": "9077aa926fff8eff39d0024139d2552e871566dc0486d6db5c98820cb3bc183d"
   },
   {
-   "byte": 506171,
+   "byte": 527650,
    "fil": "sprak/en.json",
-   "sha256": "ee69980fdf5d1eb487e948a79a48db53b053ceebb8cd0f515e21d6ca7bcb3d49"
+   "sha256": "a1e67a98bf726188ed558c6aff60ff75693d0275f653ee4427b122a7ace765a5"
   },
   {
    "byte": 7410,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1263114
+ "totalt_byte": 1308350
 }

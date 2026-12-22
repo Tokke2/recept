@@ -486,6 +486,18 @@
     "min": 15,
     "moment": "Steg 11 (🤖 auto ur receptets meta)"
    }
+  ],
+  "rostade-kalrotsstavar.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 22,
+    "moment": "Steg 6 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 20,
+    "moment": "Steg 12 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }
