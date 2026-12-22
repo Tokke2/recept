@@ -48,9 +48,9 @@
    "sha256": "b1c40c63a1589f1990c903bd30cd2a518dd91f1e13884819298153e21ecd6f60"
   },
   {
-   "byte": 25542,
+   "byte": 26035,
    "fil": "ingredienser.json",
-   "sha256": "09da04ac2d2561969647c217588532d2e9dd85bd4298b672c132531b04eb581c"
+   "sha256": "4c0e5e4708912dc37317437c9e6aac3dfcb149b8ded343fc82bcbcad1d307c34"
   },
   {
    "byte": 291,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1257496
+ "totalt_byte": 1257989
 }
