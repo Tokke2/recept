@@ -78,9 +78,9 @@
    "sha256": "906161a4f65539abcbc12cfdd613699cd3a60de7abd0bce00e6608fc0508bdff"
   },
   {
-   "byte": 461,
+   "byte": 460,
    "fil": "maskiner-index.json",
-   "sha256": "c7e734733869007d279cebaddeafd3737b70562063cdc8f2cf5b2fe9fa43ae69"
+   "sha256": "1ea3f657bb219c0dae9c6a05eff307882639fa11602a57191590322850ae958d"
   },
   {
    "byte": 7495,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1230524
+ "totalt_byte": 1230523
 }
