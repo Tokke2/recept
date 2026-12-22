@@ -3,3 +3,4 @@
 
 Nya fel som hittats idag. Överblick av ALLA olösta fel:
 samlad-fel-logg.md (den rensas automatiskt när fel åtgärdats).
+- 16:25 · nytt fel `FEL-20261222-001` från Länkvakten – död länk: `../../images/recept/janssons-frestelse-med-bacon-palsternacka.jpg` (från recept/brod/janssons-frestelse-med-bacon-palsternacka.html)
