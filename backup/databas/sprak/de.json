@@ -4242,14 +4242,21 @@
   "🥛 Vill du ha en riktigt tjock gröt? Minska till 150 g vatten + 350 g mjölk = 640 g vätska totalt (vätska = vatten+mjölk+yoghurt). Vill du ha lösare (välling-konsistens)? Öka till 300 g vatten + 450 g mjölk = 890 g.": "🥛 Lust auf einen richtig dicken Brei? Auf 150 g Wasser + 350 g Milch reduzieren = insgesamt 640 g Flüssigkeit (Flüssigkeit = Wasser+Milch+Joghurt). Möchten Sie eine lockerere Konsistenz (Porridge-Konsistenz)? Auf 300 g Wasser + 450 g Milch = 890 g erhöhen.",
   "🥣 Risgrynsgröt i bakmaskin med yoghurt & protein – Clatronic BBA 3774 | Mitt Maskinkök": "🥣 Reisbrei im Backautomaten mit Joghurt & Protein – Clatronic BBA 3774 | Meine Maschinenküche",
   "🥣 Risgrynsgröt i bakmaskin – med yoghurt & protein": "🥣 Reisbrei im Backautomaten – mit Joghurt & Protein",
-  "🧊 Gröten håller 4–5 dagar i kyl. Den tjocknar MYCKET när den blir kall – späd med lite mjölk vid uppvärmning (micro eller Reheat i airfryer i skål 2–3 min).": "🧊 Der Porridge hält sich im Kühlschrank 4–5 Tage. Wenn es kalt wird, wird es VIEL dicker – beim Erhitzen mit etwas Milch verdünnen (Mikrowelle oder Aufwärmen im Airfryer in der Schüssel 2–3 Minuten)."
+  "🧊 Gröten håller 4–5 dagar i kyl. Den tjocknar MYCKET när den blir kall – späd med lite mjölk vid uppvärmning (micro eller Reheat i airfryer i skål 2–3 min).": "🧊 Der Porridge hält sich im Kühlschrank 4–5 Tage. Wenn es kalt wird, wird es VIEL dicker – beim Erhitzen mit etwas Milch verdünnen (Mikrowelle oder Aufwärmen im Airfryer in der Schüssel 2–3 Minuten).",
+  "(varav mättat": "(davon gesättigt",
+  "Kostfiber": "Ballaststoffe",
+  "Mättat": "Gesättigt",
+  "Socker": "Zucker",
+  "mättat fett": "gesättigtes Fett",
+  "omättat fett": "ungesättigtes Fett",
+  "varav mättat": "davon gesättigt"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4241,
+ "_auto_genererade": 4248,
  "_handfixade": [
   "Auto",
   "A–Ö",

@@ -5,6 +5,10 @@
 # 2026-11-16): läser besok-total + kop-total ur Abacus-räknaren
 # varje natt och lägger en rad i json/besok-historik.json –
 # råmaterialet till besöksgrafen i adminpanelen.
+# 🆕 2026-12-20 (ägarens order "unika besökare + installerade
+# appar på adminpanelen"): raden loggar också unika (unik-total,
+# 1 per besökare & dag) och app (app-install-total, PWA-install).
+# Gamla rader saknar fälten – panelen ritar bara det som finns.
 #
 # · Max EN rad per datum (körs den två gånger händer inget).
 # · Är räknar-API:t nere hoppar vi över natten HELT (skriver
@@ -52,15 +56,17 @@ def main():
         return
     besok = hamta('besok-total')
     kop = hamta('kop-total')
-    if besok is None or kop is None:
+    unika = hamta('unik-total')
+    appar = hamta('app-install-total')
+    if None in (besok, kop, unika, appar):
         print('Raknar-API:t nere - hoppar over natten (skriver aldrig nollor).')
         return
-    hist.append({'datum': idag, 'besok': besok, 'kop': kop})
+    hist.append({'datum': idag, 'besok': besok, 'kop': kop, 'unika': unika, 'app': appar})
     hist = hist[-400:]
     with open(FIL, 'w', encoding='utf-8') as fp:
         json.dump(hist, fp, ensure_ascii=False, indent=1)
         fp.write('\n')
-    print('Loggat %s: besok=%d kop=%d' % (idag, besok, kop))
+    print('Loggat %s: besok=%d kop=%d unika=%d app=%d' % (idag, besok, kop, unika, appar))
 
 
 if __name__ == '__main__':

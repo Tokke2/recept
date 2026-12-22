@@ -5,6 +5,11 @@
      lista = [{ src:'...', text:'bildtext' }, ...]
    · Pilknappar + piltangenter + svep · Esc/klick utanför stänger
    · Bildtext under bilden · Ingen extern kod, inga beroenden.
+   · 📈 PER-BILD-RÄKNARE (ägarens order 2026-12-20 "roboten för
+     bilder ska bli bättre + unika på panelen"): varje öppnad bild
+     pingar bild-<slug> (1 per session) + unik-bild-<slug> (1 per
+     besökare & dag, localStorage-vakt). Endast live-sajten.
+     Adminpanelen bygger SAMMA slug ur galleri.json.
    ============================================================ */
 (function () {
   'use strict';
@@ -63,8 +68,38 @@
     else if (e.key === 'ArrowRight') byt(1);
   }
 
+  var senastPingad = null;
+  function pingBild(b) {
+    try {
+      if (location.hostname !== 'tokke2.github.io') return;   /* räkna aldrig test/preview */
+      var slugFn = window.__MK_BESOK_SLUG;
+      if (!slugFn || !b || !b.src || b.src === senastPingad) return;
+      senastPingad = b.src;
+      var namn = String(b.src).split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+      if (!namn) return;
+      var slug = slugFn('bild-' + namn);
+      var API = 'https://abacus.jasoncameron.dev/hit/mitt-maskinkok-tokke2/';
+      try {   /* visning: 1 per session & bild */
+        var vk = 'mk-lbhit:' + slug;
+        if (!sessionStorage.getItem(vk)) {
+          sessionStorage.setItem(vk, '1');
+          try { fetch(API + slug); } catch (e) {}
+        }
+      } catch (e) {}
+      try {   /* unika: 1 per besökare & dag */
+        var dag = new Date().toISOString().slice(0, 10);
+        var uk = 'mk-unik:' + slug;
+        if (localStorage.getItem(uk) !== dag) {
+          localStorage.setItem(uk, dag);
+          try { fetch(API + 'unik-' + slug); } catch (e2) {}
+        }
+      } catch (e) {}
+    } catch (e) {}
+  }
+
   function visa() {
     var b = lista[idx] || {};
+    pingBild(b);
     overlay.querySelector('#mk-lb-img').src = b.src || '';
     overlay.querySelector('#mk-lb-img').alt = b.text || 'Bild ' + (idx + 1);
     overlay.querySelector('#mk-lb-txt').textContent = b.text || '';
