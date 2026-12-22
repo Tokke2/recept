@@ -4380,14 +4380,15 @@
   "⚖️ ×1 · 🍞 14 skivor à 54 g · 🔥 101 kcal/skiva": "⚖️ ×1 · 🍞 14 Scheiben à 54 g · 🔥 101 kcal/Scheibe",
   "🥣 Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver": "🥣 Reisbrei im Backautomaten mit türkischem Joghurt und Proteinpulver",
   "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin": "🧃 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten",
-  "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin – Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten – Clatronic BBA 3774 | Meine Maschinenküche"
+  "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin – Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten – Clatronic BBA 3774 | Meine Maschinenküche",
+  "Sötmandel Hel": "Süße Mandel ganz"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4379,
+ "_auto_genererade": 4380,
  "_handfixade": [
   "Auto",
   "A–Ö",
