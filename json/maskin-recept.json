@@ -1,60 +1,6 @@
 {
  "_plats": "/json/maskin-recept.json  (byggs av självläkningens steg 21 – ändra ALDRIG för hand)",
  "maskiner": {
-  "midea-mb-fs5017": [
-   {
-    "fil": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
-    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
-    "namn": "Frysbar tomatsås på egna tomater, squash, lök &amp; vitlök – Riskokare",
-    "emoji": "🍕"
-   },
-   {
-    "fil": "sas/gron-tomatketchup.html",
-    "namn": "Grön tomatketchup – Riskokare",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
-    "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
-    "emoji": "🥔"
-   },
-   {
-    "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
-    "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
-    "emoji": "🥩"
-   },
-   {
-    "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
-    "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
-    "emoji": "🍲"
-   }
-  ],
-  "ninja-detect-power": [
-   {
-    "fil": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
-    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
-    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "sas/klassisk-hamburgdressing.html",
-    "namn": "Klassisk hamburgdressing – Blender",
-    "emoji": "🍔"
-   },
-   {
-    "fil": "varmratt/squashraggmunk-med-protein.html",
-    "namn": "Squashraggmunk med protein – Air Fryer",
-    "emoji": "🥔"
-   }
-  ],
   "yumasia-sakura": [
    {
     "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
@@ -318,7 +264,7 @@
     "emoji": "🍞"
    },
    {
-    "fil": "saft/ragbrod-med-yoghurt-protein.html",
+    "fil": "brod/ragbrod-med-yoghurt-protein.html",
     "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
     "emoji": "🧃"
    },
@@ -338,11 +284,65 @@
     "emoji": "🫙"
    }
   ],
+  "midea-mb-fs5017": [
+   {
+    "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
+    "namn": "Frysbar tomatsås på egna tomater, squash, lök &amp; vitlök – Riskokare",
+    "emoji": "🍕"
+   },
+   {
+    "fil": "sas/gron-tomatketchup.html",
+    "namn": "Grön tomatketchup – Riskokare",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
+    "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+    "emoji": "🥔"
+   },
+   {
+    "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
+    "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
+    "emoji": "🥩"
+   },
+   {
+    "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
+    "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
+    "emoji": "🍲"
+   }
+  ],
   "klaif-pizzaugn": [
    {
     "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
     "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
     "emoji": "🍕"
+   }
+  ],
+  "ninja-detect-power": [
+   {
+    "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
+    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "sas/klassisk-hamburgdressing.html",
+    "namn": "Klassisk hamburgdressing – Blender",
+    "emoji": "🍔"
+   },
+   {
+    "fil": "varmratt/squashraggmunk-med-protein.html",
+    "namn": "Squashraggmunk med protein – Air Fryer",
+    "emoji": "🥔"
    }
   ],
   "greenpan-frost": [
@@ -406,6 +406,11 @@
  },
  "utan_maskin": [
   {
+   "fil": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+   "namn": "ananaskaka med svartvinbarssylt i riskokare",
+   "emoji": "🍽️"
+  },
+  {
    "fil": "saft/baconmuffins-med-turkisk-yoghurt.html",
    "namn": "baconmuffins med turkisk yoghurt",
    "emoji": "🍽️"
@@ -443,6 +448,11 @@
   {
    "fil": "bakning/pajdeg-i-bakmaskin.html",
    "namn": "pajdeg i bakmaskin",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "saft/ragbrod-med-yoghurt-protein.html",
+   "namn": "ragbrod med yoghurt protein",
    "emoji": "🍽️"
   },
   {

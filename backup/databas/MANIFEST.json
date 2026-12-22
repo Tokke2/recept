@@ -43,14 +43,14 @@
    "sha256": "0dd043736d5d7b9f4f2f132cb221304f2ef8297b838203fe373ea44af0c53b61"
   },
   {
-   "byte": 8534,
+   "byte": 8536,
    "fil": "ingrediens-synk.json",
-   "sha256": "b1c40c63a1589f1990c903bd30cd2a518dd91f1e13884819298153e21ecd6f60"
+   "sha256": "fa54cc086ea603303f32635a9da3bc1a4b272fba81aab30016ee9135e054170e"
   },
   {
-   "byte": 26035,
+   "byte": 26103,
    "fil": "ingredienser.json",
-   "sha256": "4c0e5e4708912dc37317437c9e6aac3dfcb149b8ded343fc82bcbcad1d307c34"
+   "sha256": "9b97a1216e6d94a6d7e8e8b7a15fa1fb06583f591d1e8fdacb44c1c3fb0a6143"
   },
   {
    "byte": 291,
@@ -68,9 +68,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13527,
+   "byte": 13814,
    "fil": "maskin-recept.json",
-   "sha256": "175ab181a4ee7996209c7af978f3149ada484cfaf4a9f7f6d7749799a52afb50"
+   "sha256": "f6ec20f2c881271d2a68437e4141eae3f269fe472240b3c08b54075f98f60b25"
   },
   {
    "byte": 1729,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10173,
+   "byte": 10167,
    "fil": "recept-index.json",
-   "sha256": "9e25ffab8b2e6e2060dc628564148983514d632535abd0a68bcfb7c501236560"
+   "sha256": "ca831904dbfae68cc93455e390e11a4784ebeff3a49a32cc7df025ae9b237be9"
   },
   {
    "byte": 642,
@@ -208,19 +208,19 @@
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
   },
   {
-   "byte": 33838,
+   "byte": 33844,
    "fil": "some-utkast.json",
-   "sha256": "b68f0517ee76532feb227143350b320f7f7ced062e3e60d30c5a48a3b2b22d96"
+   "sha256": "c3ff8bc7c0383746190c4ad4729c37f55a422446b7c6e3be032835c772205ded"
   },
   {
-   "byte": 547248,
+   "byte": 547290,
    "fil": "sprak/de.json",
-   "sha256": "634e81afd017df40cd42d7bf45d24590bc699be7a8af7d949be3fb78a939b093"
+   "sha256": "922992957043f21cce3d73722e0290657b6abc42644618b28d1ca46e4ad36377"
   },
   {
-   "byte": 506129,
+   "byte": 506171,
    "fil": "sprak/en.json",
-   "sha256": "b860ac8ad164fe13a9799c171bcdbe4e34cd6a5555e51d4d2bbd45da99b695d8"
+   "sha256": "ee69980fdf5d1eb487e948a79a48db53b053ceebb8cd0f515e21d6ca7bcb3d49"
   },
   {
    "byte": 7410,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1257989
+ "totalt_byte": 1258430
 }
