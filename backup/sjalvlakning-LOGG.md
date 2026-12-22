@@ -968,3 +968,20 @@
 | json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 55 osynkade, 0 tvetydiga, 26 oanvända |
 | json/prishistorik.json | 📉 prishistoriken omkokt (69 ingredienser) |
 | rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| rostade-kalrotsstavar.html | ⚡ energidata skapad: cosori-twinfry-10l 22 min, ninja-af500eucp 20 min |
+| recept/sas/rostade-kalrotsstavar.html | 🍽️ recept:portioner "3 portioner" ur receptets text (steg11) |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 13 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 58 osynkade, 0 tvetydiga, 26 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/sas/rostade-kalrotsstavar.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (63 adresser) |
+| json/recept-index.json | 🤝 steg7: +1 saknade, -0 borta (fält + ordning bevarade – kategoriroboten sorterar)
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |

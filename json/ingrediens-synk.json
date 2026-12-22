@@ -1,8 +1,8 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 315,
-  "osynkade": 55,
+  "rader": 321,
+  "osynkade": 58,
   "tvetydiga": 0,
   "oanvanda": 26
  },
@@ -19,11 +19,12 @@
   },
   {
    "namn": "Svartpeppar (mald)",
-   "antal": 3,
+   "antal": 4,
    "recept": [
     "bakning/baconmuffins-med-turkisk-yoghurt.html",
     "bakning/potatismuffins.html",
-    "sas/klassisk-hamburgdressing.html"
+    "sas/klassisk-hamburgdressing.html",
+    "sas/rostade-kalrotsstavar.html"
    ]
   },
   {
@@ -352,6 +353,27 @@
    "antal": 1,
    "recept": [
     "sas/klassisk-hamburgdressing.html"
+   ]
+  },
+  {
+   "namn": "Kålrot",
+   "antal": 1,
+   "recept": [
+    "sas/rostade-kalrotsstavar.html"
+   ]
+  },
+  {
+   "namn": "Paprikapulver (valfritt, för rökig färg/smak)",
+   "antal": 1,
+   "recept": [
+    "sas/rostade-kalrotsstavar.html"
+   ]
+  },
+  {
+   "namn": "Vitlökspulver (valfritt)",
+   "antal": 1,
+   "recept": [
+    "sas/rostade-kalrotsstavar.html"
    ]
   },
   {
