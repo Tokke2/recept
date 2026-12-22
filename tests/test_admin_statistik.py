@@ -109,9 +109,11 @@ krav('källfilen rörs inte: besok-historik är robotägd (läses bara)',
      adm.count('besok-historik.json') == 1)
 
 # ---------- 6) sw + version ----------
+import re as _re
 sws = open('sw.js', encoding='utf-8').read()
+_sv = _re.search(r'maskinkok-v(\d+)', sws)
 krav('service workern bumpad för nya klientfiler (>= v294)',
-     'maskinkok-v294' in sws)
+     bool(_sv) and int(_sv.group(1)) >= 294, 'version: ' + (_sv.group(0) if _sv else 'saknas'))
 
 print()
 if FEL:

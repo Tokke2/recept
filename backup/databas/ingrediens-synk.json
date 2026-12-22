@@ -1,10 +1,10 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 303,
-  "osynkade": 50,
+  "rader": 315,
+  "osynkade": 55,
   "tvetydiga": 0,
-  "oanvanda": 26
+  "oanvanda": 25
  },
  "osynkade": [
   {
@@ -121,6 +121,41 @@
    "antal": 1,
    "recept": [
     "bakning/syltfyllda-vafflor-i-airfryer.html"
+   ]
+  },
+  {
+   "namn": "Palsternacka",
+   "antal": 1,
+   "recept": [
+    "brod/janssons-frestelse-med-bacon-palsternacka.html"
+   ]
+  },
+  {
+   "namn": "Bacon (skuren i strimlor/bitar)",
+   "antal": 1,
+   "recept": [
+    "brod/janssons-frestelse-med-bacon-palsternacka.html"
+   ]
+  },
+  {
+   "namn": "Mjölk 1,5%",
+   "antal": 1,
+   "recept": [
+    "brod/janssons-frestelse-med-bacon-palsternacka.html"
+   ]
+  },
+  {
+   "namn": "Vitpeppar (mald)",
+   "antal": 1,
+   "recept": [
+    "brod/janssons-frestelse-med-bacon-palsternacka.html"
+   ]
+  },
+  {
+   "namn": "🧈 Ströbröd",
+   "antal": 1,
+   "recept": [
+    "brod/janssons-frestelse-med-bacon-palsternacka.html"
    ]
   },
   {
@@ -390,7 +425,6 @@
   "Pizzasalami",
   "Röda Linser",
   "Rökt Skinka Strimlad",
-  "Smör",
   "Taco Sauce Hot",
   "Tomatkross",
   "Torrjäst Matbröd",

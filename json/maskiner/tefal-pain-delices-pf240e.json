@@ -1,0 +1,221 @@
+{
+ "_plats": "/json/maskiner/tefal-pain-delices-pf240e.json (ägarens order 2026-12-22: Amazon B01I6H17XW in som ny maskin + in i recept som den passar på)",
+ "id": "tefal-pain-delices-pf240e",
+ "namn": "Tefal Pain & Delices PF240E",
+ "typ": "Bakmaskin / Brödbakningsmaskin",
+ "varumarke": "Tefal",
+ "modellnamn": "PF240E40",
+ "asin": "B01I6H17XW",
+ "kapacitet": "Limpor 500/750/1000 g, 20 program, 15 h fördröjd start, 1 h varmhållning",
+ "egenskaper": [
+  "20 automatiska program: 7 bröd, 3 glutenfria, 7 övriga (deg/pasta/kaka/gräddning/gröt/flingor/sylt) och 3 mejeri (yoghurt/drickyoghurt/kvarg)",
+  "Limpstorlekar 500/750/1000 g + skorpfärg ljus/medium/mörk",
+  "Fördröjd start upp till 15 h (ej program 5, 11–20)",
+  "Varmhållning 1 h efter bakning",
+  "Snabbbröd klart på under 90 min (program 5)",
+  "Yoghurt- & kvarg-pott ingår (program 18–20)",
+  "Non-stick-form, diskmaskinssäker"
+ ],
+ "viktigt": [
+  "Fördröjd start EJ för program 5, 11, 12, 13, 14, 15, 16, 17, 18, 19 och 20 (Pain & Délices-manualen) – deg (11) och sylt (17) ska alltså alltid startas direkt",
+  "Effekten varierar med marknad: Amazon SE (B01I6H17XW) anger 550 W, PF240E40-manualen 700 W – kontrollera etiketten på din apparat",
+  "Yoghurt/kvarg (18–20): ta BORT knådarmen och sätt yoghurtpotten i formen (kvarg-filtret vid program 20)",
+  "Ånga & het luft ur locket vid program 15–17 (gröt/flingor/sylt) – öppna försiktigt",
+  "Glutenfria program (1–3): använd färdig glutenfri mix, följd av receptet på påsen",
+  "Cake-programmet (13) fungerar bara på 1000 g-inställningen"
+ ],
+ "lankar": {
+  "kop": "https://www.amazon.se/dp/B01I6H17XW",
+  "tillverkare": "https://www.tefal.com/instructions-for-use/csp/7211004475",
+  "bruksanvisning": "https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html"
+ },
+ "program": [
+  {
+   "namn": "1. Glutenfritt salt bröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:01 h (1000 g)",
+   "beskrivning": "Glutenfria recept med lite socker och fett. Färdig glutenfri mix rekommenderas.",
+   "bast_for": "Glutenfritt bröd",
+   "nyckelord": ["glutenfritt bröd", "glutenfri"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): bakmaskinen används ENDAST för deg och sylt – all gräddning sker i airfryer."
+  },
+  {
+   "namn": "2. Glutenfritt sött bröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:15 h (1000 g)",
+   "beskrivning": "Glutenfria recept MED socker och fett (t.ex. brioche). Färdig mix rekommenderas.",
+   "bast_for": "Glutenfri brioche, glutenfritt sött bröd",
+   "nyckelord": ["glutenfritt sött bröd", "glutenfri brioche"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "3. Glutenfri kaka",
+   "typ": "Bakprogram",
+   "standardtid": "1:45 h (750 g)",
+   "beskrivning": "Glutenfria kakor med bakpulver. Färdig mix rekommenderas.",
+   "bast_for": "Glutenfri kaka",
+   "nyckelord": ["glutenfri kaka"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "4. Klassiskt bröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:57–3:07 h",
+   "beskrivning": "Standardprogram för vitt sandwichbröd med mjuk skorpa.",
+   "bast_for": "Vitt bröd, matbröd, limpa, blandbröd",
+   "nyckelord": ["vitt bröd", "matbröd", "basbröd", "limpa", "blandbröd"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): bakmaskinen används ENDAST för deg och sylt – all gräddning sker i airfryer."
+  },
+  {
+   "namn": "5. Snabbt klassiskt bröd",
+   "typ": "Bakprogram",
+   "standardtid": "1:25–1:35 h",
+   "beskrivning": "Samma bröd som program 4 men snabbare (under 90 min på 500 g). Ingen fördröjd start.",
+   "bast_for": "Snabbt vitt bröd, expresslimpa",
+   "nyckelord": ["snabbt bröd", "snabbprogram", "express"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "6. Franskt bröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:55–3:10 h",
+   "beskrivning": "Traditionellt franskt vitt bröd med tjockare, krispigare skorpa.",
+   "bast_for": "Franskbröd, baguette, krispig skorpa",
+   "nyckelord": ["franskbröd", "franskt bröd", "baguette", "krispig skorpa"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "7. Sött bröd",
+   "typ": "Bakprogram",
+   "standardtid": "3:20–3:30 h",
+   "beskrivning": "Brioche-liknande recept med mer fett och socker. Max 750 g deg vid färdiga mixar.",
+   "bast_for": "Brioche, sött bröd, vetebröd, russinbröd",
+   "nyckelord": ["sött bröd", "brioche", "vetebröd", "russinbröd"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "8. Fullkornsbröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:40–2:50 h",
+   "beskrivning": "För recept baserade på fullkornsmjöl – längre jäsning.",
+   "bast_for": "Fullkornsbröd, grovt bröd, grahambröd",
+   "nyckelord": ["fullkorn", "fullkornsbröd", "grovt bröd", "grahamsbröd"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "9. Snabbt fullkornsbröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:00–2:10 h",
+   "beskrivning": "Samma som program 8 men snabbare. Ingen fördröjd start.",
+   "bast_for": "Snabbt fullkornsbröd",
+   "nyckelord": ["snabbt fullkornsbröd"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "10. Rågbröd",
+   "typ": "Bakprogram",
+   "standardtid": "2:40–2:50 h",
+   "beskrivning": "För stora mängder rågmjöl eller andra grova gryn (bovete, spelt).",
+   "bast_for": "Rågbröd, speltbröd, bovetebrot",
+   "nyckelord": ["rågbröd", "råg", "spelt", "bovete"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "11. Jästa degar",
+   "typ": "Degprogram",
+   "standardtid": "1:09 h",
+   "beskrivning": "Knådar och jäser – BAKAR EJ. För pizza-, bröd- och våffeldeg. Kan inte fördröjas.",
+   "bast_for": "Pizzadeg, bröddeg, bulldeg, våffeldeg, fralldegen, limpdeg",
+   "nyckelord": ["deg", "pizzadeg", "pizza", "bulldeg", "våffeldeg", "våfflor", "frallor", "bullar", "limpa", "knåda", "jäsa deg", "bröddeg"]
+  },
+  {
+   "namn": "12. Pasta & pajdeg",
+   "typ": "Degprogram",
+   "standardtid": "0:15 h",
+   "beskrivning": "Knåder italiensk pastadeg eller pajskorpa/pajdeg. Bakar inte. Kan inte fördröjas.",
+   "bast_for": "Pajdeg, pajskorpa, pastadeg",
+   "nyckelord": ["pajdeg", "pajskorpa", "paj", "pasta", "pastadeg"]
+  },
+  {
+   "namn": "13. Kaka",
+   "typ": "Bakprogram",
+   "standardtid": "1:45 h (1000 g)",
+   "beskrivning": "Kakor med bakpulver. Endast 1000 g-inställningen kan väljas. Kan inte fördröjas.",
+   "bast_for": "Mjuk kaka, sockerkaka, pound cake",
+   "nyckelord": ["kaka", "mjuk kaka", "sockerkaka", "bakpulver", "pound cake"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): bakmaskinen används ENDAST för deg och sylt – all gräddning sker i airfryer."
+  },
+  {
+   "namn": "14. Endast gräddning",
+   "typ": "Gräddprogram",
+   "standardtid": "0:10–1:10 h (ställbart)",
+   "beskrivning": "Gräddning utan knådning/jäsning: avsluta en deg efter strömavbrott, eftergrädda eller krispa upp färdigbakat. Kan inte fördröjas.",
+   "bast_for": "Eftergräddning, krispa upp bröd",
+   "nyckelord": ["grädda", "eftergrädda", "endast gräddning"],
+   "anvands_ej": true,
+   "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
+  },
+  {
+   "namn": "15. Gröt (Porridge)",
+   "typ": "Kokprogram",
+   "standardtid": "0:10–0:45 h (ställbart)",
+   "beskrivning": "Kokar gröt och risgrynsgröt. Kan inte fördröjas. Ånga ur locket vid öppning.",
+   "bast_for": "Risgrynsgröt, havregrynsgröt, rispudding",
+   "nyckelord": ["risgrynsgröt", "gröt", "porridge", "rispudding"]
+  },
+  {
+   "namn": "16. Flingor (Cereals)",
+   "typ": "Kokprogram",
+   "standardtid": "0:10–0:45 h (ställbart)",
+   "beskrivning": "Kokar vitt ris, semolina (mannagryn) och bovete. Kan inte fördröjas.",
+   "bast_for": "Kokt ris, mannagrynsgröt, bovetegryn",
+   "nyckelord": ["ris", "vitt ris", "kokt ris", "mannagryn", "flingor"]
+  },
+  {
+   "namn": "17. Sylt (Jam)",
+   "typ": "Syltprogram",
+   "standardtid": "0:55 h",
+   "beskrivning": "Kokar hemgjord sylt/marmelad. Kan inte fördröjas. Ånga & het luft ur locket – öppna försiktigt.",
+   "bast_for": "Bärssylt, marmelad, fruktsylt",
+   "nyckelord": ["sylt", "marmelad", "jam", "bär"]
+  },
+  {
+   "namn": "18. Yoghurt",
+   "typ": "Mejeriprogram",
+   "standardtid": "7–16 h",
+   "beskrivning": "Yoghurt på pastöriserad ko-/get-/sojamjölk. Yoghurtpotten i formen UTAN lock; knådarmen bort. Kan inte fördröjas.",
+   "bast_for": "Hemgjord yoghurt",
+   "nyckelord": []
+  },
+  {
+   "namn": "19. Drickyoghurt",
+   "typ": "Mejeriprogram",
+   "standardtid": "4–10 h",
+   "beskrivning": "Flytande drickyoghurt på pastöriserad mjölk. Potten utan lock, knådarmen bort. Kan inte fördröjas.",
+   "bast_for": "Drickyoghurt, fil",
+   "nyckelord": []
+  },
+  {
+   "namn": "20. Kvarg (färskost)",
+   "typ": "Mejeriprogram",
+   "standardtid": "0:10–3:00 h (ställbart)",
+   "beskrivning": "Färsk vitost/kvarg av ko- eller getmjölk. Potten med kvargfiltret, UTAN lock, knådarmen bort. Avrunning krävs. Kan inte fördröjas.",
+   "bast_for": "Kvarg, färskost, kesella",
+   "nyckelord": []
+  }
+ ],
+ "bild": "images/tefal-pain-delices-pf240e.jpg",
+ "effekt_w": 550,
+ "notering": "Programlista & tider verifierade 2026-12-22 mot Tefals officiella FAQ/manual för PF240E40 (tefal.com, manual 188 sidor via ManualsLib) + manual-sammanfattningar; effekt 550 W ur Amazon SE specifikationstabellen för B01I6H17XW (vissa återförsäljare anger 700 W). Yoghurt/flingor-tider är programmets STÄLLBARA span enligt manualen. Program 18–20 har medvetet TOMA nyckelord – yoghurt som INGREDIENS får aldrig trigga programförslag (användarens regel)."
+}
