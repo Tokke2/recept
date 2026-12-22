@@ -4094,7 +4094,14 @@
   "🥛 Vill du ha en riktigt tjock gröt? Minska till 150 g vatten + 350 g mjölk = 640 g vätska totalt (vätska = vatten+mjölk+yoghurt). Vill du ha lösare (välling-konsistens)? Öka till 300 g vatten + 450 g mjölk = 890 g.": "🥛 Do you want a really thick porridge? Reduce to 150g water + 350g milk = 640g liquid in total (liquid = water+milk+yogurt). Do you want looser (porridge consistency)? Increase to 300 g water + 450 g milk = 890 g.",
   "🥣 Risgrynsgröt i bakmaskin med yoghurt & protein – Clatronic BBA 3774 | Mitt Maskinkök": "🥣 Rice porridge in a baking machine with yogurt & protein - Clatronic BBA 3774 | My Machine Kitchen",
   "🥣 Risgrynsgröt i bakmaskin – med yoghurt & protein": "🥣 Rice porridge in a baking machine - with yogurt & protein",
-  "🧊 Gröten håller 4–5 dagar i kyl. Den tjocknar MYCKET när den blir kall – späd med lite mjölk vid uppvärmning (micro eller Reheat i airfryer i skål 2–3 min).": "🧊 The porridge lasts 4–5 days in the fridge. It thickens A LOT when it gets cold - dilute with a little milk when heating (microwave or Reheat in airfryer in bowl 2–3 min)."
+  "🧊 Gröten håller 4–5 dagar i kyl. Den tjocknar MYCKET när den blir kall – späd med lite mjölk vid uppvärmning (micro eller Reheat i airfryer i skål 2–3 min).": "🧊 The porridge lasts 4–5 days in the fridge. It thickens A LOT when it gets cold - dilute with a little milk when heating (microwave or Reheat in airfryer in bowl 2–3 min).",
+  "(varav mättat": "(of which saturated",
+  "Kostfiber": "Dietary fiber",
+  "Mättat": "Saturated",
+  "Socker": "Sugar",
+  "mättat fett": "saturated fat",
+  "omättat fett": "unsaturated fat",
+  "varav mättat": "of which saturated"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4104,7 +4111,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4093,
+ "_auto_genererade": 4100,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
