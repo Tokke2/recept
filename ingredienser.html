@@ -113,6 +113,7 @@
   <h2>🛒 Lägg till via butikslänk (Willys / Hemköp / ICA)</h2>
   <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">Klistra in produktlänken → sparas direkt i databasen → roboten hämtar <b>riktigt jämförpris (kr/kg) och näring per 100 g</b> inom ~1 minut.</p>
   <input type="text" id="lank" placeholder="https://www.willys.se/produkt/... · gymgrossisten.com/... · valfri butiks produktsida">
+  <div id="lankPreview"></div>
   <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;text-transform:none;letter-spacing:0;color:var(--dark);cursor:pointer;margin-top:8px;">
     <input type="checkbox" id="lankEgen" style="width:18px;height:18px;accent-color:var(--green);">
     🌱 <b>Egenodlad</b> – näringen hämtas från butiken men priset sätts till <b>0 kr</b> och namnet får tillägget "hemodlad" (t.ex. äpplen &amp; grönt från egna trädgården)</label>
@@ -1029,6 +1030,57 @@ async function updatePrices() {
 }
 
 /* ---------- 1) Butikslänk → ingrediens-lankar.txt (roboten tar över) ---------- */
+/* 👁️ FÖRHANDSVISNING vid ingrediens från länk (önskan 2026-12-22:
+   "se en förhandsvisning när man lägger in ingrediens från länk, likt
+   när man lägger in recept"). Läser ut butik + varunamn ur sluggen och
+   letar samtidigt upp en Open Food Facts-match (bild + kcal) – allt i
+   webbläsaren; roboten fyller i exakta butiksvärden efter spara. */
+let __mkLnkTimer = null;
+function lankNamn(l) {
+  try {
+    let seg = decodeURIComponent(new URL(l).pathname.split('/').filter(Boolean).pop() || '');
+    seg = seg.replace(/[-_]?\d+_ST$/i, '').replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').trim();
+    return seg || 'okänd vara';
+  } catch (e) { return 'okänd vara'; }
+}
+function lankButik(l) {
+  if (/willys\.se/i.test(l)) return ['🛒', 'Willys', true];
+  if (/hemkop\.se/i.test(l)) return ['🛒', 'Hemköp', true];
+  if (/ica\.se/i.test(l)) return ['🛒', 'ICA', true];
+  return ['🌐', 'annan butik', false];
+}
+async function lankPreview() {
+  const box = document.getElementById('lankPreview');
+  if (!box) return;
+  const raw = (document.getElementById('lank').value || '').replace(/\[[^\]]*\]\((https?:\/\/[^)]+)\)/g, '$1');
+  const links = raw.split(/[\s\n]+/).filter(l => /^https?:\/\//.test(l)).slice(0, 4);
+  if (!links.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div style="border:1.5px dashed #e0d9cd;border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;"><div style="font-weight:700;font-size:.85rem;margin-bottom:6px;">👁️ Förhandsvisning</div><div id="lankPrevRows" style="font-size:.82rem;color:var(--muted);">⏳ Hämtar förhandsinfo...</div></div>';
+  const rows = await Promise.all(links.map(async l => {
+    const [emo, butik, auto] = lankButik(l);
+    const namn = lankNamn(l);
+    let off;
+    try {
+      const r = await fetch('https://search.openfoodfacts.org/search?q=' + encodeURIComponent(namn) + '&page_size=1&fields=product_name,brands,quantity,image_front_small_url,nutriments');
+      const j = await r.json();
+      const p = (j.products || [])[0];
+      if (p && p.product_name) {
+        const kcal = p.nutriments && p.nutriments['energy-kcal_100g'] != null ? ' · ' + Math.round(p.nutriments['energy-kcal_100g']) + ' kcal/100 g' : '';
+        off = (p.image_front_small_url ? '<img src="' + p.image_front_small_url + '" alt="" loading="lazy" onerror="this.remove()" style="width:34px;height:34px;object-fit:contain;background:#fff;border-radius:6px;flex-shrink:0;">' : '🌍') +
+          ' 🌍 <b>' + String(p.product_name).slice(0, 40) + '</b>' + (p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 22) + ')</span>' : '') + kcal;
+      } else off = '🌍 Ingen OFF-match – roboten fyller i från butiken';
+    } catch (e) { off = '🌍 OFF ej nåbar just nu – roboten fyller i från butiken'; }
+    return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0ebe3;flex-wrap:wrap;">' +
+      '<span style="font-weight:700;color:var(--dark);">🧾 ' + namn + '</span>' +
+      '<span style="font-size:.74rem;background:#f0ebe3;border-radius:999px;padding:2px 8px;">' + emo + ' ' + butik + '</span>' +
+      (auto ? '' : '<span style="font-size:.74rem;color:#b8860b;">kopplas som referenslänk</span>') + off + '</div>';
+  }));
+  const rowsBox = box.querySelector('#lankPrevRows');
+  if (rowsBox) rowsBox.innerHTML = rows.join('') +
+    '<div style="font-size:.74rem;margin-top:6px;">💾 Spara i databasen → importroboten hämtar <b>exakt jämförpris &amp; näring</b> från butikssidan (~1 min). 🌱 Egenodlad = pris 0 kr.</div>';
+}
+document.getElementById('lank').addEventListener('input', () => { clearTimeout(__mkLnkTimer); __mkLnkTimer = setTimeout(lankPreview, 500); });
+
 async function sendLink() {
   const raw = document.getElementById('lank').value.trim();
   const out = document.getElementById('lankResult');

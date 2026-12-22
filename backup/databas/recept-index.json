@@ -76,7 +76,7 @@
   {
    "fil": "saft/recept_proteinshake_saft.html",
    "kategori": "saft",
-   "namn": "Proteinshake med saft (utbytbar) – Glassmaskin",
+   "namn": "Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin",
    "laggd": "2026-12-22",
    "verifierad": false,
    "verif_datum": ""
@@ -133,14 +133,6 @@
    "fil": "brod/brod-med-rivet-apple-bakmaskin.html",
    "kategori": "brod",
    "namn": "Bröd med rivet äpple (limpa, bakmaskin)",
-   "laggd": "2026-12-22",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
-   "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
-   "kategori": "brod",
-   "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
    "laggd": "2026-12-22",
    "verifierad": false,
    "verif_datum": ""
@@ -218,6 +210,14 @@
    "verif_datum": ""
   },
   {
+   "fil": "brod/ragbrod-med-yoghurt-protein.html",
+   "kategori": "brod",
+   "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
+   "laggd": "2026-12-22",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "brod/saft-wheybrod.html",
    "kategori": "brod",
    "namn": "Saft- &amp; wheybröd (limpa) – Bakmaskin",
@@ -238,14 +238,6 @@
    "kategori": "brod",
    "namn": "Snabb limpa – Bakmaskin",
    "laggd": "2026-12-22",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
-   "fil": "brod/ragbrod-med-yoghurt-protein.html",
-   "kategori": "brod",
-   "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
-   "laggd": "",
    "verifierad": false,
    "verif_datum": ""
   },
@@ -333,7 +325,7 @@
    "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
    "kategori": "efterratt",
    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
-   "laggd": "",
+   "laggd": "2026-12-22",
    "verifierad": false,
    "verif_datum": ""
   },
@@ -358,6 +350,14 @@
    "kategori": "varmratt",
    "namn": "Squashraggmunk med protein – Air Fryer",
    "laggd": "2026-12-22",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+   "kategori": "varmratt",
+   "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+   "laggd": "",
    "verifierad": false,
    "verif_datum": ""
   }

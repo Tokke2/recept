@@ -2,39 +2,11 @@
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
   "rader": 315,
-  "osynkade": 55,
-  "tvetydiga": 0,
+  "osynkade": 19,
+  "tvetydiga": 1,
   "oanvanda": 25
  },
  "osynkade": [
-  {
-   "namn": "Bakpulver",
-   "antal": 4,
-   "recept": [
-    "bakning/applekaka-i-riskokare.html",
-    "bakning/baconmuffins-med-turkisk-yoghurt.html",
-    "bakning/morotssockerkaka-med-ai-fil-protein.html",
-    "bakning/potatismuffins.html"
-   ]
-  },
-  {
-   "namn": "Svartpeppar (mald)",
-   "antal": 3,
-   "recept": [
-    "bakning/baconmuffins-med-turkisk-yoghurt.html",
-    "bakning/potatismuffins.html",
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Paprikapulver (rosenpaprika)",
-   "antal": 3,
-   "recept": [
-    "bakning/baconmuffins-med-turkisk-yoghurt.html",
-    "bakning/potatismuffins.html",
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
   {
    "namn": "Rivet äpple (egna)",
    "antal": 2,
@@ -52,57 +24,6 @@
    ]
   },
   {
-   "namn": "Svartpeppar",
-   "antal": 2,
-   "recept": [
-    "sas/dipp-med-ai-fil-philadelphia.html",
-    "snacks/a4-makaronichips-airfryer-salt--peppar.html"
-   ]
-  },
-  {
-   "namn": "Vitvinsvinäger",
-   "antal": 2,
-   "recept": [
-    "sas/gron-tomatketchup.html",
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Kanel Malen",
-   "antal": 1,
-   "recept": [
-    "bakning/applekaka-i-riskokare.html"
-   ]
-  },
-  {
-   "namn": "Torkad/lufttorkad bacon (färdig, strimlad eller i bitar)",
-   "antal": 1,
-   "recept": [
-    "bakning/baconmuffins-med-turkisk-yoghurt.html"
-   ]
-  },
-  {
-   "namn": "AI-fil naturell",
-   "antal": 1,
-   "recept": [
-    "bakning/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
-   "namn": "Kanel (mald)",
-   "antal": 1,
-   "recept": [
-    "bakning/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
-   "namn": "Vaniljsocker",
-   "antal": 1,
-   "recept": [
-    "bakning/morotssockerkaka-med-ai-fil-protein.html"
-   ]
-  },
-  {
    "namn": "Valnötter (hackade, valfritt)",
    "antal": 1,
    "recept": [
@@ -114,55 +35,6 @@
    "antal": 1,
    "recept": [
     "bakning/syltfyllda-vafflor-i-airfryer.html"
-   ]
-  },
-  {
-   "namn": "Palsternacka",
-   "antal": 1,
-   "recept": [
-    "brod/janssons-frestelse-med-bacon-palsternacka.html"
-   ]
-  },
-  {
-   "namn": "Bacon (skuren i strimlor/bitar)",
-   "antal": 1,
-   "recept": [
-    "brod/janssons-frestelse-med-bacon-palsternacka.html"
-   ]
-  },
-  {
-   "namn": "Mjölk 1,5%",
-   "antal": 1,
-   "recept": [
-    "brod/janssons-frestelse-med-bacon-palsternacka.html"
-   ]
-  },
-  {
-   "namn": "Vitpeppar (mald)",
-   "antal": 1,
-   "recept": [
-    "brod/janssons-frestelse-med-bacon-palsternacka.html"
-   ]
-  },
-  {
-   "namn": "🧈 Ströbröd",
-   "antal": 1,
-   "recept": [
-    "brod/janssons-frestelse-med-bacon-palsternacka.html"
-   ]
-  },
-  {
-   "namn": "Kardemumma (mald)",
-   "antal": 1,
-   "recept": [
-    "brod/kanellimpa.html"
-   ]
-  },
-  {
-   "namn": "🥯 FYLLNING: Kanel (mald)",
-   "antal": 1,
-   "recept": [
-    "brod/kanellimpa.html"
    ]
   },
   {
@@ -208,13 +80,6 @@
    ]
   },
   {
-   "namn": "Rågmjöl (fint eller grovt)",
-   "antal": 1,
-   "recept": [
-    "brod/ragbrod-med-yoghurt-protein.html"
-   ]
-  },
-  {
    "namn": "Kummin eller fänkål (valfri brödkrydda)",
    "antal": 1,
    "recept": [
@@ -236,31 +101,10 @@
    ]
   },
   {
-   "namn": "Matyoghurt 10%",
-   "antal": 1,
-   "recept": [
-    "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html"
-   ]
-  },
-  {
-   "namn": "🥛 Mild yoghurt 3%",
-   "antal": 1,
-   "recept": [
-    "glass/Mjukglass MAX.html"
-   ]
-  },
-  {
    "namn": "Hemgjord sylt (t.ex. svartvinbär)",
    "antal": 1,
    "recept": [
     "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html"
-   ]
-  },
-  {
-   "namn": "Saft / koncentrat (utbytbar!)",
-   "antal": 1,
-   "recept": [
-    "saft/recept_proteinshake_saft.html"
    ]
   },
   {
@@ -278,87 +122,10 @@
    ]
   },
   {
-   "namn": "AI-fil naturell (eller gräddfil)",
-   "antal": 1,
-   "recept": [
-    "sas/dipp-med-ai-fil-philadelphia.html"
-   ]
-  },
-  {
-   "namn": "Philadelphia naturell (färskost)",
-   "antal": 1,
-   "recept": [
-    "sas/dipp-med-ai-fil-philadelphia.html"
-   ]
-  },
-  {
    "namn": "Squash, egen, med skal",
    "antal": 1,
    "recept": [
     "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
-   ]
-  },
-  {
-   "namn": "Vitlök",
-   "antal": 1,
-   "recept": [
-    "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
-   ]
-  },
-  {
-   "namn": "Vitlöksklyftor",
-   "antal": 1,
-   "recept": [
-    "sas/gron-tomatketchup.html"
-   ]
-  },
-  {
-   "namn": "Senap (stark)",
-   "antal": 1,
-   "recept": [
-    "sas/gron-tomatketchup.html"
-   ]
-  },
-  {
-   "namn": "Majonnäs",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Tomatketchup",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Senap (gul, mild)",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Inlagd gurka / bostongurka (väl avrunnen)",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Vitlök (pressade klyftor)",
-   "antal": 1,
-   "recept": [
-    "sas/klassisk-hamburgdressing.html"
-   ]
-  },
-  {
-   "namn": "Makaroner (torra)",
-   "antal": 1,
-   "recept": [
-    "snacks/a4-makaronichips-airfryer-salt--peppar.html"
    ]
   },
   {
@@ -369,34 +136,6 @@
    ]
   },
   {
-   "namn": "svarta vinbär, rensade",
-   "antal": 1,
-   "recept": [
-    "sylt/svartvinbarssylt-klassiskt-recept.html"
-   ]
-  },
-  {
-   "namn": "Mandel (hackad eller flagad)",
-   "antal": 1,
-   "recept": [
-    "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
-   ]
-  },
-  {
-   "namn": "Kanelstång (valfritt)",
-   "antal": 1,
-   "recept": [
-    "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html"
-   ]
-  },
-  {
-   "namn": "Kycklingfilé (hela filéer)",
-   "antal": 1,
-   "recept": [
-    "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html"
-   ]
-  },
-  {
    "namn": "Squash (egen, riven, väl urkramad)",
    "antal": 1,
    "recept": [
@@ -404,8 +143,18 @@
    ]
   }
  ],
- "tvetydiga": [],
+ "tvetydiga": [
+  {
+   "namn": "citronsyra – valfritt",
+   "antal": 1,
+   "kandidater": [
+    "Citron (saft)",
+    "Citronsyra (Kryddhuset)"
+   ]
+  }
+ ],
  "oanvanda": [
+  "Apelsin (färsk)",
   "Banan Klass 1",
   "Blåbär Frysta",
   "Falukorv",
@@ -414,7 +163,6 @@
   "Jordnötssmör Crunchy",
   "Kakao",
   "Kokosmjölk 18%",
-  "Kyckling Filé Fryst",
   "Laxfilé",
   "Lök Vit Stor Klass 1",
   "Mango Fryst",

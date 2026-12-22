@@ -53,6 +53,7 @@ NYCKEL = [
     ('saft', 'saft'), ('juice', 'saft'), ('dryck', 'saft'),
     ('mjukglass', 'glass'), ('glass', 'glass'), ('sorbet', 'glass'),
     ('ananaskaka', 'efterratt'),   # 🍮 efterrätt (flytt 2026-12-22)
+    ('janssons', 'varmratt'),      # 🍲 janssons = varmrätt (ägarens fråga: "bröd?")
     ('efterrätt', 'efterratt'), ('dessert', 'efterratt'), ('pudding', 'efterratt'), ('mousse', 'efterratt'),
     ('våfflor', 'bakning'), ('kaka', 'bakning'),
     ('muffins', 'bakning'), ('muffin', 'bakning'), ('smulpaj', 'bakning'),
@@ -179,6 +180,7 @@ FLYTT_TABELL = {
         ('efterratt', 'ananaskaka = klassisk efterrätt'),
     # 🐛 felplacerat: ett BRÖD låg i saft/ (ämnesordet "saftig" vilse)
     'saft/ragbrod-med-yoghurt-protein.html': ('brod', 'rågbröd = bröd'),
+    'brod/janssons-frestelse-med-bacon-palsternacka.html': ('varmratt', 'janssons frestelse = varmrätt'),
 }
 
 SIDA = 'https://tokke2.github.io/recept/'

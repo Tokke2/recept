@@ -1,6 +1,12 @@
 {
  "_plats": "/json/prishistorik.json  (byggs av självläkningens steg 23 ur dygnsbackuparna – ändra ALDRIG för hand)",
  "serier": {
+  "A-fil 3% (Garant 1 kg)": [
+   [
+    "2026-12-22",
+    14.5
+   ]
+  ],
   "Ananas Fryst": [
    [
     "2026-08-23",
@@ -9,6 +15,12 @@
    [
     "2026-12-22",
     59.8
+   ]
+  ],
+  "Bakpulver (Garant)": [
+   [
+    "2026-12-22",
+    61.78
    ]
   ],
   "Banan Klass 1": [
@@ -111,6 +123,12 @@
     40.0
    ]
   ],
+  "Citronsyra (Kryddhuset)": [
+   [
+    "2026-12-22",
+    63.25
+   ]
+  ],
   "Falukorv": [
    [
     "2026-08-23",
@@ -147,6 +165,12 @@
     89.9
    ]
   ],
+  "Fun Light Svartvinbär Sockerfri": [
+   [
+    "2026-12-22",
+    2.49
+   ]
+  ],
   "Gouda Riven 28%": [
    [
     "2026-08-23",
@@ -163,6 +187,12 @@
    [
     "2026-12-22",
     75.8
+   ]
+  ],
+  "Grekisk Matyoghurt 10% Familjefavoriter": [
+   [
+    "2026-12-22",
+    29.8
    ]
   ],
   "Gröna Tomater (hemmaodlade)": [
@@ -425,6 +455,12 @@
     29.9
    ]
   ],
+  "Mellanmjölk 1,5%": [
+   [
+    "2026-12-22",
+    11.9
+   ]
+  ],
   "Mjölk Längre Hållbarhet 3%": [
    [
     "2026-08-23",
@@ -503,6 +539,12 @@
     188.3
    ]
   ],
+  "Philadelphia Original (färskost)": [
+   [
+    "2026-12-22",
+    99.5
+   ]
+  ],
   "Pizzasalami": [
    [
     "2026-08-23",
@@ -541,6 +583,12 @@
    [
     "2026-12-22",
     23.14
+   ]
+  ],
+  "Rågmjöl Finmalt (Kungsörnen)": [
+   [
+    "2026-12-22",
+    13.93
    ]
   ],
   "Röda Linser": [
@@ -593,6 +641,12 @@
     110.0
    ]
   ],
+  "Ströbröd (Eldorado)": [
+   [
+    "2026-12-22",
+    34.75
+   ]
+  ],
   "Strösocker": [
    [
     "2026-08-23",
@@ -623,6 +677,12 @@
    [
     "2026-12-22",
     9.95
+   ]
+  ],
+  "Sötmandel Hel": [
+   [
+    "2026-12-22",
+    94.75
    ]
   ],
   "Taco Sauce Hot": [
@@ -681,6 +741,18 @@
    [
     "2026-12-22",
     29.9
+   ]
+  ],
+  "Tärnat Bacon (Scan)": [
+   [
+    "2026-12-22",
+    120.72
+   ]
+  ],
+  "Vaniljsocker (Garant)": [
+   [
+    "2026-12-22",
+    67.86
    ]
   ],
   "Vassle Mix&Match XL": [

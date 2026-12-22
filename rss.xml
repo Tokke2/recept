@@ -56,14 +56,6 @@
       <category>brod</category>
     </item>
     <item>
-      <title>Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)</title>
-      <link>https://tokke2.github.io/recept/recept/brod/janssons-frestelse-med-bacon-palsternacka.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/janssons-frestelse-med-bacon-palsternacka.html</guid>
-      <description>Krämig Janssons frestelse där ansjovis är utbytt mot bacon och en del potatis mot palsternacka. Kokas ihop i riskokare (Midea) så potatis och palsternacka blir mjuka och krämiga i mjölk/vatten-badet, sedan gräddas den i airfryer med ströbröd och smör för en gyllene, krispig yta. Klick Turkisk yoghur</description>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
-      <category>brod</category>
-    </item>
-    <item>
       <title>Kanellimpa med fyllning i bakmaskin och airfryer</title>
       <link>https://tokke2.github.io/recept/recept/brod/kanellimpa.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/kanellimpa.html</guid>
@@ -124,6 +116,14 @@
       <link>https://tokke2.github.io/recept/recept/brod/morotsbrod-med-protein-majsmjol.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/morotsbrod-med-protein-majsmjol.html</guid>
       <description>Matigt, saftigt morotsbröd med rivna morötter, proteinpulver och majsmjöl. Mer vetemjöl + extra yoghurt och olja gör det mindre smuligt. Gyllene saftiga skivor med mild morotssmak – perfekt som frukostbröd med smör och ost, eller till soppa. Degen knådas och jäser i bakmaskin och gräddas i avlång fo</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
+    </item>
+    <item>
+      <title>Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/brod/ragbrod-med-yoghurt-protein.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/ragbrod-med-yoghurt-protein.html</guid>
+      <description>Matigt, saftigt rågbröd bakat helt i bakmaskinen. Rågmjöl ger karaktär och färg, vetemjöl ger struktur, Turkisk yoghurt gör brödet saftigt och mjukt, och proteinpulvret ökar proteinhalten. Knaprig skorpa, mjuk krume, håller flera dagar. 1 limpa, ca 14 skivor à 70 g.</description>
       <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
@@ -200,6 +200,14 @@
       <category>deg</category>
     </item>
     <item>
+      <title>Ananaskaka med svartvinbärssylt i riskokare</title>
+      <link>https://tokke2.github.io/recept/recept/efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html</guid>
+      <description>Saftig kaka med ananas och svartvinbärssylt som gräddas i riskokaren. 10 bitar.</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>efterratt</category>
+    </item>
+    <item>
       <title>Mjukglass MAX – 3 Mejerivarianter – Glassmaskin</title>
       <link>https://tokke2.github.io/recept/recept/glass/Mjukglass%20MAX.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/glass/Mjukglass%20MAX.html</guid>
@@ -232,20 +240,12 @@
       <category>saft</category>
     </item>
     <item>
-      <title>Proteinshake med saft (utbytbar) – Glassmaskin</title>
+      <title>Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin</title>
       <link>https://tokke2.github.io/recept/recept/saft/recept_proteinshake_saft.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/saft/recept_proteinshake_saft.html</guid>
-      <description>Frusen proteinshake med valfri saft – ingen förfrysning, klar på ~15 min i GreenPan Frost. 2 portioner, ~210 kcal/port, ~12 kr.</description>
+      <description>Frusen proteinshake med sockerfri Fun Light svartvinbär – ingen förfrysning, klar på ~15 min i GreenPan Frost. 2 portioner, ~210 kcal/port, ~12 kr.</description>
       <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
       <category>saft</category>
-    </item>
-    <item>
-      <title>Dipp med AI-fil som bas och Philadelphia</title>
-      <link>https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html</guid>
-      <description>Krämig dipp där AI-fil (crème fraiche/gräddfil) är basen som ger mild, syrlig konsistens, och Philadelphia gör den tjockare och fylligare. Välj valfri kryddblandning – eller ställ fram kryddor vid sidan om. Värms snabbt i airfryer eller serveras kall. 4 portioner à ca 85 g.</description>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
-      <category>sas</category>
     </item>
   </channel>
 </rss>

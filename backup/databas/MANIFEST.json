@@ -43,14 +43,14 @@
    "sha256": "0dd043736d5d7b9f4f2f132cb221304f2ef8297b838203fe373ea44af0c53b61"
   },
   {
-   "byte": 8536,
+   "byte": 3701,
    "fil": "ingrediens-synk.json",
-   "sha256": "fa54cc086ea603303f32635a9da3bc1a4b272fba81aab30016ee9135e054170e"
+   "sha256": "49b6ef1f2f35900aaa5dee2624010881ee928aa9129ef8e330c5b64964dde94e"
   },
   {
-   "byte": 26103,
+   "byte": 34491,
    "fil": "ingredienser.json",
-   "sha256": "9b97a1216e6d94a6d7e8e8b7a15fa1fb06583f591d1e8fdacb44c1c3fb0a6143"
+   "sha256": "db563a4e7ff4653fc30fdfd877975b7a14f1d1e218135c47bbd9bad7742a7d77"
   },
   {
    "byte": 291,
@@ -68,9 +68,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13814,
+   "byte": 13997,
    "fil": "maskin-recept.json",
-   "sha256": "f6ec20f2c881271d2a68437e4141eae3f269fe472240b3c08b54075f98f60b25"
+   "sha256": "b419754fda28a2c3ff5ba86ef66803558b4181e65fa264ff40c569a2b32ee66a"
   },
   {
    "byte": 1729,
@@ -188,9 +188,9 @@
    "sha256": "94bce2f3d10de77895da517427eb465d667d5d0aa609507aec26a2ad1db4e064"
   },
   {
-   "byte": 8761,
+   "byte": 9660,
    "fil": "prishistorik.json",
-   "sha256": "101ae3e893b4442fcdd7eedf2f875c73b42aadb9b3c445d726ec936c581f29bb"
+   "sha256": "6ec6f3ca591031c0de16750b36c73eaf8c3437621b7914e4a4bd2875a00ae741"
   },
   {
    "byte": 2570,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10167,
+   "byte": 10204,
    "fil": "recept-index.json",
-   "sha256": "ca831904dbfae68cc93455e390e11a4784ebeff3a49a32cc7df025ae9b237be9"
+   "sha256": "9597f15bee3e8d380b6b38d865ccfa5232180cbd0413b1afac2625a09e2fe016"
   },
   {
    "byte": 642,
@@ -208,9 +208,9 @@
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
   },
   {
-   "byte": 33844,
+   "byte": 33856,
    "fil": "some-utkast.json",
-   "sha256": "c3ff8bc7c0383746190c4ad4729c37f55a422446b7c6e3be032835c772205ded"
+   "sha256": "c957a841836b08bbdb054c47a0263cc807039c1dee2af2858edc5bac46a0dd4c"
   },
   {
    "byte": 547290,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1258430
+ "totalt_byte": 1263114
 }

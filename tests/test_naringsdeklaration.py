@@ -59,7 +59,7 @@ krav('socker=100 finns ENBART hos strösocker',
      all(i['socker'] < 100 for i in ing if i['id'] != 'strosocker'))
 fel_energi = []
 for i in ing:
-    if i['kcal'] > 0 and not i.get('alkohol'):
+    if i['kcal'] > 0 and not i.get('alkohol') and not i.get('syra'):   # syra=True = energi ur syror (citronsyra, vinäger) – utan 4/4/9-makron
         est = 4 * i['protein'] + 4 * i['kolhydrat'] + 9 * i['fett']
         if not 0.5 * i['kcal'] <= est <= 1.6 * i['kcal']:
             fel_energi.append('%s (kcal %s, est %s)' % (i['id'], i['kcal'], round(est, 1)))
