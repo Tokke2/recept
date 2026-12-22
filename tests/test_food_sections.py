@@ -63,8 +63,8 @@ krav('risreceptet har kategori=tillbehor',
      'name="recept:kategori" content="tillbehor"' in hr)
 ananaskaka = re.findall(r'href="[^"]*ananaskaka[^"]*"', hr)
 krav('risreceptet har två ananaskaka-länkar', len(ananaskaka) == 2)
-krav('båda ananaskaka-länkarna → ../bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html',
-     len(ananaskaka) == 2 and all('../bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html' in a for a in ananaskaka))
+krav('båda ananaskaka-länkarna → ../efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html (ananaskakan bor i efterratt/ sedan flytten)',
+     len(ananaskaka) == 2 and all('../efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html' in a for a in ananaskaka))
 krav('trasiga "ananaskaka.html"-länkar borta', 'href="ananaskaka.html"' not in hr)
 
 # maträttskopplingen (admin kan koppla riset till rätt del)

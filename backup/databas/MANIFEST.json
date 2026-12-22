@@ -43,9 +43,9 @@
    "sha256": "0dd043736d5d7b9f4f2f132cb221304f2ef8297b838203fe373ea44af0c53b61"
   },
   {
-   "byte": 8534,
+   "byte": 8536,
    "fil": "ingrediens-synk.json",
-   "sha256": "b1c40c63a1589f1990c903bd30cd2a518dd91f1e13884819298153e21ecd6f60"
+   "sha256": "fa54cc086ea603303f32635a9da3bc1a4b272fba81aab30016ee9135e054170e"
   },
   {
    "byte": 25522,
@@ -68,9 +68,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13527,
+   "byte": 13814,
    "fil": "maskin-recept.json",
-   "sha256": "3c428e66b57918c2a8a1cfeb1791060000e0ac6a4ebb69b5a84fa82e0433af5d"
+   "sha256": "971fd111156cb25946eb609212cf26b72b5aa14a68801766cab50bcf963f8df9"
   },
   {
    "byte": 1729,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10173,
+   "byte": 10167,
    "fil": "recept-index.json",
-   "sha256": "9e25ffab8b2e6e2060dc628564148983514d632535abd0a68bcfb7c501236560"
+   "sha256": "ca831904dbfae68cc93455e390e11a4784ebeff3a49a32cc7df025ae9b237be9"
   },
   {
    "byte": 642,
@@ -208,19 +208,19 @@
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
   },
   {
-   "byte": 33838,
+   "byte": 33844,
    "fil": "some-utkast.json",
-   "sha256": "b68f0517ee76532feb227143350b320f7f7ced062e3e60d30c5a48a3b2b22d96"
+   "sha256": "c3ff8bc7c0383746190c4ad4729c37f55a422446b7c6e3be032835c772205ded"
   },
   {
-   "byte": 533445,
+   "byte": 546384,
    "fil": "sprak/de.json",
-   "sha256": "0484cf8e18f511ae043948050418529e68f0ba45b87a981e7dd532044e5fe897"
+   "sha256": "5e56a4d8908a7824e983d8ae346eb8ac3f73cbd90969334f089311a471927931"
   },
   {
-   "byte": 492979,
+   "byte": 505327,
    "fil": "sprak/en.json",
-   "sha256": "de7ad4e8b3bfd258b6442d7156da973d8b957e292824e8689f23d247e74a3984"
+   "sha256": "f841e8054991ab44a03c2581ea6025c3f487077938813cbc1a4e9e234b58d57f"
   },
   {
    "byte": 7410,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1230523
+ "totalt_byte": 1256099
 }

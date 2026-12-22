@@ -52,7 +52,9 @@ NYCKEL = [
     ('proteinshake', 'saft'), ('slush', 'saft'), ('shake', 'saft'), ('smoothie', 'saft'),
     ('saft', 'saft'), ('juice', 'saft'), ('dryck', 'saft'),
     ('mjukglass', 'glass'), ('glass', 'glass'), ('sorbet', 'glass'),
-    ('ananaskaka', 'bakning'), ('våfflor', 'bakning'), ('kaka', 'bakning'),
+    ('ananaskaka', 'efterratt'),   # 🍮 efterrätt (flytt 2026-12-22)
+    ('efterrätt', 'efterratt'), ('dessert', 'efterratt'), ('pudding', 'efterratt'), ('mousse', 'efterratt'),
+    ('våfflor', 'bakning'), ('kaka', 'bakning'),
     ('muffins', 'bakning'), ('muffin', 'bakning'), ('smulpaj', 'bakning'),
     ('pajdeg', 'deg'), ('smuldeg', 'deg'), ('pizzadeg', 'deg'),
     ('tillbehör', 'tillbehor'), ('gröt', 'tillbehor'),
@@ -172,6 +174,11 @@ FLYTT_TABELL = {
     'sylt/syltfyllda-vafflor-i-airfryer.html': ('bakning', 'våfflor = bakning (sylten är fyllning)'),
     'sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html': ('tillbehor', 'gröt = maskinkokt basvara'),
     'ovrigt/squashraggmunk-med-protein.html': ('varmratt', 'raggmunk = maträtt'),
+    # 🍮 Efterrätt-kategorin (ägarens order 2026-12-22, förslag 13):
+    'bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html':
+        ('efterratt', 'ananaskaka = klassisk efterrätt'),
+    # 🐛 felplacerat: ett BRÖD låg i saft/ (ämnesordet "saftig" vilse)
+    'saft/ragbrod-med-yoghurt-protein.html': ('brod', 'rågbröd = bröd'),
 }
 
 SIDA = 'https://tokke2.github.io/recept/'

@@ -39,13 +39,16 @@ print('test_admin_statistik.py')
 
 # ---------- 1) las.json – PIN återställd (engångskodsläge) ----------
 las = json.load(open('json/las.json'))
-krav('PIN nollställd: pin_hash/pin_salt/pin_iter/pin_datum/egen_pin är BORTA',
-     all(k not in las for k in ('pin_hash', 'pin_salt', 'pin_iter', 'pin_datum', 'egen_pin')))
-krav('pin_lage = "aterstalld" (SPEC 301: engångskod → eget PIN-val)',
-     las.get('pin_lage') == 'aterstalld')
-krav('engångskodsläget är KOMPLETT (salt hex + iter + hash)',
-     isinstance(las.get('engangs_salt'), str) and len(las.get('engangs_salt', '')) == 32 and
-     las.get('engangs_iter', 0) >= 100000 and len(las.get('engangs_hash', '')) == 64)
+# SPEC 301-livet: engångskod → eget PIN-val → filen skrivs om till normalt
+# PBKDF2-format ( egen_pin=true ). Mellan-läget pin_lage=aterstalld är
+# förbrukat – testet vaktar HELA kedjan, inte bara mellansteget.
+krav('eget PIN-val genomfört: egen_pin = true',
+     las.get('egen_pin') is True)
+krav('mellan-läget förbrukat: pin_lage/engangs_* är BORTA',
+     all(k not in las for k in ('pin_lage', 'engangs_salt', 'engangs_iter', 'engangs_hash')))
+krav('PIN lagrat i PBKDF2 (kdf + iter >= 100000 + 64-teckens hash)',
+     las.get('pin_kdf') == 'pbkdf2-sha256' and las.get('pin_iter', 0) >= 100000 and
+     len(las.get('pin_hash', '')) == 64)
 krav('aterstalld är ETT LÅS: las_redigering är inte avstängd',
      las.get('las_redigering') is True)
 krav('engångshashen matchar PBKDF2-formatet (kan inte vändas till kod i filen)',

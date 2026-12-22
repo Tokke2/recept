@@ -68,13 +68,6 @@
    ]
   },
   {
-   "namn": "Matyoghurt 10%",
-   "antal": 1,
-   "recept": [
-    "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html"
-   ]
-  },
-  {
    "namn": "Kanel Malen",
    "antal": 1,
    "recept": [
@@ -215,6 +208,20 @@
    ]
   },
   {
+   "namn": "Rågmjöl (fint eller grovt)",
+   "antal": 1,
+   "recept": [
+    "brod/ragbrod-med-yoghurt-protein.html"
+   ]
+  },
+  {
+   "namn": "Kummin eller fänkål (valfri brödkrydda)",
+   "antal": 1,
+   "recept": [
+    "brod/ragbrod-med-yoghurt-protein.html"
+   ]
+  },
+  {
    "namn": "Hemgjord saft/saftkoncentrat",
    "antal": 1,
    "recept": [
@@ -229,6 +236,13 @@
    ]
   },
   {
+   "namn": "Matyoghurt 10%",
+   "antal": 1,
+   "recept": [
+    "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html"
+   ]
+  },
+  {
    "namn": "🥛 Mild yoghurt 3%",
    "antal": 1,
    "recept": [
@@ -240,20 +254,6 @@
    "antal": 1,
    "recept": [
     "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html"
-   ]
-  },
-  {
-   "namn": "Rågmjöl (fint eller grovt)",
-   "antal": 1,
-   "recept": [
-    "saft/ragbrod-med-yoghurt-protein.html"
-   ]
-  },
-  {
-   "namn": "Kummin eller fänkål (valfri brödkrydda)",
-   "antal": 1,
-   "recept": [
-    "saft/ragbrod-med-yoghurt-protein.html"
    ]
   },
   {
