@@ -469,6 +469,23 @@
     "min": 205,
     "moment": "Steg 1 (🤖 auto ur receptets meta)"
    }
+  ],
+  "janssons-frestelse-med-bacon-palsternacka.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 35,
+    "moment": "Steg 4 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 17,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 15,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }

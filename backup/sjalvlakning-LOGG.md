@@ -922,3 +922,19 @@
 | recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| janssons-frestelse-med-bacon-palsternacka.html | ⚡ energidata skapad: midea-mb-fs5017 35 min, cosori-twinfry-10l 17 min, ninja-af500eucp 15 min |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | 🍽️ recept:portioner "4 portioner" ur receptets text (steg11) |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 55 osynkade, 0 tvetydiga, 25 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (62 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
