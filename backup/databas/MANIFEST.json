@@ -48,9 +48,9 @@
    "sha256": "fa54cc086ea603303f32635a9da3bc1a4b272fba81aab30016ee9135e054170e"
   },
   {
-   "byte": 25522,
+   "byte": 26041,
    "fil": "ingredienser.json",
-   "sha256": "507666719af25861042b75b1cc0b684ab4f1515a0a9281d97d42881625e3318c"
+   "sha256": "05bac3e64537912e1f28ecce239ebfc1feff14dc4bc9b7b79e90edce897413cb"
   },
   {
    "byte": 291,
@@ -70,7 +70,7 @@
   {
    "byte": 13814,
    "fil": "maskin-recept.json",
-   "sha256": "971fd111156cb25946eb609212cf26b72b5aa14a68801766cab50bcf963f8df9"
+   "sha256": "f6ec20f2c881271d2a68437e4141eae3f269fe472240b3c08b54075f98f60b25"
   },
   {
    "byte": 1729,
@@ -213,14 +213,14 @@
    "sha256": "c3ff8bc7c0383746190c4ad4729c37f55a422446b7c6e3be032835c772205ded"
   },
   {
-   "byte": 546384,
+   "byte": 547290,
    "fil": "sprak/de.json",
-   "sha256": "5e56a4d8908a7824e983d8ae346eb8ac3f73cbd90969334f089311a471927931"
+   "sha256": "922992957043f21cce3d73722e0290657b6abc42644618b28d1ca46e4ad36377"
   },
   {
-   "byte": 505327,
+   "byte": 506171,
    "fil": "sprak/en.json",
-   "sha256": "f841e8054991ab44a03c2581ea6025c3f487077938813cbc1a4e9e234b58d57f"
+   "sha256": "ee69980fdf5d1eb487e948a79a48db53b053ceebb8cd0f515e21d6ca7bcb3d49"
   },
   {
    "byte": 7410,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1256099
+ "totalt_byte": 1258368
 }

@@ -4371,14 +4371,24 @@
   "Yoghurt på pastöriserad ko-/get-/sojamjölk. Yoghurtpotten i formen UTAN lock; knådarmen bort. Kan inte fördröjas.": "Joghurt auf pasteurisierter Kuh-/Ziegen-/Sojamilch. Der Joghurtbecher in der Form OHNE Deckel; Knetarm weg. Kann nicht verzögert werden.",
   "Yoghurt- & kvarg-pott ingår (program 18–20)": "Joghurt- und Quarktopf inklusive (Programm 18–20)",
   "Yoghurt/kvarg (18–20): ta BORT knådarmen och sätt yoghurtpotten i formen (kvarg-filtret vid program 20)": "Joghurt/Quark (18–20): Den Knetarm ENTFERNEN und den Joghurtbecher in die Form stellen (den Quarkfilter bei Programm 20).",
-  "Ånga & het luft ur locket vid program 15–17 (gröt/flingor/sylt) – öppna försiktigt": "Dampf & Heißluft aus dem Deckel für Programme 15–17 (Brei/Müsli/Marmelade) – vorsichtig öffnen"
+  "Ånga & het luft ur locket vid program 15–17 (gröt/flingor/sylt) – öppna försiktigt": "Dampf & Heißluft aus dem Deckel für Programme 15–17 (Brei/Müsli/Marmelade) – vorsichtig öffnen",
+  "15 g (≈ 5 g torrjäst)": "15 g (≈ 5 g Trockenhefe)",
+  "205 min": "205 Min",
+  "5 g (≈ 2 g torrjäst)": "5 g (≈ 2 g Trockenhefe)",
+  "~1.88 kWh": "~1,88 kWh",
+  "~4,70 kr": "~ 4,70 SEK",
+  "⚖️ ×1 · 🍞 14 skivor à 54 g · 🔥 101 kcal/skiva": "⚖️ ×1 · 🍞 14 Scheiben à 54 g · 🔥 101 kcal/Scheibe",
+  "🥣 Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver": "🥣 Reisbrei im Backautomaten mit türkischem Joghurt und Proteinpulver",
+  "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin": "🧃 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten",
+  "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin – Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Roggenbrot mit türkischem Joghurt und Proteinpulver im Backautomaten – Clatronic BBA 3774 | Meine Maschinenküche",
+  "Sötmandel Hel": "Süße Mandel ganz"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4370,
+ "_auto_genererade": 4380,
  "_handfixade": [
   "Auto",
   "A–Ö",
