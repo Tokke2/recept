@@ -35,7 +35,7 @@
     "emoji": "🥗"
    },
    {
-    "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
+    "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
     "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
     "emoji": "🥔"
    },
@@ -90,6 +90,11 @@
     "emoji": "🥔"
    },
    {
+    "fil": "sas/rostade-kalrotsstavar.html",
+    "namn": "Rostade kålrotsstavar i airfryer",
+    "emoji": "🧡"
+   },
+   {
     "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
     "namn": "Rostbröd (limpa) för smörgåsgrill – Bakmaskin",
     "emoji": "🍞"
@@ -137,7 +142,7 @@
     "emoji": "🥗"
    },
    {
-    "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
+    "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
     "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
     "emoji": "🥔"
    },
@@ -170,6 +175,11 @@
     "fil": "bakning/potatismuffins.html",
     "namn": "Potatismuffins i airfryer",
     "emoji": "🥔"
+   },
+   {
+    "fil": "sas/rostade-kalrotsstavar.html",
+    "namn": "Rostade kålrotsstavar i airfryer",
+    "emoji": "🧡"
    },
    {
     "fil": "bakning/syltfyllda-vafflor-i-airfryer.html",
@@ -284,6 +294,13 @@
     "emoji": "🫙"
    }
   ],
+  "klaif-pizzaugn": [
+   {
+    "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
+    "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
+    "emoji": "🍕"
+   }
+  ],
   "midea-mb-fs5017": [
    {
     "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
@@ -301,7 +318,7 @@
     "emoji": "🫙"
    },
    {
-    "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
+    "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
     "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
     "emoji": "🥔"
    },
@@ -314,13 +331,6 @@
     "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
     "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
     "emoji": "🍲"
-   }
-  ],
-  "klaif-pizzaugn": [
-   {
-    "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
-    "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
-    "emoji": "🍕"
    }
   ],
   "ninja-detect-power": [
@@ -363,7 +373,7 @@
    },
    {
     "fil": "saft/recept_proteinshake_saft.html",
-    "namn": "Proteinshake med saft (utbytbar) – Glassmaskin",
+    "namn": "Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin",
     "emoji": "🥤"
    }
   ],
@@ -423,6 +433,11 @@
   {
    "fil": "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
    "namn": "frysbar tomatsas pa egna tomater squash lok vitlok",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
+   "namn": "janssons frestelse med bacon palsternacka",
    "emoji": "🍽️"
   },
   {
