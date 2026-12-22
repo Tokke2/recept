@@ -213,14 +213,14 @@
    "sha256": "b68f0517ee76532feb227143350b320f7f7ced062e3e60d30c5a48a3b2b22d96"
   },
   {
-   "byte": 533445,
+   "byte": 546384,
    "fil": "sprak/de.json",
-   "sha256": "0484cf8e18f511ae043948050418529e68f0ba45b87a981e7dd532044e5fe897"
+   "sha256": "5e56a4d8908a7824e983d8ae346eb8ac3f73cbd90969334f089311a471927931"
   },
   {
-   "byte": 492979,
+   "byte": 505327,
    "fil": "sprak/en.json",
-   "sha256": "de7ad4e8b3bfd258b6442d7156da973d8b957e292824e8689f23d247e74a3984"
+   "sha256": "f841e8054991ab44a03c2581ea6025c3f487077938813cbc1a4e9e234b58d57f"
   },
   {
    "byte": 7410,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1230523
+ "totalt_byte": 1255810
 }
