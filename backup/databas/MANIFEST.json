@@ -63,9 +63,9 @@
    "sha256": "7b2738e47d09d063558ff79f1268bb5896b0f9b1eead1f3411827df76c18fed0"
   },
   {
-   "byte": 663,
+   "byte": 595,
    "fil": "las.json",
-   "sha256": "86febc914978f4c390ae725a597211c200d7b915f896a191a177be3b3cd73a08"
+   "sha256": "bc1a32bdbbf54646d3768244f5a5db4b52a99505347539f56c8a44a1594ead9c"
   },
   {
    "byte": 12933,
@@ -229,5 +229,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1201482
+ "totalt_byte": 1201414
 }

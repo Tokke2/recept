@@ -694,10 +694,16 @@ window.__MK_UNDERKAT = {
    namnrymd mitt-maskinkok-tokke2). INGEN spårning av personer –
    bara en siffra per sida. Ärlighetsregler:
    · räknar ENDAST på tokke2.github.io (aldrig förhandsvisningar)
-   · 1 räkning per sida och webbläsarsession (sessionStorage)
-   · det är SIDVISNINGAR, inte unika besökare – adminpanelen
-     skriver ut det klartext.
-   Nyckelformat: besok-total + besok-<slug> där sluggen byggs av
+   · SIDVISNINGAR: 1 räkning per sida och webbläsarsession
+     (sessionStorage) → besok-total + besok-<slug>
+   · UNIKA BESÖKARE (ägarens order 2026-12-20): 1 räkning per
+     besökare & DAG (localStorage-datumvakt) → unik-total +
+     unik-<slug>. Blockerad localStorage (privatläge) = ingen
+     räkning – ärligare än att över-räkna.
+   · INSTALLERADE APPAR (PWA): 'appinstalled' → app-install-total
+     (Android/desktop Chrome & Edge; iOS Safari saknar eventet och
+     kan tyvärr inte mätas – adminpanelen skriver ut det).
+   Nyckelformat: besok-/unik-<slug> där sluggen byggs av
    __MK_BESOK_SLUG (exporteras – adminpanelen MÅSTE bygga samma).
    ============================================================ */
 (function () {
@@ -715,14 +721,30 @@ window.__MK_UNDERKAT = {
   window.__MK_BESOK_SLUG = besokSlug;
   if (location.hostname !== 'tokke2.github.io') return;   /* räkna aldrig test/preview */
   var sida = besokSlug(decodeURIComponent(location.pathname.replace(/^\/recept\//, '')));
+  var API = 'https://abacus.jasoncameron.dev/hit/mitt-maskinkok-tokke2/';
+  /* sidvisningar: 1 per session & sida */
   try {
     var nyckel = 'mk-hit:' + sida;
-    if (sessionStorage.getItem(nyckel)) return;            /* 1 per session & sida */
-    sessionStorage.setItem(nyckel, '1');
+    if (!sessionStorage.getItem(nyckel)) {
+      sessionStorage.setItem(nyckel, '1');
+      try { fetch(API + 'besok-total'); } catch (e) {}
+      try { fetch(API + 'besok-' + sida); } catch (e) {}
+    }
   } catch (e) {}
-  var API = 'https://abacus.jasoncameron.dev/hit/mitt-maskinkok-tokke2/';
-  try { fetch(API + 'besok-total'); } catch (e) {}
-  try { fetch(API + 'besok-' + sida); } catch (e) {}
+  /* 🆕 unika besökare: 1 per besökare & dag (localStorage-datumvakt) */
+  try {
+    var dag = new Date().toISOString().slice(0, 10);
+    var uk = 'mk-unik:' + sida;
+    if (localStorage.getItem(uk) !== dag) {
+      localStorage.setItem(uk, dag);
+      try { fetch(API + 'unik-total'); } catch (e) {}
+      try { fetch(API + 'unik-' + sida); } catch (e) {}
+    }
+  } catch (e) {}
+  /* 🆕 installerade appar (PWA): en räkning per faktisk installation */
+  window.addEventListener('appinstalled', function () {
+    try { fetch(API + 'app-install-total'); } catch (e) {}
+  });
 })();
 
 /* ============================================================

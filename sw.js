@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v293';   /* 📋 deklarationen på ALLA recept: fallback-kort vid <2 träffar + underskattad-märkning */
+const VERSION = 'maskinkok-v294';   /* 📈 unika besökare + PWA-installräknare + per-bild-räknare i lightboxen */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
