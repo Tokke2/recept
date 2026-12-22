@@ -1,6 +1,6 @@
 {
  "_plats": "/backup/databas/MANIFEST.json (BACKUPROBOTEN – rullande backup av json/, fylls på: samma vägar skrivs över, inga nya daterade arkiv)",
- "antal": 45,
+ "antal": 46,
  "filer": [
   {
    "byte": 2101,
@@ -78,9 +78,9 @@
    "sha256": "906161a4f65539abcbc12cfdd613699cd3a60de7abd0bce00e6608fc0508bdff"
   },
   {
-   "byte": 425,
+   "byte": 461,
    "fil": "maskiner-index.json",
-   "sha256": "5bc4207a7cf3026079b774e0e5883f99b07b97be1bb3403f49fdbdca7776f883"
+   "sha256": "c7e734733869007d279cebaddeafd3737b70562063cdc8f2cf5b2fe9fa43ae69"
   },
   {
    "byte": 7495,
@@ -146,6 +146,11 @@
    "byte": 1525,
    "fil": "maskiner/silonn-ismaskin.json",
    "sha256": "c448d4e1c56e351a6484cf80785f1e872a49607f61f019b12e1556c147f0a11e"
+  },
+  {
+   "byte": 10309,
+   "fil": "maskiner/tefal-pain-delices-pf240e.json",
+   "sha256": "c75659d9dd69edf59b255e4aadb60c3f7e9d8632fbc978c8582481892d479dbd"
   },
   {
    "byte": 1641,
@@ -229,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1201414
+ "totalt_byte": 1211759
 }
