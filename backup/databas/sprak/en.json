@@ -4223,7 +4223,14 @@
   "Yoghurt på pastöriserad ko-/get-/sojamjölk. Yoghurtpotten i formen UTAN lock; knådarmen bort. Kan inte fördröjas.": "Yoghurt on pasteurized cow/goat/soy milk. The yogurt pot in the form WITHOUT lid; kneading arm away. Cannot be delayed.",
   "Yoghurt- & kvarg-pott ingår (program 18–20)": "Yoghurt & quark pot included (programme 18–20)",
   "Yoghurt/kvarg (18–20): ta BORT knådarmen och sätt yoghurtpotten i formen (kvarg-filtret vid program 20)": "Yogurt/curd (18–20): REMOVE the kneading arm and place the yogurt pot in the mold (the curd filter at program 20)",
-  "Ånga & het luft ur locket vid program 15–17 (gröt/flingor/sylt) – öppna försiktigt": "Steam & hot air from the lid for programs 15–17 (porridge/cereal/jam) – open carefully"
+  "Ånga & het luft ur locket vid program 15–17 (gröt/flingor/sylt) – öppna försiktigt": "Steam & hot air from the lid for programs 15–17 (porridge/cereal/jam) – open carefully",
+  "15 g (≈ 5 g torrjäst)": "15 g (≈ 5 g dry yeast)",
+  "5 g (≈ 2 g torrjäst)": "5 g (≈ 2 g dry yeast)",
+  "~4,70 kr": "~ SEK 4.70",
+  "⚖️ ×1 · 🍞 14 skivor à 54 g · 🔥 101 kcal/skiva": "⚖️ ×1 · 🍞 14 slices of 54 g · 🔥 101 kcal/slice",
+  "🥣 Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver": "🥣 Rice porridge in a baking machine with Turkish yogurt and protein powder",
+  "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin": "🧃 Rye bread with Turkish yogurt and protein powder in a baking machine",
+  "🧃 Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin – Clatronic BBA 3774 | Mitt Maskinkök": "🧃 Rye bread with Turkish yogurt and protein powder in a baking machine - Clatronic BBA 3774 | My Machine Kitchen"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4233,7 +4240,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4222,
+ "_auto_genererade": 4229,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
