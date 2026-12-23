@@ -2,7 +2,7 @@
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
   "rader": 321,
-  "osynkade": 20,
+  "osynkade": 17,
   "tvetydiga": 1,
   "oanvanda": 25
  },
@@ -122,31 +122,10 @@
    ]
   },
   {
-   "namn": "Squash, egen, med skal",
-   "antal": 1,
-   "recept": [
-    "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html"
-   ]
-  },
-  {
    "namn": "Kålrot",
    "antal": 1,
    "recept": [
-    "sas/rostade-kalrotsstavar.html"
-   ]
-  },
-  {
-   "namn": "Squash (egen, i 4 mm remsor på längden)",
-   "antal": 1,
-   "recept": [
-    "snacks/squash-chips-i-torkautomat.html"
-   ]
-  },
-  {
-   "namn": "Squash (egen, riven, väl urkramad)",
-   "antal": 1,
-   "recept": [
-    "varmratt/squashraggmunk-med-protein.html"
+    "snacks/rostade-kalrotsstavar.html"
    ]
   }
  ],

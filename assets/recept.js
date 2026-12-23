@@ -304,6 +304,25 @@
     }
     return out.slice(0, 3);
   }
+  /* ⏱️ KLICKBARA STEGTIDER (ägarens önskan 2026-12-23): tider i steget
+     ("20 minuter", "1:05 h", "45 min") blir knappar som startar
+     multitimern direkt – samma motor som ⏲️-raden. */
+  function klickTider(html, plain) {
+    var tider = findTimes(plain);
+    if (!tider.length) return html;
+    var ut = html;
+    tider.forEach(function (t) {
+      var i = ut.indexOf(t.label);
+      if (i === -1) return;
+      var btn = '<button class="cmTid" data-sec="' + t.sec + '" data-label="' +
+        t.label.replace(/"/g, '&quot;') + '" title="Starta timer ' + t.label + '" ' +
+        'style="background:rgba(39,174,96,.25);border:1px solid rgba(255,255,255,.5);color:inherit;' +
+        'border-radius:8px;padding:1px 8px;cursor:pointer;font:inherit;font-weight:700;">⏲️ ' +
+        t.label + '</button>';
+      ut = ut.slice(0, i) + btn + ut.slice(i + t.label.length);
+    });
+    return ut;
+  }
   /* ============================================================
      ⏲️ MULTITIMER (roadmap 3): FLERA namngivna timers samtidigt
      ("Jäsning 90 min" + "Förvärmning 15 min"). Överlever steg-
@@ -517,6 +536,7 @@
           (RostAPI ? '<button id="cmRost" style="' + miniBtn() + '">🎙️</button>' : '') +
           (window.__MK_RADIO ? '<button id="cmRadio" title="📻 Köksradio – bakgrundsmusik" style="' + miniBtn() + '">📻</button>' : '') +
           (ingHTML ? '<button id="cmIng" style="' + miniBtn() + '">🧾</button>' : '') +
+          '<button id="cmDela" title="📤 Dela receptet" style="' + miniBtn() + '">📤</button>' +
           '<button id="cmClose" style="' + miniBtn() + '">✕</button>' +
         '</div>' +
       '</div>' +
@@ -546,7 +566,7 @@
       /* margin:auto 0 istället för justify-content:center → toppen klipps
          ALDRIG bort vid stor zoom (flex-centrering + overflow-bugg) */
       '<div style="flex:1;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;">' +
-        '<div style="margin:auto 0;font-size:calc(clamp(1.5rem,4.5vw,2.5rem)*' + fontScale + ');line-height:1.35;font-weight:600;">' + s.text + '</div>' +
+        '<div style="margin:auto 0;font-size:calc(clamp(1.5rem,4.5vw,2.5rem)*' + fontScale + ');line-height:1.35;font-weight:600;">' + klickTider(s.text, s.plain) + '</div>' +
         (function () {
           if (s.isIngredients) return '';
           var used = ingredientsInStep(s.plain);
@@ -592,6 +612,28 @@
         '<button id="cmIngClose" style="background:#2c3e50;color:#fff;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;">✕</button></div>' + renTabellHtml() + '</div>' : '');
 
     /* Händelser */
+    /* ⏱️ klick på en stegtid → starta timern direkt (önskan 2026-12-23) */
+    overlay.querySelectorAll('.cmTid').forEach(function (b) {
+      b.onclick = function () {
+        var sec = parseInt(b.getAttribute('data-sec'), 10);
+        var lbl = b.getAttribute('data-label') || 'Timer';
+        startTimer(sec, lbl);
+        if (window.__MK_TOAST) window.__MK_TOAST('⏲️ Timer startad: ' + lbl);
+      };
+    });
+    /* 📤 DELA från kockläget (ägarens önskan 2026-12-23): Web Share med
+       receptets länk; utan delningsark → kopiera + bekräftelse. */
+    var delaBtn = overlay.querySelector('#cmDela');
+    if (delaBtn) delaBtn.onclick = function () {
+      var t = (document.querySelector('meta[name="recept:namn"]') || {}).content || document.title || 'Mitt Maskinkök';
+      if (navigator.share) {
+        navigator.share({ title: t, url: location.href }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(location.href).then(function () {
+          if (window.__MK_TOAST) window.__MK_TOAST('🔗 Länken kopierad – dela den med vem du vill!');
+        }).catch(function () {});
+      }
+    };
     overlay.querySelector('#cmClose').onclick = close;
     /* 📻 Köksradio (roadmap 75): knapp + ommålning av panelen efter stegbyte */
     var radioBtn = overlay.querySelector('#cmRadio');

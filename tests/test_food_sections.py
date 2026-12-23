@@ -37,10 +37,10 @@ krav('baconmuffins har kategori=bakning',
 krav('baconmuffins PLATS-kommentar pekar på bakning',
      'PLATS: /recept/bakning/baconmuffins-med-turkisk-yoghurt.html' in html_b)
 
-# ── krav 26: gamla adressen = omdirigering, inte i index/sitemap ──
-stub = open(GAM_BACON, encoding='utf-8').read() if os.path.exists(GAM_BACON) else ''
-krav('gamla baconmuffins-adressen är en stub/omdirigering',
-     'STUB - receptet har flyttat' in stub and 'bakning/baconmuffins' in stub)
+# ── krav 26 (uppdaterad 2026-12-23, ägarens order "5,6 ta bort"):
+#     stubb-resterna i saft/ är RADERADE – gamla adressen ska inte finnas ──
+krav('gamla baconmuffins-adressen (saft-stubben) är raderad',
+     not os.path.exists(GAM_BACON))
 idx = json.load(open('json/recept-index.json', encoding='utf-8'))
 filer = [r['fil'] for r in idx['recept']]
 krav('gamla baconmuffins-adressen finns INTE i index',

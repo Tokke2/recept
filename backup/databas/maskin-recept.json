@@ -90,7 +90,7 @@
     "emoji": "🥔"
    },
    {
-    "fil": "sas/rostade-kalrotsstavar.html",
+    "fil": "snacks/rostade-kalrotsstavar.html",
     "namn": "Rostade kålrotsstavar i airfryer",
     "emoji": "🧡"
    },
@@ -177,7 +177,7 @@
     "emoji": "🥔"
    },
    {
-    "fil": "sas/rostade-kalrotsstavar.html",
+    "fil": "snacks/rostade-kalrotsstavar.html",
     "namn": "Rostade kålrotsstavar i airfryer",
     "emoji": "🧡"
    },
@@ -355,6 +355,13 @@
     "emoji": "🥔"
    }
   ],
+  "ninja-nc502eu": [
+   {
+    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
+    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
+    "emoji": "🫙"
+   }
+  ],
   "greenpan-frost": [
    {
     "fil": "saft/Ananas_Rom_Yoghurt_Slush.html",
@@ -367,7 +374,7 @@
     "emoji": "🐶"
    },
    {
-    "fil": "glass/Mjukglass MAX.html",
+    "fil": "glass/mjukglass-max.html",
     "namn": "Mjukglass MAX – 3 Mejerivarianter – Glassmaskin",
     "emoji": "🍦"
    },
@@ -375,13 +382,6 @@
     "fil": "saft/recept_proteinshake_saft.html",
     "namn": "Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin",
     "emoji": "🥤"
-   }
-  ],
-  "ninja-nc502eu": [
-   {
-    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
-    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
-    "emoji": "🫙"
    }
   ],
   "vevor-sus420": [
@@ -421,11 +421,6 @@
    "emoji": "🍽️"
   },
   {
-   "fil": "saft/baconmuffins-med-turkisk-yoghurt.html",
-   "namn": "baconmuffins med turkisk yoghurt",
-   "emoji": "🍽️"
-  },
-  {
    "fil": "sas/dipp-med-ai-fil-philadelphia.html",
    "namn": "Dipp med AI-fil som bas och Philadelphia",
    "emoji": "🫙"
@@ -451,13 +446,8 @@
    "emoji": "🍽️"
   },
   {
-   "fil": "saft/morotsbrod-med-protein-majsmjol.html",
-   "namn": "morotsbrod med protein majsmjol",
-   "emoji": "🍽️"
-  },
-  {
-   "fil": "saft/morotssockerkaka-med-ai-fil-protein.html",
-   "namn": "morotssockerkaka med ai fil protein",
+   "fil": "glass/Mjukglass MAX.html",
+   "namn": "Mjukglass MAX",
    "emoji": "🍽️"
   },
   {
@@ -473,6 +463,11 @@
   {
    "fil": "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
    "namn": "risgrynsgrot i bakmaskin allt kokat med",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "sas/rostade-kalrotsstavar.html",
+   "namn": "rostade kalrotsstavar",
    "emoji": "🍽️"
   },
   {

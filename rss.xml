@@ -6,173 +6,45 @@
     <link>https://tokke2.github.io/recept/</link>
     <description>Verifierade recept för kökets maskiner – bakmaskin, airfryer, riskokare, blender med flera. De 30 senaste recepten.</description>
     <language>sv</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
-      <title>Ananaskaka med svartvinbärssylt i riskokare</title>
-      <link>https://tokke2.github.io/recept/recept/efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html</guid>
-      <description>Saftig kaka med ananas och svartvinbärssylt som gräddas i riskokaren. 10 bitar.</description>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
-      <category>efterratt</category>
-    </item>
-    <item>
-      <title>Rostade kålrotsstavar i airfryer</title>
-      <link>https://tokke2.github.io/recept/recept/sas/rostade-kalrotsstavar.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/sas/rostade-kalrotsstavar.html</guid>
-      <description>Söta, krispiga kålrotsstavar rostadade i airfryer – ett smakrikare alternativ till klyftpotatis. Kålroten blir naturligt söt när den rostas och får en knaprig yta med mjukt innanmäte. 3 portioner à ca 220 g.</description>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
-      <category>sas</category>
-    </item>
-    <item>
-      <title>Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)</title>
-      <link>https://tokke2.github.io/recept/recept/varmratt/janssons-frestelse-med-bacon-palsternacka.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/varmratt/janssons-frestelse-med-bacon-palsternacka.html</guid>
-      <description>Krämig Janssons frestelse där ansjovis är utbytt mot bacon och en del potatis mot palsternacka. Kokas ihop i riskokare (Midea) så potatis och palsternacka blir mjuka och krämiga i mjölk/vatten-badet, sedan gräddas den i airfryer med ströbröd och smör för en gyllene, krispig yta. Klick Turkisk yoghur</description>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
-      <category>varmratt</category>
-    </item>
-    <item>
-      <title>Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver</title>
-      <link>https://tokke2.github.io/recept/recept/tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html</guid>
-      <description>Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – vatten, mjölk, yoghurt, proteinpulver, ris och mandel. Apelsin/clementin läggs på som tillbehör på tallriken. 3 portioner à ca 320 g.</description>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
-      <category>tillbehor</category>
-    </item>
-    <item>
-      <title>Morotsbröd med protein och majsmjöl</title>
-      <link>https://tokke2.github.io/recept/recept/brod/morotsbrod-med-protein-majsmjol.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/morotsbrod-med-protein-majsmjol.html</guid>
-      <description>Matigt, saftigt morotsbröd med rivna morötter, proteinpulver och majsmjöl. Mer vetemjöl + extra yoghurt och olja gör det mindre smuligt. Gyllene saftiga skivor med mild morotssmak – perfekt som frukostbröd med smör och ost, eller till soppa. Degen knådas och jäser i bakmaskin och gräddas i avlång fo</description>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
-      <category>brod</category>
-    </item>
-    <item>
-      <title>Dipp med AI-fil som bas och Philadelphia</title>
-      <link>https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html</guid>
-      <description>Krämig dipp där AI-fil (crème fraiche/gräddfil) är basen som ger mild, syrlig konsistens, och Philadelphia gör den tjockare och fylligare. Välj valfri kryddblandning – eller ställ fram kryddor vid sidan om. Värms snabbt i airfryer eller serveras kall. 4 portioner à ca 85 g.</description>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
-      <category>sas</category>
+      <title>Äpplekaka i riskokare</title>
+      <link>https://tokke2.github.io/recept/recept/bakning/applekaka-i-riskokare.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/bakning/applekaka-i-riskokare.html</guid>
+      <description>45 ingredienser · 0 steg</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>bakning</category>
     </item>
     <item>
       <title>Baconmuffins med Turkisk yoghurt i airfryer</title>
       <link>https://tokke2.github.io/recept/recept/bakning/baconmuffins-med-turkisk-yoghurt.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/bakning/baconmuffins-med-turkisk-yoghurt.html</guid>
       <description>Salta, saftiga baconmuffins med färdigtorkad/lufttorkad bacon och Turkisk yoghurt för extra saftighet. Ingen jäst – bakpulver ger lyftet. Smeten mixas i blender och gräddas i muffinsformar i airfryer. Perfekta till frukost, mellanmål eller tillbehör. 9 st à ca 75 g.</description>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>bakning</category>
     </item>
     <item>
-      <title>Kokt ris i riskokare – 500 g ris, 1000 g vatten</title>
-      <link>https://tokke2.github.io/recept/recept/tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html</guid>
-      <description>Enkelt och alltid jämnt kokt ris: 1 del ris på 2 delar vatten, med en nypa salt. Perfekt bas till grytor, wok, köttfärssås eller som den är.</description>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <category>tillbehor</category>
+      <title>Morotssockerkaka med AI-fil och proteinpulver</title>
+      <link>https://tokke2.github.io/recept/recept/bakning/morotssockerkaka-med-ai-fil-protein.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/bakning/morotssockerkaka-med-ai-fil-protein.html</guid>
+      <description>Saftig morotssockerkaka där AI-filen gör den extra fuktig och proteinpulvret ökar proteinhalten. Ingen jäst – bakpulver ger lyft. Smeten kan mixas i blender eller bakmaskin (Cake 6 min) och gräddas i rund form i airfryer. 1 kaka, ca 10 bitar à 85 g.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>bakning</category>
     </item>
     <item>
       <title>Potatismuffins i airfryer</title>
       <link>https://tokke2.github.io/recept/recept/bakning/potatismuffins.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/bakning/potatismuffins.html</guid>
       <description>Salta, matiga muffins på riven potatis och ost – som små potatiskakor i muffinsform. Ingen jäst, bakpulver ger lyft. Perfekta till frukost, tillbehör eller mellanmål. Smeten mixas i blender och gräddas i airfryer. 9 st à ca 85 g.</description>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>bakning</category>
-    </item>
-    <item>
-      <title>Kanellimpa med fyllning i bakmaskin och airfryer</title>
-      <link>https://tokke2.github.io/recept/recept/brod/kanellimpa.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/kanellimpa.html</guid>
-      <description>Saftig söt vetelimpa med kanel- och sockerfyllning virvad inuti – som en stor kanelbulle i limpform. Degen knådas och jäser i bakmaskin (kalla ingredienser direkt från kylen), rullas med fyllning och gräddas hel i avlång limpform i airfryer. Skärs i skivor efteråt. 1 limpa, ca 12 skivor à 75 g.</description>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
-      <category>brod</category>
     </item>
     <item>
       <title>Syltfyllda våfflor i airfryer</title>
       <link>https://tokke2.github.io/recept/recept/bakning/syltfyllda-vafflor-i-airfryer.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/bakning/syltfyllda-vafflor-i-airfryer.html</guid>
       <description>Frasiga våfflor med en gömd syltficka i mitten, gräddade i silikonvåffelform i airfryer. Ingen våffeljärn, ingen jäst – bara snabb smet med bikarbonat och yoghurt som ger frasigt resultat. 6 våfflor à ca 130 g.</description>
-      <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
-      <category>bakning</category>
-    </item>
-    <item>
-      <title>Pajdeg i bakmaskin</title>
-      <link>https://tokke2.github.io/recept/recept/deg/pajdeg-i-bakmaskin.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/pajdeg-i-bakmaskin.html</guid>
-      <description>Knaprig smördeg/pajdeg som bara blandas i bakmaskinen – ingen nypning för hand. Knådas 6 min på Cake-programmets första knådfas, vila i kyl, gräddas klar i airfryer eller ugn. Till 1 pajform ca 18–20 cm.</description>
-      <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
-      <category>deg</category>
-    </item>
-    <item>
-      <title>Klassisk hamburgdressing – Blender</title>
-      <link>https://tokke2.github.io/recept/recept/sas/klassisk-hamburgdressing.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/sas/klassisk-hamburgdressing.html</guid>
-      <description>Klassisk, krämig hamburgdressing med sötma från gurka och en touch av vitlök – passar till hamburgare, pommes, dipp, sallader, wraps, pulled pork och det mesta annat. Konserverad med citronsyra – håller 2–3 veckor i kyl. 8 portioner à ca 41 g.</description>
-      <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
-      <category>sas</category>
-    </item>
-    <item>
-      <title>Pizzadeg i bakmaskin – 4 × 250 g (utan protein)</title>
-      <link>https://tokke2.github.io/recept/recept/deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html</guid>
-      <description>Klassisk pizzadeg utan proteinpulver med vatten och 30 g majsmjöl, max 62% hydrering – knådas och jäser i bakmaskinen, gräddas i pizzaugnen. 4 degbollar à 250 g, alla mängder jämna tiotal.</description>
-      <pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
-      <category>deg</category>
-    </item>
-    <item>
-      <title>Squashraggmunk med protein – Air Fryer</title>
-      <link>https://tokke2.github.io/recept/recept/varmratt/squashraggmunk-med-protein.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/varmratt/squashraggmunk-med-protein.html</guid>
-      <description>Lättare raggmunkskaka på riven urkramad squash med proteinpulver – bakad i djup form i airfryer, smet mixas i blender. 2 portioner.</description>
-      <pubDate>Sat, 17 Oct 2026 12:00:00 +0000</pubDate>
-      <category>varmratt</category>
-    </item>
-    <item>
-      <title>Krispigt grekiskt lantbröd (limpa) i bakmaskin</title>
-      <link>https://tokke2.github.io/recept/recept/brod/krispigt-grekiskt-lantbrod-bakmaskin.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/krispigt-grekiskt-lantbrod-bakmaskin.html</guid>
-      <description>Grekiskt lantbröd med yoghurt och torra kryddor – helt i bakmaskinen: knådning, jäsning och gräddning, med vattenånga och extra eftergräddning för krispig skorpa. 1 limpa (~720 g).</description>
-      <pubDate>Sun, 04 Oct 2026 12:00:00 +0000</pubDate>
-      <category>brod</category>
-    </item>
-    <item>
-      <title>Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp;amp; hemgjord sylt</title>
-      <link>https://tokke2.github.io/recept/recept/glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html</guid>
-      <description>Anpassad för Ninja CREAMi Deluxe (NC502EU) med dess 700 ml-tumblers.</description>
-      <pubDate>Sat, 03 Oct 2026 12:00:00 +0000</pubDate>
-      <category>glass</category>
-    </item>
-    <item>
-      <title>Squash-chips i torkautomat</title>
-      <link>https://tokke2.github.io/recept/recept/snacks/squash-chips-i-torkautomat.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/snacks/squash-chips-i-torkautomat.html</guid>
-      <description>Krispiga squash-chips skivade på längden, 4 mm tjocka, med salt och lite olja – torkade i mattorken. 2 portioner.</description>
-      <pubDate>Sat, 03 Oct 2026 12:00:00 +0000</pubDate>
-      <category>snacks</category>
-    </item>
-    <item>
-      <title>Helstekt fläskytterfilé i airfryer – 800 g, kallskuren med köttslicer</title>
-      <link>https://tokke2.github.io/recept/recept/varmratt/helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/varmratt/helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html</guid>
-      <description>Ger ca 8 portioner à 100 g rå (efter tillagning och skivning ca 600 g färdigt).</description>
-      <pubDate>Sat, 03 Oct 2026 12:00:00 +0000</pubDate>
-      <category>varmratt</category>
-    </item>
-    <item>
-      <title>Pulled kycklinggryta med rotfrukter &amp;amp; vita bönor – Riskokare</title>
-      <link>https://tokke2.github.io/recept/recept/varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html</guid>
-      <description>Mustig pulled kycklinggryta där kycklingen långkokas med lök och passerade tomater, sedan dras isär med elvisp och blandas med skivade rotfrukter och vita bönor i tomatsås. 8 portioner, ~440 kcal/portion.</description>
-      <pubDate>Sat, 03 Oct 2026 12:00:00 +0000</pubDate>
-      <category>varmratt</category>
-    </item>
-    <item>
-      <title>Äpplekaka i riskokare</title>
-      <link>https://tokke2.github.io/recept/recept/bakning/applekaka-i-riskokare.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/bakning/applekaka-i-riskokare.html</guid>
-      <description>45 ingredienser · 0 steg</description>
-      <pubDate>Sun, 30 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>bakning</category>
     </item>
     <item>
@@ -180,23 +52,39 @@
       <link>https://tokke2.github.io/recept/recept/brod/brod-med-rivet-apple-bakmaskin.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/brod-med-rivet-apple-bakmaskin.html</guid>
       <description>Ger 1 stort bröd, cirka 12 skivor.</description>
-      <pubDate>Sat, 29 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
-      <title>Frysbar tomatsås på egna tomater, squash, lök &amp;amp; vitlök – Riskokare</title>
-      <link>https://tokke2.github.io/recept/recept/sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html</guid>
-      <description>En fyllig, mixad grundsås med skal kvar på tomat och squash. Passar både som pizzabas och till köttfärssås.</description>
-      <pubDate>Sat, 22 Aug 2026 12:00:00 +0000</pubDate>
-      <category>sas</category>
+      <title>Kanellimpa med fyllning i bakmaskin och airfryer</title>
+      <link>https://tokke2.github.io/recept/recept/brod/kanellimpa.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/kanellimpa.html</guid>
+      <description>Saftig söt vetelimpa med kanel- och sockerfyllning virvad inuti – som en stor kanelbulle i limpform. Degen knådas och jäser i bakmaskin (kalla ingredienser direkt från kylen), rullas med fyllning och gräddas hel i avlång limpform i airfryer. Skärs i skivor efteråt. 1 limpa, ca 12 skivor à 75 g.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
+    </item>
+    <item>
+      <title>Krispigt grekiskt lantbröd (limpa) i bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/brod/krispigt-grekiskt-lantbrod-bakmaskin.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/krispigt-grekiskt-lantbrod-bakmaskin.html</guid>
+      <description>Grekiskt lantbröd med yoghurt och torra kryddor – helt i bakmaskinen: knådning, jäsning och gräddning, med vattenånga och extra eftergräddning för krispig skorpa. 1 limpa (~720 g).</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
     </item>
     <item>
       <title>Lökbröd (limpa) i bakmaskin</title>
       <link>https://tokke2.github.io/recept/recept/brod/lokbrod-i-bakmaskin.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/lokbrod-i-bakmaskin.html</guid>
       <description>Mjukt och smakrikt bröd med stekt gul lök och turkisk yoghurt. Passar till soppa, som smörgås eller att rosta.</description>
-      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
+    </item>
+    <item>
+      <title>Saftigt majsbröd (limpa) – Airfryer – COSORI CAF-TF101S (Dual Blaze TwinFry)</title>
+      <link>https://tokke2.github.io/recept/recept/brod/majsbrod-saftig-print.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/majsbrod-saftig-print.html</guid>
+      <description>Ägg &amp;amp;amp; bikarbonat ej i databasen (standardvärden). Övrigt exakt från din databas. &amp;quot;Utan&amp;quot;-varianten: 40 g bönmjöl ersätts med vetemjöl.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
@@ -204,7 +92,7 @@
       <link>https://tokke2.github.io/recept/recept/brod/majsfrallor-bakmaskin.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/majsfrallor-bakmaskin.html</guid>
       <description>Fastare majsrika frallor med hälften majsmjöl och hälften vetemjöl – degen i bakmaskinen, grädda i bakmaskin eller airfryer. 8 kompakta frallor, ca 2 h 30 min.</description>
-      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
@@ -212,7 +100,7 @@
       <link>https://tokke2.github.io/recept/recept/brod/mjukt-protein-ostbrod-med-turkisk-yoghurt.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/mjukt-protein-ostbrod-med-turkisk-yoghurt.html</guid>
       <description>Ett mjukt, lättskivat ostbröd, byggt på samma saftiga grund som proteinbrödet med yoghurt. Riven hushållsost ger tydlig ostsmak utan att brödet blir smuligt.</description>
-      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
@@ -220,23 +108,31 @@
       <link>https://tokke2.github.io/recept/recept/brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html</guid>
       <description>Ett mjukt, lättskivat bröd som passar bra att rosta. Turkisk yoghurt, lite rapsolja och hemgjord sylt ger ett saftigt bröd med mer smak.</description>
-      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
-      <title>Saft- &amp;amp; wheybröd (limpa) – Bakmaskin</title>
-      <link>https://tokke2.github.io/recept/recept/brod/saft-wheybrod.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/saft-wheybrod.html</guid>
-      <description>Ett mjukt, lätt sött bröd med smak från hemgjord saft och extra protein från whey. Saften är hemgjord och räknas därför inte med i kostnad eller näringsvärde.</description>
-      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <title>Morotsbröd med protein och majsmjöl</title>
+      <link>https://tokke2.github.io/recept/recept/brod/morotsbrod-med-protein-majsmjol.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/morotsbrod-med-protein-majsmjol.html</guid>
+      <description>Matigt, saftigt morotsbröd med rivna morötter, proteinpulver och majsmjöl. Mer vetemjöl + extra yoghurt och olja gör det mindre smuligt. Gyllene saftiga skivor med mild morotssmak – perfekt som frukostbröd med smör och ost, eller till soppa. Degen knådas och jäser i bakmaskin och gräddas i avlång fo</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
-      <title>Snabb limpa – Bakmaskin</title>
-      <link>https://tokke2.github.io/recept/recept/brod/snabba-frallor-bakmaskin.html</link>
-      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/snabba-frallor-bakmaskin.html</guid>
-      <description>Snabb limpa: degen knådas och jäser i bakmaskinen (endast degprogrammet), formas och gräddas i airfryern – som hel limpa eller frallor.</description>
-      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <title>Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/brod/ragbrod-med-yoghurt-protein.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/ragbrod-med-yoghurt-protein.html</guid>
+      <description>Matigt, saftigt rågbröd bakat helt i bakmaskinen. Rågmjöl ger karaktär och färg, vetemjöl ger struktur, Turkisk yoghurt gör brödet saftigt och mjukt, och proteinpulvret ökar proteinhalten. Knaprig skorpa, mjuk krume, håller flera dagar. 1 limpa, ca 14 skivor à 70 g.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
+    </item>
+    <item>
+      <title>Pitabröd segt (Airfryer, 5 × 150 g)</title>
+      <link>https://tokke2.github.io/recept/recept/brod/recept_pitabrod_airfryer.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/recept_pitabrod_airfryer.html</guid>
+      <description>Sega pitabröd med ficka – deg i bakmaskinen, gräddas täckta i airfryern för max lyft. 5 bröd, ~220 kcal/st. Perfekta till kebab och sallad.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
     </item>
     <item>
@@ -244,8 +140,112 @@
       <link>https://tokke2.github.io/recept/recept/brod/rostbrod-for-smorgasgrill-bakmaskin.html</link>
       <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/rostbrod-for-smorgasgrill-bakmaskin.html</guid>
       <description>Fastare proteinberikat vitt bröd med rejäl skorpa som håller formen i smörgåsgrillen utan att bli mosigt eller blött. Bakas helt i bakmaskinen. 1 limpa (~930 g).</description>
-      <pubDate>Sat, 08 Aug 2026 12:00:00 +0000</pubDate>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
       <category>brod</category>
+    </item>
+    <item>
+      <title>Saft- &amp;amp; wheybröd (limpa) – Bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/brod/saft-wheybrod.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/saft-wheybrod.html</guid>
+      <description>Ett mjukt, lätt sött bröd med smak från hemgjord saft och extra protein från whey. Saften är hemgjord och räknas därför inte med i kostnad eller näringsvärde.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
+    </item>
+    <item>
+      <title>Snabb limpa – Bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/brod/snabba-frallor-bakmaskin.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/brod/snabba-frallor-bakmaskin.html</guid>
+      <description>Snabb limpa: degen knådas och jäser i bakmaskinen (endast degprogrammet), formas och gräddas i airfryern – som hel limpa eller frallor.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>brod</category>
+    </item>
+    <item>
+      <title>Klassisk havresmuldeg – lagom söt – Bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/deg/klassisk-havresmuldeg-lagom-sot.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/klassisk-havresmuldeg-lagom-sot.html</guid>
+      <description>En klassisk smuldeg med havregryn, utan fyllning. Måttligt med socker för en balanserad smak.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>deg</category>
+    </item>
+    <item>
+      <title>Pajdeg i bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/deg/pajdeg-i-bakmaskin.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/pajdeg-i-bakmaskin.html</guid>
+      <description>Knaprig smördeg/pajdeg som bara blandas i bakmaskinen – ingen nypning för hand. Knådas 6 min på Cake-programmets första knådfas, vila i kyl, gräddas klar i airfryer eller ugn. Till 1 pajform ca 18–20 cm.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>deg</category>
+    </item>
+    <item>
+      <title>Pizzadeg – Bakmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/deg/pizzadeg-bakmaskin-4x250g.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/pizzadeg-bakmaskin-4x250g.html</guid>
+      <description>Proteinrik pizzadeg i Clatronic BBA 3774: 4 bollar à 250 g, 54% hydrering, ~5 kr/boll. Bäst med 24–72 h kyljäsning.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>deg</category>
+    </item>
+    <item>
+      <title>Pizzadeg i bakmaskin – 4 × 250 g (utan protein)</title>
+      <link>https://tokke2.github.io/recept/recept/deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html</guid>
+      <description>Klassisk pizzadeg utan proteinpulver med vatten och 30 g majsmjöl, max 62% hydrering – knådas och jäser i bakmaskinen, gräddas i pizzaugnen. 4 degbollar à 250 g, alla mängder jämna tiotal.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>deg</category>
+    </item>
+    <item>
+      <title>Proteinrik Biscoff-smuldeg för pizza – bakmaskinsanpassad</title>
+      <link>https://tokke2.github.io/recept/recept/deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html</guid>
+      <description>Söt proteinsmula till pizzan – bakmaskinen blandar på 6 min. 12 portioner, ~213 kcal/port, ~37 kr.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>deg</category>
+    </item>
+    <item>
+      <title>Ananaskaka med svartvinbärssylt i riskokare</title>
+      <link>https://tokke2.github.io/recept/recept/efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html</guid>
+      <description>Saftig kaka med ananas och svartvinbärssylt som gräddas i riskokaren. 10 bitar.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>efterratt</category>
+    </item>
+    <item>
+      <title>Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp;amp; hemgjord sylt</title>
+      <link>https://tokke2.github.io/recept/recept/glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html</guid>
+      <description>Anpassad för Ninja CREAMi Deluxe (NC502EU) med dess 700 ml-tumblers.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>glass</category>
+    </item>
+    <item>
+      <title>Hundglass – Ananas &amp;amp; Yoghurt – Glassmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/husdjur/annanasglas_hund.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/husdjur/annanasglas_hund.html</guid>
+      <description>Hundvänlig glass med bara 3 ingredienser – ananas, turkisk yoghurt och vatten. Utan socker, honung och alkohol. 4 hundportioner, ~19 kr.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>husdjur</category>
+    </item>
+    <item>
+      <title>Ananas &amp;amp; Rom Yoghurt Slush</title>
+      <link>https://tokke2.github.io/recept/recept/saft/Ananas_Rom_Yoghurt_Slush.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/saft/Ananas_Rom_Yoghurt_Slush.html</guid>
+      <description>Krämig rom-slush med yoghurt – som frozen piña colada möter lassi. 6 portioner, 201 kcal/port, ~56 kr. OBS: innehåller alkohol!</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>saft</category>
+    </item>
+    <item>
+      <title>Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin</title>
+      <link>https://tokke2.github.io/recept/recept/saft/recept_proteinshake_saft.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/saft/recept_proteinshake_saft.html</guid>
+      <description>Frusen proteinshake med sockerfri Fun Light svartvinbär – ingen förfrysning, klar på ~15 min i GreenPan Frost. 2 portioner, ~210 kcal/port, ~12 kr.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>saft</category>
+    </item>
+    <item>
+      <title>Dipp med AI-fil som bas och Philadelphia</title>
+      <link>https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html</link>
+      <guid isPermaLink="true">https://tokke2.github.io/recept/recept/sas/dipp-med-ai-fil-philadelphia.html</guid>
+      <description>Krämig dipp där AI-fil (crème fraiche/gräddfil) är basen som ger mild, syrlig konsistens, och Philadelphia gör den tjockare och fylligare. Välj valfri kryddblandning – eller ställ fram kryddor vid sidan om. Värms snabbt i airfryer eller serveras kall. 4 portioner à ca 85 g.</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>sas</category>
     </item>
   </channel>
 </rss>

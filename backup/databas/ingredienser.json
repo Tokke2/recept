@@ -1470,6 +1470,29 @@
     "Mild yoghurt 3%"
    ],
    "uppdaterad": "2026-12-22"
+  },
+  {
+   "id": "squash",
+   "namn": "Squash (Zucchini)",
+   "pris_kr_per_kg": 38.94,
+   "kcal": 17,
+   "protein": 1.2,
+   "kolhydrat": 3.1,
+   "fett": 0.3,
+   "matat": 0.07,
+   "socker": 2.5,
+   "salt": 0.01,
+   "fiber": 1.8,
+   "lank": "https://www.willys.se/produkt/Zucchini-Klass-1-100268130_ST",
+   "kalla": "willys.se jamforpris kr/kg (2026-12-23) + Livsmedelsverket-standardnäring",
+   "alias": [
+    "Zucchini",
+    "Squash",
+    "Squash, egen, med skal",
+    "Squash (egen, i 4 mm remsor på längden)",
+    "Squash (egen, riven, väl urkramad)"
+   ],
+   "uppdaterad": "2026-12-23"
   }
  ],
  "_naring_kalla": "matat/socker/salt (varav-fälten i EU-näringsdeklarationen) per 100 g: standardvärden ur Livsmedelsverkets Livsmedelsdatabas + märkesetiketter, satta 2026-12-06. Rätta enskild vara via ingredienser.html (✏️ → 🏛️ Livsmedelsverket eller 🌍 Open Food Facts). Varav omättat fett räknas live som fett − mättat och lagras inte."

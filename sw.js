@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v298';   /* 🥖 ny maskin Tefal Pain & Delices PF240E + alternativ-steg i 8 recept */
+const VERSION = 'maskinkok-v299';   /* 🥖 ny maskin Tefal Pain & Delices PF240E + alternativ-steg i 8 recept */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
