@@ -1332,3 +1332,11 @@
 | https://www.willys.se/produkt/Vanillinsocker-101174045_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
 | https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
 | https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| sitemap.xml | 🗺️ omgenererad (63 adresser) |
