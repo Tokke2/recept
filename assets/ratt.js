@@ -86,7 +86,7 @@
       fil = await hittaReceptfil(fil);
       var html = await (await fetch(root + 'recept/' + fil.split('/').map(encodeURIComponent).join('/'))).text();
       var doc = new DOMParser().parseFromString(html, 'text/html');
-      var tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0 }, rader = 0;
+      var tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0, matat: 0, socker: 0, salt: 0, fiber: 0 }, rader = 0;
       var namnEl = doc.querySelector('meta[name="recept:namn"]');
       var rNamn = namnEl ? namnEl.getAttribute('content') : fil.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ');
       doc.querySelectorAll('table tr').forEach(function (tr) {
@@ -104,6 +104,10 @@
           tot.prot += (+ing.protein || 0) * g / 100;
           tot.kolh += (+ing.kolhydrat || 0) * g / 100;
           tot.fett += (+ing.fett || 0) * g / 100;
+          tot.matat += (+ing.matat || 0) * g / 100;
+          tot.socker += (+ing.socker || 0) * g / 100;
+          tot.salt += (+ing.salt || 0) * g / 100;
+          tot.fiber += (+ing.fiber || 0) * g / 100;
           tot.kr += (+ing.pris_kr_per_kg || 0) * g / 1000;
           rader++;
         } else if (g) { tot.g += g; }
@@ -111,7 +115,9 @@
       if (rader < 1 || tot.g < 50) return null;
       return { namn: rNamn,
         perG: { kcal: tot.kcal / tot.g, prot: tot.prot / tot.g, kolh: tot.kolh / tot.g,
-                fett: tot.fett / tot.g, kr: tot.kr / tot.g } };
+                fett: tot.fett / tot.g, kr: tot.kr / tot.g,
+                matat: tot.matat / tot.g, socker: tot.socker / tot.g,
+                salt: tot.salt / tot.g, fiber: tot.fiber / tot.g } };
     } catch (e) { return null; }
   }
 
@@ -135,7 +141,7 @@
 
     if (!delar.length) { mal.innerHTML = '<p style="color:#c0392b;">⚠️ Maträtten saknar delar.</p>'; return; }
 
-    var tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0 };
+    var tot = { g: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, kr: 0, matat: 0, socker: 0, salt: 0, fiber: 0 };
     var rader = [];
     for (var i = 0; i < delar.length; i++) {
       var d = delar[i], namn, perG, lank;
@@ -145,7 +151,7 @@
         namn = '✍️ ' + friM[1];
         lank = null;
         perG = { kcal: +friM[2] / 100, prot: +friM[3] / 100, kolh: +friM[4] / 100,
-                 fett: +friM[5] / 100, kr: 0 };
+                 fett: +friM[5] / 100, kr: 0, matat: 0, socker: 0, salt: 0, fiber: 0 };
         tot.g += d.g; tot.kcal += perG.kcal * d.g; tot.prot += perG.prot * d.g;
         tot.kolh += perG.kolh * d.g; tot.fett += perG.fett * d.g;
         rader.push({ namn: namn, g: d.g, perG: perG, lank: null });
@@ -158,7 +164,9 @@
         lank = root + 'ingredienser.html';
         perG = { kcal: (+ing.kcal || 0) / 100, prot: (+ing.protein || 0) / 100,
                  kolh: (+ing.kolhydrat || 0) / 100, fett: (+ing.fett || 0) / 100,
-                 kr: (+ing.pris_kr_per_kg || 0) / 1000 };
+                 kr: (+ing.pris_kr_per_kg || 0) / 1000,
+                 matat: (+ing.matat || 0) / 100, socker: (+ing.socker || 0) / 100,
+                 salt: (+ing.salt || 0) / 100, fiber: (+ing.fiber || 0) / 100 };
       } else {
         var rfil = await hittaReceptfil(d.ref);
         var r = await receptPerGram(rfil, DB);
@@ -169,9 +177,40 @@
       }
       tot.g += d.g; tot.kcal += perG.kcal * d.g; tot.prot += perG.prot * d.g;
       tot.kolh += perG.kolh * d.g; tot.fett += perG.fett * d.g; tot.kr += perG.kr * d.g;
+      tot.matat += (perG.matat || 0) * d.g; tot.socker += (perG.socker || 0) * d.g;
+      tot.salt += (perG.salt || 0) * d.g; tot.fiber += (perG.fiber || 0) * d.g;
       rader.push({ namn: namn, g: d.g, perG: perG, lank: lank });
     }
 
+    /* 📋 EU-NÄRINGSDEKLARATION (ägarens önskan: deklaration på
+       maträtt-sidor i samma format som receptsidorna). per 100 g +
+       hela tallriken. kJ = kcal × 4,184 · omättat = fett − mättat. */
+    var e100 = [
+      ['Energi', fmt(tot.kcal / tot.g * 418.4, 0) + ' kJ / ' + fmt(tot.kcal / tot.g, 0) + ' kcal'],
+      ['Fett', fmt(tot.fett / tot.g * 100) + ' g'],
+      ['- varav mättat fett', fmt((tot.matat || 0) / tot.g * 100) + ' g'],
+      ['- varav omättat fett', fmt((tot.fett - (tot.matat || 0)) / tot.g * 100) + ' g'],
+      ['Kolhydrat', fmt(tot.kolh / tot.g * 100) + ' g'],
+      ['- varav sockerarter', fmt((tot.socker || 0) / tot.g * 100) + ' g'],
+      ['Kostfiber', fmt((tot.fiber || 0) / tot.g * 100, 2) + ' g'],
+      ['Protein', fmt(tot.prot / tot.g * 100) + ' g'],
+      ['Salt', fmt((tot.salt || 0) / tot.g * 100, 2) + ' g']
+    ];
+    var eTallrik = [
+      ['Energi', fmt(tot.kcal * 4.184, 0) + ' kJ / ' + fmt(tot.kcal, 0) + ' kcal'],
+      ['Fett', fmt(tot.fett) + ' g'],
+      ['- varav mättat fett', fmt(tot.matat || 0) + ' g'],
+      ['- varav omättat fett', fmt(tot.fett - (tot.matat || 0)) + ' g'],
+      ['Kolhydrat', fmt(tot.kolh) + ' g'],
+      ['- varav sockerarter', fmt(tot.socker || 0) + ' g'],
+      ['Kostfiber', fmt(tot.fiber || 0, 2) + ' g'],
+      ['Protein', fmt(tot.prot) + ' g'],
+      ['Salt', fmt(tot.salt || 0, 2) + ' g']
+    ];
+    var euRader = e100.map(function (r, ix) {
+      return '<tr' + (r[0].indexOf('-') === 0 ? ' style="color:#5f6e70;"' : '') + '><td>' + r[0] + '</td>' +
+        '<td class="num">' + r[1] + '</td><td class="num">' + eTallrik[ix][1] + '</td></tr>';
+    }).join('');
     var rows = rader.map(function (r) {
       if (r.saknas) {
         return '<tr style="background:rgba(192,57,43,.06);"><td>' + r.namn +
@@ -229,6 +268,17 @@
         '<div id="rp-ut" style="margin-top:10px;padding:9px 12px;background:#fdf6ee;border-radius:9px;font-size:.9rem;line-height:1.6;"></div>' +
         '<div id="rp-lador" style="margin-top:10px;"></div>' +
         '<div id="rp-skivor" style="margin-top:10px;"></div>' +
+      '</div>' +
+      /* 📋 EU-kortet (beräkning ovanför) – ägarens önskan 2026-12-23 */
+      '<div class="card">' +
+        '<h2>📋 Näringsdeklaration (EU-format · per 100 g + hela tallriken)</h2>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:.9rem;">' +
+          '<tr><th style="text-align:left;padding:6px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;">Näringsvärde</th>' +
+          '<th class="num" style="text-align:right;padding:6px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;">Per 100 g</th>' +
+          '<th class="num" style="text-align:right;padding:6px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;">Hela tallriken (' + fmt(tot.g, 0) + ' g)</th></tr>' +
+          euRader +
+        '</table>' +
+        '<p style="font-size:.78rem;color:#5f6e70;margin-top:8px;">🏛️ Varav-fälten ur ingrediensdatabasens matat/socker/salt · omättat = fett − mättat · kJ = kcal × 4,184 · ✍️ fri:-delar räknas utan varav-data.</p>' +
       '</div>' +
       '<div class="card no-print">' +
         '<h2>✏️ Ändra maträtten</h2>' +

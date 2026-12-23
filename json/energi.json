@@ -498,6 +498,13 @@
     "min": 20,
     "moment": "Steg 12 (🤖 auto ur receptets meta)"
    }
+  ],
+  "mjukglass-max.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 58,
+    "moment": "Mjukglass (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }

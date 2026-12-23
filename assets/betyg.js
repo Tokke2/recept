@@ -56,6 +56,18 @@
     try { await fetch(API + '/hit/' + NS + '/' + key); } catch (e) {}
   }
 
+  /* ---------- 🍽️ "Lagat N gånger" (ägarens önskan 2026-12-23):
+     global ANONYM räknare via Abacus, nyckel <slug>-lagat.
+     En notering per besökare & dag (localStorage-vakt → ärliga
+     siffror). GET ökar aldrig räknaren, som betygen. ---------- */
+  async function lagat(file) {
+    var n = await apiGet(slug(file) + '-lagat');
+    return n || 0;
+  }
+  async function lagatHit(file) {
+    await apiHit(slug(file) + '-lagat');
+  }
+
   /* ---------- Läs betyg för ETT recept → {avg, count} ---------- */
   async function get(file) {
     var k = slug(file);
@@ -107,7 +119,7 @@
     return s;
   }
 
-  window.__MK_BETYG = { get: get, getMany: getMany, vote: vote, myVote: myVote, slug: slug, stars: stars };
+  window.__MK_BETYG = { get: get, getMany: getMany, vote: vote, myVote: myVote, slug: slug, stars: stars, lagat: lagat, lagatHit: lagatHit };
 
   /* ============================================================
      WIDGET på receptsidor: "⭐ Betygsätt receptet"
@@ -139,7 +151,12 @@
       '<div class="bstars" id="mkBS">' +
         [1,2,3,4,5].map(function (i) { return '<span data-v="' + i + '">★</span>'; }).join('') +
       '</div>' +
-      '<div class="bsub" id="mkBSub">Hämtar betyg...</div>';
+      '<div class="bsub" id="mkBSub">Hämtar betyg...</div>' +
+      /* 🍽️ Lagat-räknaren (ägarens önskan 2026-12-23) */
+      '<div id="mkLagat" style="margin-top:12px;padding-top:10px;border-top:1px dashed #e0d9cd;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<span id="mkLagatTxt" style="font-size:.88rem;color:#5f6e70;">🍽️ …</span>' +
+        '<button id="mkLagatBtn" style="background:#27ae60;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.82rem;">👨‍🍳 Vi lagade den!</button>' +
+      '</div>';
 
     var footer = document.querySelector('footer');
     if (footer) footer.parentNode.insertBefore(box, footer);
@@ -149,6 +166,35 @@
     var sub = box.querySelector('#mkBSub');
     var spans = wrap.querySelectorAll('span');
     var mine = myVote(FILE);
+
+    /* 🍽️ Lagat-räknarens logik: visar globalt antal (Abacus), knappen
+       noterar EN gång per besökare & dag (localStorage-vakt). */
+    (function () {
+      var lagTxt = box.querySelector('#mkLagatTxt'), lagBtn = box.querySelector('#mkLagatBtn');
+      if (!lagTxt || !lagBtn) return;
+      var dagKey = 'mk-lagat:' + FILE;
+      var idag = new Date().toISOString().slice(0, 10);
+      var noterad = false;
+      try { noterad = localStorage.getItem(dagKey) === idag; } catch (e2) {}
+      function visa(n) {
+        lagTxt.innerHTML = n
+          ? '🍽️ Lagat <b>' + n + '</b> ' + (n === 1 ? 'gång' : 'gånger')
+          : '🍽️ Notera första tillagningen!';
+      }
+      lagat(FILE).then(visa).catch(function () { lagTxt.textContent = ''; lagBtn.style.display = 'none'; });
+      if (noterad) { lagBtn.textContent = '✓ Noterad idag'; lagBtn.style.opacity = '.55'; }
+      lagBtn.onclick = function () {
+        if (noterad) return;
+        lagatHit(FILE);
+        try { localStorage.setItem(dagKey, idag); } catch (e3) {}
+        noterad = true;
+        lagBtn.textContent = '✓ Noterad idag';
+        lagBtn.style.opacity = '.55';
+        var m = lagTxt.innerHTML.match(/<b>(\d+)<\/b>/);
+        visa(m ? (+m[1] + 1) : 1);
+        if (window.__MK_TOAST) window.__MK_TOAST('🍽️ Noterat – tack! Receptet är lagat ' + (m ? +m[1] + 1 : 1) + ' ' + ((m ? +m[1] + 1 : 1) === 1 ? 'gång' : 'gånger'));
+      };
+    })();
 
     function paint(n) {
       spans.forEach(function (s) { s.classList.toggle('on', +s.dataset.v <= n); });

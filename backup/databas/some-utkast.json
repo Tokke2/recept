@@ -2,6 +2,21 @@
  "_plats": "/json/some-utkast.json (AUTOGENERERAD av sjalvlakning.py steg25 – utkast för sociala medier, visas i admin.html; roboten publicerar ALDRIG själv)",
  "utkast": [
   {
+   "id": "glass/mjukglass-max.html",
+   "titel": "🍦 Mjukglass MAX – 3 Mejerivarianter – Glassmaskin – GreenPan Frost",
+   "text": "🍦 Mjukglass MAX – 3 Mejerivarianter – Glassmaskin – GreenPan Frost\n\nMjukglass MAX – 3 Mejerivarianter – Glassmaskin. Proteinmjukglass i tre mejerivarianter – samma 1 850 g och krämighet, olika bas. 9 portioner, ~217–231 kcal/port…\n\n👉 https://tokke2.github.io/recept/recept/glass/mjukglass-max.html",
+   "hashtags": [
+    "#mittmaskinkok",
+    "#recept",
+    "#hemlagat",
+    "#glass",
+    "#hemmagjordglass",
+    "#glassmaskin"
+   ],
+   "url": "https://tokke2.github.io/recept/recept/glass/mjukglass-max.html",
+   "datum": "2026-12-23"
+  },
+  {
    "id": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
    "titel": "🥔 Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer) – Midea MB-FS5017 &amp; COSORI CAF-TF101S (Dual Blaze TwinFry)",
    "text": "🥔 Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer) – Midea MB-FS5017 &amp; COSORI CAF-TF101S (Dual Blaze TwinFry)\n\n👉 https://tokke2.github.io/recept/recept/varmratt/janssons-frestelse-med-bacon-palsternacka.html",
@@ -18,9 +33,9 @@
    "datum": "2026-12-22"
   },
   {
-   "id": "sas/rostade-kalrotsstavar.html",
+   "id": "snacks/rostade-kalrotsstavar.html",
    "titel": "🧡 Rostade kålrotsstavar i airfryer – COSORI CAF-TF101S (Dual Blaze TwinFry) &amp; Ninja AF500EUCP (koppar/svart)",
-   "text": "🧡 Rostade kålrotsstavar i airfryer – COSORI CAF-TF101S (Dual Blaze TwinFry) &amp; Ninja AF500EUCP (koppar/svart)\n\nRostade kålrotsstavar i airfryer. Söta, krispiga kålrotsstavar rostadade i airfryer – ett smakrikare alternativ till klyftpotatis. Kålroten blir…\n\n👉 https://tokke2.github.io/recept/recept/sas/rostade-kalrotsstavar.html",
+   "text": "🧡 Rostade kålrotsstavar i airfryer – COSORI CAF-TF101S (Dual Blaze TwinFry) &amp; Ninja AF500EUCP (koppar/svart)\n\nRostade kålrotsstavar i airfryer. Söta, krispiga kålrotsstavar rostadade i airfryer – ett smakrikare alternativ till klyftpotatis. Kålroten blir…\n\n👉 https://tokke2.github.io/recept/recept/snacks/rostade-kalrotsstavar.html",
    "hashtags": [
     "#mittmaskinkok",
     "#recept",
@@ -29,7 +44,7 @@
     "#matlagning",
     "#airfryer"
    ],
-   "url": "https://tokke2.github.io/recept/recept/sas/rostade-kalrotsstavar.html",
+   "url": "https://tokke2.github.io/recept/recept/snacks/rostade-kalrotsstavar.html",
    "datum": "2026-12-22"
   },
   {
@@ -388,21 +403,6 @@
     "#airfryer"
    ],
    "url": "https://tokke2.github.io/recept/recept/glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
-   "datum": "2026-11-28"
-  },
-  {
-   "id": "glass/Mjukglass MAX.html",
-   "titel": "🍦 Mjukglass MAX – 3 Mejerivarianter – Glassmaskin – GreenPan Frost",
-   "text": "🍦 Mjukglass MAX – 3 Mejerivarianter – Glassmaskin – GreenPan Frost\n\nMjukglass MAX – 3 Mejerivarianter – Glassmaskin. Proteinmjukglass i tre mejerivarianter – samma 1 850 g och krämighet, olika bas. 9 portioner, ~217–231 kcal/port…\n\n👉 https://tokke2.github.io/recept/recept/glass/Mjukglass%20MAX.html",
-   "hashtags": [
-    "#mittmaskinkok",
-    "#recept",
-    "#hemlagat",
-    "#glass",
-    "#hemmagjordglass",
-    "#glassmaskin"
-   ],
-   "url": "https://tokke2.github.io/recept/recept/glass/Mjukglass%20MAX.html",
    "datum": "2026-11-28"
   },
   {
