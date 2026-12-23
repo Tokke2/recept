@@ -93,7 +93,7 @@
    "fil": "glass/mjukglass-max.html",
    "kategori": "glass",
    "namn": "Mjukglass MAX – 3 Mejerivarianter – Glassmaskin",
-   "laggd": "",
+   "laggd": "2026-12-23",
    "verifierad": false,
    "verif_datum": ""
   },
@@ -114,6 +114,14 @@
    "verif_datum": ""
   },
   {
+   "fil": "snacks/rostade-kalrotsstavar.html",
+   "kategori": "snacks",
+   "namn": "Rostade kålrotsstavar i airfryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "snacks/squash-chips-i-torkautomat.html",
    "kategori": "snacks",
    "namn": "Squash-chips i torkautomat",
@@ -126,14 +134,6 @@
    "kategori": "snacks",
    "namn": "Stekta gröna tomater – Air Fryer",
    "laggd": "2026-12-23",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
-   "fil": "snacks/rostade-kalrotsstavar.html",
-   "kategori": "snacks",
-   "namn": "Rostade kålrotsstavar i airfryer",
-   "laggd": "",
    "verifierad": false,
    "verif_datum": ""
   },

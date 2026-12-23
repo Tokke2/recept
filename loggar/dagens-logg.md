@@ -12,4 +12,7 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-22/.
 - 15:06 · fel-loggen: `FEL-20261223-001` rensad ur samlad fel-logg – AUTO-åtgärdat (kontrollen passerar)
 - 15:07 · push: loggkörning · senaste commit: 5c62f2a 🧹 Städ #5-8 + ✨ Funktioner #9/11/12/14 + 🥒 Squash=Zucchini #16
 - 15:12 · push: loggkörning · senaste commit: 3343de9 🔗 Base-grenen (arena/10d8c174-recept @ 10596fa) inbakad som anfader (-s ours: base = äldre snapshot av samma självläkningslinje; min tree är superset) → PR #36 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
-- 15:14 · push: loggkörning · senaste commit: d181e9c Merge pull request #36 from Tokke2/arena/0ea3f869-recept
+- 15:40 · push: loggkörning · senaste commit: d441cdf ✅ Testad & lyckad i Midea MB-FS5017 (Riskokare): janssons-frestelse-med-bacon-palsternacka.html
+- 15:41 · push: loggkörning · senaste commit: fa12eca ✅ Testad & lyckad i COSORI CAF-TF101S (Dual Blaze TwinFry) (Airfryer): janssons-frestelse-med-bacon-palsternacka.html
+- 15:53 · push: loggkörning · senaste commit: dcfb841 🌡️ Startgrader + gradsänkning i verifieringen · 🥯 Frallor 600 g mjöl + valfria kryddor
+- 15:55 · push: loggkörning · senaste commit: b612635 🔗 Base-grenens tip (e1bf775) inbakad som anfader (-s ours: base = äldre snapshot av samma linje; ägarens Janssons-verifiering + mina ändringar är redan i min tree) → PR #38 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>

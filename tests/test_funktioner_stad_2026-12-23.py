@@ -98,7 +98,8 @@ krav('synk: 17 osynkade (19 → 17, bara valfria-rader + Biscoff kvar)', len(syn
 
 # ---------- 7) sw-bump ----------
 sw = open('sw.js', encoding='utf-8').read()
-krav('service worker bumpad (>= v299)', 'maskinkok-v299' in sw)
+import re
+krav('service worker bumpad (>= v299)', bool(re.search(r'maskinkok-v(29[9]|[3-9][0-9][0-9])', sw)))
 
 print()
 if FEL:

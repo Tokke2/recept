@@ -45,12 +45,12 @@
   {
    "byte": 3374,
    "fil": "ingrediens-synk.json",
-   "sha256": "f9e1d5967ae3bbd4f64072f8cbdfc4cd3ff8cd1413de9ca8780c14cc37dbc5ae"
+   "sha256": "58fc94eaff0be7ceae696922b2216edc09d31508f711063146f599e96890b3bf"
   },
   {
-   "byte": 35127,
+   "byte": 36381,
    "fil": "ingredienser.json",
-   "sha256": "9bd9db46c09ee6fc6eca040e08c1dd1bf708cbed6ee4b657c88d499cc4d79269"
+   "sha256": "401a340fa912d3d9666f766666ab8ff4cd19dafd20c1bd714f3467cddda8f847"
   },
   {
    "byte": 291,
@@ -188,9 +188,9 @@
    "sha256": "94bce2f3d10de77895da517427eb465d667d5d0aa609507aec26a2ad1db4e064"
   },
   {
-   "byte": 9728,
+   "byte": 9863,
    "fil": "prishistorik.json",
-   "sha256": "1822441d919ed7a6bf4978a2fec01848b0bad68225e3e1a097cdd1961449f1b3"
+   "sha256": "4f7060a058abbc3791ef790e5f220072f805e32becb783603afe1a62fe455183"
   },
   {
    "byte": 2570,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10394,
+   "byte": 10414,
    "fil": "recept-index.json",
-   "sha256": "54185b47c465b396a3819350cae77abdf7ce5bb7eca59a0285a92b34b68a96e0"
+   "sha256": "1d7becc17742ebf71412a2560b445dbca098ea37965dc89ee854b4d046d20815"
   },
   {
    "byte": 642,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1342100
+ "totalt_byte": 1343509
 }
