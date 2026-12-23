@@ -1475,6 +1475,19 @@
         "Squash (egen, riven, väl urkramad)"
       ],
       "uppdaterad": "2026-12-23"
+    },
+    {
+      "id": "apelsin-klass-1",
+      "namn": "Apelsin Klass 1",
+      "pris_kr_per_kg": 23.9,
+      "kcal": 0,
+      "protein": 0,
+      "kolhydrat": 0,
+      "fett": 0,
+      "fiber": 0,
+      "lank": "https://www.willys.se/produkt/Apelsin-Klass-1-100126114_KG",
+      "kalla": "willys.se (jamforpris kr/kg)",
+      "uppdaterad": "2026-12-23"
     }
   ],
   "_naring_kalla": "matat/socker/salt (varav-fälten i EU-näringsdeklarationen) per 100 g: standardvärden ur Livsmedelsverkets Livsmedelsdatabas + märkesetiketter, satta 2026-12-06. Rätta enskild vara via ingredienser.html (✏️ → 🏛️ Livsmedelsverket eller 🌍 Open Food Facts). Varav omättat fett räknas live som fett − mättat och lagras inte."
