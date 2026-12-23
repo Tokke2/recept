@@ -356,23 +356,6 @@
     "moment": "Steg 13 (🤖 auto ur receptets meta)"
    }
   ],
-  "ostfyllda-frallor-bakmaskin.html": [
-   {
-    "maskin": "clatronic-bba3774",
-    "min": 90,
-    "moment": "Steg 1 (🤖 auto ur receptets meta)"
-   },
-   {
-    "maskin": "cosori-twinfry-10l",
-    "min": 14,
-    "moment": "Steg 13 (🤖 auto ur receptets meta)"
-   },
-   {
-    "maskin": "ninja-af500eucp",
-    "min": 16,
-    "moment": "Steg 16 (🤖 auto ur receptets meta)"
-   }
-  ],
   "kanellimpa.html": [
    {
     "maskin": "clatronic-bba3774",
@@ -471,6 +454,56 @@
     "maskin": "ninja-af500eucp",
     "min": 35,
     "moment": "Steg 15 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "risgrynsgrot-i-bakmaskin-allt-kokat-med.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 65,
+    "moment": "Koka gröt – Steg 2 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "ragbrod-med-yoghurt-protein.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 205,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "janssons-frestelse-med-bacon-palsternacka.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 35,
+    "moment": "Steg 4 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 17,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 15,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "rostade-kalrotsstavar.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 22,
+    "moment": "Steg 6 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 20,
+    "moment": "Steg 12 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "mjukglass-max.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 58,
+    "moment": "Mjukglass (🤖 auto ur receptets meta)"
    }
   ]
  }

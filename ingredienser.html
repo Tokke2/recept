@@ -113,6 +113,7 @@
   <h2>🛒 Lägg till via butikslänk (Willys / Hemköp / ICA)</h2>
   <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">Klistra in produktlänken → sparas direkt i databasen → roboten hämtar <b>riktigt jämförpris (kr/kg) och näring per 100 g</b> inom ~1 minut.</p>
   <input type="text" id="lank" placeholder="https://www.willys.se/produkt/... · gymgrossisten.com/... · valfri butiks produktsida">
+  <div id="lankPreview"></div>
   <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;text-transform:none;letter-spacing:0;color:var(--dark);cursor:pointer;margin-top:8px;">
     <input type="checkbox" id="lankEgen" style="width:18px;height:18px;accent-color:var(--green);">
     🌱 <b>Egenodlad</b> – näringen hämtas från butiken men priset sätts till <b>0 kr</b> och namnet får tillägget "hemodlad" (t.ex. äpplen &amp; grönt från egna trädgården)</label>
@@ -168,9 +169,9 @@
         <th onclick="setSort('namn')" style="cursor:pointer;">Ingrediens ↕</th>
         <th class="num" onclick="setSort('pris_kr_per_kg')" style="cursor:pointer;">Pris kr/kg ↕</th>
         <th class="num" onclick="setSort('kcal')" style="cursor:pointer;">Kcal ↕</th>
-        <th class="num">Protein</th><th class="num">Kolh.</th><th class="num">Fett</th><th class="num">Fiber</th>
+        <th class="num">Protein</th><th class="num">Kolh.</th><th class="num">Fett</th><th class="num">Fiber</th><th class="num">Mättat</th><th class="num">Socker</th><th class="num">Salt</th>
       </tr></thead>
-      <tbody id="rows"><tr><td colspan="8">⏳ Laddar...</td></tr></tbody>
+      <tbody id="rows"><tr><td colspan="11">⏳ Laddar...</td></tr></tbody>
     </table>
   </div>
 </div>
@@ -424,8 +425,8 @@ function exportDb(typ) {
     mime = 'application/json'; fil = `ingredienser-backup-${datum}.json`;
   } else {
     const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    inneh = 'id;namn;varumarke;pris_kr_per_kg;kcal;protein;kolhydrat;fett;fiber;lank;uppdaterad\n' +
-      ING.map(i => [i.id, i.namn, i.varumarke, i.pris_kr_per_kg, i.kcal, i.protein, i.kolhydrat, i.fett, i.fiber, i.lank, i.uppdaterad].map(esc).join(';')).join('\n');
+    inneh = 'id;namn;varumarke;pris_kr_per_kg;kcal;protein;kolhydrat;fett;fiber;matat;socker;salt;lank;uppdaterad\n' +
+      ING.map(i => [i.id, i.namn, i.varumarke, i.pris_kr_per_kg, i.kcal, i.protein, i.kolhydrat, i.fett, i.fiber, i.matat, i.socker, i.salt, i.lank, i.uppdaterad].map(esc).join(';')).join('\n');
     mime = 'text/csv;charset=utf-8'; fil = `ingredienser-backup-${datum}.csv`;
   }
   const a = document.createElement('a');
@@ -462,7 +463,7 @@ function renderList() {
     const k = katInfo(ingKat(i));
     if (k[0] === senasteGrupp) return '';
     senasteGrupp = k[0];
-    return `<tr class="grupprad"><td colspan="8" style="background:#f0ebe3;font-weight:800;font-size:.8rem;letter-spacing:.12em;color:#8e6e53;padding:6px 12px;">${k[1]} ${k[2].toUpperCase()}</td></tr>`;
+    return `<tr class="grupprad"><td colspan="11" style="background:#f0ebe3;font-weight:800;font-size:.8rem;letter-spacing:.12em;color:#8e6e53;padding:6px 12px;">${k[1]} ${k[2].toUpperCase()}</td></tr>`;
   };
   document.getElementById('rows').innerHTML = list.map(i => grupprad(i) + `<tr style="background:${i.recept ? 'rgba(230,168,23,.14)' : (i.lank || i.lank_onodig) ? 'rgba(39,174,96,.06)' : 'rgba(192,57,43,.05)'};${i.recept ? 'border-left:4px solid #e6a817;' : ''}">
     <td><input type="checkbox" class="rowChk" data-id="${i.id}" onclick="chkChanged()"></td>
@@ -490,6 +491,9 @@ function renderList() {
     <td class="num">${i.kolhydrat || 0}</td>
     <td class="num">${i.fett || 0}</td>
     <td class="num">${i.fiber || 0}</td>
+    <td class="num">${i.matat || 0}</td>
+    <td class="num">${i.socker || 0}</td>
+    <td class="num">${i.salt || 0}</td>
   </tr>${(i.varianter && i.varianter.length) ? i.varianter.map(v => `<tr class="variantrad variant-${i.id}" style="display:none;background:rgba(142,68,173,.05);">
     <td></td>
     <td style="padding-left:34px;font-size:.85rem;color:#5f6e70;">↳ ${v.smak}</td>
@@ -499,7 +503,10 @@ function renderList() {
     <td class="num" style="font-size:.85rem;">${v.kolhydrat || 0}</td>
     <td class="num" style="font-size:.85rem;">${v.fett || 0}</td>
     <td class="num" style="color:#a5967e;">–</td>
-  </tr>`).join('') : ''}`).join('') || '<tr><td colspan="8">🤔 Ingen träff.</td></tr>';
+    <td class="num" style="color:#a5967e;">–</td>
+    <td class="num" style="color:#a5967e;">–</td>
+    <td class="num" style="color:#a5967e;">–</td>
+  </tr>`).join('') : ''}`).join('') || '<tr><td colspan="11">🤔 Ingen träff.</td></tr>';
   chkChanged();
   updateBtnInfo();
 }
@@ -530,13 +537,24 @@ async function slvLista() {
 async function slvNaring(nummer) {
   const d = await (await fetch(SLV_BAS + '/livsmedel/' + nummer + '/naringsvarden?sprak=1', { headers: { Accept: 'application/json' } })).json();
   const poster = Array.isArray(d) ? d : (d.naringsvarden || []);
-  const hitta = namn => { const p = poster.find(x => String(x.namn).toLowerCase() === namn); return p ? +p.varde : null; };
+  /* 📋 Deklarationsfälten (mättat/socker/salt) läses in också – namnen
+     kan skilja sig mellan SLV:ets versioner, så först EXAKT träff,
+     sedan innehåll. Saknas fältet i svaret → null (aldrig gissningar). */
+  const hitta = kand => {
+    const n = x => String(x.namn).toLowerCase();
+    const post = poster.find(x => kand.some(k => n(x) === k)) ||
+      poster.find(x => kand.some(k => n(x).includes(k)));
+    return post ? +post.varde : null;
+  };
   return {
-    kcal: hitta('energi (kcal)'),
-    protein: hitta('protein'),
-    kolhydrat: hitta('kolhydrater, tillgängliga'),
-    fett: hitta('fett, totalt'),
-    fiber: hitta('fiber')
+    kcal: hitta(['energi (kcal)']),
+    protein: hitta(['protein']),
+    kolhydrat: hitta(['kolhydrater, tillgängliga', 'kolhydrater tillgängliga', 'tillgängliga kolhydrater']),
+    fett: hitta(['fett, totalt', 'fett totalt']),
+    fiber: hitta(['fiber', 'fibrer']),
+    matat: hitta(['fett, mättat totalt', 'mättat fett, totalt', 'mättat totalt', 'mättat fett']),
+    socker: hitta(['sockerarter, totalt', 'sockerartotalt', 'sockerarter']),
+    salt: hitta(['salt'])
   };
 }
 async function slvSok(bg, i) {
@@ -562,6 +580,7 @@ async function slvSok(bg, i) {
         const satt = (fid, v) => { if (v !== null && !isNaN(v)) bg.querySelector('#' + fid).value = v; };
         satt('ei-kcal', nv.kcal); satt('ei-prot', nv.protein); satt('ei-kolh', nv.kolhydrat);
         satt('ei-fett', nv.fett); satt('ei-fiber', nv.fiber);
+        satt('ei-matat', nv.matat); satt('ei-socker', nv.socker); satt('ei-salt', nv.salt);
         window.__ei_slv = b.getAttribute('data-slvnamn');
         ut.innerHTML = `<span style="color:#27ae60;font-weight:700;">✅ Ifyllt från Livsmedelsverket: "${window.__ei_slv}" (per 100 g ätbar del). Granska värdena och tryck 💾 Spara.</span>`;
       } catch (e) { b.textContent = '⚠️ Kunde inte hämta – prova igen'; }
@@ -632,6 +651,7 @@ async function offSok(bg, i) {
       const satt = (fid, v) => { if (v != null && !isNaN(+v)) bg.querySelector('#' + fid).value = Math.round(+v * 100) / 100; };
       satt('ei-kcal', nv['energy-kcal_100g']); satt('ei-prot', nv['proteins_100g']);
       satt('ei-kolh', nv['carbohydrates_100g']); satt('ei-fett', nv['fat_100g']); satt('ei-fiber', nv['fiber_100g']);
+      satt('ei-matat', nv['saturated-fat_100g']); satt('ei-socker', nv['sugars_100g']); satt('ei-salt', nv['salt_100g']);
       /* ✅ SPEC 326: 0 kcal ⇒ kryssa "varan har verkligen 0 kcal" automatiskt */
       var nollkryss = '';
       if (+nv['energy-kcal_100g'] === 0) {
@@ -664,6 +684,7 @@ function openEdit(id) {
       <div class="row">${f('Namn *', 'ei-namn', i.namn)}${f('Varumärke', 'ei-marke', i.varumarke || '')}</div>
       <div class="row">${f('Pris kr/kg *', 'ei-pris', i.pris_kr_per_kg, '0.01')}${f('Kcal /100 g *', 'ei-kcal', i.kcal, '0.1')}</div>
       <div class="row">${f('Protein g', 'ei-prot', i.protein || 0, '0.1')}${f('Kolhydrat g', 'ei-kolh', i.kolhydrat || 0, '0.1')}${f('Fett g', 'ei-fett', i.fett || 0, '0.1')}${f('Fiber g', 'ei-fiber', i.fiber || 0, '0.1')}</div>
+      <div class="row">${f('Varav mättat fett g', 'ei-matat', i.matat || 0, '0.1')}${f('Varav sockerarter g', 'ei-socker', i.socker || 0, '0.1')}${f('Salt g', 'ei-salt', i.salt || 0, '0.01')}</div>
       <div class="row"><div style="flex:1;">
         <button type="button" id="ei-slv" style="background:#2c3e50;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">🏛️ Hämta näring från Livsmedelsverket</button>
         <button type="button" id="ei-off" style="background:#8e44ad;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;margin-left:6px;">🌍 Open Food Facts</button>
@@ -695,7 +716,7 @@ function openEdit(id) {
     </div>`;
   document.body.appendChild(bg);
   /* Ursprungsvärden – för att veta om något ändrats vid klick utanför */
-  const eiOrig = ['ei-namn','ei-marke','ei-pris','ei-kcal','ei-prot','ei-kolh','ei-fett','ei-fiber','ei-lank','ei-grupp']
+  const eiOrig = ['ei-namn','ei-marke','ei-pris','ei-kcal','ei-prot','ei-kolh','ei-fett','ei-fiber','ei-matat','ei-socker','ei-salt','ei-lank','ei-grupp']
     .map(id => document.getElementById(id).value).join('|') + '|' + document.getElementById('ei-nollok').checked +
     '|' + document.getElementById('ei-egen').checked + '|' + document.getElementById('ei-mat').checked +
     '|' + document.getElementById('ei-lankej').checked;
@@ -718,7 +739,7 @@ function openEdit(id) {
   bg.addEventListener('mousedown', e => { eiDownOnBg = (e.target === bg); });
   bg.addEventListener('click', e => {
     if (e.target !== bg || !eiDownOnBg || !document.getElementById('ei-namn')) return;
-    const nu = ['ei-namn','ei-marke','ei-pris','ei-kcal','ei-prot','ei-kolh','ei-fett','ei-fiber','ei-lank','ei-grupp']
+    const nu = ['ei-namn','ei-marke','ei-pris','ei-kcal','ei-prot','ei-kolh','ei-fett','ei-fiber','ei-matat','ei-socker','ei-salt','ei-lank','ei-grupp']
       .map(id => document.getElementById(id).value).join('|') + '|' + document.getElementById('ei-nollok').checked +
       '|' + document.getElementById('ei-egen').checked + '|' + document.getElementById('ei-mat').checked +
     '|' + document.getElementById('ei-lankej').checked;
@@ -754,6 +775,7 @@ function openEdit(id) {
       pris_kr_per_kg: pris, kcal: kcal,
       protein: +g('ei-prot') || 0, kolhydrat: +g('ei-kolh') || 0,
       fett: +g('ei-fett') || 0, fiber: +g('ei-fiber') || 0,
+      matat: +g('ei-matat') || 0, socker: +g('ei-socker') || 0, salt: +g('ei-salt') || 0,
       kalla: (i.kalla ? i.kalla + ' · ' : '') + 'redigerad ' + new Date().toISOString().slice(0, 10) +
         (window.__ei_slv ? ' · näring: Livsmedelsverket "' + window.__ei_slv + '" (CC BY 4.0)' : '')
     };
@@ -1008,6 +1030,57 @@ async function updatePrices() {
 }
 
 /* ---------- 1) Butikslänk → ingrediens-lankar.txt (roboten tar över) ---------- */
+/* 👁️ FÖRHANDSVISNING vid ingrediens från länk (önskan 2026-12-22:
+   "se en förhandsvisning när man lägger in ingrediens från länk, likt
+   när man lägger in recept"). Läser ut butik + varunamn ur sluggen och
+   letar samtidigt upp en Open Food Facts-match (bild + kcal) – allt i
+   webbläsaren; roboten fyller i exakta butiksvärden efter spara. */
+let __mkLnkTimer = null;
+function lankNamn(l) {
+  try {
+    let seg = decodeURIComponent(new URL(l).pathname.split('/').filter(Boolean).pop() || '');
+    seg = seg.replace(/[-_]?\d+_ST$/i, '').replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').trim();
+    return seg || 'okänd vara';
+  } catch (e) { return 'okänd vara'; }
+}
+function lankButik(l) {
+  if (/willys\.se/i.test(l)) return ['🛒', 'Willys', true];
+  if (/hemkop\.se/i.test(l)) return ['🛒', 'Hemköp', true];
+  if (/ica\.se/i.test(l)) return ['🛒', 'ICA', true];
+  return ['🌐', 'annan butik', false];
+}
+async function lankPreview() {
+  const box = document.getElementById('lankPreview');
+  if (!box) return;
+  const raw = (document.getElementById('lank').value || '').replace(/\[[^\]]*\]\((https?:\/\/[^)]+)\)/g, '$1');
+  const links = raw.split(/[\s\n]+/).filter(l => /^https?:\/\//.test(l)).slice(0, 4);
+  if (!links.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div style="border:1.5px dashed #e0d9cd;border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;"><div style="font-weight:700;font-size:.85rem;margin-bottom:6px;">👁️ Förhandsvisning</div><div id="lankPrevRows" style="font-size:.82rem;color:var(--muted);">⏳ Hämtar förhandsinfo...</div></div>';
+  const rows = await Promise.all(links.map(async l => {
+    const [emo, butik, auto] = lankButik(l);
+    const namn = lankNamn(l);
+    let off;
+    try {
+      const r = await fetch('https://search.openfoodfacts.org/search?q=' + encodeURIComponent(namn) + '&page_size=1&fields=product_name,brands,quantity,image_front_small_url,nutriments');
+      const j = await r.json();
+      const p = (j.products || [])[0];
+      if (p && p.product_name) {
+        const kcal = p.nutriments && p.nutriments['energy-kcal_100g'] != null ? ' · ' + Math.round(p.nutriments['energy-kcal_100g']) + ' kcal/100 g' : '';
+        off = (p.image_front_small_url ? '<img src="' + p.image_front_small_url + '" alt="" loading="lazy" onerror="this.remove()" style="width:34px;height:34px;object-fit:contain;background:#fff;border-radius:6px;flex-shrink:0;">' : '🌍') +
+          ' 🌍 <b>' + String(p.product_name).slice(0, 40) + '</b>' + (p.brands ? ' <span style="color:#8e44ad;">(' + String(p.brands).slice(0, 22) + ')</span>' : '') + kcal;
+      } else off = '🌍 Ingen OFF-match – roboten fyller i från butiken';
+    } catch (e) { off = '🌍 OFF ej nåbar just nu – roboten fyller i från butiken'; }
+    return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0ebe3;flex-wrap:wrap;">' +
+      '<span style="font-weight:700;color:var(--dark);">🧾 ' + namn + '</span>' +
+      '<span style="font-size:.74rem;background:#f0ebe3;border-radius:999px;padding:2px 8px;">' + emo + ' ' + butik + '</span>' +
+      (auto ? '' : '<span style="font-size:.74rem;color:#b8860b;">kopplas som referenslänk</span>') + off + '</div>';
+  }));
+  const rowsBox = box.querySelector('#lankPrevRows');
+  if (rowsBox) rowsBox.innerHTML = rows.join('') +
+    '<div style="font-size:.74rem;margin-top:6px;">💾 Spara i databasen → importroboten hämtar <b>exakt jämförpris &amp; näring</b> från butikssidan (~1 min). 🌱 Egenodlad = pris 0 kr.</div>';
+}
+document.getElementById('lank').addEventListener('input', () => { clearTimeout(__mkLnkTimer); __mkLnkTimer = setTimeout(lankPreview, 500); });
+
 async function sendLink() {
   const raw = document.getElementById('lank').value.trim();
   const out = document.getElementById('lankResult');

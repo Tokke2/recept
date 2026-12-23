@@ -171,6 +171,62 @@ krav('roboten rör inte kanoniska mängder (bara läser – ingen skrivning av j
      'ingredienser.json' not in open('.github/workflows/seo-robot.py',
                                      encoding='utf-8').read())
 
+# ── 📰 RSS-flöde + 🖼️ sitemap-bilder + 🍽️ recipeCuisine (förslag 8+10, 2026-12-15) ──
+print()
+print('📰 RSS + 🖼️ sitemap-bilder + 🍽️ recipeCuisine:')
+import xml.etree.ElementTree as ET
+import glob as _glob
+import urllib.parse
+try:
+    rss_trad = ET.parse('rss.xml').getroot()
+    kanal = rss_trad.find('channel')
+    items = kanal.findall('item')
+    aktiva = [f for f in _glob.glob('recept/*/*.html')
+              if 'STUB - receptet har flyttat' not in open(f, encoding='utf-8').read(400)
+              and not f.split('/')[-1].upper().startswith('MALL')]
+    krav('rss.xml är giltig RSS med channel', rss_trad.tag == 'rss' and kanal is not None)
+    krav('rss.xml: 30 senaste recepten (%d items, %d aktiva)' % (len(items), len(aktiva)),
+         len(items) == 30)
+    krav('rss.xml: varje item har title + link + guid',
+         all(i.find('title') is not None and i.find('link') is not None and i.find('guid') is not None
+             for i in items))
+    krav('rss.xml: lastBuildDate är deterministisk (receptdatum, aldrig klockslag)',
+         kanal.find('lastBuildDate') is not None and kanal.find('lastBuildDate').text.endswith('+0000'))
+    from email.utils import parsedate_to_datetime
+    pub = [parsedate_to_datetime(i.findtext('pubDate')) for i in items
+           if i.findtext('pubDate')]
+    krav('rss.xml: items nyast först (pubDate fallande, äkta datum)',
+         all(pub[i] >= pub[i + 1] for i in range(len(pub) - 1)))
+except Exception as e:
+    krav('rss.xml är giltig RSS med channel', False, str(e))
+krav('index.html länkar RSS-flödet (rel=alternate)',
+     'rel="alternate" type="application/rss+xml"' in open('index.html', encoding='utf-8').read())
+krav('sjalvlakning steg8_rss bygger flödet (robot-underhåll)',
+     'def steg8_rss()' in open('.github/workflows/sjalvlakning.py', encoding='utf-8').read()
+     and 'steg8_rss()' in open('.github/workflows/sjalvlakning.py', encoding='utf-8').read())
+try:
+    sm_trad = ET.parse('sitemap.xml').getroot()
+    krav('sitemap.xml har image-namespace',
+         sm_trad.get('{http://www.w3.org/2000/xmlns/}image') is not None
+         or 'xmlns:image=' in open('sitemap.xml', encoding='utf-8').read(400))
+    bilder = sm_trad.findall('.//{http://www.google.com/schemas/sitemap-image/1.1}image')
+    krav('sitemap.xml: receptens og-bilder som image:image (%d st)' % len(bilder),
+         len(bilder) >= 20)
+    import os as _os
+    saknade = [b.findtext('{http://www.google.com/schemas/sitemap-image/1.1}loc')
+               for b in bilder
+               if not _os.path.exists(urllib.parse.unquote(
+                   b.findtext('{http://www.google.com/schemas/sitemap-image/1.1}loc') or '')
+                   .replace('https://tokke2.github.io/recept/', ''))]
+    krav('alla image:loc pekar på bilder som finns', not saknade, str(saknade[:3]))
+except Exception as e:
+    krav('sitemap.xml med bilder', False, str(e))
+seo = open('.github/workflows/seo-robot.py', encoding='utf-8').read()
+krav('Recipe-schemat har recipeCuisine (svensk)', "'recipeCuisine': 'svensk'" in seo)
+kanellimpa = open('recept/brod/kanellimpa.html', encoding='utf-8').read()
+krav('receptens schema innehåller recipeCuisine på riktigt',
+     '"recipeCuisine": "svensk"' in kanellimpa)
+
 print()
 if FEL:
     print('❌ %d fel i test_seo_ai.py' % FEL)

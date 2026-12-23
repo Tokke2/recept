@@ -1,55 +1,6 @@
 {
  "_plats": "/json/maskin-recept.json  (byggs av självläkningens steg 21 – ändra ALDRIG för hand)",
  "maskiner": {
-  "midea-mb-fs5017": [
-   {
-    "fil": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
-    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
-    "namn": "Frysbar tomatsås på egna tomater, squash, lök &amp; vitlök – Riskokare",
-    "emoji": "🍕"
-   },
-   {
-    "fil": "sas/gron-tomatketchup.html",
-    "namn": "Grön tomatketchup – Riskokare",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
-    "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
-    "emoji": "🥩"
-   },
-   {
-    "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
-    "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
-    "emoji": "🍲"
-   }
-  ],
-  "ninja-detect-power": [
-   {
-    "fil": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
-    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
-    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
-    "emoji": "🫙"
-   },
-   {
-    "fil": "sas/klassisk-hamburgdressing.html",
-    "namn": "Klassisk hamburgdressing – Blender",
-    "emoji": "🍔"
-   },
-   {
-    "fil": "ovrigt/squashraggmunk-med-protein.html",
-    "namn": "Squashraggmunk med protein – Air Fryer",
-    "emoji": "🥔"
-   }
-  ],
   "yumasia-sakura": [
    {
     "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
@@ -84,7 +35,12 @@
     "emoji": "🥗"
    },
    {
-    "fil": "bakning/kanellimpa.html",
+    "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+    "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+    "emoji": "🥔"
+   },
+   {
+    "fil": "brod/kanellimpa.html",
     "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
     "emoji": "🍞"
    },
@@ -124,12 +80,7 @@
     "emoji": "🥕"
    },
    {
-    "fil": "brod/ostfyllda-frallor-bakmaskin.html",
-    "namn": "Ostfyllda frallor – Bakmaskin",
-    "emoji": "🧀"
-   },
-   {
-    "fil": "bakning/pajdeg-i-bakmaskin.html",
+    "fil": "deg/pajdeg-i-bakmaskin.html",
     "namn": "Pajdeg i bakmaskin",
     "emoji": "🥧"
    },
@@ -137,6 +88,11 @@
     "fil": "bakning/potatismuffins.html",
     "namn": "Potatismuffins i airfryer",
     "emoji": "🥔"
+   },
+   {
+    "fil": "snacks/rostade-kalrotsstavar.html",
+    "namn": "Rostade kålrotsstavar i airfryer",
+    "emoji": "🧡"
    },
    {
     "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
@@ -159,7 +115,7 @@
     "emoji": "🍞"
    },
    {
-    "fil": "ovrigt/squashraggmunk-med-protein.html",
+    "fil": "varmratt/squashraggmunk-med-protein.html",
     "namn": "Squashraggmunk med protein – Air Fryer",
     "emoji": "🥔"
    },
@@ -169,7 +125,7 @@
     "emoji": "🍅"
    },
    {
-    "fil": "sylt/syltfyllda-vafflor-i-airfryer.html",
+    "fil": "bakning/syltfyllda-vafflor-i-airfryer.html",
     "namn": "Syltfyllda våfflor i airfryer",
     "emoji": "🧇"
    }
@@ -186,7 +142,12 @@
     "emoji": "🥗"
    },
    {
-    "fil": "bakning/kanellimpa.html",
+    "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+    "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+    "emoji": "🥔"
+   },
+   {
+    "fil": "brod/kanellimpa.html",
     "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
     "emoji": "🍞"
    },
@@ -211,17 +172,17 @@
     "emoji": "🥕"
    },
    {
-    "fil": "brod/ostfyllda-frallor-bakmaskin.html",
-    "namn": "Ostfyllda frallor – Bakmaskin",
-    "emoji": "🧀"
-   },
-   {
     "fil": "bakning/potatismuffins.html",
     "namn": "Potatismuffins i airfryer",
     "emoji": "🥔"
    },
    {
-    "fil": "sylt/syltfyllda-vafflor-i-airfryer.html",
+    "fil": "snacks/rostade-kalrotsstavar.html",
+    "namn": "Rostade kålrotsstavar i airfryer",
+    "emoji": "🧡"
+   },
+   {
+    "fil": "bakning/syltfyllda-vafflor-i-airfryer.html",
     "namn": "Syltfyllda våfflor i airfryer",
     "emoji": "🧇"
    }
@@ -233,7 +194,7 @@
     "emoji": "🧃"
    },
    {
-    "fil": "bakning/kanellimpa.html",
+    "fil": "brod/kanellimpa.html",
     "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
     "emoji": "🍞"
    },
@@ -278,12 +239,7 @@
     "emoji": "🥕"
    },
    {
-    "fil": "brod/ostfyllda-frallor-bakmaskin.html",
-    "namn": "Ostfyllda frallor – Bakmaskin",
-    "emoji": "🧀"
-   },
-   {
-    "fil": "bakning/pajdeg-i-bakmaskin.html",
+    "fil": "deg/pajdeg-i-bakmaskin.html",
     "namn": "Pajdeg i bakmaskin",
     "emoji": "🥧"
    },
@@ -308,9 +264,19 @@
     "emoji": "🍕"
    },
    {
+    "fil": "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
+    "namn": "Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver",
+    "emoji": "🥣"
+   },
+   {
     "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
     "namn": "Rostbröd (limpa) för smörgåsgrill – Bakmaskin",
     "emoji": "🍞"
+   },
+   {
+    "fil": "brod/ragbrod-med-yoghurt-protein.html",
+    "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
+    "emoji": "🌾"
    },
    {
     "fil": "brod/saft-wheybrod.html",
@@ -335,6 +301,67 @@
     "emoji": "🍕"
    }
   ],
+  "midea-mb-fs5017": [
+   {
+    "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
+    "namn": "Frysbar tomatsås på egna tomater, squash, lök &amp; vitlök – Riskokare",
+    "emoji": "🍕"
+   },
+   {
+    "fil": "sas/gron-tomatketchup.html",
+    "namn": "Grön tomatketchup – Riskokare",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+    "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+    "emoji": "🥔"
+   },
+   {
+    "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
+    "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
+    "emoji": "🥩"
+   },
+   {
+    "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
+    "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
+    "emoji": "🍲"
+   }
+  ],
+  "ninja-detect-power": [
+   {
+    "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+    "namn": "Ananaskaka med svartvinbärssylt i riskokare",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
+    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
+    "emoji": "🫙"
+   },
+   {
+    "fil": "sas/klassisk-hamburgdressing.html",
+    "namn": "Klassisk hamburgdressing – Blender",
+    "emoji": "🍔"
+   },
+   {
+    "fil": "varmratt/squashraggmunk-med-protein.html",
+    "namn": "Squashraggmunk med protein – Air Fryer",
+    "emoji": "🥔"
+   }
+  ],
+  "ninja-nc502eu": [
+   {
+    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
+    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
+    "emoji": "🫙"
+   }
+  ],
   "greenpan-frost": [
    {
     "fil": "saft/Ananas_Rom_Yoghurt_Slush.html",
@@ -347,21 +374,14 @@
     "emoji": "🐶"
    },
    {
-    "fil": "glass/Mjukglass MAX.html",
+    "fil": "glass/mjukglass-max.html",
     "namn": "Mjukglass MAX – 3 Mejerivarianter – Glassmaskin",
     "emoji": "🍦"
    },
    {
     "fil": "saft/recept_proteinshake_saft.html",
-    "namn": "Proteinshake med saft (utbytbar) – Glassmaskin",
+    "namn": "Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin",
     "emoji": "🥤"
-   }
-  ],
-  "ninja-nc502eu": [
-   {
-    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
-    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
-    "emoji": "🫙"
    }
   ],
   "vevor-sus420": [
@@ -396,8 +416,8 @@
  },
  "utan_maskin": [
   {
-   "fil": "saft/baconmuffins-med-turkisk-yoghurt.html",
-   "namn": "baconmuffins med turkisk yoghurt",
+   "fil": "bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+   "namn": "ananaskaka med svartvinbarssylt i riskokare",
    "emoji": "🍽️"
   },
   {
@@ -406,18 +426,58 @@
    "emoji": "🫙"
   },
   {
+   "fil": "varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
+   "namn": "frysbar tomatsas pa egna tomater squash lok vitlok",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "brod/janssons-frestelse-med-bacon-palsternacka.html",
+   "namn": "janssons frestelse med bacon palsternacka",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "bakning/kanellimpa.html",
+   "namn": "kanellimpa",
+   "emoji": "🍽️"
+  },
+  {
    "fil": "varmratt/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
    "namn": "kokt ris i riskokare 500 g ris 1000 g vatten",
    "emoji": "🍽️"
   },
   {
-   "fil": "saft/morotsbrod-med-protein-majsmjol.html",
-   "namn": "morotsbrod med protein majsmjol",
+   "fil": "glass/Mjukglass MAX.html",
+   "namn": "Mjukglass MAX",
    "emoji": "🍽️"
   },
   {
-   "fil": "saft/morotssockerkaka-med-ai-fil-protein.html",
-   "namn": "morotssockerkaka med ai fil protein",
+   "fil": "bakning/pajdeg-i-bakmaskin.html",
+   "namn": "pajdeg i bakmaskin",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "saft/ragbrod-med-yoghurt-protein.html",
+   "namn": "ragbrod med yoghurt protein",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
+   "namn": "risgrynsgrot i bakmaskin allt kokat med",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "sas/rostade-kalrotsstavar.html",
+   "namn": "rostade kalrotsstavar",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "ovrigt/squashraggmunk-med-protein.html",
+   "namn": "squashraggmunk med protein",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "sylt/syltfyllda-vafflor-i-airfryer.html",
+   "namn": "syltfyllda vafflor i airfryer",
    "emoji": "🍽️"
   }
  ]

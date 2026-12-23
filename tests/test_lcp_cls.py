@@ -31,8 +31,13 @@ krav('inga PNG-filer kvar i images/og/', not glob.glob('images/og/*.png'))
 og = glob.glob('images/og/*.jpg')
 krav('og-bilder finns som JPG (%d st)' % len(og), len(og) >= 40)
 og_jpg_stor = sum(os.path.getsize(p) for p in og) / 1024 / 1024
-krav('og-katalogen ≤ 3,5 MB som JPG (var 4,4 MB som PNG)', og_jpg_stor <= 3.5,
+# 📸 FOTO-FÖRST (förslag 13): og-korten är nu receptens RIKTIGA foton
+# (inte titel-kort) – ~140 kB/bild. Gränsen skyddar mot AWAY-storlekar,
+# inte mot foto-kortens normalvikt.
+krav('og-katalogen ≤ 12 MB (foto-kort, ~140 kB/bild)', og_jpg_stor <= 12,
      '%.1f MB' % og_jpg_stor)
+og_tunga = [p for p in og if os.path.getsize(p) > 400 * 1024]
+krav('ingen enskild og-bild > 400 kB', not og_tunga, str(og_tunga[:3]))
 
 ref_trasiga, ref_png = [], []
 for f in glob.glob('*.html') + glob.glob('recept/**/*.html', recursive=True) + glob.glob('ratter/*.html'):
@@ -50,7 +55,8 @@ krav('alla og-referenser pekar på filer som finns', not ref_trasiga, str(ref_tr
 ob = open('.github/workflows/ogbilder.py', encoding='utf-8').read()
 krav('ogbilder.py sparar JPEG (q82)', "im.save(ut, 'JPEG', quality=82" in ob)
 krav('ogbilder.py skriver .jpg-filer', "images/og/' + slug + '.jpg'" in ob)
-krav('ogbilder.py skriver .jpg-URL:er', "BAS + 'images/og/' + slug + '.jpg'" in ob)
+krav('ogbilder.py skriver .jpg-URL:er (quote-kodade)',
+     "BAS + 'images/og/' + quote(slug) + '.jpg'" in ob)
 
 # ── 2) recept-omslag ≤ 350 KB ──
 tunga = [p for p in glob.glob('images/recept/*.jpg') if os.path.getsize(p) > 350 * 1024]

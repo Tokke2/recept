@@ -19,6 +19,8 @@ import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 from urllib.parse import quote
 
 ROT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -28,7 +30,7 @@ LD = 'application/ld+json'
 
 KATEGORI = {
     'bakning': 'Bakning', 'brod': 'Bröd', 'deg': 'Deg', 'glass': 'Glass & desserter',
-    'husdjur': 'Husdjur', 'ovrigt': 'Övrigt', 'saft': 'Drycker & shakes',
+    'efterratt': 'Efterrätt', 'husdjur': 'Husdjur', 'ovrigt': 'Övrigt', 'saft': 'Drycker & shakes',
     'sas': 'Såser & dressinger', 'snacks': 'Snacks', 'sylt': 'Sylt & marmelad',
     'tillbehor': 'Tillbehör', 'varmratt': 'Varmrätter',
 }
@@ -60,7 +62,7 @@ def _ingredienser(s):
     m = re.search(r'🧾 Ingredienser(.*?)(?=<h2|</section>|class="tip"|id="mk-energi"|$)', s, re.S)
     if not m:
         return ut
-    for rad in re.findall(r'<tr>(.*?)</tr>', m.group(0), re.S):
+    for rad in re.findall(r'<tr[^>]*>(.*?)</tr>', m.group(0), re.S):   # tål data-attribut (kalkyl-tabellens data-namn/data-mangd)
         celler = re.findall(r'<td[^>]*>(.*?)</td>', rad, re.S)
         if len(celler) < 2 or '<th' in rad:
             continue
@@ -96,6 +98,49 @@ def _steg(s):
     return ut
 
 
+BETYG_NS = 'mitt-maskinkok-tokke2'          # samma namnrymd som assets/betyg.js
+BETYG_MIN_ROSTER = 1                        # ärlighet: visas bara om widgeten visar (cnt >= 1)
+
+
+def _betyg_slug(filnamn):
+    """SAMMA slug-regel som assets/betyg.js (56 tecken, SPEC 231)."""
+    s = os.path.splitext(os.path.basename(filnamn))[0].lower()
+    s = s.replace('å', 'a').replace('ä', 'a').replace('ö', 'o')
+    s = re.sub(r'[^a-z0-9]+', '-', s)
+    return s.strip('-')[:56].rstrip('-')
+
+
+def _abacus_get(nyckel):
+    """GET räknarvärdet (ökar INTE). 404 = oanvänd → 0. Annat fel → None."""
+    try:
+        with urllib.request.urlopen(
+                'https://abacus.jasoncameron.dev/get/%s/%s' % (BETYG_NS, nyckel), timeout=10) as r:
+            return int(json.load(r).get('value') or 0)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return 0
+        return None
+    except Exception:
+        return None
+
+
+def _aggregate_rating(filnamn):
+    """Betyg ur Abacus (samma data som betyg.js visar på sidan) →
+    AggregateRating för Googles stjärnsnitt. Roster saknas → None."""
+    sl = _betyg_slug(filnamn)
+    if not sl:
+        return None
+    cnt = _abacus_get(sl + '-cnt')
+    total = _abacus_get(sl + '-sum')
+    if cnt is None or total is None or cnt < BETYG_MIN_ROSTER or total <= 0:
+        return None
+    return {'@type': 'AggregateRating',
+            'ratingValue': round(total / cnt, 1),
+            'ratingCount': cnt,
+            'bestRating': '5',
+            'worstRating': '1'}
+
+
 def _kcal(s):
     m = re.search(r'(\d[\d\s]*)\s*kcal/portion', s)
     return re.sub(r'\s', '', m.group(1)) + ' kcal' if m else ''
@@ -118,6 +163,7 @@ def recept_schema(rel, s):
                                           % os.path.splitext(os.path.basename(rel))[0]),
         'description': _meta(s, 'description') or _meta(s, 'recept:beskrivning')[:300],
         'recipeCategory': KATEGORI.get(kat, kat.capitalize() or 'Recept'),
+        'recipeCuisine': 'svensk',
         'keywords': _meta(s, 'recept:taggar'),
         'isFamilyFriendly': True,
         'inLanguage': 'sv',
@@ -136,10 +182,33 @@ def recept_schema(rel, s):
     if kcal:
         d['nutrition'] = {'@type': 'NutritionInformation', 'calories': kcal}
     d['nutrition'] = d.get('nutrition') or {'@type': 'NutritionInformation'}
+    aggr = _aggregate_rating(rel)   # ⭐ mer besökare: stjärnor i sökresultaten
+    if aggr:
+        d['aggregateRating'] = aggr
     return d
 
 
 MARKER = '<!-- Recipe-JSON-LD auto av seo-robot.py -->'
+FAQ_MARK = '<!-- FAQ-JSON-LD auto av seo-robot.py -->'
+
+
+def _faq_schema(s):
+    """FAQPage-JSON-LD ur SYNLIKA .mk-faq-sektioner (details/summary).
+    Googles FAQ-regel: frågan & svaret måste VARA PÅ SIDAN – därför
+    parsas alltid den synliga sektionen, aldrig något gömt. Sektioner
+    saknas → None."""
+    fragor = []
+    for blk in re.findall(r'<div class="[^"]*mk-faq[^"]*"[^>]*>([\s\S]*?)</div>', s):
+        for m in re.finditer(r'<details[^>]*>\s*<summary[^>]*>([\s\S]*?)</summary>([\s\S]*?)</details>', blk):
+            f = _rensa(m.group(1))
+            sv = _rensa(m.group(2))
+            if len(f) > 3 and len(sv) > 3:
+                fragor.append({'@type': 'Question', 'name': f,
+                               'acceptedAnswer': {'@type': 'Answer', 'text': sv}})
+    if not fragor:
+        return None
+    return {'@context': 'https://schema.org', '@type': 'FAQPage',
+            'inLanguage': 'sv', 'mainEntity': fragor[:30]}
 
 
 def _ld(d):
@@ -188,7 +257,23 @@ def aktiv_recept():
                 ut2.append(s[sist:])
                 s = ''.join(ut2)
         elif LD in s:
-            continue                     # främmande schema – rör inte
+            # Föräldrade robotblock (Recipe/Breadcrumb utan markern – äldre
+            # körningar) adopteras: alla block måste vara sådana, annars är
+            # schemat främmande och filen rör inte.
+            block = []
+            for m2 in re.finditer(r'<script type=\"application/ld\+json\">(.*?)</script>\n?', s, re.S):
+                try:
+                    block.append((m2.span(), json.loads(m2.group(1)).get('@type')))
+                except Exception:
+                    block = None
+                    break
+            if not block or any(t not in ('Recipe', 'BreadcrumbList') for _, t in block):
+                continue                 # främmande schema – rör inte
+            ut2, sist = [], 0
+            for (a, b), _t in block:
+                ut2.append(s[sist:a]); sist = b
+            ut2.append(s[sist:])
+            s = ''.join(ut2)
         ut.append((f, s))
     return ut
 
@@ -253,6 +338,9 @@ def injecera_schema():
         m = re.search(r'<meta name="recept:namn" content="([^"]+)"', s)
         region = (MARKER + '\n' + _ld(d) + '\n'
                   + _ld(_breadcrumb(rel, m.group(1) if m else rel)))
+        fq = _faq_schema(s)   # ❓ FAQPage om receptet har synliga vanliga frågor
+        if fq:
+            region += '\n' + _ld(fq)
         # allt från MARKER fram till </head> är robotägt → byts HELT (tar
         # bort ev. dubbletter från äldre körningar)
         i = s.find(MARKER)
@@ -343,6 +431,13 @@ def kör():
     ändrade = injecera_schema()
     # WebSite + Organization på startsidan (markerat block – idempotent)
     block = '\n'.join(_ld_block(d) for d in _web_organisation())
+    try:
+        _idx = open(os.path.join(ROT, 'index.html'), encoding='utf-8').read()
+        _fq = _faq_schema(_idx)   # ❓ startsidans synliga vanliga frågor
+        if _fq:
+            block += '\n' + _ld(_fq)
+    except OSError:
+        pass
     index_fixad = _satt_block(ROT, 'index.html',
                               '<!-- SEO-JSON-LD auto av seo-robot.py -->\n' + block)
     n_rec, n_mask = skriv_llms()

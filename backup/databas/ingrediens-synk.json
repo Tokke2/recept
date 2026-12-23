@@ -1,0 +1,169 @@
+{
+ "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
+ "stat": {
+  "rader": 321,
+  "osynkade": 17,
+  "tvetydiga": 1,
+  "oanvanda": 25
+ },
+ "osynkade": [
+  {
+   "namn": "Rivet äpple (egna)",
+   "antal": 2,
+   "recept": [
+    "bakning/applekaka-i-riskokare.html",
+    "brod/brod-med-rivet-apple-bakmaskin.html"
+   ]
+  },
+  {
+   "namn": "kcal + äpple",
+   "antal": 2,
+   "recept": [
+    "bakning/applekaka-i-riskokare.html",
+    "brod/brod-med-rivet-apple-bakmaskin.html"
+   ]
+  },
+  {
+   "namn": "Valnötter (hackade, valfritt)",
+   "antal": 1,
+   "recept": [
+    "bakning/morotssockerkaka-med-ai-fil-protein.html"
+   ]
+  },
+  {
+   "namn": "Sylt (valfri smak, t.ex. hallon/jordgubb/svartvinbär)",
+   "antal": 1,
+   "recept": [
+    "bakning/syltfyllda-vafflor-i-airfryer.html"
+   ]
+  },
+  {
+   "namn": "🎨 DEKORATION: Ägg (uppvispat, till pensling) – valfritt",
+   "antal": 1,
+   "recept": [
+    "brod/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "🎨 DEKORATION: Pärlsocker – valfritt",
+   "antal": 1,
+   "recept": [
+    "brod/kanellimpa.html"
+   ]
+  },
+  {
+   "namn": "Torra kryddor (valfria: oregano, timjan, rosmarin)",
+   "antal": 1,
+   "recept": [
+    "brod/krispigt-grekiskt-lantbrod-bakmaskin.html"
+   ]
+  },
+  {
+   "namn": "Program",
+   "antal": 1,
+   "recept": [
+    "brod/majsbrod-saftig-print.html"
+   ]
+  },
+  {
+   "namn": "Maxgräns mjöl",
+   "antal": 1,
+   "recept": [
+    "brod/majsbrod-saftig-print.html"
+   ]
+  },
+  {
+   "namn": "Hemgjord sylt, valfri smak",
+   "antal": 1,
+   "recept": [
+    "brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html"
+   ]
+  },
+  {
+   "namn": "Kummin eller fänkål (valfri brödkrydda)",
+   "antal": 1,
+   "recept": [
+    "brod/ragbrod-med-yoghurt-protein.html"
+   ]
+  },
+  {
+   "namn": "Hemgjord saft/saftkoncentrat",
+   "antal": 1,
+   "recept": [
+    "brod/saft-wheybrod.html"
+   ]
+  },
+  {
+   "namn": "Biscoff Spread Creamy (Lotus)",
+   "antal": 1,
+   "recept": [
+    "deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html"
+   ]
+  },
+  {
+   "namn": "Hemgjord sylt (t.ex. svartvinbär)",
+   "antal": 1,
+   "recept": [
+    "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html"
+   ]
+  },
+  {
+   "namn": "Fryst frukt (valfritt, tjockare)",
+   "antal": 1,
+   "recept": [
+    "saft/recept_proteinshake_saft.html"
+   ]
+  },
+  {
+   "namn": "Is (valfritt, tjockare)",
+   "antal": 1,
+   "recept": [
+    "saft/recept_proteinshake_saft.html"
+   ]
+  },
+  {
+   "namn": "Kålrot",
+   "antal": 1,
+   "recept": [
+    "snacks/rostade-kalrotsstavar.html"
+   ]
+  }
+ ],
+ "tvetydiga": [
+  {
+   "namn": "citronsyra – valfritt",
+   "antal": 1,
+   "kandidater": [
+    "Citron (saft)",
+    "Citronsyra (Kryddhuset)"
+   ]
+  }
+ ],
+ "oanvanda": [
+  "Apelsin (färsk)",
+  "Banan Klass 1",
+  "Blåbär Frysta",
+  "Falukorv",
+  "Jordgubbar frysta",
+  "Jordnötssmör Creamy",
+  "Jordnötssmör Crunchy",
+  "Kakao",
+  "Kokosmjölk 18%",
+  "Laxfilé",
+  "Lök Vit Stor Klass 1",
+  "Mango Fryst",
+  "Nötfärs 12%",
+  "Olivolja Classico Extra Virgin",
+  "Peanut Butter Creamy Jordnötssmör",
+  "Pepperoni",
+  "Pizzasalami",
+  "Röda Linser",
+  "Rökt Skinka Strimlad",
+  "Taco Sauce Hot",
+  "Tomatkross",
+  "Torrjäst Matbröd",
+  "Vispgrädde Lång Hållbarhet 36%",
+  "Zucchini Klass 1",
+  "Äpple Royal Gala Klass 1"
+ ]
+}

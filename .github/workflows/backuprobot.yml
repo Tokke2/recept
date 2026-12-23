@@ -1,0 +1,39 @@
+# ============================================================
+# PLATS: /.github/workflows/backuprobot.yml
+# 🗄️ BACKUPROBOTEN (backuprobot.py): fyller PÅ den rullande
+# backupmappen backup/databas/ med json/-databaserna varje natt.
+# Samma vägar skrivs alltid över (INGA nya daterade arkiv) och
+# MANIFEST.json (sha256) är deterministisk → backup-commit sker
+# BARA när databaserna faktiskt ändrat innehåll. GITHUB_TOKEN-
+# pushar triggar inte nya workflows → ingen loop.
+# ============================================================
+name: Backuproboten (rullande backup)
+
+on:
+  push: {}
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fyll på rullande backup
+        run: python3 .github/workflows/backuprobot.py
+      - name: Committa (bara när databaserna ändrats)
+        run: |
+          git config user.name  "Backuproboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add backup/
+          if git diff --cached --quiet; then
+            echo "Databaserna oförändrade – backupen redan aktuell."
+          else
+            git commit -m "🗄️ Backuproboten: databaserna fyllda på (rullande backup)"
+            git pull --rebase origin main
+            git push
+          fi

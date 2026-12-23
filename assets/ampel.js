@@ -15,8 +15,9 @@
      socker" (naturligt socker i t.ex. frukt ingår inte).
    · Fett kräver ≥70 % viktteckning i ingrediensdatabasen – annars
      visas ingen fettlampa alls.
-   · Mättat fett visas INTE ännu – fältet saknas i databasen
-     (läggs till när datan finns, aldrig gissningar).
+   · Mättat fett finns NU i databasen (matat/socker/salt – se
+     json/ingredienser.json, _naring_kalla) och visas i fett-lampans
+     tooltip som "varav mättat". Omättat räknas live = fett − mättat.
    Används av recept.html (kortens ampelrad). Gränserna bor ENDAST
    här (Centralt-principen).
    ============================================================ */
@@ -46,7 +47,8 @@
       var l = lampa(t, a[t]);
       if (!l) return;
       delar.push(l + ' ' + (t === 'socker' ? 'socker' : t));
-      titlar.push(GRANS[t].namn + ': ' + fmt(a[t]) + ' g/100 g');
+      titlar.push(GRANS[t].namn + ': ' + fmt(a[t]) + ' g/100 g' +
+        (t === 'fett' && a.matat != null && !isNaN(a.matat) ? ' (varav mättat ' + fmt(a.matat) + ' g)' : ''));
     });
     if (!delar.length) return '';
     return '<div class="mline" style="color:#5f6e70;" title="Näringsampel per 100 g (FSA-gränser). ' +

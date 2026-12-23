@@ -1,0 +1,373 @@
+{
+ "_plats": "/json/recept-index.json (KATEGORIROBOTEN kategori-sort.py – sorterad: kategori → senast verifierad/tillagd överst → nyast → A–Ö)",
+ "recept": [
+  {
+   "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
+   "kategori": "tillbehor",
+   "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
+   "kategori": "tillbehor",
+   "namn": "Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "husdjur/annanasglas_hund.html",
+   "kategori": "husdjur",
+   "namn": "Hundglass – Ananas &amp; Yoghurt – Glassmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "sas/dipp-med-ai-fil-philadelphia.html",
+   "kategori": "sas",
+   "namn": "Dipp med AI-fil som bas och Philadelphia",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
+   "kategori": "sas",
+   "namn": "Frysbar tomatsås på egna tomater, squash, lök &amp; vitlök – Riskokare",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "sas/gron-tomatketchup.html",
+   "kategori": "sas",
+   "namn": "Grön tomatketchup – Riskokare",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "sas/klassisk-hamburgdressing.html",
+   "kategori": "sas",
+   "namn": "Klassisk hamburgdressing – Blender",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "sylt/svartvinbarssylt-klassiskt-recept.html",
+   "kategori": "sylt",
+   "namn": "Svartvinbärssylt – klassiskt recept – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "saft/Ananas_Rom_Yoghurt_Slush.html",
+   "kategori": "saft",
+   "namn": "Ananas &amp; Rom Yoghurt Slush",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "saft/recept_proteinshake_saft.html",
+   "kategori": "saft",
+   "namn": "Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
+   "kategori": "glass",
+   "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "glass/mjukglass-max.html",
+   "kategori": "glass",
+   "namn": "Mjukglass MAX – 3 Mejerivarianter – Glassmaskin",
+   "laggd": "",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "snacks/grona-tomat-chips.html",
+   "kategori": "snacks",
+   "namn": "Gröna tomat-chips",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "snacks/a4-makaronichips-airfryer-salt--peppar.html",
+   "kategori": "snacks",
+   "namn": "Makaronichips (Airfryer, salt &amp;amp; peppar)",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "snacks/squash-chips-i-torkautomat.html",
+   "kategori": "snacks",
+   "namn": "Squash-chips i torkautomat",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "snacks/stekta-grona-tomater-air-fryer.html",
+   "kategori": "snacks",
+   "namn": "Stekta gröna tomater – Air Fryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "snacks/rostade-kalrotsstavar.html",
+   "kategori": "snacks",
+   "namn": "Rostade kålrotsstavar i airfryer",
+   "laggd": "",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/brod-med-rivet-apple-bakmaskin.html",
+   "kategori": "brod",
+   "namn": "Bröd med rivet äpple (limpa, bakmaskin)",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/kanellimpa.html",
+   "kategori": "brod",
+   "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/krispigt-grekiskt-lantbrod-bakmaskin.html",
+   "kategori": "brod",
+   "namn": "Krispigt grekiskt lantbröd (limpa) i bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/lokbrod-i-bakmaskin.html",
+   "kategori": "brod",
+   "namn": "Lökbröd (limpa) i bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/majsfrallor-bakmaskin.html",
+   "kategori": "brod",
+   "namn": "Majsfrallor – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/mjukt-protein-ostbrod-med-turkisk-yoghurt.html",
+   "kategori": "brod",
+   "namn": "Mjukt protein-ostbröd (limpa) med turkisk yoghurt – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html",
+   "kategori": "brod",
+   "namn": "Mjukt toastbröd (limpa) med turkisk yoghurt &amp; hemgjord sylt – utan margarin – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/morotsbrod-med-protein-majsmjol.html",
+   "kategori": "brod",
+   "namn": "Morotsbröd med protein och majsmjöl",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/recept_pitabrod_airfryer.html",
+   "kategori": "brod",
+   "namn": "Pitabröd segt (Airfryer, 5 × 150 g)",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
+   "kategori": "brod",
+   "namn": "Rostbröd (limpa) för smörgåsgrill – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/ragbrod-med-yoghurt-protein.html",
+   "kategori": "brod",
+   "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/saft-wheybrod.html",
+   "kategori": "brod",
+   "namn": "Saft- &amp; wheybröd (limpa) – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/majsbrod-saftig-print.html",
+   "kategori": "brod",
+   "namn": "Saftigt majsbröd (limpa) – Airfryer – COSORI CAF-TF101S (Dual Blaze TwinFry)",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "brod/snabba-frallor-bakmaskin.html",
+   "kategori": "brod",
+   "namn": "Snabb limpa – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
+   "kategori": "deg",
+   "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
+   "laggd": "2026-12-23",
+   "verifierad": true,
+   "verif_datum": "2026-12-06"
+  },
+  {
+   "fil": "deg/pizzadeg-bakmaskin-4x250g.html",
+   "kategori": "deg",
+   "namn": "Pizzadeg – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": true,
+   "verif_datum": "2026-12-06"
+  },
+  {
+   "fil": "deg/klassisk-havresmuldeg-lagom-sot.html",
+   "kategori": "deg",
+   "namn": "Klassisk havresmuldeg – lagom söt – Bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "deg/pajdeg-i-bakmaskin.html",
+   "kategori": "deg",
+   "namn": "Pajdeg i bakmaskin",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html",
+   "kategori": "deg",
+   "namn": "Proteinrik Biscoff-smuldeg för pizza – bakmaskinsanpassad",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "bakning/baconmuffins-med-turkisk-yoghurt.html",
+   "kategori": "bakning",
+   "namn": "Baconmuffins med Turkisk yoghurt i airfryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "bakning/morotssockerkaka-med-ai-fil-protein.html",
+   "kategori": "bakning",
+   "namn": "Morotssockerkaka med AI-fil och proteinpulver",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "bakning/potatismuffins.html",
+   "kategori": "bakning",
+   "namn": "Potatismuffins i airfryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "bakning/syltfyllda-vafflor-i-airfryer.html",
+   "kategori": "bakning",
+   "namn": "Syltfyllda våfflor i airfryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "bakning/applekaka-i-riskokare.html",
+   "kategori": "bakning",
+   "namn": "Äpplekaka i riskokare",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+   "kategori": "efterratt",
+   "namn": "Ananaskaka med svartvinbärssylt i riskokare",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "varmratt/helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html",
+   "kategori": "varmratt",
+   "namn": "Helstekt fläskytterfilé i airfryer – 800 g, kallskuren med köttslicer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+   "kategori": "varmratt",
+   "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
+   "kategori": "varmratt",
+   "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "varmratt/squashraggmunk-med-protein.html",
+   "kategori": "varmratt",
+   "namn": "Squashraggmunk med protein – Air Fryer",
+   "laggd": "2026-12-23",
+   "verifierad": false,
+   "verif_datum": ""
+  }
+ ]
+}

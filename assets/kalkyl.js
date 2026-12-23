@@ -46,6 +46,7 @@
       var nl = String(namn).toLowerCase();
       if (/ägg/.test(nl)) return n * 60;             /* medelägg utan skal */
       if (/vitlök/.test(nl)) return n * 5;
+      if (/kanelstång|kanelstang/.test(nl)) return n * 3;   /* hel kanelstång ≈ 3 g (risgrynsgröten) */
       if (/lök/.test(nl)) return n * 100;
       if (/äpple|banan|morot|potatis/.test(nl)) return n * 130;
       return null;                                    /* okänd styck-vikt */
@@ -201,7 +202,8 @@
      post som matchar visas som egen underrad med kcal per sylt.
      Kalkylen räknar med GENOMSNITTET av varianterna. */
   function snitt(list) {
-    var f = ['pris_kr_per_kg', 'kcal', 'protein', 'kolhydrat', 'fett', 'fiber'];
+    var f = ['pris_kr_per_kg', 'kcal', 'protein', 'kolhydrat', 'fett', 'fiber',
+      'matat', 'socker', 'salt'];   /* 📋 deklarationsfälten följer med i snittet */
     var o = { namn: 'genomsnitt av ' + list.length + ' sorter' };
     f.forEach(function (k) {
       var s = 0;
@@ -331,7 +333,8 @@
     }
     if (!db.length) return;
 
-    var tot = { g: 0, kr: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, fiber: 0 };
+    var tot = { g: 0, kr: 0, kcal: 0, prot: 0, kolh: 0, fett: 0, fiber: 0,
+      matat: 0, socker: 0, salt: 0 };   /* 📋 EU-deklarationsfält (varav) */
     var matched = 0, missed = [];
     /* Hydrering (bagerimått): vätska / mjöl. Yoghurt/ägg räknas delvis. */
     var hyd = { mjol: 0, vatska: 0 };
@@ -654,6 +657,9 @@
       tot.kolh += g / 100 * (+ing.kolhydrat || 0);
       tot.fett += g / 100 * (+ing.fett || 0);
       tot.fiber += g / 100 * (+ing.fiber || 0);
+      tot.matat += g / 100 * (+ing.matat || 0);
+      tot.socker += g / 100 * (+ing.socker || 0);
+      tot.salt += g / 100 * (+ing.salt || 0);
       /* Färskt pris in i tabellen (grönt = live ur databasen) */
       var prisCell = r.el && r.el.querySelector('.pris');
       if (prisCell && +ing.pris_kr_per_kg > 0) {
@@ -797,10 +803,10 @@
       }
     })();
 
-    if (matched < 2) return;   /* för få träffar → ingen kalkylbox (varningen ovan visas ändå) */
-
     /* 🍽️ Portioner: antal ur beskrivningen ELLER portionsvikt ur
-       sidtexten ("500 g i varje") → BÅDE totalt & per portion visas */
+       sidtexten ("500 g i varje") → BÅDE totalt & per portion visas.
+       (Räknas fram FÖRE matched-kontrollen – deklarationen ska följa
+       med på ALLA recept, även med få databasträffar.) */
     var pinfo = portionsInfo(tot.g);
     var port = pinfo ? pinfo.n : 0;
     /* delare: antal → dela med antalet; vikt → andel av totalvikten */
@@ -811,6 +817,82 @@
         (port ? '<td style="text-align:right;">' + pv + '</td>' : '') + '</tr>';
     };
     var css = 'width:100%;border-collapse:collapse;font-size:.88rem;';
+
+    /* ============================================================
+       📋 NÄRINGSDEKLARATION (EU-format, som på varorna): Energi
+       (kJ/kcal), Fett + varav mättat fett + varav omättat fett,
+       Kolhydrat + varav sockerarter, Kostfiber, Protein, Salt –
+       per 100 g och per portion. Fälten läses ur databasens
+       matat/socker/salt (json/ingredienser.json, _naring_kalla);
+       omättat räknas live som fett − mättat. Aldrig gissningar:
+       värden för ingredienser som saknas i databasen räknas
+       helt enkelt inte med (samma ärlighet som övrig kalkyl).
+       ============================================================ */
+    var DEKL = (function () {
+      var per100 = function (v) { return tot.g > 0 ? v / tot.g * 100 : 0; };
+      var gs = function (v) { return (v >= 1 ? fmt(v, 1) : fmt(v, 2)) + ' g'; };
+      var LINJE = 'border-top:1px solid #e5ddd0;';
+      var radD = function (et, h, p, typ) {
+        var etikStil = 'padding:5px 8px;' + (typ === 'huvud' ? 'font-weight:700;' + LINJE : 'color:#5f6e70;padding-left:30px;font-size:.85rem;');
+        var vStil = 'text-align:right;padding:5px 8px;' + (typ === 'huvud' ? LINJE : '');
+        return '<tr><td style="' + etikStil + '">' + (typ === 'varav' ? '– varav ' + et : et) + '</td>' +
+          '<td style="' + vStil + '">' + h + '</td>' +
+          (port ? '<td style="' + vStil + '">' + p + '</td>' : '') + '</tr>';
+      };
+      var k100 = per100(tot.kcal), f100 = per100(tot.fett), m100 = per100(tot.matat);
+      var rader =
+        radD('Energi', Math.round(k100 * 4.184) + ' kJ / ' + Math.round(k100) + ' kcal',
+             Math.round(tot.kcal / pdel * 4.184) + ' kJ / ' + Math.round(tot.kcal / pdel) + ' kcal', 'huvud') +
+        radD('Fett', gs(f100), gs(tot.fett / pdel), 'huvud') +
+        radD('mättat fett', gs(m100), gs(tot.matat / pdel), 'varav') +
+        radD('omättat fett', gs(Math.max(f100 - m100, 0)), gs(Math.max(tot.fett - tot.matat, 0) / pdel), 'varav') +
+        radD('Kolhydrat', gs(per100(tot.kolh)), gs(tot.kolh / pdel), 'huvud') +
+        radD('sockerarter', gs(per100(tot.socker)), gs(tot.socker / pdel), 'varav') +
+        radD('Kostfiber', gs(per100(tot.fiber)), gs(tot.fiber / pdel), 'huvud') +
+        radD('Protein', gs(per100(tot.prot)), gs(tot.prot / pdel), 'huvud') +
+        radD('Salt', gs(per100(tot.salt)), gs(tot.salt / pdel), 'huvud');
+      var th = 'text-align:right;padding:4px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;';
+      return '<h3 style="margin:14px 0 6px;font-size:.95rem;">📋 Näringsdeklaration ' +
+        '<span style="font-weight:400;font-size:.72rem;color:#5f6e70;">(EU-format · per 100 g' +
+        (port ? ' + ' + pinfo.rubrik : '') + ' – räknat ur ingrediensdatabasen' +
+        (matched < rows.length ? ' · ⚠️ underskattad: bara ' + matched + ' av ' + rows.length +
+          ' ingredienser finns i databasen' : '') + ')</span></h3>' +
+        '<table style="' + css + '">' +
+        '<tr><th style="text-align:left;padding:4px 8px;background:#f0ebe3;font-size:.72rem;text-transform:uppercase;color:#5f6e70;">Näringsvärde</th>' +
+        '<th style="' + th + '">Per 100 g</th>' +
+        (port ? '<th style="' + th + '">' + pinfo.rubrik + '</th>' : '') + '</tr>' +
+        rader + '</table>' +
+        '<p style="font-size:.72rem;color:#5f6e70;margin-top:6px;">🏛️ Varav-fälten ur databasens matat/socker/salt (Livsmedelsverket/etiketter, se _naring_kalla i json/ingredienser.json) · omättat = fett − mättat · kJ = kcal × 4,184 · värden för ingredienser som saknar databaspost räknas inte med.</p>';
+    })();
+
+    if (matched < 2) {
+      /* 📋 ÄGARENS REGEL ("ska följa med i kalkylen på alla recept"):
+         även när <2 ingredienser matchat (ingen full kalkylbox) visas
+         deklarationen som EGET kort – med tydlig underskattning: bara
+         matchade varor räknas med, saknade är 0. Aldrig gissningar. */
+      var liten = document.createElement('div');
+      liten.className = 'card';
+      liten.id = 'mk-kalkyl';   /* samma id → run() river den vid omkörning */
+      liten.innerHTML =
+        '<h2>📋 Näringsdeklaration</h2>' +
+        '<div style="font-size:.8rem;color:#c0392b;background:#fdecea;border-radius:8px;padding:8px 12px;margin-bottom:10px;">⚠️ <b>Ofullständig deklaration:</b> bara ' + matched + ' av ' + rows.length +
+        ' ingredienser finns i databasen – värdena är <b>underskattningar</b> (saknade varor räknas inte med). ' +
+        '<a href="' + (window.__MK_ROT || '../') + 'ingredienser.html" style="color:#c0392b;">Lägg till de saknade</a> så blir deklarationen komplett.</div>' +
+        (missed.length ? '<p style="font-size:.78rem;color:#a5967e;margin:0 0 8px;">Ej i databasen: ' + missed.join(' · ') + '</p>' : '') +
+        DEKL;
+      var ingCardL = document.querySelector('.mk-ing-card') ||
+        (function () {
+          var cs = document.querySelectorAll('.card');
+          for (var i = 0; i < cs.length; i++) {
+            var h = cs[i].querySelector('h2');
+            if (h && /ingrediens/i.test(h.textContent)) return cs[i];
+          }
+          return null;
+        })();
+      if (ingCardL) ingCardL.parentNode.insertBefore(liten, ingCardL.nextSibling);
+      else document.body.appendChild(liten);
+      return;
+    }
 
     var box = document.createElement('div');
     box.className = 'card';
@@ -828,6 +910,7 @@
       rad('🧈 Fett', fmt(tot.fett) + ' g', fmt(tot.fett / pdel) + ' g') +
       rad('🌾 Fiber', fmt(tot.fiber) + ' g', fmt(tot.fiber / pdel) + ' g') +
       '</table>' +
+      DEKL +
       (pinfo && pinfo.typ === 'vikt' ? '<p style="font-size:.74rem;color:#5f6e70;margin-top:6px;">🍽️ Portionsstorlek ' + pinfo.g + ' g hittad i receptet (~' + pinfo.n + ' portioner av totalen).</p>' : '') +
       (hyd.mjol >= 50 ? (function () {
         var pct = Math.round(hyd.vatska / hyd.mjol * 100);
@@ -876,6 +959,7 @@
         pris_kr_per_kg: Math.round(tot.kr / tot.g * 1000 * 100) / 100,
         kcal: per100(tot.kcal), protein: per100(tot.prot),
         kolhydrat: per100(tot.kolh), fett: per100(tot.fett), fiber: per100(tot.fiber),
+        matat: per100(tot.matat), socker: per100(tot.socker), salt: per100(tot.salt),
         recept: decodeURIComponent(location.pathname.split('/').pop()),
         kalla: 'eget recept (' + rNamn + ') ' + new Date().toISOString().slice(0, 10)
       };

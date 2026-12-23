@@ -1,0 +1,510 @@
+{
+ "_plats": "/json/energi.json  (central energidata per recept)",
+ "kommentar": "CENTRAL ENERGIDATA – ett recept per rad, nyckel = filnamnet i recept/. Ange maskin-id (från json/maskiner/) + minuter. Effekt (W) hämtas automatiskt ur maskinfilen, elpris ur json/maskindatabas.json. Recepten behöver INGEN egen energidata i HTML!",
+ "recept": {
+  "Ananas_Rom_Yoghurt_Slush.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 30,
+    "moment": "Slush"
+   }
+  ],
+  "annanasglas_hund.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 30,
+    "moment": "Mjukglass"
+   }
+  ],
+  "Mjukglass MAX.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 40,
+    "moment": "Soft Ice Cream"
+   }
+  ],
+  "a4-makaronichips-airfryer-salt--peppar.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 15,
+    "moment": "Air Fry"
+   }
+  ],
+  "recept_proteinshake_saft.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 25,
+    "moment": "Milkshake"
+   }
+  ],
+  "recept_pitabrod_airfryer.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Dough (deg + jäsning)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 8,
+    "moment": "Air Fry (gräddning per omgång)"
+   }
+  ],
+  "pizzadeg-bakmaskin-4x250g.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Dough"
+   }
+  ],
+  "smulpaj-lag-kcal-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 4,
+    "moment": "Smula ihop degen"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 25,
+    "moment": "Gräddning (Bake 160°C)"
+   }
+  ],
+  "proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 6,
+    "moment": "Blanda smuldegen"
+   },
+   {
+    "maskin": "klaif-pizzaugn",
+    "min": 5,
+    "moment": "Gräddning på pizzan"
+   }
+  ],
+  "klassisk-havresmuldeg-lagom-sot.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 25,
+    "moment": "Gräddning (Bake 200°C)"
+   }
+  ],
+  "frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 90,
+    "moment": "Koka grönsakerna"
+   },
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 68,
+    "moment": "Reducera (45–90 min, snitt)"
+   }
+  ],
+  "lokbrod-i-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "11. Sandwich hela programmet"
+   }
+  ],
+  "majsbrod-saftig-print.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "Bakprogram"
+   }
+  ],
+  "mjukt-protein-ostbrod-med-turkisk-yoghurt.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "11. Sandwich hela programmet"
+   }
+  ],
+  "mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "11. Sandwich hela programmet"
+   }
+  ],
+  "saft-wheybrod.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "11. Sandwich hela programmet"
+   }
+  ],
+  "svartvinbarssylt-klassiskt-recept.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 80,
+    "moment": "9. Jam (Sylt) 1:20 h"
+   }
+  ],
+  "grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html": [
+   {
+    "maskin": "ninja-nc502eu",
+    "min": 1440,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   }
+  ],
+  "brod-med-rivet-apple-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   }
+  ],
+  "kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 13,
+    "moment": "Alternativ (🤖 auto ur receptets meta)"
+   }
+  ],
+  "helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 120,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 62,
+    "moment": "Alternativ (🤖 auto ur receptets meta)"
+   }
+  ],
+  "ananaskaka-med-svartvinbarssylt-i-riskokare.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 40,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   }
+  ],
+  "krispigt-grekiskt-lantbrod-air-fryer.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Steg 1 – Deg &amp; jäsning (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 12,
+    "moment": "Steg 4 – Gräddning (🤖 auto ur receptets meta)"
+   }
+  ],
+  "pulled-kycklinggryta-rotfrukter-vita-bonor.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 660,
+    "moment": "Steg 2 – Långkok grytbas (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "yumasia-sakura",
+    "min": 15,
+    "moment": "Steg 4 – Koka rotfrukter (🤖 auto ur receptets meta)"
+   }
+  ],
+  "squash-chips-i-torkautomat.html": [
+   {
+    "maskin": "vevor-sus420",
+    "min": 480,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "wmf-snacktogo",
+    "min": 480,
+    "moment": "Alternativ (🤖 auto ur receptets meta)"
+   }
+  ],
+  "krispigt-grekiskt-lantbrod-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "Knådning+jäsning+första gräddning (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 20,
+    "moment": "Eftergräddning för krispig skorpa (🤖 auto ur receptets meta)"
+   }
+  ],
+  "grona-tomat-chips.html": [
+   {
+    "maskin": "vevor-sus420",
+    "min": 10,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "wmf-snacktogo",
+    "min": 480,
+    "moment": "Alternativ (🤖 auto ur receptets meta)"
+   }
+  ],
+  "stekta-grona-tomater-air-fryer.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 15,
+    "moment": "Steg 4 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "gron-tomatketchup.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 5,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "rostbrod-for-smorgasgrill-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 180,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "squashraggmunk-med-protein.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 25,
+    "moment": "Steg 5 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "pizzadeg-i-bakmaskin-4-250-g-utan-protein.html": [
+   {
+    "maskin": "klaif-pizzaugn",
+    "min": 12,
+    "moment": "Steg 10 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Alternativ (🤖 auto ur receptets meta)"
+   }
+  ],
+  "snabba-frallor-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 35,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 120,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   }
+  ],
+  "pizzadeg-med-50-g-rivet-apple.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Tillagning (🤖 auto ur receptets meta)"
+   }
+  ],
+  "majsfrallor-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 20,
+    "moment": "Steg 5 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 16,
+    "moment": "Steg 8 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 18,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "pajdeg-i-bakmaskin.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 6,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 30,
+    "moment": "Steg 5 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "syltfyllda-vafflor-i-airfryer.html": [
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 12,
+    "moment": "Steg 5 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 12,
+    "moment": "Steg 13 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "kanellimpa.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 30,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 32,
+    "moment": "Steg 13 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "potatismuffins.html": [
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 4 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 20,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 22,
+    "moment": "Steg 12 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "baconmuffins-med-turkisk-yoghurt.html": [
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 17,
+    "moment": "Steg 6 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 19,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "morotsbrod-med-protein-majsmjol.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 90,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 35,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 38,
+    "moment": "Steg 15 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "morotssockerkaka-med-ai-fil-protein.html": [
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 23,
+    "moment": "Steg 3 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 6,
+    "moment": "Steg 7 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 32,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 35,
+    "moment": "Steg 15 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "risgrynsgrot-i-bakmaskin-allt-kokat-med.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 65,
+    "moment": "Koka gröt – Steg 2 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "ragbrod-med-yoghurt-protein.html": [
+   {
+    "maskin": "clatronic-bba3774",
+    "min": 205,
+    "moment": "Steg 1 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "janssons-frestelse-med-bacon-palsternacka.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 35,
+    "moment": "Steg 4 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 17,
+    "moment": "Steg 9 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 15,
+    "moment": "Steg 11 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "rostade-kalrotsstavar.html": [
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 22,
+    "moment": "Steg 6 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "ninja-af500eucp",
+    "min": 20,
+    "moment": "Steg 12 (🤖 auto ur receptets meta)"
+   }
+  ],
+  "mjukglass-max.html": [
+   {
+    "maskin": "greenpan-frost",
+    "min": 58,
+    "moment": "Mjukglass (🤖 auto ur receptets meta)"
+   }
+  ]
+ }
+}

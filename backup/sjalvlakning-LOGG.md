@@ -690,75 +690,779 @@
 | json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
 | sitemap.xml | 🗺️ omgenererad (60 adresser) |
 
-**2026-12-16**
+**2026-12-19**
 
+| risgrynsgrot-i-bakmaskin-allt-kokat-med.html | ⚡ energidata skapad: clatronic-bba3774 65 min |
+| recept/sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html | 🍽️ recept:portioner "3 portioner" ur receptets text (steg11) |
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
 | recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 5 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 49 osynkade, 0 tvetydiga, 26 oanvända |
 | json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
-
-**2026-12-16**
-
-| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
-| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
-
-**2026-12-17**
-
-| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
-| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
-
-**2026-12-18**
-
-| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
-| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (61 adresser) |
 
 **2026-12-19**
 
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| risgrynsgrot-i-bakmaskin-allt-kokat-med.jpg | 🖼️ bild krympt 151 → 120 kB |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 49 osynkade, 0 tvetydiga, 26 oanvända |
 
-**2026-12-20**
+**2026-12-19**
+
+| ragbrod-med-yoghurt-protein.html | ⚡ energidata skapad: clatronic-bba3774 205 min |
+| recept/saft/ragbrod-med-yoghurt-protein.html | 🍽️ recept:portioner "14 skivor" ur receptets text (steg11) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 51 osynkade, 0 tvetydiga, 26 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/saft/ragbrod-med-yoghurt-protein.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (62 adresser) |
+
+**2026-12-19**
 
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
-| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 51 osynkade, 0 tvetydiga, 26 oanvända |
+| json/some-utkast.json | 📣 0 nya some-utkast, 1 städade (roboten publicerar aldrig själv) |
+| sitemap.xml | 🗺️ omgenererad (61 adresser) |
 
-**2026-12-21**
+**2026-12-19**
 
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| ragbrod-med-yoghurt-protein.jpg | 🖼️ bild krympt 210 → 165 kB |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-19**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Lang-Hallbarhet-36procent-101173865_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Zucchini-Klass-1-100268130_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/agg-24p-Frigaende-Inomhus-Medium-101718037_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/apple-Royal-Gala-Klass-1-100144504_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.wmf.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://yum-asia.com/eu/instruction-manuals/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://yum-asia.com/eu/product/sakura-advanced-fuzzy-logic-ceramic-rice-cooker/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+**2026-12-19**
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-19**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+
+**2026-12-19**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Lang-Hallbarhet-36procent-101173865_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Zucchini-Klass-1-100268130_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/agg-24p-Frigaende-Inomhus-Medium-101718037_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/apple-Royal-Gala-Klass-1-100144504_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.wmf.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://yum-asia.com/eu/instruction-manuals/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://yum-asia.com/eu/product/sakura-advanced-fuzzy-logic-ceramic-rice-cooker/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 50 osynkade, 0 tvetydiga, 26 oanvända |
+| sitemap.xml | 🗺️ omgenererad (61 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-19**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| janssons-frestelse-med-bacon-palsternacka.html | ⚡ energidata skapad: midea-mb-fs5017 35 min, cosori-twinfry-10l 17 min, ninja-af500eucp 15 min |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | 🍽️ recept:portioner "4 portioner" ur receptets text (steg11) |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 55 osynkade, 0 tvetydiga, 25 oanvända |
 | json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | 📝 meta description ur receptets egna metadata (steg12) |
+| sitemap.xml | 🗺️ omgenererad (62 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| tefal-pain-delices-pf240e.jpg | 🖼️ bild krympt 184 → 153 kB |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 11 recept utan koppling) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| recept/brod/janssons-frestelse-med-bacon-palsternacka.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 13 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 55 osynkade, 0 tvetydiga, 26 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (69 ingredienser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
 
 **2026-12-22**
 
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B01I6H17XW | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.tefal.com/instructions-for-use/csp/7211004475 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/A-fil-3procent-101476110_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bakpulver-101174046_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grekisk-Matyoghurt-10procent-Familjefavoriter-101552873_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jordgubbar-101857063_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Mellanmjolk-Langre-Hallbarhet-1-5procent-101476218_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Philadelphia-Original-100393842_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ragmjol-Finmalt-101258268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sotmandel-Hel-101736612_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strobrod-100878819_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Svartvinbar-Sockerfri-Blanddryck-Pet-101828866_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tarnat-Bacon-100313028_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Lang-Hallbarhet-36procent-101173865_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 14 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 27 osynkade, 1 tvetydiga, 25 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (79 ingredienser) |
+| sitemap.xml | 🗺️ omgenererad (62 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-22**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B01I6H17XW | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.tefal.com/instructions-for-use/csp/7211004475 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/A-fil-3procent-101476110_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bakpulver-101174046_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grekisk-Matyoghurt-10procent-Familjefavoriter-101552873_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jordgubbar-101857063_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Mellanmjolk-Langre-Hallbarhet-1-5procent-101476218_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Philadelphia-Original-100393842_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ragmjol-Finmalt-101258268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sotmandel-Hel-101736612_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strobrod-100878819_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Svartvinbar-Sockerfri-Blanddryck-Pet-101828866_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tarnat-Bacon-100313028_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vanillinsocker-101174045_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 19 osynkade, 1 tvetydiga, 25 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (80 ingredienser) |
+
+**2026-12-22**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| rostade-kalrotsstavar.jpg | 🖼️ bild krympt 282 → 229 kB |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 20 osynkade, 1 tvetydiga, 25 oanvända |
+| json/some-utkast.json | 📣 1 nya some-utkast, 0 städade (roboten publicerar aldrig själv) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
 
 **2026-12-23**
 
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
-| recept/bakning/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B01I6H17XW | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.tefal.com/instructions-for-use/csp/7211004475 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/A-fil-3procent-101476110_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bakpulver-101174046_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grekisk-Matyoghurt-10procent-Familjefavoriter-101552873_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jordgubbar-101857063_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Mellanmjolk-Langre-Hallbarhet-1-5procent-101476218_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Philadelphia-Original-100393842_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ragmjol-Finmalt-101258268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sotmandel-Hel-101736612_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strobrod-100878819_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Svartvinbar-Sockerfri-Blanddryck-Pet-101828866_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tarnat-Bacon-100313028_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vanillinsocker-101174045_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| json/prishistorik.json | 📉 prishistoriken omkokt (80 ingredienser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B01I6H17XW | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.tefal.com/instructions-for-use/csp/7211004475 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/A-fil-3procent-101476110_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bakpulver-101174046_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grekisk-Matyoghurt-10procent-Familjefavoriter-101552873_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jordgubbar-101857063_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Mellanmjolk-Langre-Hallbarhet-1-5procent-101476218_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Philadelphia-Original-100393842_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ragmjol-Finmalt-101258268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sotmandel-Hel-101736612_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strobrod-100878819_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Svartvinbar-Sockerfri-Blanddryck-Pet-101828866_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tarnat-Bacon-100313028_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vanillinsocker-101174045_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
-| https://yum-asia.com/eu/product/sakura-advanced-fuzzy-logic-ceramic-rice-cooker/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
-| json/prishistorik.json | 📉 prishistoriken omkokt (68 ingredienser) |
-| sitemap.xml | 🗺️ omgenererad (60 adresser) |
+| sitemap.xml | 🗺️ omgenererad (63 adresser) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| sitemap.xml | 🗺️ omgenererad (63 adresser) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-23**
+
+| mjukglass-max.html | ⚡ energidata skapad: greenpan-frost 58 min |
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://assets.sharkninja.com/image/upload/corporate/Supplier-Ethics-Policy.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/bba3774.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://cosori.com/cdn/shop/files/TurboBlaze_Manual_US.pdf?v=13785879204698167237 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.co.uk/products/CSC063X/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://crockpot.se/wp-content/uploads/2023/01/CSC063X_201029.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://greenpan.com/wp-content/uploads/2023/10/GP-CandU-EN-R2.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91IPw3HXjOL.pdf | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://m.media-amazon.com/images/I/91e-+7WBP+L.pdf?ref=dp_product_quick_view | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://ninjakitchen.eu/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://tyngre.se/produktpaket/vassle-mixmatch-xl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B00AZZHCPG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B01I6H17XW | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075KXXD3G | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B075WWQY2Y | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B07DXFS43F | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B082BG5229/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B09LHRL5G3 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CJVNGMFL | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CLCQQY1M | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0CSVLDJPJ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0D8QQ2LY5/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0F9YRV6VN/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJ8ZVCVW/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FJRMD8LT | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0FNMQYQQV/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.amazon.se/dp/B0GV4VNL7Q/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.clatronic.de/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.krups.com | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manual.nz/wmf/kitchenminis-0415250011/manual | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.midea.com/ca/small-appliances/cookers/smart-digital-rice-cooker.mb-fs5017 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-creami-deluxe-10-i-1-glassmaskin-nc502eu/NC502EU.html?dwva | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.sharkninja.se/ninja-detect-power-blender-processor-pro/TB401EU.html?dwvar_TB40 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.systembolaget.se/produkt/sprit/captain-morgan-37001/ | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.tefal.com/instructions-for-use/csp/7211004475 | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.vevor.com/cutters-slicers-c_10662/vevor-meat-slicer-340w-electric-deli-food-sl | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/A-fil-3procent-101476110_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ananas-Fryst-101762268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bakpulver-101174046_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Banan-Klass-1-100254920_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Bikarbonat-Pase-100726109_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Blabar-Frysta-101821169_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Falukorv-101190071_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Flaskytterfile-101290660_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Gouda-Riven-28procent-101224595_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grekisk-Matyoghurt-10procent-Familjefavoriter-101552873_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Grotris-101258095_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Havregryn-101833307_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Hushallsost-26procent-101197478_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jasminris-101220577_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Jordgubbar-101857063_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kakao-101734464_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kokosmjolk-18procent-101552948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Kyckling-File-Fryst-101266948_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Gul-Klass-1-100269139_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Lok-Vit-Stor-Klass-1-101331906_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Majsmjol-Finmalet-100272483_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Mellanmjolk-Langre-Hallbarhet-1-5procent-101476218_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Olivolja-Classico-Extra-Virgin-101290880_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Peanut-Butter-Creamy-Jordnotssmor-101314290_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Philadelphia-Original-100393842_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Potatis-Fast-Klass-1-100150587_KG | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Ragmjol-Finmalt-101258268_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sma-Vita-Bonor-101334235_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Sotmandel-Hel-101736612_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strobrod-100878819_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Strosocker-101553903_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Svartvinbar-Sockerfri-Blanddryck-Pet-101828866_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Taco-Sauce-Hot-101255233_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tarnat-Bacon-100313028_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Tomater-Passerade-101350968_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Torrjast-Matbrod-101249135_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Turkisk-Yoghurt-10procent-100486886_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vanillinsocker-101174045_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vetemjol-101178991_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| https://www.willys.se/produkt/Vispgradde-Farsk-40procent-101361504_ST | 🔗 gick inte att nå (nätfel/timeout) – kontrollera manuellt (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 13 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 17 osynkade, 1 tvetydiga, 25 oanvända |
+| json/prishistorik.json | 📉 prishistoriken omkokt (81 ingredienser) |
+| json/some-utkast.json | 📣 1 nya some-utkast, 1 städade (roboten publicerar aldrig själv) |
+| sitemap.xml | 🗺️ omgenererad (63 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |

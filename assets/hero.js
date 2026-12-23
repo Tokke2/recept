@@ -50,6 +50,7 @@
     ['pizzadeg', 'deg'], ['jäsning', 'deg'],
     ['bröd', 'brod'], ['limpa', 'brod'], ['pita', 'brod'], ['tortilla', 'brod'], ['baguette', 'brod'], ['toast', 'brod'],
     ['deg', 'deg'],
+    ['ananaskaka', 'efterratt'],   /* 🍮 specifikt före generellt */
     ['kaka', 'bakning'], ['tårta', 'bakning'], ['muffin', 'bakning'], ['bulle', 'bakning'],
     ['kex', 'bakning'], ['cookie', 'bakning'], ['bakning', 'bakning'], ['fika', 'bakning'],
     ['våffl', 'bakning'], ['pannkak', 'bakning'],

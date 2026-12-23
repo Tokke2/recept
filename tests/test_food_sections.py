@@ -37,10 +37,10 @@ krav('baconmuffins har kategori=bakning',
 krav('baconmuffins PLATS-kommentar pekar på bakning',
      'PLATS: /recept/bakning/baconmuffins-med-turkisk-yoghurt.html' in html_b)
 
-# ── krav 26: gamla adressen = omdirigering, inte i index/sitemap ──
-stub = open(GAM_BACON, encoding='utf-8').read() if os.path.exists(GAM_BACON) else ''
-krav('gamla baconmuffins-adressen är en stub/omdirigering',
-     'STUB - receptet har flyttat' in stub and 'bakning/baconmuffins' in stub)
+# ── krav 26 (uppdaterad 2026-12-23, ägarens order "5,6 ta bort"):
+#     stubb-resterna i saft/ är RADERADE – gamla adressen ska inte finnas ──
+krav('gamla baconmuffins-adressen (saft-stubben) är raderad',
+     not os.path.exists(GAM_BACON))
 idx = json.load(open('json/recept-index.json', encoding='utf-8'))
 filer = [r['fil'] for r in idx['recept']]
 krav('gamla baconmuffins-adressen finns INTE i index',
@@ -63,8 +63,8 @@ krav('risreceptet har kategori=tillbehor',
      'name="recept:kategori" content="tillbehor"' in hr)
 ananaskaka = re.findall(r'href="[^"]*ananaskaka[^"]*"', hr)
 krav('risreceptet har två ananaskaka-länkar', len(ananaskaka) == 2)
-krav('båda ananaskaka-länkarna → ../bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html',
-     len(ananaskaka) == 2 and all('../bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html' in a for a in ananaskaka))
+krav('båda ananaskaka-länkarna → ../efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html (ananaskakan bor i efterratt/ sedan flytten)',
+     len(ananaskaka) == 2 and all('../efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html' in a for a in ananaskaka))
 krav('trasiga "ananaskaka.html"-länkar borta', 'href="ananaskaka.html"' not in hr)
 
 # maträttskopplingen (admin kan koppla riset till rätt del)
@@ -114,6 +114,34 @@ for f in filer:
     if not os.path.exists(urllib.parse.unquote(lok)):
         trasiga.append(f)
 krav('inga trasiga og:bilder på receptsidorna (%s)' % trasiga, not trasiga)
+
+# ── 🩹 og-robot self-heal (förslag 7, 2026-12-15) ──
+og = open('.github/workflows/ogbilder.py', encoding='utf-8').read()
+krav('og-roboten har self-heal (döda pekare pekas om på aktuell bild)',
+     'SELF-HEAL' in og and '_lokalt' in og)
+krav('self-heal genererar bilden om den själv saknas',
+     og.count('bygg(titel, ut)') >= 2)
+krav('og-URL:er byggs med quote() (mellanslag → %20, giltig URL)',
+     'quote(slug)' in og)
+krav('og-roboten rapporterar självläkta pekare',
+     'självläkta pekare' in og)
+
+# ── 📸 FOTO-FÖRST og-kort (förslag 13, 2026-12-15) ──
+krav('og-roboten bygger FOTO-kort ur receptets omslagsbild (ImageOps.fit 1200x630)',
+     'def foto_kort' in og and 'ImageOps.fit' in og and '(1200, 630)' in og)
+krav('liten logga i hörnet på foto-korten (emblem-paste nere höger)',
+     "resize((140, 140))" in og and '1200 - 140 - 24' in og)
+krav('titel-kortet finns kvar som reserv när omslagsbilden saknas',
+     'bygg(titel, ut)' in og and "else:\n                bygg(titel, ut)" in og.replace('bygg(titel, ut)', 'bygg(titel, ut)', 1))
+try:
+    from PIL import Image as _PImage
+    import glob as _glob
+    _ex = sorted(_glob.glob('images/og/*.jpg'))
+    _im = _PImage.open(_ex[0])
+    krav('og-korten är riktiga 1200x630-JPEG (%d st)' % len(_ex),
+         _im.size == (1200, 630) and len(_ex) >= 20)
+except Exception as _e:   # 🛠️ PIL saknas i miljön (pip install pillow) eller trasiga kort
+    krav('og-korten är riktiga 1200x630-JPEG (FEL: %s)' % _e, False)
 
 print()
 if FEL:

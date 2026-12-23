@@ -7,8 +7,13 @@
 # 1) KATEGORI-KONTROLL: varje recepts meta recept:kategori ska
 #    vara SAMMA som mappen den ligger i (mappen = sanningen,
 #    t.ex. kokt ris i tillbehor/, baconmuffins i bakning/).
-#    Fel meta rättas direkt i filen (filen flyttas aldrig –
-#    adresser får inte ändras).
+#    Fel meta rättas direkt i filen.
+# 1b) FLYTT-LÄGE (ägarens order 2026-12-15: "alla recept ska flyttas
+#    rätt, skapa ny kategori om det behövs – robot ska sköta"):
+#    recept som ligger i FEL mapp flyttas med git mv till rätt
+#    kategori + STUB på gamla adressen (magic marker + refresh +
+#    canonical) – gamla länkar lever vidare, inget raderas. Ny
+#    kategori skapas automatiskt om målmappen saknas.
 # 2) json/recept-index.json SKRIVS OM I RÄTT ORDNING:
 #    per kategori (receptsamlingens flikordning) – och INOM
 #    kategorin överst: receptet som senast verifierats eller
@@ -34,20 +39,34 @@ KAT_ORDNING = ['tillbehor', 'husdjur', 'sas', 'sylt', 'saft', 'glass',
                'snacks', 'brod', 'deg', 'bakning', 'efterratt', 'varmratt', 'ovrigt']
 
 # 🧪 Förbättrad nyckelordslista (utökad variant av sjalvlakningens
-# KAT_ORD) – används för VARNING när mappen ser fel ut, men mappen
-# är alltid sanningen (roboten flyttar aldrig filer).
+# KAT_ORD) – används för VARNING när mappen ser fel ut (roboten
+# FLYTTAR nu via FLYTT_TABELL nedan, men flyttar aldrig på gissning).
+# SPECIFIKT FÖRE GENERELLT (första träffen vinner): receptord
+# ("toastbröd", "våfflor", "ananaskaka", "mjukglass", "hundglass")
+# före kategoriorden ("sylt", "glass") som annars fångar ingredienser.
 NYCKEL = [
     ('kokt ris', 'tillbehor'), ('kokt potatis', 'tillbehor'), ('kokt pasta', 'tillbehor'),
-    ('tillbehör', 'tillbehor'), ('dipp', 'sas'), ('dressing', 'sas'), ('ketchup', 'sas'),
-    ('aioli', 'sas'), ('majonnäs', 'sas'), ('hund', 'husdjur'), ('husdjur', 'husdjur'),
-    ('sylt', 'sylt'), ('marmelad', 'sylt'), ('smulpaj', 'bakning'), ('paj', 'bakning'),
-    ('glass', 'glass'), ('sorbet', 'glass'), ('shake', 'saft'), ('smoothie', 'saft'),
-    ('slush', 'saft'), ('juice', 'saft'), ('dryck', 'saft'), ('snacks', 'snacks'),
-    ('chips', 'snacks'), ('jerky', 'snacks'), ('pizzadeg', 'deg'), ('smuldeg', 'deg'),
-    ('bröd', 'brod'), ('limpa', 'brod'), ('frallor', 'brod'), ('toastbröd', 'brod'),
-    ('limpa', 'brod'), ('kaka', 'bakning'), ('muffins', 'bakning'), ('muffin', 'bakning'),
-    ('deg', 'deg'), ('kött', 'varmratt'), ('gryta', 'varmratt'), ('filé', 'varmratt'),
-    ('kyckling', 'varmratt'), ('sås', 'sas'),
+    ('hund', 'husdjur'), ('husdjur', 'husdjur'), ('katt', 'husdjur'),
+    ('toastbröd', 'brod'), ('frallor', 'brod'), ('limpa', 'brod'), ('pita', 'brod'),
+    ('bröd', 'brod'),
+    ('proteinshake', 'saft'), ('slush', 'saft'), ('shake', 'saft'), ('smoothie', 'saft'),
+    ('saft', 'saft'), ('juice', 'saft'), ('dryck', 'saft'),
+    ('mjukglass', 'glass'), ('glass', 'glass'), ('sorbet', 'glass'),
+    ('ananaskaka', 'efterratt'),   # 🍮 efterrätt (flytt 2026-12-22)
+    ('janssons', 'varmratt'),      # 🍲 janssons = varmrätt (ägarens fråga: "bröd?")
+    ('kålrotsstavar', 'snacks'),   # 🥨 kålrotsstavar = snacks (flytt 2026-12-23)
+    ('efterrätt', 'efterratt'), ('dessert', 'efterratt'), ('pudding', 'efterratt'), ('mousse', 'efterratt'),
+    ('våfflor', 'bakning'), ('kaka', 'bakning'),
+    ('muffins', 'bakning'), ('muffin', 'bakning'), ('smulpaj', 'bakning'),
+    ('pajdeg', 'deg'), ('smuldeg', 'deg'), ('pizzadeg', 'deg'),
+    ('tillbehör', 'tillbehor'), ('gröt', 'tillbehor'),
+    ('dipp', 'sas'), ('dressing', 'sas'), ('ketchup', 'sas'),
+    ('aioli', 'sas'), ('majonnäs', 'sas'), ('sås', 'sas'),
+    ('sylt', 'sylt'), ('marmelad', 'sylt'),
+    ('snacks', 'snacks'), ('chips', 'snacks'), ('jerky', 'snacks'),
+    ('raggmunk', 'varmratt'), ('kött', 'varmratt'), ('gryta', 'varmratt'),
+    ('filé', 'varmratt'), ('kyckling', 'varmratt'),
+    ('paj', 'bakning'), ('deg', 'deg'),
 ]
 
 
@@ -65,7 +84,7 @@ def _satt_meta(s, namn, varde):
 def laggd_datum(rel):
     """Datumet receptet LADDDES TILL (första commit som skapade filen)."""
     try:
-        r = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%as',
+        r = subprocess.run(['git', 'log', '--follow', '--diff-filter=A', '--format=%as',
                             '--', 'recept/' + rel],
                            capture_output=True, text=True, timeout=15, cwd=ROT)
         d = (r.stdout or '').strip().split('\n')[0]
@@ -135,7 +154,142 @@ def ordningsnyckel(p):
     )
 
 
+# ── FLYTT-TABELLEN (ägarens order 2026-12-15) ────────────────
+# {dagens relativa väg: (rätt kategori, varför)} – roboten flyttar
+# receptet med git mv, lämnar STUB på gamla adressen, rättar
+# kategori-meta, flyttar og-bilden och rättar referenser i recept
+# + json. Idempotent: recept som redan ligger rätt hoppas.
+KAT_INFO = {
+    'tillbehor': ('🥔', 'Tillbehör & bas'), 'husdjur': ('🐶', 'Husdjur'),
+    'sas': ('🥣', 'Sås & dressing'), 'sylt': ('🫙', 'Sylt & marmelad'),
+    'saft': ('🧃', 'Saft & dryck'), 'glass': ('🍦', 'Glass & fryst'),
+    'snacks': ('🥨', 'Snacks'), 'brod': ('🍞', 'Bröd'), 'deg': ('🥖', 'Deg'),
+    'bakning': ('🍰', 'Bakning & fika'), 'efterratt': ('🍮', 'Efterrätt'),
+    'varmratt': ('🍲', 'Varmrätter'), 'ovrigt': ('🍴', 'Övrigt'),
+}
+
+FLYTT_TABELL = {
+    'bakning/kanellimpa.html': ('brod', 'limpa = bröd'),
+    'bakning/pajdeg-i-bakmaskin.html': ('deg', 'degar bor i deg/ (pizzadeg, smuldeg)'),
+    'varmratt/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html':
+        ('sas', 'tomatsås = sås'),
+    'sylt/syltfyllda-vafflor-i-airfryer.html': ('bakning', 'våfflor = bakning (sylten är fyllning)'),
+    'sylt/risgrynsgrot-i-bakmaskin-allt-kokat-med.html': ('tillbehor', 'gröt = maskinkokt basvara'),
+    'ovrigt/squashraggmunk-med-protein.html': ('varmratt', 'raggmunk = maträtt'),
+    # 🍮 Efterrätt-kategorin (ägarens order 2026-12-22, förslag 13):
+    'bakning/ananaskaka-med-svartvinbarssylt-i-riskokare.html':
+        ('efterratt', 'ananaskaka = klassisk efterrätt'),
+    # 🐛 felplacerat: ett BRÖD låg i saft/ (ämnesordet "saftig" vilse)
+    'saft/ragbrod-med-yoghurt-protein.html': ('brod', 'rågbröd = bröd'),
+    'brod/janssons-frestelse-med-bacon-palsternacka.html': ('varmratt', 'janssons frestelse = varmrätt'),
+    'sas/rostade-kalrotsstavar.html': ('snacks', 'kålrotsstavar = snacks'),
+}
+
+SIDA = 'https://tokke2.github.io/recept/'
+
+
+def _skriv_stub(gammal_rel, ny_rel):
+    """Vidarebefordring på gamla adressen (samma mönster som tidigare flyttar)."""
+    nykat, basnamn = ny_rel.split('/', 1)
+    em, label = KAT_INFO.get(nykat, ('🍴', nykat))
+    with open(os.path.join(ROT, 'recept', gammal_rel), 'w', encoding='utf-8') as fp:
+        fp.write(
+            '<!DOCTYPE html>\n'
+            '<!-- PLATS: /recept/%s  (STUB - receptet har flyttat) -->\n'
+            '<!-- STUB - receptet har flyttat (kategoriroboten: %s → %s) -->\n'
+            '<html lang="sv">\n<head>\n<meta charset="UTF-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            '<meta name="robots" content="noindex">\n'
+            '<meta http-equiv="refresh" content="0; url=../%s/%s">\n'
+            '<link rel="canonical" href="%srecept/%s">\n'
+            '<title>Receptet har flyttat till %s | Mitt Maskinkök</title>\n'
+            '<style>body{font-family:\'Segoe UI\',system-ui,sans-serif;background:#f6f3ee;color:#2c3e50;'
+            'display:flex;align-items:center;justify-content:center;min-height:60vh;padding:24px;}'
+            'a{background:#c0392b;color:#fff;padding:13px 22px;border-radius:10px;'
+            'text-decoration:none;font-weight:700;}</style>\n'
+            '</head>\n<body><div style="text-align:center;"><div style="font-size:2.5rem;">%s</div>'
+            '<p>Receptet har flyttat till kategorin <b>%s</b>.</p>'
+            '<a href="../%s/%s">Till receptet →</a></div></body>\n</html>\n'
+            % (gammal_rel, gammal_rel.split('/')[0], nykat,
+               nykat, basnamn, SIDA, ny_rel, label, em, label, nykat, basnamn))
+
+
+def flytt():
+    """Flyttar recept som ligger i fel kategori (se FLYTT_TABELL).
+    git mv + stub på gamla vägen + meta/og/referenser. RADERAR ALDRIG."""
+    fixar = []
+    for rel, (nykat, varfor) in FLYTT_TABELL.items():
+        gammal_vag = os.path.join(ROT, 'recept', rel)
+        if not os.path.exists(gammal_vag):
+            continue                     # redan flyttad – idempotent
+        try:
+            with open(gammal_vag, encoding='utf-8') as fp:
+                s = fp.read()
+        except OSError:
+            continue
+        if STUB_MÄRK in s[:400]:
+            continue                     # redan en stub – inget att flytta
+        basnamn = os.path.basename(rel)
+        ny_rel = nykat + '/' + basnamn
+        if rel == ny_rel:
+            continue
+        if not os.path.isdir(os.path.join(ROT, 'recept', nykat)):
+            os.makedirs(os.path.join(ROT, 'recept', nykat), exist_ok=True)  # 🆕 ny kategori
+            if nykat not in KAT_ORDNING:
+                fixar.append('🆕 NY KATEGORI "%s" skapad – lägg till i recept.html '
+                             '(KATEGORIER) + KAT_ORDNING/KAT_INFO' % nykat)
+        subprocess.run(['git', 'mv', 'recept/' + rel, 'recept/' + ny_rel],
+                       cwd=ROT, check=True, capture_output=True)
+        ny_vag = os.path.join(ROT, 'recept', ny_rel)
+        s = _satt_meta(s, 'kategori', nykat)
+        # og-bilden flyttas med (namnet bygger på kategorin); finns den
+        # inte pekar gamla meta-rader på en bild som aldrig fanns → de
+        # stryks och og-roboten genererar nya vid nästa körning
+        gam_og = 'images/og/%s--%s.jpg' % (rel.split('/')[0], basnamn[:-5])
+        ny_og = 'images/og/%s--%s.jpg' % (nykat, basnamn[:-5])
+        if os.path.exists(os.path.join(ROT, gam_og)):
+            subprocess.run(['git', 'mv', gam_og, ny_og], cwd=ROT, check=True, capture_output=True)
+            s = s.replace(gam_og, ny_og)
+        elif gam_og in s:
+            s = '\n'.join(rad for rad in s.split('\n') if gam_og not in rad)
+        with open(ny_vag, 'w', encoding='utf-8') as fp:
+            fp.write(s)
+        # referenser i alla recept (stubbar hoppas) + json-referenserna
+        # (sitemap/recept-index regenereras av sina egna robotar)
+        for rot_dir, _dirs, filer in os.walk(os.path.join(ROT, 'recept')):
+            for f in filer:
+                if not f.endswith('.html'):
+                    continue
+                p = os.path.join(rot_dir, f)
+                try:
+                    with open(p, encoding='utf-8') as fp:
+                        inneh = fp.read()
+                except OSError:
+                    continue
+                if STUB_MÄRK in inneh[:400] or rel not in inneh:
+                    continue
+                with open(p, 'w', encoding='utf-8') as fp:
+                    fp.write(inneh.replace(rel, ny_rel))
+        for jf in ('json/ingrediens-synk.json', 'json/maskin-recept.json',
+                   'json/some-utkast.json'):
+            p = os.path.join(ROT, jf)
+            if not os.path.exists(p):
+                continue
+            try:
+                with open(p, encoding='utf-8') as fp:
+                    inneh = fp.read()
+            except OSError:
+                continue
+            if rel in inneh:
+                with open(p, 'w', encoding='utf-8') as fp:
+                    fp.write(inneh.replace(rel, ny_rel))
+        _skriv_stub(rel, ny_rel)
+        fixar.append('%s → %s (%s) + stub på gamla adressen' % (rel, ny_rel, varfor))
+    return fixar
+
+
 def kör():
+    flytt_fixar = flytt()
     poster, meta_fixar = samla()
     poster.sort(key=ordningsnyckel)
     ny = {'_plats': '/json/recept-index.json (KATEGORIROBOTEN kategori-sort.py – '
@@ -151,11 +305,13 @@ def kör():
         json.dump(ny, open(os.path.join(ROT, INDEX_FIL, ), 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=1)
     print('🧹 Kategoriroboten: %d recept sorterade (kategori → senast verif/tillagd '
-          'överst) · meta-fixar: %d · index ändrat: %s'
-          % (len(poster), len(meta_fixar), ändrad_index))
+          'överst) · meta-fixar: %d · flyttar: %d · index ändrat: %s'
+          % (len(poster), len(meta_fixar), len(flytt_fixar), ändrad_index))
+    for f in flytt_fixar:
+        print('  🚚 ' + f)
     for f in meta_fixar:
         print('  🔧 ' + f)
-    return ändrad_index or bool(meta_fixar)
+    return ändrad_index or bool(meta_fixar) or bool(flytt_fixar)
 
 
 def main(argv):
