@@ -46,6 +46,7 @@
       var nl = String(namn).toLowerCase();
       if (/ägg/.test(nl)) return n * 60;             /* medelägg utan skal */
       if (/vitlök/.test(nl)) return n * 5;
+      if (/kanelstång|kanelstang/.test(nl)) return n * 3;   /* hel kanelstång ≈ 3 g (risgrynsgröten) */
       if (/lök/.test(nl)) return n * 100;
       if (/äpple|banan|morot|potatis/.test(nl)) return n * 130;
       return null;                                    /* okänd styck-vikt */
