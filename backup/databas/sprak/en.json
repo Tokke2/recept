@@ -4434,7 +4434,13 @@
   "🔗 Länken kopierad – dela den med vem du vill!": "🔗 Link copied - share it with whoever you want!",
   "(Program 11 Jästa degar · 1:09 h) – gräddningen sker ändå i airfryern (ägarens regel: bakmaskinen gör endast deg).": "(Programme 11 Yeast doughs · 1:09 h) – baking still takes place in the air fryer (owner's rule: the baking machine only makes dough).",
   "Deg: Clatronic BBA 3774 · 8. Dough (Deg) 1:30 h (timer OK) | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Gräddning (limpa): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) | Gräddning (frallor): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 25 min @ 160°C (80–205°C, 1–240 min)": "Dough: Clatronic BBA 3774 · 8. Dough 1:30 h (timer OK) | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Baking (loaf): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake | Baking (rolls): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 25 min @ 160°C (80–205°C, 1–240 min)",
-  "Knåda 20 min + jäs 30+40 min – UTAN bakning. Ta ut och forma själv. Fungerar även i": "Knead 20 min + proof 30+40 min - WITHOUT baking. Take out and shape yourself. Also works in"
+  "Knåda 20 min + jäs 30+40 min – UTAN bakning. Ta ut och forma själv. Fungerar även i": "Knead 20 min + proof 30+40 min - WITHOUT baking. Take out and shape yourself. Also works in",
+  "(Program 11 Jästa degar · 1:09 h) – samma knådning och jäsning, utan bakning.": "(Program 11 Yeast doughs · 1:09 h) – same kneading and fermentation, without baking.",
+  "Deg: Clatronic BBA 3774 · 8. Dough (Deg) 1:30 h (timer OK) | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Gräddning: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka)": "Dough: Clatronic BBA 3774 · 8. Dough 1:30 h (timer OK) | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Baking: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake",
+  "Knåda 20 min + jäs 30+40 min – UTAN gräddning. Ägarens regel: bakmaskinen gör ENDAST deg. Fungerar även i": "Knead 20 min + leaven 30+40 min - WITHOUT baking. Owner's rule: the bread machine ONLY makes dough. Also works in",
+  "Steg 1: Clatronic BBA 3774 · 8. Dough (Deg) 1:30 h | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Steg 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 35 min | Steg 15: Ninja AF500EUCP (koppar/svart) · Bake (Baka) 38 min": "Step 1: Clatronic BBA 3774 · 8. Dough 1:30 h | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Step 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 35 min | Step 15: Ninja AF500EUCP (copper/black) · Bake 38 min",
+  "Steg 1: Clatronic BBA 3774 · 8. Dough (Deg) 3:25 h | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h": "Step 1: Clatronic BBA 3774 · 8. Dough 3:25 h | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h",
+  "Steg 1: Ninja AF500EUCP (koppar/svart) · Air Fry 150–200 °C · pommes 20–26 min, tempura 8–9 min | Steg 3: Ninja AF500EUCP (koppar/svart) · Air Fry 150–200 °C · pommes 20–26 min, tempura 8–9 min | Steg 7: Clatronic BBA 3774 · 8. Dough (Deg) 6 min | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Steg 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 32 min | Steg 15: Ninja AF500EUCP (koppar/svart) · Bake (Baka) 35 min": "Step 1: Ninja AF500EUCP (copper/black) · Air Fry 150-200 °C · fries 20-26 min, tempura 8-9 min | Step 3: Ninja AF500EUCP (copper/black) · Air Fry 150-200 °C · fries 20-26 min, tempura 8-9 min | Step 7: Clatronic BBA 3774 · 8. Dough 6 min | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Step 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 32 min | Step 15: Ninja AF500EUCP (copper/black) · Bake 35 min"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4444,7 +4450,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4433,
+ "_auto_genererade": 4439,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",

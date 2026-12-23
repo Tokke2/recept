@@ -35,9 +35,17 @@
   // Filnamn = nyckel i energi.json
   var fileName = decodeURIComponent(location.pathname.split('/').pop());
 
+  /* ⚡ AVSLAGEN TILLSVIDARE (ägarens order 2026-12-23): energikostnads-
+     kortet är avstängt överallt. Sätt false för att slå på igen. */
+  var ENERGI_AVSTANGD = true;
+
   init();
 
   async function init() {
+    if (ENERGI_AVSTANGD) {
+      document.querySelectorAll('#mk-energi').forEach(function (el) { el.remove(); });
+      return;
+    }
     if (document.getElementById('mk-energi')) return;
 
     /* ---------- 1) Elpris (centralt) ---------- */

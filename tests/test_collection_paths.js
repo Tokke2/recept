@@ -37,8 +37,8 @@ krav('slump-loopen använder i-- (ingen oändlig loop)',
 krav('loopen använder INTE i++', () => !/sort === 'random'\) \{ for \(let i = list\.length - 1; i > 0; i\+\+\)/.test(s));
 
 /* maträtter räknas inte som recept i statistiken */
-krav('heroStats räknar recept och maträtter var för sig',
-  () => /RECIPES\.length - dishCount/.test(s) && /dishCount\} maträtter/.test(s));
+krav('heroStats räknar recept och maträtter var för sig (plural anpassas: 1 maträtt)',
+  () => /RECIPES\.length - dishCount/.test(s) && /dishCount === 1 \? "maträtt" : "maträtter"/.test(s));
 
 /* kategorivyn grupperar recept (inte maträtter) under "Alla kategorier" */
 krav('grupperad vy filtrerar bort maträtter', () => /filtered\.filter\(r => !r\.arRatt && r\.kat === k\.id\)/.test(s));

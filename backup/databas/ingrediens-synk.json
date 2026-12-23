@@ -1,26 +1,24 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 298,
-  "osynkade": 17,
+  "rader": 286,
+  "osynkade": 15,
   "tvetydiga": 1,
   "oanvanda": 27
  },
  "osynkade": [
   {
    "namn": "Rivet äpple (egna)",
-   "antal": 2,
+   "antal": 1,
    "recept": [
-    "bakning/applekaka-i-riskokare.html",
-    "brod/brod-med-rivet-apple-bakmaskin.html"
+    "bakning/applekaka-i-riskokare.html"
    ]
   },
   {
    "namn": "kcal + äpple",
-   "antal": 2,
+   "antal": 1,
    "recept": [
-    "bakning/applekaka-i-riskokare.html",
-    "brod/brod-med-rivet-apple-bakmaskin.html"
+    "bakning/applekaka-i-riskokare.html"
    ]
   },
   {
@@ -56,20 +54,6 @@
    "antal": 1,
    "recept": [
     "brod/krispigt-grekiskt-lantbrod-bakmaskin.html"
-   ]
-  },
-  {
-   "namn": "Program",
-   "antal": 1,
-   "recept": [
-    "brod/majsbrod-saftig-print.html"
-   ]
-  },
-  {
-   "namn": "Maxgräns mjöl",
-   "antal": 1,
-   "recept": [
-    "brod/majsbrod-saftig-print.html"
    ]
   },
   {

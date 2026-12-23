@@ -25,11 +25,6 @@
     "emoji": "🥓"
    },
    {
-    "fil": "brod/brod-med-rivet-apple-bakmaskin.html",
-    "namn": "Bröd med rivet äpple (limpa, bakmaskin)",
-    "emoji": "🧃"
-   },
-   {
     "fil": "varmratt/helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html",
     "namn": "Helstekt fläskytterfilé i airfryer – 800 g, kallskuren med köttslicer",
     "emoji": "🥗"
@@ -92,11 +87,6 @@
    {
     "fil": "brod/saft-wheybrod.html",
     "namn": "Saft- &amp; wheybröd (limpa) – Bakmaskin",
-    "emoji": "🍞"
-   },
-   {
-    "fil": "brod/majsbrod-saftig-print.html",
-    "namn": "Saftigt majsbröd (limpa) – Airfryer – COSORI CAF-TF101S (Dual Blaze TwinFry)",
     "emoji": "🍞"
    },
    {
@@ -173,11 +163,6 @@
    }
   ],
   "clatronic-bba3774": [
-   {
-    "fil": "brod/brod-med-rivet-apple-bakmaskin.html",
-    "namn": "Bröd med rivet äpple (limpa, bakmaskin)",
-    "emoji": "🧃"
-   },
    {
     "fil": "brod/kanellimpa.html",
     "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
