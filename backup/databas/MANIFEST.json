@@ -23,9 +23,9 @@
    "sha256": "96be254650c883368d5a5b4b130609e55783eca8dcc7c82698e4100a6af12ba3"
   },
   {
-   "byte": 11262,
+   "byte": 10846,
    "fil": "energi.json",
-   "sha256": "7962979eb78b7058756984c3e063a57390b076100713c514cb378b50672e0ce2"
+   "sha256": "f88a4fea5ed3e8e1571984e6c647fb65eba6c5ab607f097572c17056113b882c"
   },
   {
    "byte": 605,
@@ -43,9 +43,9 @@
    "sha256": "0dd043736d5d7b9f4f2f132cb221304f2ef8297b838203fe373ea44af0c53b61"
   },
   {
-   "byte": 3395,
+   "byte": 3417,
    "fil": "ingrediens-synk.json",
-   "sha256": "2953826f3726d98f5b5166faf41368c785e828c36919ed884c3b3a2a28924001"
+   "sha256": "8b335795e7cc035f344869c14669728bef6910c21b32dcad814746802c42b996"
   },
   {
    "byte": 36967,
@@ -68,9 +68,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13701,
+   "byte": 13214,
    "fil": "maskin-recept.json",
-   "sha256": "089b0936592978291d3c95b9e3a9ff15c6a1a8653fd9938d2001cc5ed6db19dc"
+   "sha256": "a11db69313df3a2c49f27e660d35b40c073708a1777ce39ea480aa2ff2e04bb6"
   },
   {
    "byte": 1729,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10226,
+   "byte": 9776,
    "fil": "recept-index.json",
-   "sha256": "4fbeee3b0735b71bce17126ef4860811d1d4da30fa47cd8bea6adee96c509a3c"
+   "sha256": "a5091bdb177139a1cfb6727ed13635895e0d01801c5906e08e148efbfda1c177"
   },
   {
    "byte": 642,
@@ -208,19 +208,19 @@
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
   },
   {
-   "byte": 33871,
+   "byte": 32292,
    "fil": "some-utkast.json",
-   "sha256": "6561c895673c6e9c4757ed45f753223c7602adc8f0810c21fdf70c5d258694a7"
+   "sha256": "09a1b284db0cd2af93c8def883a1570af43f4e39bd5743b7624d662acde40237"
   },
   {
-   "byte": 586917,
+   "byte": 590383,
    "fil": "sprak/de.json",
-   "sha256": "e07bd73bbba7cbea8bbcb82a78a3e456e2f2621fe36629a2fa2637a253ebc802"
+   "sha256": "1adf96a8b5e362d362ecf3166e2bf554857bd6a84fec084aed763c1d6e499abb"
   },
   {
-   "byte": 543556,
+   "byte": 546739,
    "fil": "sprak/en.json",
-   "sha256": "f9e7f81b3445edf68fb94f40d094d405ad215c24dbde10be15ef8d4548fed2f7"
+   "sha256": "f64d10fd34628d0137a1ee68db1e75be16e8b29dab05377a10a7f9e097c2d544"
   },
   {
    "byte": 7557,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1342368
+ "totalt_byte": 1346107
 }
