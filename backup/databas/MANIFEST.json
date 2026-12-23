@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 9776,
+   "byte": 9756,
    "fil": "recept-index.json",
-   "sha256": "a5091bdb177139a1cfb6727ed13635895e0d01801c5906e08e148efbfda1c177"
+   "sha256": "a0cee76c6ec001b04d6dbf550e5d2856e50639fa4f94859cf0bdf6ea8ab1c027"
   },
   {
    "byte": 642,
@@ -213,14 +213,14 @@
    "sha256": "09a1b284db0cd2af93c8def883a1570af43f4e39bd5743b7624d662acde40237"
   },
   {
-   "byte": 591519,
+   "byte": 594080,
    "fil": "sprak/de.json",
-   "sha256": "0691e22d23682999e5c1f6c1a794db671e2c73e889f5f71b9a195a6d8896ce9d"
+   "sha256": "542a8b1dcb9c9e49cc0ee1b19f926dd3cdd3b75b1ec5c4f3ec3b160d39cd7e41"
   },
   {
-   "byte": 547830,
+   "byte": 550297,
    "fil": "sprak/en.json",
-   "sha256": "4a7ca097d40ef7af65707d09f8ef0c5768ec655d88b00f1aac607fa150d4f4c5"
+   "sha256": "9bf5c604775fbada2f7add86c67b86c60d2e5af6c7f8ba7493424ce855204573"
   },
   {
    "byte": 7557,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1348334
+ "totalt_byte": 1353342
 }
