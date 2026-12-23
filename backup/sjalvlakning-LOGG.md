@@ -1667,3 +1667,15 @@
 | recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-23**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/maskin-recept.json | 🔗 maskin→recept-kartan omritad (11 maskiner, 13 recept utan koppling) |
+| json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 17 osynkade, 1 tvetydiga, 27 oanvända |
+| json/some-utkast.json | 📣 0 nya some-utkast, 1 städade (roboten publicerar aldrig själv) |
+| sitemap.xml | 🗺️ omgenererad (59 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
