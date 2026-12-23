@@ -1493,6 +1493,53 @@
     "Squash (egen, riven, väl urkramad)"
    ],
    "uppdaterad": "2026-12-23"
+  },
+  {
+   "id": "brodkrydda",
+   "namn": "Brödkrydda",
+   "pris_kr_per_kg": 550.0,
+   "kcal": 297,
+   "protein": 11.9,
+   "kolhydrat": 44.9,
+   "fett": 12.6,
+   "matat": 0.4,
+   "socker": 0.0,
+   "salt": 0.0,
+   "fiber": 33.7,
+   "lank": "https://www.willys.se/produkt/Brodkryddor-Malda-Pase-100695589_ST",
+   "kalla": "willys.se jamforpris kr/kg kampanj 9,90 kr/18 g (2026-12-23, ordinarie 677,78) + Livsmedelsverket korianderfro (huvudkrydda i brodkryddor)",
+   "alias": [
+    "Brödkrydda (valfritt)",
+    "Brödkrydning",
+    "Brödkryddor malda",
+    "Kockens brödkrydda",
+    "Brödkrydda"
+   ],
+   "uppdaterad": "2026-12-23"
+  },
+  {
+   "id": "stjarnanis",
+   "namn": "Stjärnanis (hel/mald)",
+   "pris_kr_per_kg": 745.0,
+   "kcal": 337,
+   "protein": 17.6,
+   "kolhydrat": 50.0,
+   "fett": 15.9,
+   "matat": 1.3,
+   "socker": 0.0,
+   "salt": 0.0,
+   "fiber": 14.6,
+   "lank": "https://www.willys.se/produkt/Stjarnanis-Pase-100297563_ST",
+   "kalla": "willys.se jamforpris kr/kg 14,90 kr/20 g (2026-12-23) + Livsmedelsverket anisfro",
+   "alias": [
+    "Mald stjärnanis",
+    "Mald stjärnanis (valfritt)",
+    "Stjärnanis (mald)",
+    "Stjärnanis malen",
+    "Stjärnanis (valfritt)",
+    "Stjärnanis"
+   ],
+   "uppdaterad": "2026-12-23"
   }
  ],
  "_naring_kalla": "matat/socker/salt (varav-fälten i EU-näringsdeklarationen) per 100 g: standardvärden ur Livsmedelsverkets Livsmedelsdatabas + märkesetiketter, satta 2026-12-06. Rätta enskild vara via ingredienser.html (✏️ → 🏛️ Livsmedelsverket eller 🌍 Open Food Facts). Varav omättat fett räknas live som fett − mättat och lagras inte."
