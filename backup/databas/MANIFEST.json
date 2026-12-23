@@ -23,9 +23,9 @@
    "sha256": "96be254650c883368d5a5b4b130609e55783eca8dcc7c82698e4100a6af12ba3"
   },
   {
-   "byte": 11756,
+   "byte": 11262,
    "fil": "energi.json",
-   "sha256": "07153dd5fd09249da6a8e96526a2d5285cccfcbc9a0c247e6cb72aff2b9c0941"
+   "sha256": "7962979eb78b7058756984c3e063a57390b076100713c514cb378b50672e0ce2"
   },
   {
    "byte": 605,
@@ -45,12 +45,12 @@
   {
    "byte": 3374,
    "fil": "ingrediens-synk.json",
-   "sha256": "58fc94eaff0be7ceae696922b2216edc09d31508f711063146f599e96890b3bf"
+   "sha256": "d20b7deddf61c03e7d2ba775764474a6c4b5183460321d958557ec7d6bb80ee0"
   },
   {
-   "byte": 36381,
+   "byte": 76025,
    "fil": "ingredienser.json",
-   "sha256": "401a340fa912d3d9666f766666ab8ff4cd19dafd20c1bd714f3467cddda8f847"
+   "sha256": "ec8aabb753725ac68b03b1e7822f68771cc4fbde2c7aefe95cb3c29ee409742a"
   },
   {
    "byte": 291,
@@ -68,9 +68,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 14055,
+   "byte": 13701,
    "fil": "maskin-recept.json",
-   "sha256": "07fd0db8f2e83d67ac2617b6fce7afdd714ee965f4a67567d5c72753a02bada1"
+   "sha256": "089b0936592978291d3c95b9e3a9ff15c6a1a8653fd9938d2001cc5ed6db19dc"
   },
   {
    "byte": 1729,
@@ -188,9 +188,9 @@
    "sha256": "94bce2f3d10de77895da517427eb465d667d5d0aa609507aec26a2ad1db4e064"
   },
   {
-   "byte": 9863,
+   "byte": 8721,
    "fil": "prishistorik.json",
-   "sha256": "4f7060a058abbc3791ef790e5f220072f805e32becb783603afe1a62fe455183"
+   "sha256": "f6770239094210393aeb0745bb857eca9cc5fe1737c20b9221dac92a4da36890"
   },
   {
    "byte": 2570,
@@ -198,9 +198,9 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 10414,
+   "byte": 10226,
    "fil": "recept-index.json",
-   "sha256": "1d7becc17742ebf71412a2560b445dbca098ea37965dc89ee854b4d046d20815"
+   "sha256": "4fbeee3b0735b71bce17126ef4860811d1d4da30fa47cd8bea6adee96c509a3c"
   },
   {
    "byte": 642,
@@ -208,9 +208,9 @@
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
   },
   {
-   "byte": 34648,
+   "byte": 33871,
    "fil": "some-utkast.json",
-   "sha256": "31a7a17b1c17ac21e6707aecf39f5cdd26ae7421fb93c79c5cb14362c4d7501e"
+   "sha256": "6561c895673c6e9c4757ed45f753223c7602adc8f0810c21fdf70c5d258694a7"
   },
   {
    "byte": 586917,
@@ -234,5 +234,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1343509
+ "totalt_byte": 1380198
 }
