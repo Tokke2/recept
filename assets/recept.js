@@ -534,10 +534,11 @@
           (window.__MK_SKALA_APPLY ? '<button id="cmSats" title="⚖️ Satsstorlek – skalar ingredienserna (×½ → ×1 → ×2)" style="' + miniBtn() + '">⚖️' +
             ((window.__MK_SKALA_F === 0.5) ? '½' : (window.__MK_SKALA_F === 2 ? '×2' : '×1')) + '</button>' : '') +
           (RostAPI ? '<button id="cmRost" style="' + miniBtn() + '">🎙️</button>' : '') +
+          ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button id="cmMic" title="🎙️ Röstbockning: säg t.ex. vatten klar" style="' + miniBtn() + '">🎙️</button>' : '') +
           (window.__MK_RADIO ? '<button id="cmRadio" title="📻 Köksradio – bakgrundsmusik" style="' + miniBtn() + '">📻</button>' : '') +
           (ingHTML ? '<button id="cmIng" style="' + miniBtn() + '">🧾</button>' : '') +
           '<button id="cmDela" title="📤 Dela receptet" style="' + miniBtn() + '">📤</button>' +
-          '<button id="cmClose" style="' + miniBtn() + '">✕</button>' +
+          '<button id="cmClose" title="Stäng kockläget (Esc)" style="' + miniBtn() + 'background:#c0392b;padding:0 13px;">⏻ Avsluta</button>' +
         '</div>' +
       '</div>' +
       /* Progress */
@@ -608,7 +609,7 @@
       '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:6px;">Svep eller piltangenter · skärmen hålls tänd · position sparas</div>' +
       /* Ingredienspanel (dold) */
       (ingHTML ? '<div id="cmIngPanel" style="display:none;position:absolute;inset:56px 16px 16px;background:#fff;color:#2c3e50;border-radius:14px;padding:18px;overflow:auto;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5);">' +
-        '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>🧾 Ingredienser</b>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>🧾 Ingredienser <span id="cmIngKlar" style="color:#27ae60;"></span></b>' +
         '<button id="cmIngClose" style="background:#2c3e50;color:#fff;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;">✕</button></div>' + renTabellHtml() + '</div>' : '');
 
     /* Händelser */
@@ -718,6 +719,107 @@
     if (ingHTML) {
       overlay.querySelector('#cmIng').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'block'; };
       overlay.querySelector('#cmIngClose').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'none'; };
+      /* ✅ INGREDIENTSCHECKOFF (ägarens order 2026-12-23): bocka av vad man
+         blandat – MANUELLT (kryssruta per rad / klick på raden) eller med
+         RÖSTEN (mikrofonen kopplas upp automatiskt när kockläget öppnas). */
+      (function () {
+        var panel = overlay.querySelector('#cmIngPanel');
+        if (!panel) return;
+        var raknare = panel.querySelector('#cmIngKlar');
+        var rader = [];
+        panel.querySelectorAll('table tr').forEach(function (tr) {
+          var td0 = tr.querySelector('td');
+          if (!td0) return;
+          var box = document.createElement('input');
+          box.type = 'checkbox';
+          box.className = 'cmIngBox';
+          box.style.cssText = 'width:20px;height:20px;accent-color:#27ae60;cursor:pointer;margin-right:7px;vertical-align:middle;';
+          td0.insertBefore(box, td0.firstChild);
+          var rad = { tr: tr, box: box, namn: (td0.textContent || '').replace(/[^A-Za-zÅÄÖåäöé0-9%\.\- ]/g, ' ').replace(/\s+/g, ' ').trim(), vaxla: null };
+          function vaxla() {
+            tr.style.opacity = box.checked ? '.5' : '';
+            td0.style.textDecoration = box.checked ? 'line-through' : '';
+            td0.style.color = box.checked ? '#27ae60' : '';
+            var n = rader.filter(function (r2) { return r2.box.checked; }).length;
+            if (raknare) raknare.textContent = n ? '· ' + n + '/' + rader.length + ' blandat' : '';
+          }
+          rad.vaxla = vaxla;
+          rader.push(rad);
+          box.addEventListener('click', function (e) { e.stopPropagation(); vaxla(); });
+          tr.style.cursor = 'pointer';
+          tr.addEventListener('click', function () { box.checked = !box.checked; vaxla(); });
+        });
+        /* 🎙️ RÖSTBOCKNING: säg t.ex. "vatten klar" → raden bockas av.
+           Auto-start när kockläget öppnas (avstängs/slås på med
+           🎙️-knappen; valet sparas lokalt). */
+        var micBtn = overlay.querySelector('#cmMic');
+        if (!micBtn || !(window.SpeechRecognition || window.webkitSpeechRecognition)) return;
+        var rec = null, lyssnar = false;
+        function norm(s) {
+          return String(s).toLowerCase().replace(/\([^)]*\)/g, ' ')
+            .replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o')
+            .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function tolka(txt) {
+          var t = ' ' + norm(txt) + ' ';
+          var av = [];
+          rader.forEach(function (r2) {
+            if (r2.box.checked) return;
+            var nycklar = norm(r2.namn).split(' ').filter(function (w) { return w.length >= 4; });
+            var traf = nycklar.length && (nycklar.some(function (w) { return t.indexOf(' ' + w + ' ') !== -1; }) ||
+              t.indexOf(' ' + norm(r2.namn) + ' ') !== -1);
+            if (traf) { r2.box.checked = true; r2.vaxla(); av.push(r2.namn.slice(0, 24)); }
+          });
+          if (av.length) { if (window.__MK_TOAST) window.__MK_TOAST('✅ Bockade av: ' + av.join(', ')); }
+          else if (t.replace(/\s/g, '').length > 2) { if (window.__MK_TOAST) window.__MK_TOAST('🤔 Hörde inget ingrediensnamn – säg t.ex. vatten klar'); }
+        }
+        function stopp() {
+          if (rec) { try { rec.stop(); } catch (e2) {} rec = null; }
+          lyssnar = false;
+          micBtn.textContent = '🎙️';
+          micBtn.style.background = 'rgba(255,255,255,.15)';
+        }
+        function starta(auto) {
+          if (lyssnar) return;
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          rec = new SR();
+          rec.lang = 'sv-SE'; rec.continuous = true; rec.interimResults = false;
+          rec.onresult = function (e) {
+            for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) tolka(e.results[i][0].transcript);
+          };
+          rec.onerror = function (e3) {
+            if (e3.error === 'not-allowed' || e3.error === 'service-not-allowed') {
+              if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Tillåt mikrofonen i webbläsaren för röstbockning (eller bocka av manuellt via 🧾)');
+            }
+            stopp();
+          };
+          rec.onend = function () { if (lyssnar && rec) { try { rec.start(); } catch (e4) {} } };
+          try {
+            rec.start();
+            lyssnar = true;
+            micBtn.textContent = '⏹';
+            micBtn.style.background = '#c0392b';
+            if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Lyssnar – säg t.ex. vatten klar (eller bocka av manuellt via 🧾)');
+          } catch (e5) {
+            if (!auto && window.__MK_TOAST) window.__MK_TOAST('🎙️ Mikrofonen kunde inte startas just nu');
+            stopp();
+          }
+        }
+        var lagrad = null;
+        try { lagrad = localStorage.getItem('mk-cock-mic'); } catch (e6) {}
+        if (lagrad === 'av') { if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Röstbockning är avstängd (knappen slår på igen)'); }
+        else starta(true);
+        micBtn.onclick = function () {
+          if (lyssnar) {
+            try { localStorage.setItem('mk-cock-mic', 'av'); } catch (e7) {}
+            stopp();
+            if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Röstbockning avstängd');
+          } else {
+            try { localStorage.setItem('mk-cock-mic', 'pa'); } catch (e8) {}
+            starta(false);
+          }
+        };
+      })();
     }
     paintTimers();   /* ⏲️ multitimer-raden återfylls efter varje stegbyte */
   }

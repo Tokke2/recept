@@ -259,12 +259,9 @@
   <div class="stats" id="heroStats"></div>
 </header>
 
-<!-- ================= STARTSIDE-KORT ================= -->
-<div class="nav-cards no-print">
-  <a class="nav-card" href="onskelista.html" style="text-decoration:none;color:inherit;">
-    <span class="icon">💌</span><h2>Önska ett recept</h2><p>Skicka in idéer till kommande recept</p>
-  </a>
-</div>
+<!-- 🏷️ KATEGORICHIPS HÖGST UPP (ägarens order 2026-12-23): synlig
+     kategorilista att välja kategori i – fylls av buildKats() nedan -->
+<div id="katChips" class="no-print" style="max-width:1200px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"></div>
 
 <div class="wrap">
 
@@ -311,6 +308,13 @@
     </div>
     <div class="no-hit" id="noHit"><span class="e">🤔</span>Inga recept matchade i denna flik.</div>
   </section>
+
+<!-- ================= STARTSIDE-KORT (flyttat ner hit per ägarens order 2026-12-23) ================= -->
+<div class="nav-cards no-print" style="margin-top:20px;">
+  <a class="nav-card" href="onskelista.html" style="text-decoration:none;color:inherit;">
+    <span class="icon">💌</span><h2>Önska ett recept</h2><p>Skicka in idéer till kommande recept</p>
+  </a>
+</div>
 
 </div>
 
@@ -528,7 +532,7 @@ async function init() {
   const dishCount = RECIPES.filter(r => r.arRatt).length;
   document.getElementById('heroStats').innerHTML =
     `<span class="stat">📖 ${RECIPES.length - dishCount} recept</span>` +
-    `<span class="stat">🍽️ ${dishCount} maträtter</span>` +
+    `<span class="stat">🍽️ ${dishCount} ${dishCount === 1 ? "maträtt" : "maträtter"}</span>` +
     `<span class="stat">🔧 ${DB.maskiner.length} maskiner</span>` +
     `<span class="stat">👨‍🍳 Kockläge på alla recept</span>`;
 
@@ -791,6 +795,16 @@ function buildKats() {
     `<button class="vybtn" data-vy="kort" onclick="setVy('kort',true)" title="Stora kort med beskrivning och näring">🗂️ Kort</button></span>`;
   const sel = document.getElementById('katVal');
   if (sel && [...sel.options].some(o => o.value === activeKat)) sel.value = activeKat;
+  /* 🏷️ KATEGORICHIPS HÖGST UPP (ägarens order 2026-12-23): klicka på en
+     kategori direkt under hero – filtrerar + scrollar mjukt till listan. */
+  const chipBar = document.getElementById('katChips');
+  if (chipBar) {
+    chipBar.style.display = (activeCollection === 'recipes') ? 'flex' : 'none';
+    const katAntal = k => RECIPES.filter(r => !r.arRatt && r.kat === k).length;
+    const chip = (id, txt) => `<button type="button" onclick="setKatSel('${id}');document.getElementById('recept').scrollIntoView({behavior:'smooth',block:'start'})" style="border:1.5px solid ${activeKat === id ? '#c0392b' : '#e0d9cd'};background:${activeKat === id ? '#c0392b' : '#fff'};color:${activeKat === id ? '#fff' : '#2c3e50'};border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">${txt}</button>`;
+    chipBar.innerHTML = chip('all', `🍽️ Alla (${RECIPES.filter(r => !r.arRatt).length})`) +
+      KATEGORIER.filter(k => k.id !== 'matratt' && katAntal(k.id)).map(k => chip(k.id, `${k.emoji} ${k.namn} (${katAntal(k.id)})`)).join('');
+  }
   mVyKnappar();
 }
 function setKatSel(id) {
