@@ -1,10 +1,10 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 315,
+  "rader": 306,
   "osynkade": 17,
   "tvetydiga": 1,
-  "oanvanda": 26
+  "oanvanda": 27
  },
  "osynkade": [
   {
@@ -145,6 +145,7 @@
   "Banan Klass 1",
   "Blåbär Frysta",
   "Falukorv",
+  "Hushållsost 26%",
   "Jordgubbar frysta",
   "Jordnötssmör Creamy",
   "Jordnötssmör Crunchy",
