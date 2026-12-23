@@ -712,7 +712,9 @@
    "matat": 0.15,
    "socker": 12.5,
    "salt": 0.003,
-   "kalla": "import ingredienser.json v5.1.1"
+   "kalla": "import ingredienser.json v5.1.1 · redigerad 2026-12-23",
+   "lank": "https://www.willys.se/produkt/Mango-Fryst-101845688_ST",
+   "uppdaterad": ""
   },
   {
    "id": "pepperoni",
@@ -847,7 +849,7 @@
    "fett": 6.9,
    "fiber": 0,
    "matat": 4.5,
-   "socker": 6.0,
+   "socker": 6,
    "salt": 1.04,
    "varumarke": "",
    "lank": "https://tyngre.se/produktpaket/vassle-mixmatch-xl",
@@ -947,10 +949,10 @@
    "id": "sotmandel-hel",
    "namn": "Sötmandel Hel",
    "pris_kr_per_kg": 94.75,
-   "kcal": 631.0,
-   "protein": 23.0,
+   "kcal": 631,
+   "protein": 23,
    "kolhydrat": 6.2,
-   "fett": 54.0,
+   "fett": 54,
    "matat": 4.4,
    "socker": 6.2,
    "salt": 0.01,
@@ -1313,7 +1315,7 @@
    "kolhydrat": 33,
    "fett": 0.5,
    "matat": 0.1,
-   "socker": 1.0,
+   "socker": 1,
    "salt": 0.02,
    "fiber": 2.1,
    "kalla": "Livsmedelsverket/USDA-standardvärden (2026-12-22)",
@@ -1540,6 +1542,22 @@
     "Stjärnanis"
    ],
    "uppdaterad": "2026-12-23"
+  },
+  {
+   "id": "apelsin-klass-1",
+   "namn": "Apelsin Klass 1",
+   "pris_kr_per_kg": 23.9,
+   "kcal": 47,
+   "protein": 1.1,
+   "kolhydrat": 10.2,
+   "fett": 0.1,
+   "fiber": 1.8,
+   "lank": "https://www.willys.se/produkt/Apelsin-Klass-1-100126114_KG",
+   "kalla": "willys.se jamforpris kr/kg (2026-12-23) + Livsmedelsverket apelsin (naringsfalt follda 2026-12-23, varan saknade EU-dekl-varden)",
+   "uppdaterad": "2026-12-23",
+   "matat": 0.04,
+   "socker": 9.0,
+   "salt": 0.0
   }
  ],
  "_naring_kalla": "matat/socker/salt (varav-fälten i EU-näringsdeklarationen) per 100 g: standardvärden ur Livsmedelsverkets Livsmedelsdatabas + märkesetiketter, satta 2026-12-06. Rätta enskild vara via ingredienser.html (✏️ → 🏛️ Livsmedelsverket eller 🌍 Open Food Facts). Varav omättat fett räknas live som fett − mättat och lagras inte."

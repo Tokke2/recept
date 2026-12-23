@@ -14,6 +14,8 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-22/.
 - 15:12 · push: loggkörning · senaste commit: 3343de9 🔗 Base-grenen (arena/10d8c174-recept @ 10596fa) inbakad som anfader (-s ours: base = äldre snapshot av samma självläkningslinje; min tree är superset) → PR #36 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
 - 15:40 · push: loggkörning · senaste commit: d441cdf ✅ Testad & lyckad i Midea MB-FS5017 (Riskokare): janssons-frestelse-med-bacon-palsternacka.html
 - 15:41 · push: loggkörning · senaste commit: fa12eca ✅ Testad & lyckad i COSORI CAF-TF101S (Dual Blaze TwinFry) (Airfryer): janssons-frestelse-med-bacon-palsternacka.html
-- 15:53 · push: loggkörning · senaste commit: dcfb841 🌡️ Startgrader + gradsänkning i verifieringen · 🥯 Frallor 600 g mjöl + valfria kryddor
-- 15:55 · push: loggkörning · senaste commit: b612635 🔗 Base-grenens tip (e1bf775) inbakad som anfader (-s ours: base = äldre snapshot av samma linje; ägarens Janssons-verifiering + mina ändringar är redan i min tree) → PR #38 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
-- 15:56 · push: loggkörning · senaste commit: b30b416 Merge pull request #38 from Tokke2/arena/614b49ac-recept
+- 15:43 · fel-loggen: `FEL-20261223-002` registrerat (Länkvakten)
+- 15:58 · push: loggkörning · senaste commit: 94ec12c 🔀 Merge main (2fce087): ägarens Mango Fryst-redigering bevarad + mina kryddor (brodkrydda/stjarnanis); loggar=theirs; synk/kategori/backup/länkvakt omkörda
+- 16:03 · push: loggkörning · senaste commit: 7197104 📓 loggar=theirs (robot-logg)
+- 16:19 · push: loggkörning · senaste commit: fe5b82c 🔄 Uppdatera-knapp vid länkfältet (grå tills länk) · 🥯 Frallor 40 g yoghurt / 350 g vatten
+- 16:21 · push: loggkörning · senaste commit: baed69f 🔗 Default-grenens tip (7b7e219) inbakad som anfader (-s ours: samma innehåll via PR #39-sync; bara robotloggar differar) → PR #40 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
