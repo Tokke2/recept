@@ -4431,7 +4431,10 @@
   "🍽️ Notera första tillagningen!": "🍽️ Note the first cooking!",
   "🍽️ Noterat – tack! Receptet är lagat": "🍽️ Noted - thanks! The recipe is ready",
   "💧 Turkisk yoghurt 10%": "💧 Turkish yogurt 10%",
-  "🔗 Länken kopierad – dela den med vem du vill!": "🔗 Link copied - share it with whoever you want!"
+  "🔗 Länken kopierad – dela den med vem du vill!": "🔗 Link copied - share it with whoever you want!",
+  "(Program 11 Jästa degar · 1:09 h) – gräddningen sker ändå i airfryern (ägarens regel: bakmaskinen gör endast deg).": "(Programme 11 Yeast doughs · 1:09 h) – baking still takes place in the air fryer (owner's rule: the baking machine only makes dough).",
+  "Deg: Clatronic BBA 3774 · 8. Dough (Deg) 1:30 h (timer OK) | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Gräddning (limpa): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) | Gräddning (frallor): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 25 min @ 160°C (80–205°C, 1–240 min)": "Dough: Clatronic BBA 3774 · 8. Dough 1:30 h (timer OK) | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Baking (loaf): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake | Baking (rolls): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 25 min @ 160°C (80–205°C, 1–240 min)",
+  "Knåda 20 min + jäs 30+40 min – UTAN bakning. Ta ut och forma själv. Fungerar även i": "Knead 20 min + proof 30+40 min - WITHOUT baking. Take out and shape yourself. Also works in"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4441,7 +4444,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4430,
+ "_auto_genererade": 4433,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
