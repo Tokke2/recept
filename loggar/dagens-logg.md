@@ -3,4 +3,4 @@
 
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
 underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-22/.
-- 09:59 · push: loggkörning · senaste commit: d83fbfb Merge pull request #30 from Tokke2/arena/7e436b0d-recept
+- 09:59 · push: loggkörning · senaste commit: a47b821 🥣 Risgrynsgröten: 80 g Turkisk yoghurt (var 140 g) + kanel riktigt valfri
