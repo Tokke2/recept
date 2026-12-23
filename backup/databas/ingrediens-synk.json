@@ -1,10 +1,10 @@
 {
  "_plats": "/json/ingrediens-synk.json  (byggs av självläkningens steg 22 – ändra ALDRIG för hand)",
  "stat": {
-  "rader": 313,
+  "rader": 315,
   "osynkade": 17,
   "tvetydiga": 1,
-  "oanvanda": 25
+  "oanvanda": 26
  },
  "osynkade": [
   {
@@ -141,6 +141,7 @@
  ],
  "oanvanda": [
   "Apelsin (färsk)",
+  "Apelsin Klass 1",
   "Banan Klass 1",
   "Blåbär Frysta",
   "Falukorv",
