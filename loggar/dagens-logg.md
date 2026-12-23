@@ -16,3 +16,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-22/.
 - 15:41 · push: loggkörning · senaste commit: fa12eca ✅ Testad & lyckad i COSORI CAF-TF101S (Dual Blaze TwinFry) (Airfryer): janssons-frestelse-med-bacon-palsternacka.html
 - 15:43 · fel-loggen: `FEL-20261223-002` registrerat (Länkvakten)
 - 15:58 · push: loggkörning · senaste commit: 94ec12c 🔀 Merge main (2fce087): ägarens Mango Fryst-redigering bevarad + mina kryddor (brodkrydda/stjarnanis); loggar=theirs; synk/kategori/backup/länkvakt omkörda
+- 16:03 · push: loggkörning · senaste commit: 7197104 📓 loggar=theirs (robot-logg)
