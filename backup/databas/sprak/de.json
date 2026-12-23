@@ -4585,14 +4585,17 @@
   "🍽️ Notera första tillagningen!": "🍽️ Beachten Sie das erste Kochen!",
   "🍽️ Noterat – tack! Receptet är lagat": "🍽️ Zur Kenntnis genommen – Danke! Das Rezept ist fertig",
   "💧 Turkisk yoghurt 10%": "💧 Türkischer Joghurt 10 %",
-  "🔗 Länken kopierad – dela den med vem du vill!": "🔗 Link kopiert – teile ihn mit wem auch immer du möchtest!"
+  "🔗 Länken kopierad – dela den med vem du vill!": "🔗 Link kopiert – teile ihn mit wem auch immer du möchtest!",
+  "(Program 11 Jästa degar · 1:09 h) – gräddningen sker ändå i airfryern (ägarens regel: bakmaskinen gör endast deg).": "(Programm 11 Hefeteige · 1:09 h) – Gebacken wird weiterhin in der Heißluftfritteuse (Regel des Besitzers: Die Backmaschine macht nur Teig).",
+  "Deg: Clatronic BBA 3774 · 8. Dough (Deg) 1:30 h (timer OK) | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Gräddning (limpa): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) | Gräddning (frallor): COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 25 min @ 160°C (80–205°C, 1–240 min)": "Teig: Clatronic BBA 3774 · 8. Teig 1:30 h (Timer OK) | Alternative: Tefal Pain & Delices PF240E · 11. Hefeteige 1:09 h | Backen (Laib): COSORI CAF-TF101S (Dual Blaze TwinFry) · Backen | Backen (Brötchen): COSORI CAF-TF101S (Dual Blaze TwinFry) · 25 Min. bei 160 °C backen (80–205 °C, 1–240 Min.)",
+  "Knåda 20 min + jäs 30+40 min – UTAN bakning. Ta ut och forma själv. Fungerar även i": "20 Min. kneten + 30+40 Min. gehen lassen – OHNE Backen. Nehmen Sie es heraus und formen Sie sich. Funktioniert auch in"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4584,
+ "_auto_genererade": 4587,
  "_handfixade": [
   "Auto",
   "A–Ö",
