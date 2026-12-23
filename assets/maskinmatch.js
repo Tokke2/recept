@@ -179,6 +179,19 @@
            visas överallt där verifieringen syns. */
         '<label style="display:block;font-size:.75rem;font-weight:700;color:#5f6e70;text-transform:uppercase;margin:10px 0 4px;">🌡️ Innertemp när klar (°C, frivilligt)</label>' +
         '<input id="mt-temp" type="text" inputmode="decimal" style="width:110px;padding:10px 12px;border:2px solid #e8e2d8;border-radius:10px;font-size:.92rem;font-family:inherit;" placeholder="t.ex. 96">' +
+        /* 🌡️ STARTGRADER + SÄNKNING (ägarens fråga 2026-12-23: "kunna ange
+           startgrader, och om man sänker grader efter x antal min och
+           vilken grad"): fält som sparas i verifieringen → visas grönt
+           överallt där programtexten syns. */
+        '<label style="display:block;font-size:.75rem;font-weight:700;color:#5f6e70;text-transform:uppercase;margin:10px 0 4px;">🌡️ Startgrader (°C, frivilligt)</label>' +
+        '<input id="mt-starttemp" type="text" inputmode="decimal" style="width:110px;padding:10px 12px;border:2px solid #e8e2d8;border-radius:10px;font-size:.92rem;font-family:inherit;" placeholder="t.ex. 200">' +
+        '<div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">' +
+          '<span style="font-size:.85rem;font-weight:700;">⬇️ Sänk till</span>' +
+          '<input id="mt-sank-temp" type="text" inputmode="decimal" style="width:74px;padding:8px 10px;border:2px solid #e8e2d8;border-radius:10px;font-size:.9rem;font-family:inherit;" placeholder="180">' +
+          '<span style="font-size:.85rem;font-weight:700;">°C efter</span>' +
+          '<input id="mt-sank-min" type="text" inputmode="numeric" style="width:64px;padding:8px 10px;border:2px solid #e8e2d8;border-radius:10px;font-size:.9rem;font-family:inherit;" placeholder="10">' +
+          '<span style="font-size:.85rem;font-weight:700;">min (frivilligt)</span>' +
+        '</div>' +
         /* 🎤 RÖSTVERIFIERING (SPEC 268, ägarorder 2026-07-05): säg allt i
            en mening med mjöliga händer – "Air fry 12 minuter 200 grader
            vänd halvvägs" → fälten fylls i automatiskt. */
@@ -247,11 +260,28 @@
       if (mT) {
         var gr = +mT[1];
         kvar = kvar.replace(mT[0], ' ');
-        /* ⚙️ tumregel: ≤110° är innertemp (bröd blir ~96–99°), över = ugnstemp → programtexten */
+        /* ⚙️ tumregel: ≤110° är innertemp (bröd blir ~96–99°), över = startgrader
+           (2026-12-23: eget fält i stället för fritext i programtexten) */
         if (gr <= 110 && bg.querySelector('#mt-temp')) {
           bg.querySelector('#mt-temp').value = String(gr);
           lagt.push('🌡️ ' + gr + '°');
+        } else if (gr > 110 && bg.querySelector('#mt-starttemp')) {
+          bg.querySelector('#mt-starttemp').value = String(gr);
+          lagt.push('🌡️ start ' + gr + '°');
         } else { kvar += ' ' + gr + '°C '; lagt.push(gr + '°C'); }
+      }
+      /* 🌡️ gradsänkning: "sänk till 180 efter 10 minuter" eller
+         "efter 10 minuter sänk till 180" → sänkningsfälten (parsas
+         FÖRE tiden så "10 minuter" inte äts som totaltid) */
+      var mSank = kvar.match(/(?:sänk|sank|ned|ner)\s*(?:till|på)?\s*(\d{2,3})\s*(?:grader|°)?\s*(?:efter|vid|när)?\s*(\d+)\s*(?:minuter|minut|min)?/i)
+        || kvar.match(/efter\s+(\d+)\s*(?:minuter|minut|min)\S*\s*(?:till|på)?\s*(\d{2,3})/i);
+      if (mSank && bg.querySelector('#mt-sank-temp')) {
+        var sTemp = mSank[1], sMin = mSank[2];
+        if (/^efter/i.test(mSank[0])) { sTemp = mSank[2]; sMin = mSank[1]; }   /* omvänd ordning */
+        kvar = kvar.replace(mSank[0], ' ');
+        bg.querySelector('#mt-sank-temp').value = String(sTemp);
+        if (sMin) bg.querySelector('#mt-sank-min').value = String(sMin);
+        lagt.push('⬇️ ' + sTemp + '°' + (sMin ? ' efter ' + sMin + ' min' : ''));
       }
       /* tid */
       var min = null;
@@ -284,7 +314,7 @@
         lagt.push('⚙️ ”' + pIn.value + '”');
       }
       var ho = bg.querySelector('#mt-horde');
-      ho.textContent = lagt.length ? '✅ Uppfattat: ' + lagt.join(' · ') : '🤔 Hörde ”' + txt + '” – prova t.ex. ”Air fry 12 minuter 200 grader vänd halvvägs”';
+      ho.textContent = lagt.length ? '✅ Uppfattat: ' + lagt.join(' · ') : '🤔 Hörde ”' + txt + '” – prova t.ex. ”Air fry 22 minuter 200 grader sänk till 180 efter 10 minuter”';
       ho.style.color = lagt.length ? '#27ae60' : '#c0392b';
     }
     var talaBtn = bg.querySelector('#mt-tala');
@@ -319,6 +349,13 @@
       var prog = bg.querySelector('#mt-prog').value.trim();
       var tEl = bg.querySelector('#mt-temp');
       var tv = tEl ? tEl.value.trim().replace(',', '.') : '';
+      var stEl = bg.querySelector('#mt-starttemp');
+      var sv = stEl ? stEl.value.trim().replace(',', '.') : '';
+      if (sv && /^\d{1,3}(\.\d)?$/.test(sv)) prog += ' · 🌡️ start ' + sv.replace('.', ',') + '°C';
+      var skT = bg.querySelector('#mt-sank-temp'), skM = bg.querySelector('#mt-sank-min');
+      var st2 = skT ? skT.value.trim().replace(',', '.') : '';
+      var sm2 = skM ? skM.value.trim().replace(/[^\d]/g, '') : '';
+      if (st2 && /^\d{1,3}(\.\d)?$/.test(st2)) prog += ' · ⬇️ ' + st2.replace('.', ',') + '°C' + (sm2 ? ' efter ' + sm2 + ' min' : '');
       if (tv && /^\d{1,3}(\.\d)?$/.test(tv)) prog += ' · 🌡️ ' + tv.replace('.', ',') + '°C';
       if (!prog) {
         bg.querySelector('#mt-result').textContent = '⚠️ Ange program & tid som funkade!';

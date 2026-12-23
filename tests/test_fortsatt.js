@@ -87,7 +87,9 @@ krav('sw-bump: versionen är minst maskinkok-v285 (klientfiler ändrade)',
 /* ---------- 7) Sanity: själväkningen kan hitta ett riktigt recept ---------- */
 const idx = JSON.parse(fs.readFileSync('json/recept-index.json', 'utf8')).recept;
 const majs = idx.find(r => (r.fil || '').split('/').pop() === 'majsfrallor-bakmaskin.html');
-krav('recept-indexet har majsfrallor med kategorimapp (brod/…)',
-  () => !!majs && majs.fil.indexOf('/') !== -1);
+/* (uppdaterad 2026-12-23: majsfrallor RADERADES av ägaren via sajten –
+   raderade recept ska inte längre finnas i indexet) */
+krav('raderade majsfrallor finns INTE i recept-indexet (ägarens radering)',
+  () => !majs);
 
 process.exit(fel ? 1 : 0);
