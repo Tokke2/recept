@@ -62,6 +62,8 @@ krav('valfria rader: Brödkrydda (4 g/2 tsk) + Mald stjärnanis (1 g/½ tsk)',
 krav('steg 1: kryddorna nämns (eller-val)', 'brödkrydda <b>eller</b> mald stjärnanis' in f)
 krav('10 frallor à ca 105 g (satsen 20 % större)', 'Dela i 10 bitar (ca 105 g styck' in f)
 krav('krydd-tips (börja i det lilla, ej i vätskan)', 'Kryddor (valfritt)' in f and 'inte i vätskan' in f)
+krav('meta: Tefal Pain & Delices som explicit Alternativ för deg-steget (11. Jästa degar 1:09 h)',
+     'Alternativ: Tefal Pain &amp; Delices PF240E · 11. Jästa degar 1:09 h' in f)
 krav('JSON-LD: recipeIngredient uppdaterad (600 g + kryddor)',
      '"600 g Vetemjöl"' in f and '"4 g (2 tsk) Brödkrydda (valfritt)"' in f and
      '"350 g Vatten"' in f)
