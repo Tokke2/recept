@@ -665,6 +665,93 @@ async function offSok(bg, i) {
   sok();
 }
 
+/* 🔄 UPPDATERA FRÅN LÄNKEN (ägarens önskan 2026-12-23): hämtar info
+   direkt från butikslänken i redigeringens länkfält.
+   · Willys/Hemköp: samma öppna Axfood-API som importroboten
+     (/axfood/rest/p/<kod>) – namn, jämförpris kr/kg + näring per 100 g
+   · ICA/andra butiker: Open Food Facts-reserv (namn + full näring,
+     inget pris – roboten fyller priset efter spara)
+   · Spårar knappen (grå → orange) via återkopplingen updLage. */
+const EI_FALT = { kcal: 'ei-kcal', protein: 'ei-prot', kolhydrat: 'ei-kolh',
+                  fett: 'ei-fett', fiber: 'ei-fiber', matat: 'ei-matat',
+                  socker: 'ei-socker', salt: 'ei-salt' };
+async function updFranLanken(bg, updLage) {
+  const res = bg.querySelector('#ei-updres');
+  const btn = bg.querySelector('#ei-upd');
+  const lank = (bg.querySelector('#ei-lank').value || '').trim();
+  if (!/^https?:\/\//i.test(lank)) return;
+  btn.disabled = true; btn.textContent = '⏳ Hämtar…';
+  res.style.color = 'var(--muted)'; res.textContent = '⏳ Hämtar från butiken…';
+  const setF = (id, v) => { const el = bg.querySelector('#' + id); if (el && v !== null && v !== undefined && v !== '') el.value = v; };
+  let slut = '';
+  const mAx = lank.match(/(willys|hemkop)\.se/i);
+  const mKod = lank.match(/(\d+_(?:ST|KG|EA))\b/);
+  if (mAx && mKod) {
+    try {
+      const d = await (await fetch('https://www.' + mAx[1].toLowerCase() + '.se/axfood/rest/p/' + mKod[1])).json();
+      const namn = (d.name || '').trim();
+      const enhet = String(d.comparePriceUnit || '').toLowerCase();
+      let pris = parseFloat(String(d.comparePrice || '').replace('kr', '').replace(',', '.').trim());
+      const nar = {};
+      (d.nutrientHeaders || []).forEach(h => {
+        if (String(h.nutrientBasisQuantity) !== '100') return;
+        (h.nutrientDetails || []).forEach(det => {
+          const t = String(det.nutrientTypeCode || '').toLowerCase();
+          let v = parseFloat(String(det.quantityContained).replace(',', '.'));
+          if (isNaN(v) || v < 0) return;
+          if (t === 'energi' && /kilokalori/i.test(String(det.measurementUnitCode || ''))) { if (nar.kcal == null) nar.kcal = v; }
+          else if (t === 'fett') { if (nar.fett == null) nar.fett = v; }
+          else if (t.indexOf('mattat') !== -1) { if (nar.matat == null) nar.matat = v; }
+          else if (t === 'kolhydrat') { if (nar.kolhydrat == null) nar.kolhydrat = v; }
+          else if (t.indexOf('socker') !== -1) { if (nar.socker == null) nar.socker = v; }
+          else if (t === 'protein') { if (nar.protein == null) nar.protein = v; }
+          else if (t === 'fiber') { if (nar.fiber == null) nar.fiber = v; }
+          else if (t === 'salt') { if (nar.salt == null) nar.salt = v; }
+        });
+      });
+      if (namn) setF('ei-namn', namn);
+      if (!isNaN(pris)) setF('ei-pris', pris.toFixed(2));
+      const fyllt = [];
+      Object.keys(nar).forEach(k => {
+        if (nar[k] > 0) { setF(EI_FALT[k], Math.round(nar[k] * 10) / 10); fyllt.push(k); }
+      });
+      slut = '✅ ' + (namn || 'Varan') + ' · ' + (isNaN(pris) ? 'pris?' : pris + ' kr/' + (enhet || 'kg')) +
+        ' · ' + (nar.kcal != null ? Math.round(nar.kcal) + ' kcal/100 g' : 'näring saknades hos butiken') +
+        (fyllt.length && nar.kcal == null ? ' (' + fyllt.join(', ') + ')' : '');
+      res.style.color = '#27ae60';
+    } catch (e) { /* CORS eller nät – OFF-reserv nedan */ }
+  }
+  if (!slut) {
+    let namn = lankNamn(lank);
+    try {
+      const j = await (await fetch('https://search.openfoodfacts.org/search?q=' + encodeURIComponent(namn) + '&page_size=1&fields=product_name,nutriments')).json();
+      const p = (j.products || [])[0];
+      if (p && p.product_name) {
+        namn = p.product_name;
+        setF('ei-namn', namn);
+        const N = p.nutriments || {};
+        const mapp = [['energy-kcal_100g', 'kcal'], ['proteins_100g', 'protein'], ['carbohydrates_100g', 'kolhydrat'],
+                      ['fat_100g', 'fett'], ['saturated-fat_100g', 'matat'], ['sugars_100g', 'socker'],
+                      ['fiber_100g', 'fiber'], ['salt_100g', 'salt']];
+        const fyllt = [];
+        mapp.forEach(([kk, f2]) => { const v = N[kk]; if (v != null && +v > 0) { setF(EI_FALT[f2], Math.round(+v * 10) / 10); fyllt.push(f2); } });
+        slut = '🌍 Open Food Facts: ' + String(namn).slice(0, 40) +
+          (fyllt.length ? ' · fyllda: ' + fyllt.join(', ') : '') +
+          ' · pris hämtar roboten efter spara';
+        res.style.color = '#8e44ad';
+      }
+    } catch (e2) {}
+    if (!slut) {
+      if (!mAx) setF('ei-namn', namn.charAt(0).toUpperCase() + namn.slice(1));
+      slut = '⚠️ Butiken kunde inte läsas direkt i webbläsaren (CORS). Spara ändå – importroboten hämtar pris & näring automatiskt inom ~1 minut.';
+      res.style.color = '#b8860b';
+    }
+  }
+  res.textContent = slut;
+  btn.textContent = '🔄 Uppdatera från länken';
+  if (updLage) updLage();
+}
+
 function openEdit(id) {
   window.__ei_slv = null;   /* 🏛️ nollställ SLV-markören per dialog */
   const i = ING.find(x => x.id === id);
@@ -695,6 +782,10 @@ function openEdit(id) {
         <datalist id="ei-grupplista">${[...new Set(ING.map(x => x.grupp).filter(Boolean))].map(g => '<option value="' + String(g).replace(/"/g, '&quot;') + '">').join('')}</datalist></div></div>
       <div class="row"><div style="flex:1;"><label>🔗 Länk – valfri butik ${i.recept ? '– hemgjord (🫙 näring & pris ur receptet, ingen butikslänk behövs)' : i.lank ? '– kopplad ✅' : '– SAKNAS, klistra in!'}</label>
         <input type="text" id="ei-lank" value="${(i.lank || '').replace(/"/g, '&quot;')}" placeholder="Willys/Hemköp/ICA = auto-prisuppdatering · Systembolaget m.fl. = referenslänk">
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;">
+          <button type="button" id="ei-upd" disabled title="Klistra in en länk först" style="background:#ecf0f1;color:#95a5a6;border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:not-allowed;font-family:inherit;font-size:.85rem;">🔄 Uppdatera från länken</button>
+          <span id="ei-updres" style="font-size:.82rem;color:var(--muted);flex:1;min-width:180px;"></span>
+        </div>
         <div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Willys/Hemköp/ICA-länkar prisuppdateras automatiskt varje månad. Andra butiker (t.ex. Systembolaget) sparas som klickbar referens.</div></div></div>
       <div class="row"><label style="display:flex;align-items:center;gap:8px;font-size:.85rem;text-transform:none;letter-spacing:0;color:var(--dark);cursor:pointer;">
         <input type="checkbox" id="ei-lankej" ${i.lank_onodig ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--green);">
@@ -722,6 +813,22 @@ function openEdit(id) {
     '|' + document.getElementById('ei-lankej').checked;
   bg.querySelector('#ei-slv').onclick = () => slvSok(bg, i);   /* 🏛️ punkt 167 */
   bg.querySelector('#ei-off').onclick = () => offSok(bg, i);   /* 🌍 SPEC 318 */
+  /* 🔄 UPPDATERA-KNAPPEN (ägarens önskan 2026-12-23: "när man lägger in
+     länk under en ingrediens ska det finnas en knapp 'uppdatera' som
+     hämtar infon från länken, knappen ska vara grå tills man klistrat
+     in länk"): grå/disabled utan länk, orange när /^https?:\/\// finns. */
+  const eiUpd = bg.querySelector('#ei-upd');
+  function eiUpdLage() {
+    const ok = /^https?:\/\//i.test((bg.querySelector('#ei-lank').value || '').trim());
+    eiUpd.disabled = !ok;
+    eiUpd.style.background = ok ? '#e67e22' : '#ecf0f1';
+    eiUpd.style.color = ok ? '#fff' : '#95a5a6';
+    eiUpd.style.cursor = ok ? 'pointer' : 'not-allowed';
+    eiUpd.title = ok ? 'Hämtar namn, pris & näring från länken' : 'Klistra in en länk först';
+  }
+  bg.querySelector('#ei-lank').addEventListener('input', eiUpdLage);
+  eiUpdLage();
+  eiUpd.onclick = () => updFranLanken(bg, eiUpdLage);
   /* 🌱 Kryssas Egenodlad i: priset nollas + namnet får "hemodlad" direkt i fälten */
   document.getElementById('ei-egen').addEventListener('change', function () {
     const nf = document.getElementById('ei-namn'), pf = document.getElementById('ei-pris');

@@ -51,8 +51,8 @@ krav('innertemp (≤110°) fortfarande eget fält', "bg.querySelector('#mt-temp'
 # ---------- 2) frallor: 600 g mjöl + följande + kryddor ----------
 f = open('recept/brod/snabba-frallor-bakmaskin.html', encoding='utf-8').read()
 krav('tabell: 600 g Vetemjöl', '<td>Vetemjöl</td><td>600 g</td>' in f)
-krav('tabell: vatten 360 g + yoghurt 36 g (följer med ×1,2)',
-     '<td>360 g</td>' in f and 'yoghurt 10%</td><td>36 g' in f)
+krav('tabell: vatten 350 g + yoghurt 40 g (ägarens siffror 2026-12-23)',
+     '<td>350 g</td>' in f and 'yoghurt 10%</td><td>40 g' in f)
 krav('tabell: jäst/socker/olja följer med (24/12/12 g)',
      '<td>Rapsolja</td><td>24 g</td>' in f and '<td>Strösocker</td><td>12 g</td>' in f and
      '<td>Färsk jäst</td><td>12 g</td>' in f)
@@ -64,7 +64,7 @@ krav('10 frallor à ca 105 g (satsen 20 % större)', 'Dela i 10 bitar (ca 105 g 
 krav('krydd-tips (börja i det lilla, ej i vätskan)', 'Kryddor (valfritt)' in f and 'inte i vätskan' in f)
 krav('JSON-LD: recipeIngredient uppdaterad (600 g + kryddor)',
      '"600 g Vetemjöl"' in f and '"4 g (2 tsk) Brödkrydda (valfritt)"' in f and
-     '"360 g Vatten"' in f)
+     '"350 g Vatten"' in f)
 
 # ---------- 3) DB: kryddposterna + alias-matchning ----------
 db = json.load(open('json/ingredienser.json', encoding='utf-8'))
@@ -82,7 +82,8 @@ krav('matchning: receptens radtexter träffar DB-posterna',
 
 # ---------- 4) sw-bump ----------
 sw = open('sw.js', encoding='utf-8').read()
-krav('service worker bumpad (>= v300)', 'maskinkok-v300' in sw)
+import re
+krav('service worker bumpad (>= v300)', bool(re.search(r'maskinkok-v(300|[3-9][0-9][0-9])', sw)))
 
 print()
 if FEL:
