@@ -208,10 +208,7 @@
       "fiber": 0.8,
       "matat": 0.02,
       "socker": 11,
-      "salt": 0.005,
-      "kalla": "redigerad 2026-12-23",
-      "lank": "https://www.willys.se/produkt/Ananas-Krossad-i-Juice-101110227_ST",
-      "uppdaterad": ""
+      "salt": 0.005
     },
     {
       "id": "rom",
@@ -715,7 +712,9 @@
       "matat": 0.15,
       "socker": 12.5,
       "salt": 0.003,
-      "kalla": "import ingredienser.json v5.1.1"
+      "kalla": "import ingredienser.json v5.1.1 · redigerad 2026-12-23",
+      "lank": "https://www.willys.se/produkt/Mango-Fryst-101845688_ST",
+      "uppdaterad": ""
     },
     {
       "id": "pepperoni",
