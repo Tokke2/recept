@@ -1,0 +1,43 @@
+# ============================================================
+# PLATS: /.github/workflows/recept-import.yml
+# 🌐📷 RECEPTROBOTEN: recept från länk eller bilder → gram &
+#    svenska (ägarens order 2026-12-24). Läser jobben i
+#    json/recept-import.json (från adminpanelen → 🍳 Recept →
+#    "🌐📷 Från länk eller receptbild"), hämtar receptsidor /
+#    OCR:ar fotona i recept-inkorg/, räknar om till gram (°F → °C)
+#    och översätter engelska → svenska → utkast i
+#    json/recept-utkast.json som ägaren klistrar in i "Nytt recept".
+#    GITHUB_TOKEN-pushar triggar inte nya workflows → ingen loop.
+# ============================================================
+name: Receptrobot (import länk/bild)
+
+on:
+  push:
+    paths: ['json/recept-import.json', 'recept-inkorg/**']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installera OCR (tesseract + svenska)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-swe tesseract-ocr-eng
+      - run: pip install --quiet pillow pytesseract
+      - run: python .github/workflows/receptimport.py
+      - name: Spara utkast & uppdatera kön
+        run: |
+          git config user.name  "Receptroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/recept-utkast.json json/recept-import.json
+          if git diff --cached --quiet; then
+            echo "Inget nytt (kön tom eller inga utkast)."
+          else
+            git commit -m "🌐📷 Receptroboten: recept importerat → gram & svenska (utkast)"
+            git push
+          fi
