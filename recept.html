@@ -259,9 +259,13 @@
   <div class="stats" id="heroStats"></div>
 </header>
 
-<!-- 🏷️ KATEGORICHIPS HÖGST UPP (ägarens order 2026-12-23): synlig
-     kategorilista att välja kategori i – fylls av buildKats() nedan -->
-<div id="katChips" class="no-print" style="max-width:1200px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"></div>
+<!-- 🏷️ KATEGORIRULLIST HÖGST UPP (ägarens order 2026-12-23: "Visa
+     kategori som rullist längst uppe i receptsidan") – fylls av
+     buildKats() nedan; bytt från chips till rullgardinslista -->
+<div id="katRullist" class="no-print" style="max-width:680px;margin:16px auto 0;padding:0 16px;">
+  <select id="katTop" onchange="setKatTop(this.value)" aria-label="Välj kategori"
+    style="width:100%;padding:12px 16px;border:2px solid #e0d9cd;border-radius:12px;font-size:1rem;font-family:inherit;font-weight:700;background:#fff;color:#2c3e50;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);"></select>
+</div>
 
 <div class="wrap">
 
@@ -602,14 +606,14 @@ function visaQr() {
 function rensaFilter(typ) {
   if (typ === 'q') { document.getElementById('q').value = ''; apply(); }
   else if (typ === 'm') setTab('all');
-  else if (typ === 'k') { activeKat = 'all'; const sel = document.getElementById('katVal'); if (sel) sel.value = 'all'; apply(); }
+  else if (typ === 'k') { activeKat = 'all'; const sel = document.getElementById('katTop'); if (sel) sel.value = 'all'; apply(); }
   else if (typ === 'tid') { document.getElementById('tidFilter').value = '0'; apply(); }
   else if (typ === 'fav') favToggle();
   else if (typ === 'prot' || typ === 'latt' || typ === 'verif') makroToggle(typ);
   else if (typ === 'alla') {
     document.getElementById('q').value = '';
     document.getElementById('tidFilter').value = '0';
-    activeKat = 'all'; const sel = document.getElementById('katVal'); if (sel) sel.value = 'all';
+    activeKat = 'all'; const sel = document.getElementById('katTop'); if (sel) sel.value = 'all';
     if (FAV) { FAV = false; const f = document.getElementById('fFav'); f.style.background = '#fff'; f.style.color = '#f39c12'; }
     Object.keys(MAKRO).forEach(k => { MAKRO[k] = false; ritaMakroKnapp(k); });
     setTab('all');
@@ -786,30 +790,36 @@ function buildKats() {
       if (nu) opts += `<option value="${k.id}:${uid}">\u00a0\u00a0↳ ${unamn} (${nu})</option>`;
     });
   });
+  /* 🏷️ rullisten flyttad till sidtoppen (katTop) – här blir bara
+     vyknapparna kvar (ägarens order 2026-12-23) */
   document.getElementById('katbar').innerHTML =
-    `<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;flex-wrap:wrap;">🏷️ Kategori:` +
-    `<select id="katVal" onchange="setKatSel(this.value)" style="padding:10px 14px;border:2px solid #e0d9cd;border-radius:10px;font-size:1rem;font-family:inherit;max-width:100%;background:var(--card,#fff);color:var(--dark,#2c3e50);cursor:pointer;">${opts}</select></label>` +
     `<span style="flex:1;"></span>` +
     `<span style="display:inline-flex;gap:6px;align-items:center;">` +
     `<button class="vybtn" data-vy="mini" onclick="setVy('mini',true)" title="Kompakta bildminiatyrer">🖼️ Miniatyrer</button>` +
     `<button class="vybtn" data-vy="kort" onclick="setVy('kort',true)" title="Stora kort med beskrivning och näring">🗂️ Kort</button></span>`;
-  const sel = document.getElementById('katVal');
+  const sel = document.getElementById('katTop');
   if (sel && [...sel.options].some(o => o.value === activeKat)) sel.value = activeKat;
-  /* 🏷️ KATEGORICHIPS HÖGST UPP (ägarens order 2026-12-23): klicka på en
-     kategori direkt under hero – filtrerar + scrollar mjukt till listan. */
-  const chipBar = document.getElementById('katChips');
-  if (chipBar) {
-    chipBar.style.display = (activeCollection === 'recipes') ? 'flex' : 'none';
-    const katAntal = k => RECIPES.filter(r => !r.arRatt && r.kat === k).length;
-    const chip = (id, txt) => `<button type="button" onclick="setKatSel('${id}');document.getElementById('recept').scrollIntoView({behavior:'smooth',block:'start'})" style="border:1.5px solid ${activeKat === id ? '#c0392b' : '#e0d9cd'};background:${activeKat === id ? '#c0392b' : '#fff'};color:${activeKat === id ? '#fff' : '#2c3e50'};border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">${txt}</button>`;
-    chipBar.innerHTML = chip('all', `🍽️ Alla (${RECIPES.filter(r => !r.arRatt).length})`) +
-      KATEGORIER.filter(k => k.id !== 'matratt' && katAntal(k.id)).map(k => chip(k.id, `${k.emoji} ${k.namn} (${katAntal(k.id)})`)).join('');
+  /* 🏷️ KATEGORIRULLIST HÖGST UPP (ägarens order 2026-12-23: "Visa
+     kategori som rullist längst uppe i receptsidan") – samma val som
+     tidigare chips, som rullgardinslista: filtrerar + scrollar mjukt. */
+  const katRullist = document.getElementById('katRullist');
+  const katTop = document.getElementById('katTop');
+  if (katRullist && katTop) {
+    katRullist.style.display = (activeCollection === 'recipes') ? 'block' : 'none';
+    if (activeCollection === 'recipes') katTop.innerHTML = opts;
+    if ([...katTop.options].some(o => o.value === activeKat)) katTop.value = activeKat;
   }
   mVyKnappar();
 }
 function setKatSel(id) {
   if (id === 'matratt') { setCollection('matratter'); return; }
   activeKat = id; apply();
+}
+/* 🏷️ topprullisten: filtrera + rulla mjukt ner till listan */
+function setKatTop(id) {
+  setKatSel(id);
+  const el = document.getElementById('recept');
+  if (el && id !== 'all') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* 🖼️ MINIATYRVYN (SPEC 229, användarens order "visa recepten som
@@ -836,7 +846,7 @@ function rita(r) { return VY === 'mini' ? miniCard(r) : card(r); }
 function setKat(id, el) {
   /* behålls som API (anropas utifrån) – pekar nu på rullgardinen */
   activeKat = id;
-  const sel = document.getElementById('katVal');
+  const sel = document.getElementById('katTop');
   if (sel && [...sel.options].some(o => o.value === id)) sel.value = id;
   apply();
 }
@@ -948,7 +958,7 @@ function apply() {
     const chip = (typ, text) => chips.push(`<button onclick="rensaFilter('${typ}')" style="border:1.5px solid #2c3e50;background:#2c3e50;color:#fff;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;">${text} ✕</button>`);
     if (q) chip('q', '🔍 "' + q.slice(0, 20) + '"');
     if (activeTab !== 'all') { const so = document.getElementById('maskinVal'); chip('m', '🔧 ' + (so && so.selectedOptions[0] ? so.selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, '') : 'maskin')); }
-    if (activeKat !== 'all') { const so = document.getElementById('katVal'); chip('k', '🏷️ ' + (so && so.selectedOptions[0] ? so.selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, '').trim() : 'kategori')); }
+    if (activeKat !== 'all') { const so = document.getElementById('katTop'); chip('k', '🏷️ ' + (so && so.selectedOptions[0] ? so.selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, '').trim() : 'kategori')); }
     if (TIDMAX) chip('tid', '⏱️ ≤ ' + (TIDMAX >= 60 ? (TIDMAX / 60) + ' h' : TIDMAX + ' min'));
     if (MAKRO.prot) chip('prot', '💪 Proteinrikt');
     if (MAKRO.latt) chip('latt', '🍃 Lätt');
