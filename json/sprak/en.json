@@ -4440,16 +4440,7 @@
   "Knåda 20 min + jäs 30+40 min – UTAN gräddning. Ägarens regel: bakmaskinen gör ENDAST deg. Fungerar även i": "Knead 20 min + leaven 30+40 min - WITHOUT baking. Owner's rule: the bread machine ONLY makes dough. Also works in",
   "Steg 1: Clatronic BBA 3774 · 8. Dough (Deg) 1:30 h | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Steg 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 35 min | Steg 15: Ninja AF500EUCP (koppar/svart) · Bake (Baka) 38 min": "Step 1: Clatronic BBA 3774 · 8. Dough 1:30 h | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Step 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 35 min | Step 15: Ninja AF500EUCP (copper/black) · Bake 38 min",
   "Steg 1: Clatronic BBA 3774 · 8. Dough (Deg) 3:25 h | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h": "Step 1: Clatronic BBA 3774 · 8. Dough 3:25 h | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h",
-  "Steg 1: Ninja AF500EUCP (koppar/svart) · Air Fry 150–200 °C · pommes 20–26 min, tempura 8–9 min | Steg 3: Ninja AF500EUCP (koppar/svart) · Air Fry 150–200 °C · pommes 20–26 min, tempura 8–9 min | Steg 7: Clatronic BBA 3774 · 8. Dough (Deg) 6 min | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Steg 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 32 min | Steg 15: Ninja AF500EUCP (koppar/svart) · Bake (Baka) 35 min": "Step 1: Ninja AF500EUCP (copper/black) · Air Fry 150-200 °C · fries 20-26 min, tempura 8-9 min | Step 3: Ninja AF500EUCP (copper/black) · Air Fry 150-200 °C · fries 20-26 min, tempura 8-9 min | Step 7: Clatronic BBA 3774 · 8. Dough 6 min | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Step 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 32 min | Step 15: Ninja AF500EUCP (copper/black) · Bake 35 min",
-  "Stäng kockläget (Esc)": "Close cook mode (Esc)",
-  "Whey-80 proteinpulver (vanilj)": "Whey-80 Protein Powder (Vanilla)",
-  "mald stjärnanis (valfritt) i mjölet först. Häll på mjölet och proteinpulvret. Lägg saltet i ett hörn.": "ground star anise (optional) into the flour first. Pour in the flour and protein powder. Put the salt in a corner.",
-  "🎙️ Lyssnar – säg t.ex. vatten klar (eller bocka av manuellt via 🧾)": "🎙️ Listening - say e.g. water ready (or uncheck manually via 🧾)",
-  "🎙️ Röstbockning avstängd": "🎙️ Voice bending off",
-  "🎙️ Röstbockning är avstängd (knappen slår på igen)": "🎙️ Voice inflection is turned off (the button turns it back on)",
-  "🎙️ Röstbockning: säg t.ex. vatten klar": "🎙️ Voice inflection: say e.g. water ready",
-  "🎙️ Tillåt mikrofonen i webbläsaren för röstbockning (eller bocka av manuellt via 🧾)": "🎙️ Allow the microphone in the browser for voice inflection (or uncheck manually via 🧾)",
-  "🤔 Hörde inget ingrediensnamn – säg t.ex. vatten klar": "🤔 Didn't hear an ingredient name - say e.g. water ready"
+  "Steg 1: Ninja AF500EUCP (koppar/svart) · Air Fry 150–200 °C · pommes 20–26 min, tempura 8–9 min | Steg 3: Ninja AF500EUCP (koppar/svart) · Air Fry 150–200 °C · pommes 20–26 min, tempura 8–9 min | Steg 7: Clatronic BBA 3774 · 8. Dough (Deg) 6 min | Alternativ: Tefal Pain & Delices PF240E · 11. Jästa degar 1:09 h | Steg 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake (Baka) 32 min | Steg 15: Ninja AF500EUCP (koppar/svart) · Bake (Baka) 35 min": "Step 1: Ninja AF500EUCP (copper/black) · Air Fry 150-200 °C · fries 20-26 min, tempura 8-9 min | Step 3: Ninja AF500EUCP (copper/black) · Air Fry 150-200 °C · fries 20-26 min, tempura 8-9 min | Step 7: Clatronic BBA 3774 · 8. Dough 6 min | Alternative: Tefal Pain & Delices PF240E · 11. Yeast doughs 1:09 h | Step 11: COSORI CAF-TF101S (Dual Blaze TwinFry) · Bake 32 min | Step 15: Ninja AF500EUCP (copper/black) · Bake 35 min"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4459,7 +4450,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4448,
+ "_auto_genererade": 4439,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4502,5 +4493,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-24"
+ "_senast_robot": "2026-12-23"
 }

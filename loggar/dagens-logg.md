@@ -3,4 +3,5 @@
 
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
 underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-23/.
-- 05:55 · schedule: loggkörning · senaste commit: 05c08a6 📔 Loggroboten: dagens loggar uppdaterade
+- 12:15 · push: loggkörning · senaste commit: 9a435f9 🏷️ Kategori som rullist längst uppe på receptsidan · 📷 Bilder-flik i adminpanelen (tolka & anpassa + länkar) · 📥 Bildroboten
+- 12:17 · push: loggkörning · senaste commit: 9969a6b Merge branch 'arena/64979e76-recept' of https://github.com/Tokke2/recept into arena/64979e76-recept Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>

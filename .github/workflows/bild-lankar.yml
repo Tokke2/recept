@@ -1,0 +1,35 @@
+# ============================================================
+# PLATS: /.github/workflows/bild-lankar.yml
+# 📥 BILDROBOTEN: hämtar receptbilder från länkar i json/
+#    bild-lankar.txt (lades där av adminpanelen när webbläsaren
+#    inte fick hämta dem) – anpassar till omslagsformat och sparar
+#    i images/recept/. GITHUB_TOKEN-pushar triggar inte nya
+#    workflows → ingen loop.
+# ============================================================
+name: Bildrobot (bildlänkar)
+
+on:
+  push:
+    paths: ['json/bild-lankar.txt']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  hmta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python .github/workflows/bildrobot.py
+      - run: |
+          git config user.name  "Bildroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/bild-lankar.txt images/recept/
+          if git diff --cached --quiet; then
+            echo "Inga nya bilder kunde hämtas (kan ligga kvar i kön)."
+          else
+            git commit -m "📥 Bildroboten: hämtade & anpassade receptbilder från länkar"
+            git push
+          fi
