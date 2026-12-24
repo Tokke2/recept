@@ -111,6 +111,7 @@
   <button data-flik="inlagg" class="on">📝 Inlägg</button>
   <button type="button" data-sida="nytt-recept.html">🍳 Recept</button>
   <button data-flik="galleri">🖼️ Galleri</button>
+  <button data-flik="bilder">📷 Bilder</button>
   <button data-flik="some">📣 Sociala medier</button>
   <button data-flik="shorts">🎬 Shorts</button>
   <button data-flik="merch">🛍️ Merch</button>
@@ -156,6 +157,30 @@
   <div class="card" style="--tc:var(--line);">
     <h2>I galleriet nu</h2>
     <div class="lista" id="ga-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= 📷 RECEPTBILDER ================= -->
+<section class="panel" id="panel-bilder">
+  <div class="card" style="--tc:var(--lila);">
+    <h2>📷 Bilder till recept <span class="mini">→ omslag + galleri kopplat till receptet</span></h2>
+    <p class="mini" style="margin:0 0 10px;">Fota (📷-knappen öppnar kameran på mobilen) eller välj bilder — de <b>tolkas och anpassas</b> automatiskt (roteras rätt, skalas till max 1280 px, komprimeras som JPEG) och laddas upp. Går också bra att klistra in <b>bildlänkar</b> — länkar som webbläsaren inte får hämta läggs i kön som bildroboten hämtar inom ~2 min.</p>
+    <label for="rb-recept">1. Välj recept</label>
+    <select id="rb-recept"><option value="">— välj recept —</option></select>
+    <label for="rb-typ">2. Vad blir bilderna?</label>
+    <select id="rb-typ">
+      <option value="omslag">🍦 Första bilden = omslagsbild (receptets huvudbild), resten = galleri</option>
+      <option value="galleri">🖼️ Alla som galleribilder (visas på receptsidan + galleriet)</option>
+    </select>
+    <label for="rb-fil">3. 📷 Fota / välj bilder</label>
+    <input type="file" id="rb-fil" accept="image/*" multiple capture="environment">
+    <label for="rb-url">…eller klistra in bildlänkar (en per rad)</label>
+    <textarea id="rb-url" rows="2" placeholder="https://…/bild.jpg"></textarea>
+    <label for="rb-text">Bildtext (gäller galleribilderna)</label>
+    <input type="text" id="rb-text" placeholder="T.ex. Nygräddat ur COSORI:n">
+    <button class="knapp" id="rb-spara">📤 Anpassa &amp; ladda upp</button>
+    <div class="status" id="rb-status"></div>
+    <div id="rb-prev" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;"></div>
   </div>
 </section>
 
@@ -638,6 +663,160 @@
     } catch (e) { sattStatus('ga-status', '❌ ' + (e.message || e), false); }
     knapp.disabled = false;
   };
+
+
+  /* ================= 📷 RECEPTBILDER (ägarens order 2026-12-23:
+     "kunna i admin panelen foto recept och ladda upp bilder som
+     tolkas och anpassas, även kunna lägga till från länkar") ==========
+     · 📷 foto/upload via filväljaren med camera-capture
+     · TOLKAS & ANPASSAS: roteras rätt (EXIF), skalas till max 1280 px
+       bred, komprimeras som JPEG ~82 % – förhandsvisning visar orig→resultat
+     · Första bilden (läget "omslag") = receptets huvudbild på
+       images/recept/<namn>.jpg – resten läggs i galleriet kopplat till
+       receptet (visas på receptsidan + galleri.html)
+     · LÄNKAR: hämtas direkt om CORS tillåter, annars kö i
+       json/bild-lankar.txt → bildroboten (bildrobot.py) hämtar & anpassar */
+  var rbKlar = [];   /* [{namn, b64, info}] – tolkade & anpassade filer */
+  async function rbFyllRecept() {
+    var d = await lasJson('../json/recept-index.json', { recept: [] });
+    var sel = document.getElementById('rb-recept');
+    (d.recept || []).forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = r.fil;
+      o.textContent = r.fil.split('/').pop().replace(/\.html$/, '').replace(/-/g, ' ') + '  (' + r.kategori + ')';
+      sel.appendChild(o);
+    });
+  }
+  /* fil/blob → canvas-anpassad JPEG-base64 ("tolkas och anpassas") */
+  function rbAnpassa(blob, namn) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        var ow = img.naturalWidth, oh = img.naturalHeight;
+        var skala = Math.min(1, 1280 / ow);
+        var nw = Math.round(ow * skala), nh = Math.round(oh * skala);
+        var c = document.createElement('canvas');
+        c.width = nw; c.height = nh;
+        c.getContext('2d').drawImage(img, 0, 0, nw, nh);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b2) {
+          var fr = new FileReader();
+          fr.onload = function () {
+            var b64 = String(fr.result).split(',')[1];
+            res({ namn: namn, b64: b64, bredd: nw, hojd: nh, orig: ow + '×' + oh,
+                  kb: Math.round(b2.size / 1024) });
+          };
+          fr.onerror = rej;
+          fr.readAsDataURL(b2);
+        }, 'image/jpeg', 0.82);
+      };
+      img.onerror = rej;
+      img.src = url;
+    });
+  }
+  /* förhandsvisning direkt när filer väljs – tolkas & anpassas på en gång */
+  document.getElementById('rb-fil').addEventListener('change', async function () {
+    rbKlar = [];
+    var prev = document.getElementById('rb-prev');
+    prev.innerHTML = '<span class="mini">⏳ Tolkar &amp; anpassar…</span>';
+    var rader = [];
+    for (var i = 0; i < this.files.length; i++) {
+      try {
+        var r = await rbAnpassa(this.files[i], this.files[i].name);
+        rbKlar.push(r);
+        rader.push('<figure style="margin:0;text-align:center;"><img src="data:image/jpeg;base64,' + r.b64 +
+          '" style="width:150px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);">' +
+          '<figcaption class="mini" style="max-width:150px;">' + r.orig + ' → ' + r.bredd + '×' + r.hojd +
+          ' · ' + r.kb + ' kB</figcaption></figure>');
+      } catch (e) { rader.push('<span class="mini">❌ ' + (this.files[i].name || 'bild') + ' kunde inte läsas</span>'); }
+    }
+    prev.innerHTML = rader.join('') || '';
+    if (rbKlar.length) sattStatus('rb-status', '🔍 ' + rbKlar.length + ' bild(er) tolkade &amp; anpassade – klar att ladda upp.', true);
+  });
+  document.getElementById('rb-spara').onclick = async function () {
+    var knapp = this; knapp.disabled = true;
+    try {
+      var fil = document.getElementById('rb-recept').value;
+      if (!fil) { sattStatus('rb-status', 'Välj ett recept först.', false); knapp.disabled = false; return; }
+      if (!window.S || !window.S.save) { sattStatus('rb-status', 'Spara-modulen kunde inte laddas.', false); knapp.disabled = false; return; }
+      var typ = document.getElementById('rb-typ').value;
+      var text = document.getElementById('rb-text').value.trim();
+      var bas = fil.split('/').pop().replace(/\.html$/, '');
+      var nya = [], galleryNya = [], kon = [], i = 0, idx = 0;
+      /* 1) filer: omslag först (om läget säger det), resten → galleri */
+      for (; i < rbKlar.length; i++) {
+        var k = rbKlar[i];
+        sattStatus('rb-status', '📤 Laddar upp ' + (i + 1) + ' av ' + rbKlar.length + '…', true);
+        if (typ === 'omslag' && i === 0) {
+          var vag = 'images/recept/' + bas + '.jpg';
+          var r1 = await S.save(vag, k.b64, '📷 Adminpanelen: omslagsbild till ' + fil, true);
+          if (!r1.ok) throw new Error(r1.error);
+          nya.push('omslag: ' + vag);
+        } else {
+          var gVag = 'images/galleri/' + idag() + '-' + bas + '-' + (++idx) + '.jpg';
+          var r2 = await S.save(gVag, k.b64, '📷 Adminpanelen: receptbild ' + gVag, true);
+          if (!r2.ok) throw new Error(r2.error);
+          galleryNya.push(gVag);
+        }
+      }
+      /* 2) länkar: hämta direkt om CORS tillåter, annars kö till bildroboten */
+      var urler = (document.getElementById('rb-url').value || '').split(/[\s\n]+/).filter(function (u) { return /^https?:\/\//.test(u); });
+      for (i = 0; i < urler.length; i++) {
+        var u = urler[i];
+        sattStatus('rb-status', '🌐 Hämtar länk ' + (i + 1) + ' av ' + urler.length + '…', true);
+        var ok2 = false;
+        try {
+          var r3 = await fetch(u, { mode: 'cors' });
+          if (r3.ok) {
+            var r4 = await rbAnpassa(await r3.blob(), u.split('/').pop() || 'lank');
+            if (typ === 'omslag' && !nya.length) {
+              var vag2 = 'images/recept/' + bas + '.jpg';
+              var r5 = await S.save(vag2, r4.b64, '📷 Adminpanelen: omslagsbild (länk) till ' + fil, true);
+              if (!r5.ok) throw new Error(r5.error);
+              nya.push('omslag (länk): ' + vag2);
+            } else {
+              var gVag2 = 'images/galleri/' + idag() + '-' + bas + '-l' + (++idx) + '.jpg';
+              var r6 = await S.save(gVag2, r4.b64, '📷 Adminpanelen: receptbild (länk) ' + gVag2, true);
+              if (!r6.ok) throw new Error(r6.error);
+              galleryNya.push(gVag2);
+            }
+            ok2 = true;
+          }
+        } catch (e2) {}
+        if (!ok2) kon.push(u);
+      }
+      /* 3) galleri-koppling: extra bilder visas automatiskt på receptsidan */
+      if (galleryNya.length) {
+        var d = await lasJson('../json/galleri.json', { _plats: '/json/galleri.json', bilder: [] });
+        d.bilder = d.bilder || [];
+        galleryNya.slice().reverse().forEach(function (src) {
+          d.bilder.unshift({ src: src, text: text, datum: idag(), recept: fil });
+        });
+        var r7 = await S.save('json/galleri.json', JSON.stringify(d, null, 1),
+                              '📷 Adminpanelen: ' + galleryNya.length + ' receptbild(er) kopplade till ' + fil);
+        if (!r7.ok) throw new Error(r7.error);
+      }
+      /* 4) kö för länkar webbläsaren inte fick hämta → bildroboten */
+      if (kon.length) {
+        var t = await S.load('json/bild-lankar.txt');
+        if (t === null) t = '# bild-lankar: url + receptsokvag (bildroboten hämtar & anpassar)\n';
+        t = t.replace(/\s+$/, '') + '\n' + kon.map(function (u) { return u + ' ' + fil; }).join('\n') + '\n';
+        var r8 = await S.save('json/bild-lankar.txt', t, '📷 Adminpanelen: ' + kon.length + ' bildlänk(ar) i kön till bildroboten');
+        if (!r8.ok) throw new Error(r8.error);
+      }
+      sattStatus('rb-status',
+        '✅ Klart!' + (nya.length ? ' Omslagsbild uppdaterad.' : '') +
+        (galleryNya.length ? ' ' + galleryNya.length + ' galleribild(er) kopplade till receptet (syns på receptsidan + galleriet inom ~2 min).' : '') +
+        (kon.length ? ' ' + kon.length + ' länk(ar) i kön – bildroboten hämtar dem inom ~2 min.' : ''), true);
+      document.getElementById('rb-fil').value = '';
+      document.getElementById('rb-url').value = '';
+      document.getElementById('rb-prev').innerHTML = '';
+      rbKlar = [];
+    } catch (e3) { sattStatus('rb-status', '❌ ' + (e3.message || e3), false); }
+    knapp.disabled = false;
+  };
+  rbFyllRecept();
 
   /* ================= 📣 SOCIALA MEDIER ================= */
   var soData = null, soVisaAlla = false;
