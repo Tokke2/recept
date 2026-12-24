@@ -1231,5 +1231,14 @@
 })();
 </script>
 <!-- 🧹 SPEC 313: site.js laddas INTE här – publika toppmenyn/FAB/stödraden låg över panelen, och Abacus-pingen räknade ägarens egna adminbesök i statistiken. -->
+<script>
+/* 📲 Adminpanelen som PWA-mobilapp: egen service worker (bw-admin/sw.js,
+   network-first → alltid färsk online, offline-skal när nätet är borta). */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

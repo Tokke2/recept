@@ -17,6 +17,9 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2c3e50">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon-192.png">
 <style>
   :root {
     --bg:#f6f3ee; --card:#fff; --accent:#c0392b; --accent2:#e67e22;
@@ -1374,8 +1377,9 @@ function tomFormular(bannerHtml) {
     <textarea id="imp2Url" rows="3" placeholder="https://…/receptet"></textarea>
     <button class="btn" id="imp2LankKnapp" onclick="imp2SkickaLankar()">📡 Skicka länkar till receptroboten</button>
 
-    <div style="margin:14px 0 4px;font-weight:700;">…eller 📷 receptbilder (fota sida för sida)</div>
+    <div style="margin:14px 0 4px;font-weight:700;">…eller 📷 receptbilder (fota kokboken sida för sida · klistra in med Ctrl+V · dra in bilder)</div>
     <input type="file" id="imp2Fil" accept="image/*" multiple capture="environment">
+    <div id="imp2Prev" style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px;"></div>
     <button class="btn" id="imp2BildKnapp" onclick="imp2SkickaBilder()">📷 Skicka bilder till receptroboten</button>
 
     <div class="imp-result" id="imp2Res"></div>
@@ -1539,18 +1543,66 @@ function imp2B64(fil) {
     fr.readAsDataURL(fil);
   });
 }
+/* 📷 TA BILD FRÅN KOKBÖCKER OCH KLISTRA IN (ägarens order 2026-12-24):
+   bilderna kan komma från kameran (fota), filväljaren, URKLIPPET
+   (Ctrl+V / mobilen: långtryck → Klistra in) eller dra-och-släpp.
+   Alla samlas i imp2Valda med miniatyr-förhandsvisning + ✕-knapp. */
+var imp2Valda = [];
+function imp2RitaPrev() {
+  var prev = document.getElementById('imp2Prev');
+  if (!imp2Valda.length) { prev.innerHTML = ''; return; }
+  prev.innerHTML = imp2Valda.map(function (f, i) {
+    return '<figure style="margin:0;position:relative;text-align:center;">' +
+      '<img src="' + URL.createObjectURL(f) + '" style="width:84px;height:84px;object-fit:cover;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.18);">' +
+      '<button type="button" data-rm="' + i + '" style="position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-weight:700;cursor:pointer;">✕</button>' +
+      '</figure>';
+  }).join('') + '<div class="mini" style="align-self:center;">' + imp2Valda.length + ' bild(er) valda</div>';
+  prev.querySelectorAll('[data-rm]').forEach(function (b) {
+    b.onclick = function () { imp2Valda.splice(parseInt(b.getAttribute('data-rm'), 10), 1); imp2RitaPrev(); };
+  });
+}
+function imp2LaggTill(lista) {
+  var lagda = 0;
+  for (var i = 0; i < lista.length; i++) {
+    var f = lista[i];
+    if (f && f.kind === 'file') f = f.getAsFile();      /* urklipps-post → fil */
+    if (f && f.type && f.type.indexOf('image/') === 0) { imp2Valda.push(f); lagda++; }
+  }
+  if (lagda) imp2Status('🖼️ ' + imp2Valda.length + ' bild(er) klara – tryck 📷 Skicka bilder.', true);
+  imp2RitaPrev();
+}
+document.getElementById('imp2Fil').addEventListener('change', function () {
+  imp2LaggTill(this.files);
+  this.value = '';   /* samma fil ska kunna väljas igen */
+});
+/* 📋 KLISTRA IN: Ctrl+V på datorn / långtryck → Klistra in på mobilen (importrutan öppen) */
+document.addEventListener('paste', function (e) {
+  var bg = document.getElementById('imp2Bg');
+  if (!bg || bg.style.display === 'none') return;
+  var klipp = (e.clipboardData || window.clipboardData);
+  if (klipp && klipp.items) imp2LaggTill(klipp.items);
+});
+/* 🖐️ DRA IN bilder i rutan (dator) */
+var imp2Modal = document.querySelector('#imp2Bg .imp-modal');
+['dragover', 'dragenter'].forEach(function (ev) {
+  imp2Modal.addEventListener(ev, function (e) { e.preventDefault(); });
+});
+imp2Modal.addEventListener('drop', function (e) {
+  e.preventDefault();
+  if (e.dataTransfer && e.dataTransfer.files) imp2LaggTill(e.dataTransfer.files);
+});
 async function imp2SkickaBilder() {
   var kn = document.getElementById('imp2BildKnapp'); kn.disabled = true;
   try {
     if (!window.S || !window.S.save) throw new Error('Spara-modulen kunde inte laddas');
-    var filer = document.getElementById('imp2Fil').files || [];
-    if (!filer.length) { imp2Status('Välj/fota minst en bild av receptet.', false); kn.disabled = false; return; }
+    var filer = imp2Valda.slice();
+    if (!filer.length) { imp2Status('Fota/klistra in minst en bild av receptet (📷, Ctrl+V eller dra in).', false); kn.disabled = false; return; }
     var id = imp2Id();
     var mapp = 'recept-inkorg/' + imp2Idag() + '-' + id;
     for (var i = 0; i < filer.length; i++) {
       imp2Status('📤 Laddar upp bild ' + (i + 1) + ' av ' + filer.length + '…', true);
       var b64 = await imp2B64(filer[i]);
-      var andelse = (filer[i].name.match(/\.(jpe?g|png|webp|gif|bmp)$/i) || ['.jpg'])[0].toLowerCase();
+      var andelse = ((filer[i].name || 'foton').match(/\.(jpe?g|png|webp|gif|bmp)$/i) || ['.jpg'])[0].toLowerCase();
       var r = await S.save(mapp + '/bild-' + (i + 1) + andelse, b64,
         '📷 Adminpanelen: receptbild ' + (i + 1) + ' (importjobb ' + id + ')', true);
       if (!r.ok) throw new Error(r.error);
@@ -1562,10 +1614,27 @@ async function imp2SkickaBilder() {
       '📷 Adminpanelen: receptbilder till receptroboten (' + filer.length + ' st)');
     if (!r2.ok) throw new Error(r2.error);
     imp2Status('📷 ' + filer.length + ' bild(er) skickade! Roboten OCR:ar, räknar om till gram och översätter – utkastet syns i listan om ~2–3 min.', true);
+    imp2Valda = [];
+    imp2RitaPrev();
     document.getElementById('imp2Fil').value = '';
     setTimeout(visaImp2Listor, 20000);
   } catch (e) { imp2Status('❌ ' + (e.message || e), false); }
   kn.disabled = false;
+}
+/* 📲 ?imp2=1 → importrutan öppnas direkt (PWA-genväg "📷 Receptfoto") */
+(function () {
+  try {
+    if (new URLSearchParams(location.search).get('imp2') === '1') openImp2();
+  } catch (e) {}
+})();
+</script>
+<script>
+/* 📲 Adminpanelen som PWA-mobilapp: egen service worker (bw-admin/sw.js,
+   network-first → alltid färsk online, offline-skal när nätet är borta). */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
 }
 </script>
 </body>

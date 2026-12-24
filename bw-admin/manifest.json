@@ -22,6 +22,17 @@
  ],
  "shortcuts": [
   {
+   "name": "📷 Receptfoto → gram & svenska",
+   "short_name": "Receptfoto",
+   "url": "./nytt-recept.html?imp2=1",
+   "icons": [
+    {
+     "src": "ikon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "🎬 Shorts",
    "short_name": "Shorts",
    "url": "./?flik=shorts",
