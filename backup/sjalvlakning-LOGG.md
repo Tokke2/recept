@@ -1701,3 +1701,13 @@
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | json/ingrediens-synk.json | 🔄 ingrediens-synken omritad: 15 osynkade, 1 tvetydiga, 27 oanvända |
 | rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
+
+**2026-12-25**
+
+| recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
+| recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
+| https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
+| json/prishistorik.json | 📉 prishistoriken omkokt (84 ingredienser) |
+| sitemap.xml | 🗺️ omgenererad (58 adresser) |
+| rss.xml | 📰 RSS-flöde omgenererat (30 recept i flödet) |
