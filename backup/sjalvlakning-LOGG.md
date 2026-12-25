@@ -1707,7 +1707,6 @@
 | recept/brod/morotsbrod-med-protein-majsmjol.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
 | recept/brod/ragbrod-med-yoghurt-protein.html | ⚠️ brödtitel saknar limpa/frallor och metan är otydlig – ägarorder krävs (steg14b) |
 | recept/deg/pajdeg-i-bakmaskin.html | 🚫 spärrat program i metan: "10. Cake (Kaka)" (clatronic bba 3774) – ägarorder krävs (steg16) |
-| https://www.amazon.se/dp/B0D3HQKCQ9 | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | https://www.greenpan.us/products/frost-6-in-1-ice-cream-frozen-drink-maker | 🔗 DÖD produktlänk (HTTP 404) – byt via ✏️-dialogen (steg18) |
 | json/prishistorik.json | 📉 prishistoriken omkokt (84 ingredienser) |
 | sitemap.xml | 🗺️ omgenererad (58 adresser) |

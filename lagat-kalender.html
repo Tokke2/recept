@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- PLATS: /lagat-kalender.html  (ägarens val 2026-12-24, förslag 8:
+     månadsvy över VAD som lagats NÄR – fylls av "🍽️ Notera"-knappen
+     på receptsidorna som loggar {datum, recept} till localStorage
+     (nyckel mk-lagat-logg, satt av assets/betyg.js). Lokalt – inga
+     personuppgifter lämnar telefonen/datorn.) -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📅 Lagat-kalender – Mitt Maskinkök</title>
+<meta name="description" content="Månadsvy över vilka recept du lagat vilka dagar – fylls av Notera-knappen på receptsidorna.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="images/favicon-32.png">
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --accent:#c0392b; --dark:#2c3e50; --muted:#5f6e70; --line:#e0d9cd; --gron:#27ae60; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--dark); padding:20px; max-width:820px; margin:0 auto; }
+  header { text-align:center; margin-bottom:16px; }
+  header h1 { font-size:1.5rem; }
+  header p { color:var(--muted); font-size:.9rem; margin-top:4px; }
+  .kort { background:var(--card); border-radius:14px; padding:18px 20px; box-shadow:0 2px 8px rgba(0,0,0,.07); margin-bottom:16px; }
+  .mnd-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .mnd-nav b { font-size:1.15rem; }
+  .mnd-nav button { background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 14px; font-weight:700; cursor:pointer; font-family:inherit; font-size:1rem; }
+  .rutnat { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .dag-namn { text-align:center; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; padding:4px 0; }
+  .dag { min-height:78px; background:#fbf8f3; border:1px solid #efe8db; border-radius:9px; padding:5px 6px; font-size:.72rem; position:relative; }
+  .dag.tom { background:transparent; border:none; }
+  .dag .nr { font-weight:700; font-size:.8rem; color:var(--muted); }
+  .dag.idag { border:2px solid var(--accent); }
+  .lagat { margin-top:3px; }
+  .lagat a { display:block; background:#f4fbf6; border-left:3px solid var(--gron); border-radius:6px; padding:3px 5px; margin-bottom:3px; color:var(--dark); text-decoration:none; font-size:.68rem; line-height:1.25; overflow:hidden; }
+  .lagat .fler { color:var(--muted); font-size:.66rem; padding-left:2px; }
+  .stat { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .stat > div { flex:1 1 140px; background:var(--bg); border:1.5px solid var(--line); border-radius:11px; padding:10px 12px; text-align:center; }
+  .stat b { font-size:1.35rem; display:block; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:16px; }
+  a.tillbaka { display:inline-block; background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:9px 14px; font-weight:700; font-size:.85rem; color:var(--dark); text-decoration:none; }
+  @media print { .no-print { display:none !important; } body { padding:0; background:#fff; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📅 Lagat-kalender</h1>
+  <p>Fylls av "🍽️ Notera"-knappen på receptsidorna · sparas lokalt på din enhet (inga uppgifter skickas).</p>
+  <a href="recept.html" class="tillbaka no-print" style="margin-top:10px;">← Till receptsamlingen</a>
+</header>
+
+<div class="kort">
+  <div class="mnd-nav no-print">
+    <button id="kalPrev" aria-label="Förra månaden">←</button>
+    <b id="kalRubrik">–</b>
+    <button id="kalNext" aria-label="Nästa månad">→</button>
+  </div>
+  <div class="rutnat" id="kalRutnat"></div>
+  <div class="stat">
+    <div><b id="kalMndAntal">0</b><span style="font-size:.78rem;color:var(--muted);">tillagningar denna månad</span></div>
+    <div><b id="kalTotal">0</b><span style="font-size:.78rem;color:var(--muted);">totalt loggade</span></div>
+    <div><b id="kalRecept">0</b><span style="font-size:.78rem;color:var(--muted);">olika recept</span></div>
+  </div>
+</div>
+
+<footer>Mitt Maskinkök · tokke2.github.io/recept</footer>
+
+<script>
+(function () {
+  'use strict';
+  var DGN = ['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön'];
+  var MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+  var visning = new Date();
+  visning.setDate(1);
+
+  function logg() {
+    try { return JSON.parse(localStorage.getItem('mk-lagat-logg') || '[]'); } catch (e) { return []; }
+  }
+  function iso(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function namnUr(fil) {
+    var b = String(fil || '').split('/').pop().replace(/\.html$/, '').replace(/-/g, ' ');
+    return b.charAt(0).toUpperCase() + b.slice(1);
+  }
+  function lank(fil) {
+    return 'recept/' + fil;
+  }
+
+  function rita() {
+    var ar = visning.getFullYear(), mnd = visning.getMonth();
+    document.getElementById('kalRubrik').textContent =
+      MANADER[mnd].charAt(0).toUpperCase() + MANADER[mnd].slice(1) + ' ' + ar;
+    var allData = logg();
+    var alla = {};   /* iso-datum → [fil, ...] */
+    allData.forEach(function (x) {
+      if (!x || !x.d || !x.f) return;
+      (alla[x.d] = alla[x.d] || []).push(x.f);
+    });
+    var forsta = new Date(ar, mnd, 1);
+    var antalDagar = new Date(ar, mnd + 1, 0).getDate();
+    var forstaKol = (forsta.getDay() + 6) % 7;   /* måndag = 0 */
+    var idagIso = iso(new Date());
+    var html = DGN.map(function (n) { return '<div class="dag-namn">' + n + '</div>'; }).join('');
+    for (var i = 0; i < forstaKol; i++) html += '<div class="dag tom"></div>';
+    var mndAntal = 0;
+    for (var d = 1; d <= antalDagar; d++) {
+      var key = ar + '-' + String(mnd + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      var poster = alla[key] || [];
+      mndAntal += poster.length;
+      var visar = poster.slice(0, 3);
+      html += '<div class="dag' + (key === idagIso ? ' idag' : '') + '"><span class="nr">' + d + '</span>' +
+        (visar.length ? '<div class="lagat">' + visar.map(function (f) {
+          return '<a href="' + lank(f) + '" title="' + namnUr(f) + '">🍽️ ' + namnUr(f) + '</a>';
+        }).join('') + (poster.length > 3 ? '<span class="fler">+' + (poster.length - 3) + ' till</span>' : '') + '</div>' : '') +
+        '</div>';
+    }
+    document.getElementById('kalRutnat').innerHTML = html;
+    document.getElementById('kalMndAntal').textContent = mndAntal;
+    document.getElementById('kalTotal').textContent = allData.length;
+    document.getElementById('kalRecept').textContent =
+      Object.keys(allData.reduce(function (m, filer) { filer.forEach(function (f) { m[f] = 1; }); return m; }, {})).length;
+  }
+
+  document.getElementById('kalPrev').onclick = function () { visning.setMonth(visning.getMonth() - 1); rita(); };
+  document.getElementById('kalNext').onclick = function () { visning.setMonth(visning.getMonth() + 1); rita(); };
+  rita();
+})();
+</script>
+
+</body>
+</html>
