@@ -1,6 +1,6 @@
 {
  "_plats": "/backup/databas/MANIFEST.json (BACKUPROBOTEN – rullande backup av json/, fylls på: samma vägar skrivs över, inga nya daterade arkiv)",
- "antal": 46,
+ "antal": 47,
  "filer": [
   {
    "byte": 2101,
@@ -190,7 +190,7 @@
   {
    "byte": 9928,
    "fil": "prishistorik.json",
-   "sha256": "42781bb4c5636dd5154d160a68a2bea5ff65b00cf6d14877b3f3c1694f87d309"
+   "sha256": "3c3dd1c6ffc43a4f2b2b07f8440e9410d837c02dc158d73c12e83c0b2a244bff"
   },
   {
    "byte": 2570,
@@ -203,6 +203,11 @@
    "sha256": "a17950ba12d40db720ab24f7b27c8986a2466863250cae2a21d982ac44b6efea"
   },
   {
+   "byte": 12484,
+   "fil": "recept-ingredienser.json",
+   "sha256": "8acd16fe0cf63b7a30f8a27aa3356d6f9ac58702d0dbb35d26e58058298f03ca"
+  },
+  {
    "byte": 642,
    "fil": "shorts.json",
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
@@ -213,19 +218,19 @@
    "sha256": "20baba67807ea3b4c01f023a7e856742225cfcefe33b80a9901a8697845a00f1"
   },
   {
-   "byte": 595356,
+   "byte": 602912,
    "fil": "sprak/de.json",
-   "sha256": "7e9029aff80a1afa78086551327d5b8edd9a0572e519c6ddec44a813cf064bb4"
+   "sha256": "e2afb5cbcddc68d6bacb30e97c9b87e5e8dba6c1165ddc127971d89117c16d86"
   },
   {
-   "byte": 551485,
+   "byte": 558870,
    "fil": "sprak/en.json",
-   "sha256": "3aee5b570d837a2e9fb7267b6e3a94b766fa2acfe7406328e15a100be3b3c690"
+   "sha256": "fe91902eb5b97cf4c97b5216317bf534332420387824771a9eafe7b545d069f9"
   },
   {
    "byte": 7557,
    "fil": "sprak/granskning.json",
-   "sha256": "db64a01e94f8abb3879a4f96ffb2b2a1378607cd2eea1b122b642e62e44486ed"
+   "sha256": "56774a6720814daeec4821ca7deb774f6b7110a0ed0d3972477fb74a0405240a"
   },
   {
    "byte": 2558,
@@ -234,5 +239,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1352894
+ "totalt_byte": 1380319
 }
