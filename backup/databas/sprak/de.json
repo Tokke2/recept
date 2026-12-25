@@ -4604,14 +4604,32 @@
   "🎙️ Röstbockning är avstängd (knappen slår på igen)": "🎙️ Die Sprachbetonung ist ausgeschaltet (die Taste schaltet sie wieder ein)",
   "🎙️ Röstbockning: säg t.ex. vatten klar": "🎙️ Tonfall: Sagen Sie z.B. Wasser bereit",
   "🎙️ Tillåt mikrofonen i webbläsaren för röstbockning (eller bocka av manuellt via 🧾)": "🎙️ Erlauben Sie das Mikrofon im Browser für die Stimmbeugung (oder deaktivieren Sie es manuell über 🧾)",
-  "🤔 Hörde inget ingrediensnamn – säg t.ex. vatten klar": "🤔 Ich habe den Namen einer Zutat nicht gehört – sagen Sie z.B. Wasser bereit"
+  "🤔 Hörde inget ingrediensnamn – säg t.ex. vatten klar": "🤔 Ich habe den Namen einer Zutat nicht gehört – sagen Sie z.B. Wasser bereit",
+  "10 g extra – lätt rostade för krisp": "10 g extra – leicht geröstet für eine knusprige Konsistenz",
+  "4 portioner à ca 365 g": "4 Portionen à ca. 365 g",
+  "700 g vatten + 400 g mjölk": "700 g Wasser + 400 g Milch",
+  "= 1100 g vätska med stor vattenandel – vatten bränner inte som mjölk, och gröten blir lösare/välling-likare. Krämigheten bär 80 g Turkisk yoghurt, som tillsätts i Jam/Porridge-läge utan att skära sig.": "= 1100 g Flüssigkeit mit hohem Wasseranteil - Wasser brennt nicht wie Milch, und der Brei wird lockerer/breiartig. Die Cremigkeit trägt 80g türkischen Joghurt, der im Jam/Porridge-Modus ohne Schneiden hinzugefügt wird.",
+  "Fördela gröten i fyra djupa tallrikar eller skålar.": "Den Brei auf vier tiefe Teller oder Schüsseln verteilen.",
+  "Kanel (valfritt – i koket och/eller strö över toppingen)": "Zimt (optional – im gekochten Zustand und/oder über den Belag gestreut)",
+  "Kanelstång eller kanel (valfritt – i koket eller som topping)": "Zimtstange oder Zimt (optional – gekocht oder als Topping)",
+  "Klassisk krämig gröt · ALLT från början · 700 g vatten + 400 g mjölk (lösare gröt) · P9 Jam · apelsin som tillbehör · mandel & kanel valfritt i eller topping · 4 port à ca 365 g": "Klassischer cremiger Porridge · ALLES von Grund auf · 700 g Wasser + 400 g Milch (lockerer Porridge) · P9 Marmelade · Orange als Beilage · Mandeln & Zimt wahlweise als Beilage oder Topping · 4 Portionen à ca. 365 g",
+  "Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – apelsinen läggs på som färskt tillbehör på tallriken. 4 portioner à ca 365 g.": "Cremiger Reisbrei auf Brei, im Backautomaten im Jam-Programm gegart. ALLE Zutaten werden von Anfang an hinzugefügt – die Orange kommt als frische Beilage auf den Teller. 4 Portionen à ca. 365 g.",
+  "Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – vatten, mjölk, yoghurt, proteinpulver och ris. Mandel och kanel är valfria (i gröten eller som topping). Apelsin/clementin läggs på som tillbehör på tallriken. 4 portioner à ca 365 g.": "Cremiger Reisbrei auf Brei, im Backautomaten im Jam-Programm gegart. ALLE Zutaten werden von Grund auf hinzugefügt – Wasser, Milch, Joghurt, Proteinpulver und Reis. Mandeln und Zimt sind optional (im Porridge oder als Topping). Als Beilage wird Orange/Clementine auf den Teller gelegt. 4 Portionen à ca. 365 g.",
+  "Lägg i bakmaskinen i ordningen: vatten, mjölk, yoghurt, sköljt ris, ev. hackad mandel, proteinpulver, salt och ev. kanelstång eller ½ tsk mald kanel. Mandel och kanel är VALFRITTA – lägg dem i gröten, eller hoppa över dem i maskinen och strö/pålägg som topping på tallriken istället. Rör om lätt med en sked så proteinpulvret inte ligger som en pudra ovanpå.": "In der folgenden Reihenfolge in die Backmaschine geben: Wasser, Milch, Joghurt, abgespülter Reis, evtl. gehackte Mandeln, Proteinpulver, Salz und evtl. Zimtstange oder ½ TL gemahlener Zimt. Mandeln und Zimt sind OPTIONAL – fügen Sie sie dem Brei hinzu oder geben Sie sie in die Maschine und streuen Sie sie stattdessen als Topping auf den Teller. Mit einem Löffel leicht umrühren, damit das Proteinpulver nicht wie ein Pulver oben liegt.",
+  "Mandel (valfritt – i gröten eller som topping)": "Mandeln (optional – im Porridge oder als Topping)",
+  "Mandel (valfritt – i gröten och/eller som topping)": "Mandeln (optional – im Porridge und/oder als Topping)",
+  "Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver. Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – vatten, mjölk, yoghurt, proteinpulver och ris. Mandel och kanel är valfria (i gröten eller som topping). Apelsin/clementin läggs på som tillbehör på tallriken. 4 portioner à ca 365 g.": "Reisbrei im Backautomaten mit türkischem Joghurt und Proteinpulver. Cremiger Reisbrei auf Brei, im Backautomaten im Jam-Programm gegart. ALLE Zutaten werden von Grund auf hinzugefügt – Wasser, Milch, Joghurt, Proteinpulver und Reis. Mandeln und Zimt sind optional (im Porridge oder als Topping). Als Beilage wird Orange/Clementine auf den Teller gelegt. 4 Portionen à ca. 365 g.",
+  "med den gamla vätskan (200 g vatten + 400 g mjölk) blev gröten limmig och brände fast i botten. Därför: receptet har nu ännu mer vätska och större vattenandel (700 g vatten + 400 g mjölk = 1100 g, ~5,5 dl per dl ris + 80 g yoghurt) – vatten bränner inte som mjölk – och rör om EN gång efter ca 20 minuter – tjock gröt + proteinpulver som sjunker fäster i botten om den står orörd. Öppna försiktigt, det ångar!": "Mit der alten Flüssigkeit (200 g Wasser + 400 g Milch) wurde der Brei klebrig und brannte am Boden an. Deshalb: Das Rezept hat jetzt noch mehr Flüssigkeit und einen größeren Wasseranteil (700 g Wasser + 400 g Milch = 1100 g, ~5,5 dl pro dl Reis + 80 g Joghurt) – Wasser brennt nicht wie Milch – und nach ca. 20 Minuten EINMAL umrühren – dicker Brei + Proteinpulver, der absinkt, bleibt am Boden kleben, wenn er nicht angerührt wird. Vorsichtig öffnen, es dampft!",
+  "mjölk ger rikare smak men dess protein + laktos är just det som bränner fast i botten (provlagat i Tefalen!). Receptet kör nu": "Milch gibt einen reichhaltigeren Geschmack, aber ihr Protein + Laktose ist genau das, was den Boden verbrennt (getestet im Tefalen!). Das Rezept läuft jetzt",
+  "passar och EN körning räcker: ställ 0:45 (programmets max, det är ställbart 10–45 min). VIKTIGT efter provlagning: rör om EN gång efter ca 20 minuter (öppna försiktigt – ånga) och kör receptet med dess nuvarande vätska (700 g vatten + 400 g mjölk – stor vattenandel, eftersom det är mjölkproteinet som bränner fast) – en tjock risgrynsgröt med proteinpulver fäster i botten om den står helt orörd. Gröten kan se lite lös ut efteråt – rör om ordentligt och vila 5–10 minuter i eftervärmen, då tjocknar den. Programmet kan inte fördröjas (starta direkt).": "passt und EIN Lauf reicht: 0:45 einstellen (das Maximum des Programms, es sind 10-45 min einstellbar). WICHTIG nach dem Probekochen: Nach ca. 20 Minuten EINMAL umrühren (vorsichtig öffnen – dämpfen) und das Rezept mit der aktuellen Flüssigkeit (700 g Wasser + 400 g Milch – großer Wasseranteil, da das Milcheiweiß verbrennt) durchlaufen lassen – ein dicker Reisbrei mit Eiweißpulver bleibt völlig unangetastet am Boden kleben. Der Brei sieht danach vielleicht etwas locker aus – gut umrühren und 5-10 Minuten in der Nachwärme ruhen lassen, dann wird er dicker. Das Programm kann nicht verzögert werden (sofort starten).",
+  "🥛 Vill du ha en riktigt tjock gröt? Minska till 300 g vatten + 400 g mjölk + 100 g yoghurt = 800 g vätska (vätska = vatten+mjölk+yoghurt) – den tidigare provlagade sammansättningen. Nuvarande 700 g vatten ger en lösare, välling-likare gröt; vill du ha den ÄN lösare, öka till 800 g vatten + 450 g mjölk = 1250 g.": "🥛 Lust auf einen richtig dicken Brei? Reduzieren Sie auf 300 g Wasser + 400 g Milch + 100 g Joghurt = 800 g Flüssigkeit (Flüssigkeit = Wasser+Milch+Joghurt) – die zuvor probierte Zusammensetzung. Aktuelle 700 g Wasser ergeben einen lockereren, breiartigen Brei; Wenn Sie es NOCH lockerer haben möchten, erhöhen Sie die Menge auf 800 g Wasser + 450 g Milch = 1250 g."
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4603,
+ "_auto_genererade": 4621,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4643,5 +4661,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-24"
+ "_senast_robot": "2026-12-25"
 }

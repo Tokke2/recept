@@ -278,6 +278,8 @@
     <div class="toolrow no-print">
       <input type="text" id="q" placeholder="🔍 Sök i fliken..." oninput="apply()">
       <a href="kokbok.html" class="no-print" style="display:inline-block;background:#fff;border:1.5px solid #e0d9cd;border-radius:11px;padding:9px 13px;font-size:.85rem;font-weight:700;color:#2c3e50;text-decoration:none;margin-right:8px;">📔 E-kokboken</a>
+      <button type="button" id="kylBtn" class="no-print" style="background:#fff;border:1.5px solid #e0d9cd;border-radius:11px;padding:9px 13px;font-size:.85rem;font-weight:700;color:#2c3e50;text-decoration:none;cursor:pointer;font-family:inherit;margin-right:8px;">🤖 Kylskåp</button>
+      <a href="lagat-kalender.html" class="no-print" style="display:inline-block;background:#fff;border:1.5px solid #e0d9cd;border-radius:11px;padding:9px 13px;font-size:.85rem;font-weight:700;color:#2c3e50;text-decoration:none;margin-right:8px;">📅 Lagat-kalender</a>
       <select id="sort" onchange="try{localStorage.setItem('mk-sort',this.value)}catch(e){};apply()">
         <option value="name">A–Ö</option>
         <option value="nameRev">Ö–A</option>
@@ -982,6 +984,116 @@ function apply() {
   } catch (e) {}
 }
 
+</script>
+<script>
+/* ================== 🤖 KYLSKÅPS-LÄGET (ägarens val av förslag
+   2026-12-24, punkt 2): klicka i vad du har hemma (ur varu-DB:n,
+   json/ingredienser.json – 90 varor) → receptroboten matchar mot
+   recept-ingrediens-indexet (json/recept-ingredienser.json, byggt
+   av roboten bygg-ingredienser.py) och föreslår recept du kan laga
+   JUST NU: sorterade efter andel varor hemma + vad som saknas.
+   Valet sparas i localStorage (mk-kylskap). ==================== */
+(function () {
+  'use strict';
+  var hemma = [];
+  try { hemma = JSON.parse(localStorage.getItem('mk-kylskap') || '[]'); } catch (e) { hemma = []; }
+  function norm(s) { return String(s).toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function sparHemma() { try { localStorage.setItem('mk-kylskap', JSON.stringify(hemma)); } catch (e) {} }
+
+  var modal = null, varor = [], indexData = null;
+
+  function byggaModal() {
+    modal = document.createElement('div');
+    modal.id = 'kylBg';
+    modal.className = 'no-print';
+    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:520;overflow:auto;padding:18px;';
+    modal.innerHTML =
+      '<div style="background:#fff;border-radius:16px;max-width:680px;margin:30px auto;padding:22px 24px;position:relative;">' +
+        '<button id="kylStang" style="position:absolute;top:12px;right:12px;background:#ecf0f1;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:inherit;">✕ Stäng</button>' +
+        '<h2 style="font-size:1.15rem;margin:0 0 6px;">🤖 Kylskåps-läget</h2>' +
+        '<p style="font-size:.88rem;color:#5f6e70;margin:0 0 12px;">Klicka i vad du har hemma → vi visar recept du kan laga just nu (sorterat efter andel av receptets varor du redan har).</p>' +
+        '<input id="kylSok" type="text" placeholder="🔍 Sök bland varorna..." style="width:100%;box-sizing:border-box;padding:10px 13px;border:2px solid #e0d9cd;border-radius:10px;font-size:.95rem;font-family:inherit;margin-bottom:10px;">' +
+        '<div id="kylVaror" style="display:flex;gap:6px;flex-wrap:wrap;max-height:230px;overflow-y:auto;margin-bottom:14px;"></div>' +
+        '<button id="kylKlar" style="background:#27ae60;color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:inherit;">🍽️ Vad kan jag laga?</button> ' +
+        '<button id="kylNoll" style="background:#f0ebe3;color:#2c3e50;border:none;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;font-family:inherit;">Rensa urvalet</button>' +
+        '<div id="kylResult" style="margin-top:14px;"></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.querySelector('#kylStang').onclick = function () { modal.style.display = 'none'; };
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.style.display = 'none'; });
+    modal.querySelector('#kylSok').oninput = function () { ritaVaror(this.value); };
+    modal.querySelector('#kylKlar').onclick = matcha;
+    modal.querySelector('#kylNoll').onclick = function () { hemma = []; sparHemma(); ritaVaror(''); matcha(); };
+  }
+
+  function ritaVaror(filtr) {
+    var box = modal.querySelector('#kylVaror');
+    var f = norm(filtr || '');
+    box.innerHTML = varor.filter(function (v) { return !f || norm(v.namn).indexOf(f) !== -1; }).map(function (v) {
+      var pa = hemma.indexOf(v.namn) >= 0;
+      return '<button type="button" data-v="' + v.namn + '" style="border:1.5px solid ' + (pa ? '#27ae60' : '#e0d9cd') +
+        ';background:' + (pa ? '#27ae60' : '#fff') + ';color:' + (pa ? '#fff' : '#2c3e50') +
+        ';border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;">' +
+        (pa ? '✓ ' : '') + v.namn + '</button>';
+    }).join('') || '<span class="mini">Inga varor matchade.</span>';
+    box.querySelectorAll('[data-v]').forEach(function (b) {
+      b.onclick = function () {
+        var namn = b.getAttribute('data-v');
+        var i = hemma.indexOf(namn);
+        if (i >= 0) hemma.splice(i, 1); else hemma.push(namn);
+        sparHemma(); ritaVaror(modal.querySelector('#kylSok').value);
+      };
+    });
+  }
+
+  async function matcha() {
+    var res = modal.querySelector('#kylResult');
+    if (!hemma.length) { res.innerHTML = '<p style="font-size:.9rem;color:#5f6e70;">Klicka i minst en vara ovanför.</p>'; return; }
+    if (!indexData) indexData = await (await fetch('json/recept-ingredienser.json?x=' + Date.now(), { cache: 'no-store' })).json();
+    var hemmaN = hemma.map(norm);
+    var träffar = [];
+    (indexData.recept || []).forEach(function (r) {
+      var ings = (r.ings || []).map(norm).filter(Boolean);
+      if (!ings.length) return;
+      var total = ings.length, hemmaIng = [], saknar = [];
+      ings.forEach(function (i) {
+        var hit = hemmaN.some(function (h) {
+          if (!h) return false;
+          if (i.indexOf(h) !== -1) return true;
+          return h.split(' ').some(function (hw) { return hw.length >= 4 && i.indexOf(hw) !== -1; });
+        });
+        (hit ? hemmaIng : saknar).push(i);
+      });
+      if (hemmaIng.length) träffar.push({ r: r, hemma: hemmaIng.length, total: total, saknar: saknar.slice(0, 4) });
+    });
+    träffar.sort(function (a, b) { return (b.hemma / b.total) - (a.hemma / a.total) || b.hemma - a.hemma; });
+    res.innerHTML = träffar.length ?
+      '<p style="font-size:.85rem;color:#27ae60;font-weight:700;margin:0 0 8px;">🍽️ ' + träffar.length + ' recept du (nästan) kan laga:</p>' +
+      träffar.slice(0, 25).map(function (t) {
+        var kat = t.r.fil.split('/')[1], bas = t.r.fil.split('/').pop();
+        var pct = Math.round((t.hemma / t.total) * 100);
+        return '<a href="recept/' + t.r.fil + '" style="display:block;padding:9px 12px;border:1.5px solid ' + (pct === 100 ? '#27ae60' : '#e0d9cd') +
+          ';border-radius:11px;margin-bottom:7px;text-decoration:none;color:#2c3e50;background:' + (pct === 100 ? '#f4fbf6' : '#fff') + ';">' +
+          '<b>' + bas.replace(/\.html$/, '').replace(/-/g, ' ') + '</b> · ' + t.hemma + '/' + t.total +
+          ' varor hemma (' + pct + '%)' +
+          (t.saknar.length ? '<span style="color:#5f6e70;"> · saknar: ' + t.saknar.join(', ') + '</span>' : ' · 🎉 allt hemma!') + '</a>';
+      }).join('') :
+      '<p style="font-size:.9rem;color:#5f6e70;">Inga recept matchade – klicka i fler varor.</p>';
+  }
+
+  var kn = document.getElementById('kylBtn');
+  if (kn) {
+    kn.onclick = async function () {
+      if (!modal) {
+        byggaModal();
+        var d = await (await fetch('json/ingredienser.json?x=' + Date.now(), { cache: 'no-store' })).json();
+        varor = (d.ingredienser || []).map(function (x) { return { namn: x.namn }; }).sort(function (a, b) { return a.namn.localeCompare(b.namn, 'sv'); });
+        ritaVaror('');
+      }
+      modal.style.display = 'block';
+    };
+  }
+})();
 </script>
 <script src="assets/site.js"></script>
 </body>

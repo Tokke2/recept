@@ -1,0 +1,34 @@
+# ============================================================
+# PLATS: /.github/workflows/ingrediens-index.yml
+# 🤖 Ingrediens-indexet (bygg-ingredienser.py): plockar ut
+#    ingrediensnamnen ur alla recept till json/recept-
+#    ingredienser.json – kylskåps-läget på recept.html matchar
+#    "vad jag har hemma" mot det. GITHUB_TOKEN-pushar triggar
+#    inte nya workflows → ingen loop.
+# ============================================================
+name: Ingrediensindex (kylskåps-läget)
+
+on:
+  push:
+    paths: ['recept/**', '.github/workflows/bygg-ingredienser.py']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python .github/workflows/bygg-ingredienser.py
+      - run: |
+          git config user.name  "Ingrediensroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/recept-ingredienser.json
+          if git diff --cached --quiet; then
+            echo "Indexet oförändrat."
+          else
+            git commit -m "🤖 Ingrediensindexet: kylskåps-lägets recept-matching uppdaterad"
+            git push
+          fi

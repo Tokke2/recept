@@ -301,6 +301,13 @@
 
 <!-- ================= 📊 STATISTIK (SPEC 300) ================= -->
 <section class="panel" id="panel-statistik">
+  <div class="card" style="--tc:var(--gron);">
+    <h2>📈 Prisutveckling (varu-DB)</h2>
+    <p class="mini">Priser ur json/prishistorik.json (byggs av självläkningens steg 23 ur dygnsbackuparna).</p>
+    <select id="pg-vara" style="width:100%;max-width:420px;padding:10px 12px;border:2px solid #e0d9cd;border-radius:10px;font-size:.9rem;font-family:inherit;margin:6px 0 10px;"><option value="">Laddar varor…</option></select>
+    <div id="pg-graf" style="overflow-x:auto;"></div>
+    <div id="pg-stats" class="mini" style="margin-top:6px;"></div>
+  </div>
   <div class="card">
     <h2>📊 Besökare</h2>
     <p class="mini">🔒 Endast anonyma räknare (Abacus) – inga IP-adresser, inga kakor, inga personuppgifter. Räknar aldrig test/förhandsvisning.</p>
@@ -1239,6 +1246,75 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+
+<script>
+/* ================== 📈 PRISGRAF (ägarens val 2026-12-24, förslag 6):
+   prisutveckling per vara ur json/prishistorik.json (byggd av
+   självläkningens steg 23 ur dygnsbackuparna) som SVG-linjediagram
+   i Statistik-fliken: nu · min · max · ändring sedan första pris. */
+(function () {
+  'use strict';
+  var pgData = null;
+  function svN(n) {
+    return (Math.round(n * 10) / 10).toLocaleString('sv-SE', { maximumFractionDigits: 1 });
+  }
+  async function prisgrafInit() {
+    var sel = document.getElementById('pg-vara');
+    if (!sel || sel.dataset.klar) return;
+    try {
+      var r = await fetch('../json/prishistorik.json?x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('kunde inte läsa prishistoriken');
+      pgData = (await r.json()).serier || {};
+    } catch (e) {
+      sel.innerHTML = '<option value="">❌ ' + e.message + '</option>';
+      return;
+    }
+    sel.dataset.klar = '1';
+    var namn = Object.keys(pgData).sort(function (a, b) { return a.localeCompare(b, 'sv'); });
+    sel.innerHTML = namn.length ? namn.map(function (n) { return '<option value="' + n.replace(/"/g, '&quot;') + '">' + n + '</option>'; }).join('')
+                               : '<option value="">Inga priser loggade än</option>';
+    sel.onchange = function () { ritaPris(sel.value); };
+    if (namn.length) ritaPris(namn[0]);
+  }
+  function ritaPris(namn) {
+    var graf = document.getElementById('pg-graf'), stats = document.getElementById('pg-stats');
+    var serie = (pgData[namn] || []).filter(function (p) { return typeof p[1] === 'number'; })
+      .sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    if (serie.length < 2) {
+      graf.innerHTML = '';
+      stats.innerHTML = serie.length ? '⏳ Bara ett pris loggat än (' + serie[0][0] + ') – grafen växer när roboten backar fler dagar.' : 'Inga priser för den varan.';
+      return;
+    }
+    var W = 640, H = 220, M = 38;
+    var pris = serie.map(function (p) { return p[1]; });
+    var min = Math.min.apply(null, pris), max = Math.max.apply(null, pris);
+    var spann = (max - min) || 1;
+    var x = function (i) { return M + (i * (W - M - 12)) / (serie.length - 1); };
+    var y = function (v) { return H - M - ((v - min) / spann) * (H - 2 * M); };
+    var punkter = serie.map(function (p, i) { return x(i).toFixed(1) + ',' + y(p[1]).toFixed(1); }).join(' ');
+    var sist = serie[serie.length - 1], forst = serie[0];
+    var and = ((sist[1] - forst[1]) / forst[1] * 100);
+    var tomile = function (t) { return t.split('T')[0].split('-').slice(1).join('/'); };
+    graf.innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:660px;background:#fbf8f3;border-radius:12px;font-family:inherit;">' +
+        '<line x1="' + M + '" y1="' + (H - M) + '" x2="' + (W - 12) + '" y2="' + (H - M) + '" stroke="#e0d9cd"/>' +
+        '<line x1="' + M + '" y1="' + M + '" x2="' + M + '" y2="' + (H - M) + '" stroke="#e0d9cd"/>' +
+        '<text x="' + M + '" y="' + (M - 8) + '" font-size="11" fill="#5f6e70">' + svN(max) + ' kr</text>' +
+        '<text x="' + M + '" y="' + (H - M + 14) + '" font-size="11" fill="#5f6e70">' + tomile(serie[0][0]) + '</text>' +
+        '<text x="' + (W - 70) + '" y="' + (H - M + 14) + '" font-size="11" fill="#5f6e70">' + tomile(sist[0]) + '</text>' +
+        '<polyline fill="none" stroke="#27ae60" stroke-width="2.5" points="' + punkter + '"/>' +
+        serie.map(function (p, i) { return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p[1]).toFixed(1) + '" r="3" fill="#27ae60">'; }).join('') +
+      '</svg>';
+    stats.innerHTML = '📌 Nu: <b>' + svN(sist[1]) + ' kr</b> (' + sist[0] + ') · låg: ' + svN(min) + ' kr · hög: ' + svN(max) +
+      ' kr · ändring: <b style="color:' + (and > 0 ? '#c0392b' : (and < 0 ? '#27ae60' : 'inherit')) + ';">' +
+      (and >= 0 ? '+' : '') + svN(and) + ' %</b> sedan ' + forst[0] + ' · ' + serie.length + ' mätpunkter';
+  }
+  var kn = document.querySelector('.flikar [data-flik="statistik"]');
+  if (kn) kn.addEventListener('click', prisgrafInit, { once: true });
+  var p = document.getElementById('panel-statistik');
+  if (p && p.classList.contains('on')) prisgrafInit();
+})();
 </script>
 </body>
 </html>

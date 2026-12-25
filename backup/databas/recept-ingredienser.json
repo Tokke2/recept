@@ -1,0 +1,543 @@
+{
+ "_plats": "/json/recept-ingredienser.json  (byggs av bygg-ingredienser.py – ändra ALDRIG för hand)",
+ "byggd": "2026-12-25 11:35",
+ "antal": 41,
+ "recept": [
+  {
+   "fil": "bakning/applekaka-i-riskokare.html",
+   "namn": "Äpplekaka i riskokare",
+   "ings": [
+    "Ägg",
+    "Mjölk 3%",
+    "Margarin Mat &amp; Bak, kylskåpskall i tärningar",
+    "Rivet äpple",
+    "Strösocker",
+    "Vetemjöl",
+    "Bakpulver",
+    "Kanel Malen",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "bakning/baconmuffins-med-turkisk-yoghurt.html",
+   "namn": "Baconmuffins med Turkisk yoghurt i airfryer",
+   "ings": [
+    "Turkisk yoghurt 10%",
+    "Ägg",
+    "Rapsolja",
+    "Torkad/lufttorkad bacon",
+    "Vetemjöl",
+    "Bakpulver",
+    "Riven ost",
+    "Salt",
+    "Svartpeppar",
+    "Paprikapulver"
+   ]
+  },
+  {
+   "fil": "bakning/morotssockerkaka-med-ai-fil-protein.html",
+   "namn": "Morotssockerkaka med AI-fil och proteinpulver",
+   "ings": [
+    "AI-fil naturell",
+    "Ägg",
+    "Rapsolja",
+    "Strösocker",
+    "Morötter",
+    "Vetemjöl",
+    "Whey-80 proteinpulver",
+    "Bakpulver",
+    "Kanel",
+    "Vaniljsocker",
+    "Salt",
+    "Valnötter"
+   ]
+  },
+  {
+   "fil": "bakning/potatismuffins.html",
+   "namn": "Potatismuffins i airfryer",
+   "ings": [
+    "Ägg",
+    "Mjölk 3%",
+    "Rapsolja",
+    "Potatis (riven, fast sort)",
+    "Gul lök (riven/finhackad)",
+    "Vetemjöl",
+    "Bakpulver",
+    "Riven ost (Hushållsost/Gouda)",
+    "Salt",
+    "Svartpeppar (mald)",
+    "Paprikapulver (rosenpaprika)"
+   ]
+  },
+  {
+   "fil": "bakning/syltfyllda-vafflor-i-airfryer.html",
+   "namn": "Syltfyllda våfflor i airfryer",
+   "ings": [
+    "Mjölk 3%",
+    "Turkisk yoghurt 10%",
+    "Ägg",
+    "Margarin Mat &amp; Bak",
+    "Vetemjöl",
+    "Bikarbonat",
+    "Salt",
+    "Sylt"
+   ]
+  },
+  {
+   "fil": "brod/kanellimpa.html",
+   "namn": "Kanellimpa med fyllning i bakmaskin och airfryer",
+   "ings": [
+    "Mjölk 3%",
+    "Ägg",
+    "Margarin Mat &amp; Bak",
+    "Strösocker",
+    "Kardemumma",
+    "Färsk jäst",
+    "Vetemjöl",
+    "Salt",
+    "🥯 FYLLNING: Margarin Mat &amp; Bak",
+    "🥯 FYLLNING: Strösocker",
+    "🥯 FYLLNING: Kanel",
+    "🎨 DEKORATION: Pärlsocker – valfritt"
+   ]
+  },
+  {
+   "fil": "brod/krispigt-grekiskt-lantbrod-bakmaskin.html",
+   "namn": "Krispigt grekiskt lantbröd (limpa) i bakmaskin",
+   "ings": [
+    "Vatten",
+    "Turkisk yoghurt 10%",
+    "Rapsolja",
+    "Honung",
+    "Färsk jäst",
+    "Vetemjöl",
+    "Torra kryddor",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "brod/lokbrod-i-bakmaskin.html",
+   "namn": "Lökbröd (limpa) i bakmaskin",
+   "ings": [
+    "Gul lök",
+    "Rapsolja",
+    "Vatten, rumstempererat",
+    "Turkisk Yoghurt 10%",
+    "Strösocker",
+    "Vetemjöl",
+    "Salt",
+    "Jäst Söt Deg Färsk / torrjäst"
+   ]
+  },
+  {
+   "fil": "brod/mjukt-toastbrod-med-turkisk-yoghurt-hemgjord-sylt-utan-margarin.html",
+   "namn": "Mjukt toastbröd (limpa) med turkisk yoghurt &amp; hemgjord sylt – utan margarin – Bakmaskin",
+   "ings": [
+    "💧 Vatten, rumstempererat",
+    "💧 Turkisk Yoghurt 10%",
+    "💧 Rapsolja (Eldorado)",
+    "💧 Hemgjord sylt, valfri smak",
+    "Strösocker",
+    "Vetemjöl (Garant)",
+    "Salt",
+    "Jäst Söt Deg Färsk / torrjäst (Kronjäst)"
+   ]
+  },
+  {
+   "fil": "brod/morotsbrod-med-protein-majsmjol.html",
+   "namn": "Morotsbröd med protein och majsmjöl",
+   "ings": [
+    "Vatten",
+    "Turkisk yoghurt 10%",
+    "Rapsolja",
+    "Strösocker",
+    "Färsk jäst",
+    "Vetemjöl",
+    "Majsmjöl finmalt",
+    "Whey-80 proteinpulver",
+    "Morötter",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "brod/ragbrod-med-yoghurt-protein.html",
+   "namn": "Rågbröd med Turkisk yoghurt och proteinpulver i bakmaskin",
+   "ings": [
+    "Vatten",
+    "Turkisk yoghurt 10%",
+    "Rapsolja",
+    "Strösocker",
+    "Färsk jäst",
+    "Vetemjöl",
+    "Rågmjöl",
+    "Whey-80 proteinpulver",
+    "Salt",
+    "Kummin eller fänkål"
+   ]
+  },
+  {
+   "fil": "brod/rostbrod-for-smorgasgrill-bakmaskin.html",
+   "namn": "Rostbröd (limpa) för smörgåsgrill – Bakmaskin",
+   "ings": [
+    "Vatten",
+    "Turkisk yoghurt 10%",
+    "Rapsolja",
+    "Strösocker",
+    "Färsk jäst",
+    "Vetemjöl",
+    "Whey-80 proteinpulver"
+   ]
+  },
+  {
+   "fil": "brod/saft-wheybrod.html",
+   "namn": "Saft- &amp; wheybröd (limpa) – Bakmaskin",
+   "ings": [
+    "💧 Vatten, rumstempererat",
+    "💧 Hemgjord saft/saftkoncentrat",
+    "💧 Turkisk Yoghurt 10%",
+    "💧 Rapsolja",
+    "Vetemjöl (Garant)",
+    "Whey-80 Natural / Proteinpulver",
+    "Salt",
+    "Jäst Söt Deg Färsk / torrjäst (Kronjäst)"
+   ]
+  },
+  {
+   "fil": "brod/snabba-frallor-bakmaskin.html",
+   "namn": "Snabb limpa – Bakmaskin",
+   "ings": [
+    "Vatten",
+    "Turkisk yoghurt 10%",
+    "Rapsolja",
+    "Strösocker",
+    "Färsk jäst",
+    "Vetemjöl",
+    "Whey-80 proteinpulver",
+    "Salt",
+    "Brödkrydda",
+    "Mald stjärnanis"
+   ]
+  },
+  {
+   "fil": "deg/klassisk-havresmuldeg-lagom-sot.html",
+   "namn": "Klassisk havresmuldeg – lagom söt – Bakmaskin",
+   "ings": [
+    "Vetemjöl",
+    "Havregryn",
+    "Margarin Mat &amp; Bak (Garant), kallt",
+    "Strösocker",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "deg/pajdeg-i-bakmaskin.html",
+   "namn": "Pajdeg i bakmaskin",
+   "ings": [
+    "Margarin Mat &amp; Bak",
+    "Vetemjöl",
+    "Vatten",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "deg/pizzadeg-bakmaskin-4x250g.html",
+   "namn": "Pizzadeg – Bakmaskin",
+   "ings": [
+    "Vatten",
+    "Turkisk Yoghurt 10%",
+    "Vetemjöl (Garant)",
+    "Whey-80 Natural / Proteinpulver",
+    "Falksalt Mineralsalt",
+    "Torrjäst (Kronjäst)"
+   ]
+  },
+  {
+   "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
+   "namn": "Pizzadeg i bakmaskin – 4 × 250 g (utan protein)",
+   "ings": [
+    "Vatten",
+    "Turkisk yoghurt 10%",
+    "Vetemjöl",
+    "Majsmjöl finmalt",
+    "Torrjäst"
+   ]
+  },
+  {
+   "fil": "deg/proteinrik-biscoff-smuldeg-for-pizza-bakmaskinsanpassad.html",
+   "namn": "Proteinrik Biscoff-smuldeg för pizza – bakmaskinsanpassad",
+   "ings": [
+    "Vatten",
+    "Turkisk Yoghurt 10%",
+    "Rapsolja",
+    "Biscoff Spread Creamy",
+    "Vetemjöl",
+    "Whey-80 Natural / Proteinpulver",
+    "Totalt"
+   ]
+  },
+  {
+   "fil": "efterratt/ananaskaka-med-svartvinbarssylt-i-riskokare.html",
+   "namn": "Ananaskaka med svartvinbärssylt i riskokare",
+   "ings": [
+    "Ägg",
+    "Honung flytande",
+    "Matyoghurt 10%",
+    "Svartvinbärssylt",
+    "Ananas fryst",
+    "Margarin Mat &amp; Bak",
+    "Strösocker",
+    "Vetemjöl",
+    "Majsmjöl finmalt",
+    "Proteinpulver",
+    "Bikarbonat"
+   ]
+  },
+  {
+   "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
+   "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
+   "ings": [
+    "💧 Mjölk 3% (Garant)",
+    "💧 Turkisk Yoghurt 10%",
+    "💧 Hemgjord sylt (t.ex. svartvinbär)",
+    "Whey-80 Natural / Proteinpulver"
+   ]
+  },
+  {
+   "fil": "glass/mjukglass-max.html",
+   "namn": "Mjukglass MAX – 3 Mejerivarianter – Glassmaskin",
+   "ings": [
+    "🥛 Turkisk yoghurt 10%",
+    "🥛 Vispgrädde 40%",
+    "🍯 Honung",
+    "🧂 Strösocker",
+    "💜 BCAA",
+    "🎨 Fun Light",
+    "🌿 Vaniljpulver",
+    "🧂 Salt",
+    "Vatten"
+   ]
+  },
+  {
+   "fil": "husdjur/annanasglas_hund.html",
+   "namn": "Hundglass – Ananas &amp; Yoghurt – Glassmaskin",
+   "ings": [
+    "🍍 Krossad ananas",
+    "🥛 Turkisk yoghurt 10%",
+    "Vatten",
+    "Totalt"
+   ]
+  },
+  {
+   "fil": "saft/Ananas_Rom_Yoghurt_Slush.html",
+   "namn": "Ananas &amp; Rom Yoghurt Slush",
+   "ings": [
+    "🥛 Turkisk yoghurt 10%",
+    "🥃 Captain Morgan Spiced Rum",
+    "🍯 Honung",
+    "💧 Vatten",
+    "🍍 Krossad ananas (mixad slät)",
+    "🧂 Strösocker"
+   ]
+  },
+  {
+   "fil": "saft/recept_proteinshake_saft.html",
+   "namn": "Proteinshake med Fun Light (sockerfri svartvinbär) – Glassmaskin",
+   "ings": [
+    "Fun Light svartvinbär sockerfri",
+    "Mjölk 3%",
+    "Whey-80 / Proteinpulver",
+    "Fryst frukt",
+    "Is",
+    "Strösocker"
+   ]
+  },
+  {
+   "fil": "sas/dipp-med-ai-fil-philadelphia.html",
+   "namn": "Dipp med AI-fil som bas och Philadelphia",
+   "ings": [
+    "AI-fil naturell",
+    "Philadelphia naturell",
+    "Salt",
+    "Svartpeppar"
+   ]
+  },
+  {
+   "fil": "sas/frysbar-tomatsas-pa-egna-tomater-squash-lok-vitlok.html",
+   "namn": "Frysbar tomatsås på egna tomater, squash, lök &amp; vitlök – Riskokare",
+   "ings": [
+    "Tomater, egna, med skal",
+    "Squash, egen, med skal",
+    "Gul lök",
+    "Rapsolja",
+    "Strösocker",
+    "Salt",
+    "Citronsyra"
+   ]
+  },
+  {
+   "fil": "sas/gron-tomatketchup.html",
+   "namn": "Grön tomatketchup – Riskokare",
+   "ings": [
+    "Gröna tomater",
+    "Gul lök, hackad",
+    "Vitlöksklyftor",
+    "Vitvinsvinäger",
+    "Strösocker",
+    "Senap",
+    "Citronsyra"
+   ]
+  },
+  {
+   "fil": "sas/klassisk-hamburgdressing.html",
+   "namn": "Klassisk hamburgdressing – Blender",
+   "ings": [
+    "Vitvinsvinäger",
+    "Turkisk yoghurt 10%",
+    "Majonnäs",
+    "Tomatketchup",
+    "Senap",
+    "Inlagd gurka / bostongurka",
+    "Vitlök",
+    "Strösocker",
+    "Citronsyra",
+    "Paprikapulver",
+    "Salt",
+    "Svartpeppar"
+   ]
+  },
+  {
+   "fil": "snacks/a4-makaronichips-airfryer-salt--peppar.html",
+   "namn": "Makaronichips (Airfryer, salt &amp;amp; peppar)",
+   "ings": [
+    "Makaroner",
+    "Rapsolja",
+    "Salt",
+    "Svartpeppar",
+    "Totalt"
+   ]
+  },
+  {
+   "fil": "snacks/grona-tomat-chips.html",
+   "namn": "Gröna tomat-chips",
+   "ings": [
+    "Gröna tomater",
+    "Rapsolja"
+   ]
+  },
+  {
+   "fil": "snacks/rostade-kalrotsstavar.html",
+   "namn": "Rostade kålrotsstavar i airfryer",
+   "ings": [
+    "Kålrot",
+    "Rapsolja eller olivolja",
+    "Salt",
+    "Svartpeppar",
+    "Paprikapulver",
+    "Vitlökspulver"
+   ]
+  },
+  {
+   "fil": "snacks/squash-chips-i-torkautomat.html",
+   "namn": "Squash-chips i torkautomat",
+   "ings": [
+    "Rapsolja",
+    "Squash (egen, i 4 mm remsor på längden)"
+   ]
+  },
+  {
+   "fil": "snacks/stekta-grona-tomater-air-fryer.html",
+   "namn": "Stekta gröna tomater – Air Fryer",
+   "ings": [
+    "Gröna tomater",
+    "Ägg",
+    "Vetemjöl",
+    "Gouda riven",
+    "Rapsolja"
+   ]
+  },
+  {
+   "fil": "sylt/svartvinbarssylt-klassiskt-recept.html",
+   "namn": "Svartvinbärssylt – klassiskt recept – Bakmaskin",
+   "ings": [
+    "vatten",
+    "svarta vinbär, rensade",
+    "strösocker",
+    "citronsyra – valfritt"
+   ]
+  },
+  {
+   "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
+   "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
+   "ings": [
+    "💧 Vatten",
+    "Ris Långkornigt",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
+   "namn": "Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver",
+   "ings": [
+    "Vatten",
+    "Mjölk 3%",
+    "Turkisk yoghurt 10%",
+    "Grötris (puddingris)",
+    "Mandel (valfritt – i gröten eller som topping)",
+    "Whey-80 proteinpulver (vanilj naturell)",
+    "Kanelstång eller kanel (valfritt – i koket eller som topping)",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "varmratt/helstekt-flaskytterfil-i-airfryer-800-g-kallskuren-med-kottslicer.html",
+   "namn": "Helstekt fläskytterfilé i airfryer – 800 g, kallskuren med köttslicer",
+   "ings": [
+    "Fläskytterfilé",
+    "Salt",
+    "(ev. svartpeppar, vitlökspulver, paprikapulver)"
+   ]
+  },
+  {
+   "fil": "varmratt/janssons-frestelse-med-bacon-palsternacka.html",
+   "namn": "Janssons frestelse med bacon, palsternacka och Turkisk yoghurt (riskokare + airfryer)",
+   "ings": [
+    "Potatis",
+    "Palsternacka",
+    "Gul lök",
+    "Bacon",
+    "Mjölk 1,5%",
+    "Vatten",
+    "Smör",
+    "Vitpeppar",
+    "Salt",
+    "🧈 Ströbröd",
+    "🧈 Smör",
+    "🥄 TOPPING: Turkisk yoghurt 10%"
+   ]
+  },
+  {
+   "fil": "varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html",
+   "namn": "Pulled kycklinggryta med rotfrukter &amp; vita bönor – Riskokare",
+   "ings": [
+    "Passerade tomater",
+    "Gul lök",
+    "Potatis",
+    "Vita bönor i tomatsås",
+    "Salt"
+   ]
+  },
+  {
+   "fil": "varmratt/squashraggmunk-med-protein.html",
+   "namn": "Squashraggmunk med protein – Air Fryer",
+   "ings": [
+    "Squash",
+    "Mjölk 3%",
+    "Gul lök, finriven",
+    "Ägg",
+    "Vetemjöl",
+    "Whey-80 proteinpulver",
+    "Rapsolja"
+   ]
+  }
+ ]
+}

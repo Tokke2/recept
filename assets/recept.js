@@ -147,6 +147,14 @@
   /* Exponera kockläget för receptnav-verktygsraden */
   window.__MK_COOK = open;
 
+  /* 🔗 QR-läge (?kock=1, egarens val 2026-12-24 förslag 4): QR-koden
+     på receptsidan länkar hit – kockläget öppnas DIREKT vid maskinen. */
+  try {
+    if (new URLSearchParams(location.search).get('kock') === '1') {
+      setTimeout(function () { try { open(); } catch (e1) {} }, 350);
+    }
+  } catch (eKock) {}
+
   /* Kocklägesknappen: 1) verktygsraden om den finns, 2) FAB-menyn (via API,
      inga egna flytande knappar = inga överlapp), 3) sista utväg: egen knapp
      placerad OVANFÖR där FAB/print-knappen bor. */
@@ -492,6 +500,28 @@
       if (t.length) { blink('⏱️ ' + t[0].label); startTimer(t[0].sec, t[0].label); }
       else blink('⏱️ Ingen tid i steget');
     }
+    else if (/timer|klocka/.test(txt) && /\d+/.test(txt)) {
+      /* ⏱️ EGNA MINUTER: "timer 5 minuter" / "sätt timer 12 min" */
+      var mm = txt.match(/(\d+)\s*(?:min|minuter|m\b)?/);
+      var min = mm ? parseInt(mm[1], 10) : 0;
+      if (min > 0 && min <= 600) {
+        blink('⏱️ Timer ' + min + ' min');
+        startTimer(min * 60, 'Timer ' + min + ' min');
+        if (window.__MK_TOAST) window.__MK_TOAST('⏲️ Timer startad: ' + min + ' minuter');
+      } else blink('⏱️ Säg t.ex. "timer 5 minuter"');
+    }
+    else if (/tid kvar|hur (lång|mycket) tid|kvar på timern/.test(txt)) {
+      var ak = timers.filter(function (t2) { return !t2.done; })[0];
+      if (ak) {
+        var kv = Math.round(ak.left / 60), ks = ak.left % 60;
+        var medd = ak.left >= 60 ? (kv + ' minut' + (kv === 1 ? '' : 'er') + ' och ' + ks + ' sekunder kvar på ' + ak.label)
+                                 : (ak.left + ' sekunder kvar på ' + ak.label);
+        blink('⏱️ ' + medd); speak(medd);
+      } else blink('⏱️ Ingen timer igång');
+    }
+    else if (/stoppa timern|stäng timer|stäng av timern|stäng av timer/.test(txt)) {
+      stopAllaTimers(); blink('⏹️ Timrarna stoppade');
+    }
     else if (/läs\s*upp|läsupp/.test(txt)) { blink('🔊 Läser'); speak(s.plain); }
     else if (/\btyst\b|sluta läs/.test(txt)) { blink('🔇 Tyst'); stopSpeak(); paintSpeak(); }
     else if (/stäng kockläge|avsluta kockläge/.test(txt)) { close(); }
@@ -507,12 +537,12 @@
     if (b) {
       b.textContent = rostAktiv ? '🎤' : '🎙️';
       b.style.background = rostAktiv ? '#27ae60' : 'rgba(255,255,255,.15)';
-      b.title = rostAktiv ? 'Röststyrning PÅ – säg "nästa", "tillbaka", "timer", "läs upp", "tyst" (klicka för att stänga av)'
+      b.title = rostAktiv ? 'Röststyrning PÅ – säg "nästa", "tillbaka", "timer 5 minuter", "tid kvar", "läs upp", "tyst" (klicka för att stänga av)'
                           : 'Röststyrning: bläddra med rösten – mjöliga händer? (klicka för att slå på)';
     }
     var f = overlay.querySelector('#cmRostInfo');
     if (f) {
-      f.textContent = rostFeedback || (rostAktiv ? '🎤 Lyssnar: "nästa" · "tillbaka" · "timer" · "läs upp" · "tyst"' : '');
+      f.textContent = rostFeedback || (rostAktiv ? '🎤 Lyssnar: "nästa" · "tillbaka" · "timer 5 minuter" · "tid kvar" · "läs upp" · "tyst"' : '');
       f.style.display = (rostAktiv || rostFeedback) ? 'block' : 'none';
     }
   }

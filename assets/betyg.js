@@ -187,6 +187,13 @@
         if (noterad) return;
         lagatHit(FILE);
         try { localStorage.setItem(dagKey, idag); } catch (e3) {}
+        /* 📅 LAGAT-KALENDERN (ägarens val 2026-12-24, förslag 8): logga
+           noteringen MED DATUM lokalt → lagat-kalender.html ritar månadsvy. */
+        try {
+          var logg = JSON.parse(localStorage.getItem('mk-lagat-logg') || '[]');
+          logg.push({ d: idag, f: FILE });
+          localStorage.setItem('mk-lagat-logg', JSON.stringify(logg));
+        } catch (eLogg) {}
         noterad = true;
         lagBtn.textContent = '✓ Noterad idag';
         lagBtn.style.opacity = '.55';

@@ -150,6 +150,18 @@
           '<button class="sk-snabb" data-f="3" style="flex:1;background:#f0ebe3;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit;">×3</button>' +
         '</div>' +
 
+        /* 👥 PORTIONER (ägarens val 2026-12-24, förslag 1): skala direkt
+           efter antal portioner – "7 portioner" räknar om grammen live. */
+        (function () {
+          var pm = (document.querySelector('meta[name="recept:portioner"]') || {}).content || '';
+          var pmN = (String(pm).match(/(\d+)/) || [])[1];
+          return pmN ? '<label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;">👥 Portioner (receptet: ' + pmN + ')</label>' +
+            '<div style="display:flex;gap:8px;margin-bottom:16px;">' +
+              '<input id="sk-portioner" type="number" inputmode="numeric" min="1" max="99" step="1" value="' + pmN + '" ' +
+                'style="flex:1;padding:11px 13px;border:2px solid #e8e2d8;border-radius:10px;font-size:.95rem;font-family:inherit;">' +
+              '<button id="sk-portioner-ok" style="background:#2980b9;color:#fff;border:none;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;font-family:inherit;">Skala</button>' +
+            '</div>' : '';
+        })() +
         '<label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;">Egen faktor</label>' +
         '<div style="display:flex;gap:8px;margin-bottom:16px;">' +
           '<input id="sk-egen" type="text" inputmode="decimal" placeholder="t.ex. 1,7" value="' + (faktor !== 1 ? String(faktor).replace('.', ',') : '') + '" ' +
@@ -200,6 +212,21 @@
     }
     bg.querySelector('#sk-egen-ok').onclick = egenOk;
     bg.querySelector('#sk-egen').addEventListener('keydown', function (e) { if (e.key === 'Enter') egenOk(); });
+
+    /* 👥 PORTIONER → faktor = N / receptets portionsantal (förslag 1) */
+    var skPor = bg.querySelector('#sk-portioner');
+    if (skPor) {
+      var origPor = parseInt((String((document.querySelector('meta[name="recept:portioner"]') || {}).content || '').match(/(\d+)/) || [])[1], 10);
+      if (faktor !== 1) skPor.value = Math.round(origPor * faktor);
+      function porOk() {
+        var n = parseInt(skPor.value, 10);
+        if (!n || n < 1 || !origPor) { skPor.style.borderColor = '#c0392b'; return; }
+        applicera(n / origPor);
+        stang();
+      }
+      bg.querySelector('#sk-portioner-ok').onclick = porOk;
+      skPor.addEventListener('keydown', function (e) { if (e.key === 'Enter') porOk(); });
+    }
 
     if (ings.length) {
       function harOk() {
