@@ -50,7 +50,7 @@ r = subprocess.run([sys.executable, '.github/workflows/bygg-ingredienser.py'],
 krav('roboten kör felfritt', r.returncode == 0, r.stderr[-120:])
 try:
     d = json.load(open('json/recept-ingredienser.json', encoding='utf-8'))
-    krav('json/recept-ingredienser.json: 41 recept', d.get('antal') == 41, str(d.get('antal')))
+    krav('json/recept-ingredienser.json: minst 41 recept (42 med proteinsockerkakan)', (d.get('antal') or 0) >= 41, str(d.get('antal')))
     lok = [x for x in d['recept'] if 'lokbrod' in x['fil']]
     krav('exempel: lökbröd har ingredienslista', lok and len(lok[0]['ings']) >= 5)
 except Exception as e:
