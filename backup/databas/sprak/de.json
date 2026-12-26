@@ -4691,14 +4691,16 @@
   "🍰 Proteinsockerkaka – gräddas i Tefal eller airfryer – Tefal PF240E40 & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🍰 Protein-Zuckerkuchen – gebacken in Tefal oder Airfryer – Tefal PF240E40 & COSORI CAF-TF101S (Dual Blaze TwinFry) | Meine Maschinenküche",
   "🔧 Vilken maskin använder du?": "🔧 Welche Maschine benutzt du?",
   "🥣 Risgrynsgröt i bakmaskin med yoghurt – Clatronic BBA 3774 | Mitt Maskinkök": "🥣 Reisbrei im Backautomaten mit Joghurt – Clatronic BBA 3774 | Meine Maschinenküche",
-  "🥣 Risgrynsgröt i bakmaskin – med yoghurt": "🥣 Reisbrei im Backautomaten – mit Joghurt"
+  "🥣 Risgrynsgröt i bakmaskin – med yoghurt": "🥣 Reisbrei im Backautomaten – mit Joghurt",
+  "PIN-skyddad – inlägg, galleri, receptskapare, bilder & statistik": "PIN-geschützt – Beiträge, Galerie, Rezeptersteller, Bilder und Statistiken",
+  "🔒 Adminpanelen": "🔒 Das Admin-Panel"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4690,
+ "_auto_genererade": 4692,
  "_handfixade": [
   "Auto",
   "A–Ö",

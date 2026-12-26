@@ -82,14 +82,6 @@
    "verif_datum": ""
   },
   {
-   "fil": "saft/proteinsockerkaka.html",
-   "kategori": "saft",
-   "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
-   "laggd": "2026-12-26",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
    "fil": "glass/grundrecept-glass-i-ninja-creami-nc502eu-mjolk-yoghurt-protein-hemgjord-sylt.html",
    "kategori": "glass",
    "namn": "Grundrecept glass i Ninja CREAMi (NC502EU) – mjölk, yoghurt, protein &amp; hemgjord sylt",
@@ -294,6 +286,14 @@
    "kategori": "bakning",
    "namn": "Äpplekaka i riskokare",
    "laggd": "2026-12-26",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "bakning/proteinsockerkaka.html",
+   "kategori": "bakning",
+   "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
+   "laggd": "",
    "verifierad": false,
    "verif_datum": ""
   },

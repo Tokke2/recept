@@ -16,3 +16,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-25/.
 - 12:14 · fel-loggen: `FEL-20261226-001` registrerat (Länkvakten)
 - 15:19 · push: loggkörning · senaste commit: 18ece0c 🔒 Länk till Adminpanelen på startsidan + färdigställer proteinsockerkakan i pipelinen
 - 15:19 · fel-loggen: `FEL-20261226-001` rensad ur samlad fel-logg – AUTO-åtgärdat (kontrollen passerar)
+- 15:54 · push: loggkörning · senaste commit: 10bda48 Kockläget i scroll-läge + checklista, dock-admin, knappstack, FAB-kollaps, kategorirobot läser hela receptet (v310)

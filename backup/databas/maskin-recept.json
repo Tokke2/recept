@@ -75,7 +75,7 @@
     "emoji": "🥔"
    },
    {
-    "fil": "saft/proteinsockerkaka.html",
+    "fil": "bakning/proteinsockerkaka.html",
     "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
     "emoji": "🍰"
    },
@@ -254,6 +254,13 @@
     "emoji": "🫙"
    }
   ],
+  "tefal-pain-delices-pf240e": [
+   {
+    "fil": "bakning/proteinsockerkaka.html",
+    "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
+    "emoji": "🍰"
+   }
+  ],
   "klaif-pizzaugn": [
    {
     "fil": "deg/pizzadeg-i-bakmaskin-4-250-g-utan-protein.html",
@@ -344,13 +351,6 @@
     "emoji": "🥤"
    }
   ],
-  "tefal-pain-delices-pf240e": [
-   {
-    "fil": "saft/proteinsockerkaka.html",
-    "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
-    "emoji": "🍰"
-   }
-  ],
   "vevor-sus420": [
    {
     "fil": "snacks/grona-tomat-chips.html",
@@ -420,6 +420,11 @@
   {
    "fil": "bakning/pajdeg-i-bakmaskin.html",
    "namn": "pajdeg i bakmaskin",
+   "emoji": "🍽️"
+  },
+  {
+   "fil": "saft/proteinsockerkaka.html",
+   "namn": "proteinsockerkaka",
    "emoji": "🍽️"
   },
   {

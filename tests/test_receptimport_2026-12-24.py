@@ -177,7 +177,7 @@ krav('robot: max 5 jobb/körning + klara ur kön', 'MAX_PER_KORNING = 5' in rp a
 krav('robot: OCR med swe+eng', "lang='swe+eng'" in rp)
 krav('robot: densitetstabell + vattendensitet-fallback', 'DENS_FALBACK' in rp and 'DENSITET' in rp)
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad (>= v304)', bool(re.search(r'maskinkok-v(30[4-9]|[4-9][0-9]{2})', sw)))
+krav('sw bumpad (>= v304)', bool(re.search(r'maskinkok-v(30[4-9]|3[1-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:

@@ -180,6 +180,15 @@ window.__MK_UNDERKAT = {
       'body.mk-has-bottomnav{padding-bottom:76px!important;}' +
       /* flytande knappar lyfts över bottenflikar i app-läge */
       'body.mk-has-bottomnav #mk-top{bottom:88px;}' +
+      /* 🥊 KNAPPSTACKEN (ägarens order 2026-12-26: "tema-knappen
+         döljs av settings-knappen" – ↑, tema och syn låg på samma
+         plats nere till vänster). Egna höjder + över dockan i app-
+         läget. !important slår deras inline-stilar. */
+      '.mk-tema-knapp{bottom:70px!important;}' +
+      '#mk-syn-knapp{bottom:126px!important;}' +
+      'body.mk-has-bottomnav .mk-tema-knapp{bottom:134px!important;}' +
+      'body.mk-has-bottomnav #mk-syn-knapp{bottom:190px!important;}' +
+      'body.mk-has-bottomnav #mk-topp{bottom:78px!important;}' +
       'body.mk-has-bottomnav #mk-fab{bottom:88px;}' +
       /* Till toppen-knapp */
       '#mk-top{position:fixed;bottom:22px;left:22px;z-index:98;width:46px;height:46px;border-radius:50%;' +
@@ -326,13 +335,14 @@ window.__MK_UNDERKAT = {
       { file: 'status.html', ikon: '🩺', namn: 'Status', kort: 'Status' }
     ];
     /* 📲 App-läge (installerad PWA) → bottenflikar som riktig app.
-       EJ på receptsidor (verktygsraden mk-rnav äger botten där). */
+       Även på receptsidor (ägarens skärmdump 2026-12-26 – dockan äger
+       botten i app-läget; mk-rnav-verktygsraden är kvar längst upp). */
     var isApp = false;
     try {
       isApp = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
               window.navigator.standalone === true;
     } catch (e) {}
-    var bottenlage = isApp && !isRecipePage && !isRattPage;
+    var bottenlage = isApp && !isRattPage;
 
     var smal = false;
     try { smal = window.matchMedia && window.matchMedia('(max-width: 640px)').matches; } catch (e) {}
@@ -353,6 +363,17 @@ window.__MK_UNDERKAT = {
                (on ? ' aria-current="page"' : '') + '>' +
                p.ikon + ' <span>' + visNamn + '</span></a>';
       }).join('');
+    /* 🔒 ADMINPANELEN (ägarens order 2026-12-26: "Länk till
+       adminpanelen här, ej på sidan") – en enda tab sist i APP-DOCKAN
+       (installerad PWA = ägarens egen telefon), aldrig i den publika
+       toppmenyn/på startsidan. PIN-skyddet ligger i bw-admin. */
+    if (bottenlage) {
+      var adm = document.createElement('a');
+      adm.className = 'lnk' + (/bw-admin/.test(here) ? ' on' : '');
+      adm.href = root + 'bw-admin/';
+      adm.innerHTML = '🔒 <span>Admin</span>';
+      nav.appendChild(adm);
+    }
     /* 🔠 textstorleksknappen (SPEC 205) – sist i verktygsraden */
     var tx = document.createElement('button');
     tx.type = 'button';

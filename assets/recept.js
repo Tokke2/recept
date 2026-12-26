@@ -250,11 +250,20 @@
   function uppdateraIngSteg() {
     lasIngredienser();
     if (!ingList.length) return;
-    var listHtml = '<div style="font-size:.75em;opacity:.85;margin-bottom:10px;">Ställ fram allt innan du börjar:</div>' +
+    /* ✅ CHECKLISTA (ägarens order 2026-12-26: "Checklista för
+       ingredienser man mätt upp") – kryssruta per råvara; bocken bor i
+       samma lager som röstbockningen (mk-cock-avb) och följer receptet. */
+    var listHtml = '<div style="font-size:.75em;opacity:.85;margin-bottom:10px;">Ställ fram allt innan du börjar – ☑️ bockar av det du mätt upp:</div>' +
       '<ul style="list-style:none;padding:0;font-size:.85em;line-height:1.8;">' +
       ingList.map(function (ing) {
-        return '<li style="display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.25);padding:2px 0;">' +
-          '<span>' + ing.namn + '</span><b style="white-space:nowrap;">' + ing.mangd + '</b></li>';
+        var kk = 'matt:' + ing.namn.toLowerCase().replace(/\s+/g, ' ').trim();
+        var pa = avbockad(kk);
+        return '<li style="display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.25);padding:4px 0;align-items:center;">' +
+          '<label style="display:flex;align-items:center;gap:9px;flex:1;cursor:pointer;' + (pa ? 'opacity:.55;text-decoration:line-through;' : '') + '">' +
+          '<input type="checkbox" class="cmMatt" data-namn="' + ing.namn.toLowerCase().replace(/"/g, '') + '"' + (pa ? ' checked' : '') +
+          ' style="width:20px;height:20px;accent-color:#27ae60;cursor:pointer;flex:0 0 auto;">' +
+          '<span>' + ing.namn + '</span></label>' +
+          '<b style="white-space:nowrap;">' + ing.mangd + '</b></li>';
       }).join('') + '</ul>';
     var listPlain = 'Ingredienser: ' + ingList.map(function(i){return i.namn + ' ' + i.mangd;}).join(', ');
     if (!ingStepAdded) {
@@ -301,16 +310,11 @@
     getLock();
     document.addEventListener('keydown', keys);
     document.addEventListener('visibilitychange', relock);
-    // Svepgester
-    var x0 = null;
-    overlay.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    overlay.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (dx < -60) next(); else if (dx > 60) prev();
-      x0 = null;
-    }, { passive: true });
+    /* 🔄 scroll-läget: svepgesterna bort – lodrät scroll äger botten,
+       vågrät svep störde listan (ägarens order: "endast scroll ner upp") */
     render();
+    /* ✅ fortsätt där du var → scrolla direkt till kortet */
+    if (saved.idx > 0) setTimeout(function () { paintAktiv(true); }, 60);
     /* Fortsätt-frågan som banner ÖVER stegvyn (ett tryck – aldrig confirm) */
     if (fragaFortsatt) {
       var fb = document.createElement('div');
@@ -323,7 +327,7 @@
         '<button id="cmResNo" style="background:rgba(0,0,0,.25);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;">Från början</button>';
       overlay.appendChild(fb);
       fb.querySelector('#cmResYes').onclick = function () {
-        idx = saved.idx; fb.remove(); render();
+        idx = saved.idx; fb.remove(); render(); paintAktiv(true);
       };
       fb.querySelector('#cmResNo').onclick = function () { fb.remove(); };
     }
@@ -347,8 +351,40 @@
     else if (e.key === 'ArrowLeft') prev();
     else if (e.key === 'Escape') close();
   }
-  function next() { if (idx < steps.length - 1) { steps[idx].done = true; idx++; save(); render(); } }
-  function prev() { if (idx > 0) { idx--; save(); render(); } }
+  function next() { if (idx < steps.length - 1) { steps[idx].done = true; idx++; save(); paintAktiv(true); } }
+  function prev() { if (idx > 0) { idx--; save(); paintAktiv(true); } }
+  /* 🔄 paintAktiv: uppdaterar markerat kort + progress + etikett utan att
+     bygga om listan (scroll-läget: inga hopp, bara markering + mjuk scroll) */
+  function paintAktiv(scrollHit) {
+    if (!overlay) return;
+    overlay.querySelectorAll('#cmLista .cmKort').forEach(function (k) {
+      var on = parseInt(k.getAttribute('data-i'), 10) === idx;
+      k.classList.toggle('on', on);
+      k.style.background = on ? 'rgba(255,255,255,.10)' : 'transparent';
+      k.style.border = '2px solid ' + (on ? '#27ae60' : 'transparent');
+      var tv = k.querySelector('div:nth-child(2)');
+      if (tv) tv.style.fontWeight = on ? 700 : 500;
+    });
+    var lbl = overlay.querySelector('#cmStegLbl');
+    if (lbl) lbl.textContent = 'Steg ' + (idx + 1) + ' av ' + steps.length;
+    var prog = overlay.querySelector('#cmProgIn');
+    if (prog) prog.style.width = Math.round(((idx + 1) / steps.length) * 100) + '%';
+    if (scrollHit) {
+      var akt = overlay.querySelector('#cmLista .cmKort[data-i="' + idx + '"]');
+      if (akt && akt.scrollIntoView) { try { akt.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e2) {} }
+    }
+  }
+  /* ☑️ synka "mätt upp"-bockarna + räknaren (från panelen/röstbockningen) */
+  function syncMatt() {
+    if (!overlay) return;
+    overlay.querySelectorAll('.cmMatt').forEach(function (b) {
+      b.checked = avbockad('matt:' + b.getAttribute('data-namn'));
+    });
+    overlay.querySelectorAll('.cmMattRak').forEach(function (r) {
+      var n = ingList.filter(function (ig) { return avbockad('matt:' + ig.namn.toLowerCase().replace(/\s+/g, ' ').trim()); }).length;
+      r.textContent = n ? n + '/' + ingList.length : '';
+    });
+  }
   function save() { saved.idx = idx; saved.font = fontScale; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
 
   async function getLock() {
@@ -606,6 +642,8 @@
   /* ================== RENDERING ================== */
   function render() {
     stopSpeak();   /* multitimern rullar vidare över stegbyten */
+    var scY = 0;
+    if (overlay) { var sc0 = overlay.querySelector('#cmLista'); if (sc0) scY = sc0.scrollTop; }
     var s = steps[idx];
     var pct = Math.round(((idx + 1) / steps.length) * 100);
     var times = findTimes(s.plain);
@@ -644,7 +682,7 @@
       '</div>' +
       /* Progress */
       '<div style="background:rgba(255,255,255,.15);border-radius:99px;height:8px;margin-bottom:10px;">' +
-        '<div style="background:#27ae60;height:8px;border-radius:99px;width:' + pct + '%;transition:width .3s;"></div>' +
+        '<div id="cmProgIn" style="background:#27ae60;height:8px;border-radius:99px;width:' + pct + '%;transition:width .3s;"></div>' +
       '</div>' +
       /* 🔧 väljarrad: vilken maskin använder du? (receptets maskin + alternativ) */
       (function () {
@@ -656,7 +694,7 @@
           return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;';
         }
         return '<div style="margin-bottom:8px;">' +
-          '<span style="font-size:.8rem;opacity:.75;">🔧 Vilken maskin använder du?</span>' +
+          '<span style="font-size:.8rem;opacity:.75;"><b>🔧 STEG 1:</b> Vilken maskin använder du?</span>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">' +
             MK_META.prim.map(function (p) {
               return '<button class="cmMsk" data-m="" style="' + mskB(!valdAlt) + '">' + escM(p.namn) + (!valdAlt ? ' ✓' : '') + '</button>';
@@ -668,16 +706,9 @@
           '</div></div>';
       })() +
       '<div style="display:flex;justify-content:space-between;align-items:center;font-size:.95rem;margin-bottom:6px;gap:8px;">' +
-        '<span style="opacity:.75;flex-shrink:0;">Steg ' + (idx + 1) + ' av ' + steps.length + '</span>' +
-        /* 🔘 Klickbara stegprickar (bättre kockläge): hoppa direkt till
-           valfritt steg – grön=klarad, vit=nuvarande, grå=kvar */
-        (steps.length >= 3 && steps.length <= 30 ?
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">' +
-          steps.map(function (_, i) {
-            return '<button class="cmDot" data-i="' + i + '" title="Hoppa till steg ' + (i + 1) + '" ' +
-              'style="width:16px;height:16px;border-radius:50%;border:none;padding:0;cursor:pointer;background:' +
-              (i === idx ? '#fff' : (i < idx ? '#27ae60' : 'rgba(255,255,255,.25)')) + ';"></button>';
-          }).join('') + '</div>' : '') +
+        '<span id="cmStegLbl" style="opacity:.75;flex-shrink:0;">Steg ' + (idx + 1) + ' av ' + steps.length + '</span>' +
+        /* 🔘 stegprickarna borta i scroll-läget (17 prickar flöt över
+           på mobil – scroll-läget + "Steg X av Y" ersätter dem) */
       '</div>' +
       /* ⏲️ Multitimer-rad: överlever stegbyten (fylls av paintTimers) */
       '<div id="cmTimers" style="display:none;flex-wrap:wrap;gap:7px;margin-bottom:8px;"></div>' +
@@ -685,50 +716,49 @@
       '<div id="cmRostInfo" style="display:none;background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.5);border-radius:9px;padding:6px 12px;font-size:.85rem;margin-bottom:8px;"></div>' +
       /* 📻 Köksradions rad (roadmap 75 – fylls av __MK_RADIO.mala, överlever stegbyten) */
       '<div id="cmRadioRad" style="display:none;margin-bottom:8px;"></div>' +
-      /* Steget + ingrediensmängder som nämns i steget */
-      /* margin:auto 0 istället för justify-content:center → toppen klipps
-         ALDRIG bort vid stor zoom (flex-centrering + overflow-bugg) */
-      '<div style="flex:1;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;">' +
-        '<div style="margin:auto 0;font-size:calc(clamp(1.5rem,4.5vw,2.5rem)*' + fontScale + ');line-height:1.35;font-weight:600;">' + klickTider(visText, visPlain) + '</div>' +
-        (function () {
-          if (s.isIngredients) return '';
-          var used = ingredientsInStep(s.plain);
-          if (!used.length) return '';
-          /* ✅ AVBOCKNING (SPEC 197): tap på chip = genomstruken,
-             följer med genom ALLA steg under recept-sessionen. */
-          return '<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">' +
-            used.map(function (ing) {
-              /* 🦠 jästkonvertering även i kockläget (användarens regel) */
-              var jastAlt = window.__MK_JAST_ALT ? window.__MK_JAST_ALT(ing.namn, ing.mangd) : '';
-              /* 🧁 bakpulver→bikarbonat även i kockläget (SPEC-punkt 184) */
-              jastAlt += window.__MK_BAKP_ALT ? window.__MK_BAKP_ALT(ing.namn, ing.mangd) : '';
-              var avbKey = ing.namn.toLowerCase().replace(/\s+/g, ' ').trim();
-              var avb = avbockad(avbKey);
-              return '<span class="cmIngChip" data-avb="' + avbKey.replace(/"/g, '') + '" style="background:rgba(39,174,96,.25);border:1px solid rgba(39,174,96,.6);' +
-                'border-radius:999px;padding:6px 14px;font-size:.95rem;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none;' +
-                (avb ? 'opacity:.4;text-decoration:line-through;' : '') + '" title="Tryck när ingrediensen är i – bocken följer med genom alla steg">' +
-                ing.namn.replace(/\([^)]*\)/g, '').trim() + ' · ' + ing.mangd + jastAlt + '</span>';
-            }).join('') + '</div>';
-        })() +
-      '</div>' +
-      /* Timers + uppläsning */
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">' +
-        times.map(function (t, i) {
-          return '<button class="cmT" data-s="' + t.sec + '" data-l="' + t.label + '" style="background:#f39c12;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:1rem;font-weight:700;cursor:pointer;">⏱️ Starta ' + t.label + '</button>';
+      /* 🔄 SCROLL-LÄGET (ägarens order 2026-12-26: "Steg ska visas
+         mindre. Anpassa text för skärm, ej lös sida, endast scroll ner
+         upp, ej sida" + "Checklista för ingredienser man mätt upp"):
+         ALLA steg i EN scrollbar lista – kompakt text som anpassas till
+         skärmen; ingen sidbläddring, bara scrolla ner/upp. Tryck på ett
+         steg = markera det (uppläsning/timer/timersraden följer det). */
+      '<div id="cmLista" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;">' +
+        steps.map(function (st2, i2) {
+          var akt2 = i2 === idx;
+          var vt2 = st2.text, vp2 = st2.plain, vs2 = st2.section;
+          /* 🔧 maskinvalet gäller hela listan: anpassningskortet injiceras
+             i de steg som hör till receptets maskin */
+          if (valdAlt && mkNyckel && (String(st2.maskin || '').toLowerCase().indexOf(mkNyckel) !== -1 ||
+              String(st2.text || '').toLowerCase().indexOf(mkNyckel) !== -1)) {
+            vt2 = '<div style="background:#eef4fb;border-left:5px solid #2980b9;border-radius:10px;padding:10px 14px;font-size:.72em;margin:0 0 12px;line-height:1.45;">' +
+              '<b>⚙️ Du använder ' + escM(valdAlt.namn) + ':</b> ' + escM(valdAlt.info) +
+              ' <span style="opacity:.7;">(i stället för ' + escM(altTillPrim.namn) + ' · ' + escM(altTillPrim.info) + ')</span></div>' + st2.text;
+            vp2 = 'Du använder ' + valdAlt.namn + ': ' + valdAlt.info + '. ' + st2.plain;
+            vs2 = '⚙️ ' + valdAlt.namn;
+          }
+          /* ✅ CHECKLISTA "mätt upp" i ingrediens-steget (samma lager som
+             röstbockningen + 🧾-panelen) */
+          var ingBox2 = '';
+          if (st2.isIngredients && ingList.length) {
+            var nKlar2 = ingList.filter(function (ig) { return avbockad('matt:' + ig.namn.toLowerCase().replace(/\s+/g, ' ').trim()); }).length;
+            ingBox2 = '<div style="margin-top:10px;display:flex;justify-content:space-between;gap:10px;"><span style="font-size:.72em;opacity:.7;">☑️ Bocka av det du mätt upp:</span>' +
+              '<b class="cmMattRak" style="font-size:.8em;color:#7ee2a8;">' + (nKlar2 ? nKlar2 + '/' + ingList.length : '') + '</b></div>';
+          }
+          return '<div class="cmKort' + (akt2 ? ' on' : '') + '" data-i="' + i2 + '" style="background:' + (akt2 ? 'rgba(255,255,255,.10)' : 'transparent') +
+            ';border:2px solid ' + (akt2 ? '#27ae60' : 'transparent') + ';border-radius:14px;padding:12px 14px;margin:0 0 10px;">' +
+            '<div style="font-size:.72rem;opacity:.6;margin-bottom:4px;">' + (vs2 || 'Steg') + '</div>' +
+            '<div style="font-size:calc(clamp(1.02rem,2.9vw,1.4rem)*' + fontScale + ');line-height:1.4;font-weight:' + (akt2 ? 700 : 500) + ';overflow-wrap:break-word;">' + klickTider(vt2, vp2) + '</div>' +
+            ingBox2 +
+          '</div>';
         }).join('') +
-        '<button id="cmSpeak" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:1rem;cursor:pointer;">🔊 Läs upp</button>' +
       '</div>' +
-      /* 👀 Förhandstitt på nästa steg (bättre kockläge) */
-      (idx < steps.length - 1 && steps[idx + 1] ?
-        '<div style="opacity:.55;font-size:clamp(.8rem,2.2vw,.95rem);margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">👀 Nästa: ' +
-        String(steps[idx + 1].plain || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 110) + '</div>' : '') +
-      /* Navigering – 📱 knapphöjd/textstorlek skalar med skärmen */
-      '<div style="display:flex;gap:clamp(8px,2vw,12px);">' +
-        '<button id="cmPrev" style="flex:1;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:14px;padding:clamp(14px,3.5vw,20px);font-size:clamp(1.05rem,3vw,1.25rem);font-weight:700;cursor:pointer;min-height:56px;' + (idx === 0 ? 'opacity:.3;' : '') + '">←</button>' +
-        '<button id="cmNext" style="flex:3;background:#27ae60;color:#fff;border:none;border-radius:14px;padding:clamp(14px,3.5vw,20px);font-size:clamp(1.05rem,3vw,1.25rem);font-weight:700;cursor:pointer;min-height:56px;">' +
-          (idx === steps.length - 1 ? '✅ Klart!' : 'Nästa →') + '</button>' +
+      /* ⬇️ scroll-läget: ingen sidbläddring – bara ner/upp */
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;align-items:center;">' +
+        '<button id="cmSpeak" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:.95rem;cursor:pointer;">🔊 Läs upp</button>' +
+        '<span style="flex:1;"></span>' +
+        '<button id="cmKlar" style="background:#27ae60;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:.95rem;font-weight:700;cursor:pointer;">✅ Klart!</button>' +
       '</div>' +
-      '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:6px;">Svep eller piltangenter · skärmen hålls tänd · position sparas</div>' +
+      '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:4px;">Scrolla ner/upp · tryck på ett steg = markera · skärmen hålls tänd · position sparas</div>' +
       /* Ingredienspanel (dold) */
       (ingHTML ? '<div id="cmIngPanel" style="display:none;position:absolute;inset:56px 16px 16px;background:#fff;color:#2c3e50;border-radius:14px;padding:18px;overflow:auto;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5);">' +
         '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>🧾 Ingredienser <span id="cmIngKlar" style="color:#27ae60;"></span></b>' +
@@ -772,28 +802,31 @@
     var radioBtn = overlay.querySelector('#cmRadio');
     if (radioBtn && window.__MK_RADIO) radioBtn.onclick = function () { window.__MK_RADIO.vaxla(overlay); };
     if (window.__MK_RADIO) window.__MK_RADIO.mala(overlay);
-    overlay.querySelector('#cmPrev').onclick = prev;
-    /* 🖐️ SVEPNAVIGERING (SPEC 238, förslag 1082): svep vänster/höger
-       byter steg – generösa trösklar (60 px vågrätt, max hälften så
-       mycket lodrätt) så vanlig scroll aldrig krockar. Klickar på
-       befintliga knapparna = sista stegets speciallogik återanvänds. */
-    if (!overlay.__mkSwipe) {
-      overlay.__mkSwipe = true;
-      var swStart = null;
-      overlay.addEventListener('touchstart', function (e) {
-        var t = e.touches && e.touches[0];
-        swStart = t ? { x: t.clientX, y: t.clientY } : null;
-      }, { passive: true });
-      overlay.addEventListener('touchend', function (e) {
-        if (!swStart) return;
-        var t = e.changedTouches && e.changedTouches[0];
-        if (!t) { swStart = null; return; }
-        var dx = t.clientX - swStart.x, dy = t.clientY - swStart.y;
-        swStart = null;
-        if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return;
-        var kn = overlay.querySelector(dx < 0 ? '#cmNext' : '#cmPrev');
-        if (kn) kn.click();
-      }, { passive: true });
+    /* 🔄 scroll-läget: inga ←/→-knappar, inga svep – kortklick + scroll
+       + piltangenter + rösten ("nästa"/"tillbaka") sköter navigeringen */
+    var lista = overlay.querySelector('#cmLista');
+    if (lista) {
+      lista.addEventListener('click', function (e) {
+        var kort = e.target.closest ? e.target.closest('.cmKort') : null;
+        if (!kort || e.target.closest('button') || e.target.classList.contains('cmMatt')) return;
+        var i2 = parseInt(kort.getAttribute('data-i'), 10);
+        if (!isNaN(i2) && i2 !== idx) { idx = i2; save(); paintAktiv(false); }
+      });
+      lista.addEventListener('change', function (e) {
+        if (!e.target.classList || !e.target.classList.contains('cmMatt')) return;
+        sattAvbock('matt:' + e.target.getAttribute('data-namn'), e.target.checked);
+        var lab = e.target.closest('label');
+        if (lab) { lab.style.opacity = e.target.checked ? '.55' : ''; lab.style.textDecoration = e.target.checked ? 'line-through' : ''; }
+        syncMatt();
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e3) {} }
+      });
+    }
+    /* ☑️ kryssrutor i 🧾-panelen → synka "mätt upp"-listan med en gång */
+    if (!window.__MK_MATT_SYNC) {
+      window.__MK_MATT_SYNC = true;
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('cmIngBox')) setTimeout(syncMatt, 60);
+      }, true);
     }
     /* ⚖️ Satsväxling INNE i kockläget (punkt 133): ×1 → ×2 → ×½ → ×1,
        samma motor + samma sparade val som satsväljaren på sidan */
@@ -809,22 +842,22 @@
       uppdateraIngSteg();
       render();
     };
-    /* 🔘 stegprickarna – hoppa direkt */
-    overlay.querySelectorAll('.cmDot').forEach(function (b) {
-      b.onclick = function () { idx = parseInt(b.getAttribute('data-i'), 10); save(); render(); };
-    });
-    overlay.querySelector('#cmNext').onclick = (idx === steps.length - 1)
-      ? function () {
-          saved.idx = 0;
-          saved.cooked = (saved.cooked || 0) + 1;
-          saved.lastCooked = new Date().toISOString().slice(0, 10);
-          save(); close();
-          var pv = document.getElementById('mk-provenance');
-          if (pv) renderProvenance(pv);
-        } : next;
+    /* ✅ KLART-knappen (samma logik som gamla sista-steg-Nästa) */
+    var klarBtn = overlay.querySelector('#cmKlar');
+    if (klarBtn) klarBtn.onclick = function () {
+      saved.idx = 0;
+      saved.cooked = (saved.cooked || 0) + 1;
+      saved.lastCooked = new Date().toISOString().slice(0, 10);
+      save(); close();
+      var pv = document.getElementById('mk-provenance');
+      if (pv) renderProvenance(pv);
+    };
+    paintAktiv(false);
+    var scN = overlay.querySelector('#cmLista');
+    if (scN && scY) scN.scrollTop = scY;
     overlay.querySelector('#cmFontP').onclick = function () { fontScale = Math.min(3.0, fontScale + 0.25); save(); render(); };
     overlay.querySelector('#cmFontM').onclick = function () { fontScale = Math.max(0.7, fontScale - 0.25); save(); render(); };
-    overlay.querySelector('#cmSpeak').onclick = function () { speaking ? (stopSpeak(), paintSpeak()) : speak(s.plain); };
+    overlay.querySelector('#cmSpeak').onclick = function () { speaking ? (stopSpeak(), paintSpeak()) : speak(steps[idx].plain); };
     /* 🎤 Röststyrning på/av (knappen finns bara när webbläsaren stödjer det) */
     var rostBtn = overlay.querySelector('#cmRost');
     if (rostBtn) {
