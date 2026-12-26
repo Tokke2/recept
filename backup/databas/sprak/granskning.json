@@ -1,6 +1,6 @@
 {
  "_plats": "/json/sprak/granskning.json - skrivs av sprak-robotens vakt (SPEC 324)",
- "datum": "2026-12-25",
+ "datum": "2026-12-26",
  "en": [
   {
    "k": "Kcal",
@@ -105,6 +105,11 @@
   {
    "k": "Köksskärmen för surfplattan på bänken – klocka, timers och veckans recept i Mitt Maskinkök.",
    "v": "The kitchen screen for the tablet on the bench - clock, timers and the recipe of the week in Mitt Maskinkök.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "⚙️ Du använder Tefal: 15. Gröt (Porridge) 0:45 h … i stället för Clatronic · 9 Jam · 1:05 h",
+   "v": "⚙️ You use Tefal: 15. Gröt (Porridge) 0:45 h ... instead of Clatronic · 9 Jam · 1:05 h",
    "orsak": "svenska tecken kvar i engelskan"
   },
   {
