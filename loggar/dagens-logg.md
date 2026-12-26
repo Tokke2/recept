@@ -11,3 +11,4 @@ underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-25/.
 - 10:20 · push: loggkörning · senaste commit: ac39433 Merge pull request #61 from Tokke2/arena/d667cecc-recept
 - 11:58 · push: loggkörning · senaste commit: 767f320 🏷️ Nytt recept: RIKTIGA namn på maskiner & program (databasens sanning)
 - 12:03 · push: loggkörning · senaste commit: 9a7dbdf 🔗 Default-grenens tip inbakad som anfader (-s ours) → PR #63 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
+- 12:08 · push: loggkörning · senaste commit: 6036dce 🔗 main:s tip inbakad som anfader (-s ours) → PR #63 mergebar Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
