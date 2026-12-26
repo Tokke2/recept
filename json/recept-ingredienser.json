@@ -1,6 +1,6 @@
 {
  "_plats": "/json/recept-ingredienser.json  (byggs av bygg-ingredienser.py – ändra ALDRIG för hand)",
- "byggd": "2026-12-26 09:03",
+ "byggd": "2026-12-26 10:14",
  "antal": 41,
  "recept": [
   {
@@ -476,14 +476,13 @@
   },
   {
    "fil": "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
-   "namn": "Risgrynsgröt i bakmaskin med Turkisk yoghurt och proteinpulver",
+   "namn": "Risgrynsgröt i bakmaskin med Turkisk yoghurt",
    "ings": [
     "Vatten",
     "Mjölk 3%",
     "Turkisk yoghurt 10%",
     "Grötris (puddingris)",
     "Mandel (valfritt – i gröten eller som topping)",
-    "Whey-80 proteinpulver (vanilj naturell)",
     "Kanelstång eller kanel (valfritt – i koket eller som topping)",
     "Salt"
    ]

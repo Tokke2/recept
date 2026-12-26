@@ -203,9 +203,9 @@
    "sha256": "a17950ba12d40db720ab24f7b27c8986a2466863250cae2a21d982ac44b6efea"
   },
   {
-   "byte": 12484,
+   "byte": 12419,
    "fil": "recept-ingredienser.json",
-   "sha256": "1fb18993e63d9b7f744ac97097e541016551384f8b84363eeeecfe0e39a8c668"
+   "sha256": "50f3a9c466841e3a83fc4f4ccd3bd9a42bf0906c5ca76d5853a56e48882593b6"
   },
   {
    "byte": 642,
@@ -239,5 +239,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1383262
+ "totalt_byte": 1383197
 }
