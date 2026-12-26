@@ -31,3 +31,4 @@
 | 2026-11-15 | json/ingrediens-lankar.txt | ⏭️ Oförändrad sedan ingrediens-lankar-2026-08-23.txt – ingen ny kopia behövdes |
 | 2026-11-22 | json/ingredienser.json | ✅ Arkiverad som ingredienser-2026-11-22.json |
 | 2026-11-22 | json/ingrediens-lankar.txt | ⏭️ Oförändrad sedan ingrediens-lankar-2026-08-23.txt – ingen ny kopia behövdes |
+| 2026-12-26 | json/ingredienser.json | ✅ Arkiverad som ingredienser-2026-12-26.json (31 nya: A-fil 3% (Garant 1 kg), Apelsin (färsk), Apelsin Klass 1, Bakpulver (Garant), Brödkrydda, Citronsyra (Kryddhuset), Fun Light Svartvinbär Sockerfri, Grekisk Maty) |
