@@ -811,6 +811,10 @@ function stegMaskiner(steps) {
     const kand = [];
     (a.m.program || []).forEach(pr => {
       if (/reng|clean|extrude/i.test(pr.namn || '')) return;
+      /* 🏷️ RIKTIGA PROGRAM (ägarens order 2026-12-26 + SPEC 225):
+         spärrade anvands_ej-program (t.ex. Tefalens brödprogram)
+         ska ALDRIG föreslås – endast de användbara. */
+      if (pr.anvands_ej) return;
       let s = 0, expl = false;
       if (progDelar(pr).some(d => segLow.includes(d))) { s += 6; expl = true; }
       if (a.viaAlias && ALIAS_PROG[a.viaAlias] &&
@@ -826,9 +830,10 @@ function stegMaskiner(steps) {
     let p, val = null, saker = false;
     if (kand.length && kand[0].expl) { p = kand[0].p; saker = true; }
     else {
-      p = kand.length ? kand[0].p : (a.m.program || [{ namn: 'Manuellt läge' }])[0];
-      val = (kand.length > 1 ? kand : (a.m.program || []).map(x => ({ p: x, s: 0 })))
-        .slice(0, 6).map(k => ({ p: k.p }));
+      const anvandbara = (a.m.program || []).filter(pr => !pr.anvands_ej);
+      p = kand.length ? kand[0].p : (anvandbara[0] || { namn: 'Manuellt läge' });
+      val = (kand.length > 1 ? kand : anvandbara.map(x => ({ p: x, s: 0 })))
+        .slice(0, 8).map(k => ({ p: k.p }));
     }
     return { i: a.idx, m: a.m, p, saker, val, tid, score: 99, moment: 'Steg ' + (a.idx + 1) };
   });
@@ -889,10 +894,11 @@ async function analyze() {
     const progTxt = ' ' + b.text.split('·').slice(1).join('·').toLowerCase() + ' ';
     let p = null;
     (m.program || []).forEach(pr => { if (!p && progDelar(pr).some(d => progTxt.includes(d))) p = pr; });
-    const tid = stegTidUt(b.text).tid || (p && p.standardtid) || '';
+    const tid = (p && p.standardtid) || stegTidUt(b.text).tid || '';
     const saker = !!p;
-    const val = p ? null : (m.program || []).slice(0, 6).map(x => ({ p: x }));
-    if (!p) p = (m.program || [{ namn: 'Manuellt läge' }])[0];
+    const anvandbara = (m.program || []).filter(x => !x.anvands_ej);
+    const val = p ? null : anvandbara.slice(0, 8).map(x => ({ p: x }));
+    if (!p) p = anvandbara[0] || { namn: 'Manuellt läge' };
     const i = Math.min(b.i, Math.max(0, PARSED.steps.length - 1));
     return { i, m, p, saker, val, tid, score: 99, moment: 'Steg ' + (i + 1) };
   }).filter(Boolean);
@@ -938,7 +944,10 @@ async function analyze() {
                       : '<span class="stat warn">🔧 inga maskinträffar</span>');
 
   document.getElementById('mList').innerHTML = SUGGESTED.length ? SUGGESTED.map((h, i) => {
-    const name = (window.__MK_MED_TYP || (n => n))(((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn, h.m.typ);
+    /* 🏷️ RIKTIGA NAMN (ägarens order 2026-12-26): maskinens FULLA namn
+       ur databasen ("Tefal Pain & Delices PF240E", inte kortkoden
+       "Tefal PF240E40"). */
+    const name = (window.__MK_MED_TYP || (n => n))(h.m.namn || ((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim(), h.m.typ);
     /* ❓ OSÄKER programmatchning → dropdown så ANVÄNDAREN väljer
        (t.ex. Kaka vs Yoghurt på Midea när båda orden finns i texten) */
     const valHtml = h.val
@@ -953,14 +962,21 @@ async function analyze() {
     const stegHtml = h.moment && /^Steg \d+/.test(h.moment)
       ? '<span style="background:#eaf7ef;color:#27ae60;border-radius:6px;padding:1px 8px;font-size:.75rem;font-weight:700;margin-right:6px;">👣 ' + esc(h.moment) + '</span>'
       : '';
-    const tidVisad = h.tid || h.p.standardtid || '';
+    /* ⏱️ RIKTIGA PROGRAMTIDER (ägarens order 2026-12-26): programmets
+       standardtid ur databasen vinner ("11. Jästa degar · 1:09 h" –
+       inte recepttextens gissning "50 min"). Skiljer det sig visas
+       recepttextens tid som notering. */
+    const tidVisad = h.p.standardtid || h.tid || '';
+    const tidNot = (h.tid && h.p.standardtid && h.tid !== h.p.standardtid)
+      ? '<div class="why" style="color:#e67e22;">⏱️ Recepttexten anger ' + esc(h.tid) + ' – programmet kör ' + esc(h.p.standardtid) + ' (programmets tid gäller).</div>'
+      : '';
     return '<div class="mrow"' + (stegHtml ? ' style="border-left:4px solid #27ae60;padding-left:8px;"' : '') + '>' +
       '<input type="checkbox" id="mk' + i + '" ' + ((i === 0 || stegHtml) ? 'checked' : '') + ' onchange="rebuild()">' +
       (h.m.bild ? '<img src="' + h.m.bild + '" onerror="this.remove()">' : '') +
       '<div>' + stegHtml + '<b>' + esc(name) + '</b> · <span class="prog">' + esc(h.p.namn || '') +
       (tidVisad ? ' · ' + esc(tidVisad) : '') + '</span>' +
       (h.p.beskrivning ? '<div class="why">' + esc(h.p.beskrivning) + '</div>' : '') +
-      valHtml +
+      tidNot + valHtml +
       '</div></div>';
   }).join('') : '<em style="color:var(--muted);">Inga maskiner matchade – receptet fungerar ändå, maskiner kan läggas till senare med ✏️.</em>';
 
@@ -1011,7 +1027,8 @@ function exLaggTill() {
 function exTaBort(i) { EXTRA.splice(i, 1); exRita(); rebuild(); }
 function exRita() {
   document.getElementById('exList').innerHTML = EXTRA.map((e, i) => {
-    const name = (window.__MK_MED_TYP || (n => n))(((e.m.varumarke || '') + ' ' + (e.m.modellnamn || '')).trim() || e.m.namn, e.m.typ);
+    /* 🏷️ RIKTIGA NAMN: maskinens fulla databasnamn även här */
+    const name = (window.__MK_MED_TYP || (n => n))(e.m.namn || ((e.m.varumarke || '') + ' ' + (e.m.modellnamn || '')).trim(), e.m.typ);
     return '<div class="mrow" style="border-left:4px solid #27ae60;">' +
       '<span style="font-weight:800;color:#27ae60;">' + (i + 1) + '.</span>' +
       (e.m.bild ? '<img src="' + e.m.bild + '" onerror="this.remove()">' : '') +
@@ -1065,7 +1082,10 @@ function buildHtml() {
   const ingRows = PARSED.ings.map(i => '    <tr><td>' + esc(i[0]) + '</td><td>' + esc(i[1]) + '</td></tr>').join('\n');
   const boxFor = h => {
     /* 🏷️ typ i rubriken – "Clatronic BBA 3774 (Bakmaskin)" (användarens regel) */
-    const name = (window.__MK_MED_TYP || (n => n))(((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim() || h.m.namn, h.m.typ);
+    /* 🏷️ RIKTIGA NAMN (ägarens order 2026-12-26): maskinens FULLA namn
+       ur databasen ("Tefal Pain & Delices PF240E", inte kortkoden
+       "Tefal PF240E40"). */
+    const name = (window.__MK_MED_TYP || (n => n))(h.m.namn || ((h.m.varumarke || '') + ' ' + (h.m.modellnamn || '')).trim(), h.m.typ);
     /* Momentet visas i rutan ("Blenda basen: Ninja Detect · BlendSense") */
     const momPrefix = h.moment ? esc(h.moment) + ': ' : '';
     /* 👣 Receptets egen tid vinner över programmets standardtid */
