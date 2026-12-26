@@ -4,3 +4,8 @@
      när dess Status blir "ÅTGÄRDAD" eller när dess
      Kontroll-kommando passerar (exit 0). -->
 # 🧯 Samlad fel-logg – alla ej åtgärdade fel
+
+### FEL-20261226-001 · 2026-12-26 12:14 · källa: Länkvakten
+- **Fel:** död länk: `../../images/recept/proteinsockerkaka.jpg` (från recept/saft/proteinsockerkaka.html)
+- **Kontroll:** `python3 tests/test_doda_sidor.py`
+- **Status:** EJ ÅTGÄRDAD
