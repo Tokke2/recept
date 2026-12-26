@@ -4540,7 +4540,11 @@
   "🥣 Risgrynsgröt i bakmaskin med yoghurt – Clatronic BBA 3774 | Mitt Maskinkök": "🥣 Rice porridge in a baking machine with yogurt - Clatronic BBA 3774 | My Machine Kitchen",
   "🥣 Risgrynsgröt i bakmaskin – med yoghurt": "🥣 Rice porridge in a baking machine - with yoghurt",
   "PIN-skyddad – inlägg, galleri, receptskapare, bilder & statistik": "PIN Protected - Posts, Gallery, Recipe Creator, Images & Stats",
-  "🔒 Adminpanelen": "🔒 The admin panel"
+  "🔒 Adminpanelen": "🔒 The admin panel",
+  "Checklista för ingredienser man mätt upp": "Checklist for measured ingredients",
+  "Länk till adminpanelen här, ej på sidan": "Link to the admin panel here, not on the page",
+  "Steg": "Steps",
+  "mätt upp": "measured up"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4550,7 +4554,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4539,
+ "_auto_genererade": 4543,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",

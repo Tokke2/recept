@@ -4693,14 +4693,18 @@
   "🥣 Risgrynsgröt i bakmaskin med yoghurt – Clatronic BBA 3774 | Mitt Maskinkök": "🥣 Reisbrei im Backautomaten mit Joghurt – Clatronic BBA 3774 | Meine Maschinenküche",
   "🥣 Risgrynsgröt i bakmaskin – med yoghurt": "🥣 Reisbrei im Backautomaten – mit Joghurt",
   "PIN-skyddad – inlägg, galleri, receptskapare, bilder & statistik": "PIN-geschützt – Beiträge, Galerie, Rezeptersteller, Bilder und Statistiken",
-  "🔒 Adminpanelen": "🔒 Das Admin-Panel"
+  "🔒 Adminpanelen": "🔒 Das Admin-Panel",
+  "Checklista för ingredienser man mätt upp": "Checkliste für abgemessene Zutaten",
+  "Länk till adminpanelen här, ej på sidan": "Link zum Admin-Panel hier, nicht auf der Seite",
+  "Steg": "Schritte",
+  "mätt upp": "gemessen"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4692,
+ "_auto_genererade": 4696,
  "_handfixade": [
   "Auto",
   "A–Ö",

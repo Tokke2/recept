@@ -112,7 +112,7 @@ krav('gamlas receptlänkar uppdaterade (referensrättning) – stublänk pekar p
 
 # ---------- 8) sw ----------
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad (>= v310)', bool(re.search(r'maskinkok-v(310|[4-9][0-9]{2})', sw)))
+krav('sw bumpad (>= v310)', bool(re.search(r'maskinkok-v(310|3[1-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:

@@ -105,6 +105,46 @@
   var valdAlt = MK_META.alt.find(function (a) { return a.namn === lasMaskinValj(); }) || null;
   var altTillPrim = MK_META.prim[0] || null;   /* alternativet ersätter receptets första maskin */
 
+  /* ⏱️ EGEN TID PER MASKIN (ägarens order 2026-12-26: "kunna ange tid
+     per maskin" – när man bakar/lagar): maskinstegen har programmets
+     standardtid, men man kör ofta en annan (42 min i stället för 50).
+     Tiden skrivs in i 🔧 STEG 1-raden i kockläget, sparas per recept +
+     maskin och ger en grön "Din tid"-rad med ▶ Starta-timer i maskinstegen. */
+  function kockTidNyckel(mnamn) {
+    var fil = 'recept';
+    try { fil = decodeURIComponent(location.pathname.split('/').pop() || 'recept'); } catch (e) {}
+    return 'mk-kocktid:' + fil + ':' + String(mnamn || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function hamtaKockTid(mnamn) {
+    try { var v = parseInt(localStorage.getItem(kockTidNyckel(mnamn)), 10); return (v > 0 && v <= 1440) ? v : 0; } catch (e) { return 0; }
+  }
+  function sparaKockTid(mnamn, min) {
+    try {
+      if (min > 0) localStorage.setItem(kockTidNyckel(mnamn), String(min));
+      else localStorage.removeItem(kockTidNyckel(mnamn));
+    } catch (e2) {}
+  }
+  /* receptets maskiner (ur ⚙️-rubrikerna + meta-maskinerna) */
+  function receptMaskiner() {
+    var ut = [];
+    steps.forEach(function (st) {
+      var m = String(st.maskin || '').replace(/^[^:]+:\s*/, '').replace(/\s*·[\s\S]*$/, '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+      if (m && m.length < 60 && ut.indexOf(m) === -1) ut.push(m);
+    });
+    MK_META.prim.concat(MK_META.alt).forEach(function (p) {
+      if (p.namn && ut.indexOf(p.namn) === -1) ut.push(p.namn);
+    });
+    return ut;
+  }
+  /* matchar steg-maskinen till en maskin från receptMaskiner (första ordet: "tefal", "cosori") */
+  function kockTidForSteg(maskinStr) {
+    var nk = maskinNyckel(maskinStr);
+    if (!nk) return 0;
+    var m = receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === nk; })
+      .filter(function (mn) { return hamtaKockTid(mn) > 0; })[0];
+    return m ? hamtaKockTid(m) : 0;
+  }
+
   /* ================== INGREDIENSER (panel + per-steg-mängder) ================== */
   var ingHTML = '';
   var ingTabellEl = null;   /* 🦠 elementet sparas → panelen läses FÄRSKT vid kockläges-öppning (jästtips m.m. kommer med) */
@@ -686,9 +726,23 @@
       '</div>' +
       /* 🔧 väljarrad: vilken maskin använder du? (receptets maskin + alternativ) */
       (function () {
+        function kockTidRader() {
+          var ms = receptMaskiner();
+          if (!ms.length) return '';
+          return '<div style="margin-top:8px;">' +
+            '<span style="font-size:.8rem;opacity:.75;">⏱️ Din tid per maskin (valfritt – ger en "▶ Din tid"-timer i maskinstegen):</span>' +
+            ms.map(function (m) {
+              var gt = hamtaKockTid(m);
+              return '<label style="display:flex;align-items:center;gap:8px;margin-top:5px;font-size:.85rem;">' +
+                '<span style="flex:1;">🔧 ' + escM(m) + '</span>' +
+                '<input type="number" class="cmKockTid" data-m="' + escM(m) + '" min="1" max="1440" inputmode="numeric"' + (gt ? ' value="' + gt + '"' : '') +
+                ' placeholder="standard" style="width:76px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;text-align:center;-webkit-appearance:none;appearance:none;">' +
+                '<span style="opacity:.7;">min</span></label>';
+            }).join('') + '</div>';
+        }
         if (!MK_META.alt.length) {
           if (!MK_META.prim.length) return '';
-          return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>';
+          return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>' + kockTidRader();
         }
         function mskB(on) {
           return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;';
@@ -703,7 +757,7 @@
               var on = valdAlt && valdAlt.namn === a.namn;
               return '<button class="cmMsk" data-m="' + escM(a.namn) + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
             }).join('') +
-          '</div></div>';
+          '</div>' + kockTidRader() + '</div>';
       })() +
       '<div style="display:flex;justify-content:space-between;align-items:center;font-size:.95rem;margin-bottom:6px;gap:8px;">' +
         '<span id="cmStegLbl" style="opacity:.75;flex-shrink:0;">Steg ' + (idx + 1) + ' av ' + steps.length + '</span>' +
@@ -736,6 +790,16 @@
             vp2 = 'Du använder ' + valdAlt.namn + ': ' + valdAlt.info + '. ' + st2.plain;
             vs2 = '⚙️ ' + valdAlt.namn;
           }
+          /* ⏱️ EGEN TID PER MASKIN: "Din tid"-rad med ▶ Starta i de steg
+             som hör till maskinen (sparad tid vinner över programmets) */
+          var tidChip2 = '';
+          var egen2 = kockTidForSteg(st2.maskin);
+          if (egen2) {
+            var mNamn2 = (receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === maskinNyckel(String(st2.maskin || '')); })[0]) || String(st2.maskin || 'maskinen');
+            tidChip2 = '<div class="cmEgenTid" style="background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.6);border-radius:10px;padding:8px 12px;font-size:.8em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+              '<span>⏱️ <b>Din tid: ' + egen2 + ' min</b> · ' + escM(mNamn2) + '</span>' +
+              '<button class="cmTid" data-sec="' + (egen2 * 60) + '" data-label="Din tid ' + egen2 + ' min · ' + escM(mNamn2) + '" style="background:#27ae60;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font:inherit;flex:0 0 auto;">▶ Starta</button></div>';
+          }
           /* ✅ CHECKLISTA "mätt upp" i ingrediens-steget (samma lager som
              röstbockningen + 🧾-panelen) */
           var ingBox2 = '';
@@ -747,6 +811,7 @@
           return '<div class="cmKort' + (akt2 ? ' on' : '') + '" data-i="' + i2 + '" style="background:' + (akt2 ? 'rgba(255,255,255,.10)' : 'transparent') +
             ';border:2px solid ' + (akt2 ? '#27ae60' : 'transparent') + ';border-radius:14px;padding:12px 14px;margin:0 0 10px;">' +
             '<div style="font-size:.72rem;opacity:.6;margin-bottom:4px;">' + (vs2 || 'Steg') + '</div>' +
+            tidChip2 +
             '<div style="font-size:calc(clamp(1.02rem,2.9vw,1.4rem)*' + fontScale + ');line-height:1.4;font-weight:' + (akt2 ? 700 : 500) + ';overflow-wrap:break-word;">' + klickTider(vt2, vp2) + '</div>' +
             ingBox2 +
           '</div>';
@@ -880,6 +945,21 @@
     });
     overlay.querySelectorAll('.cmT').forEach(function (b) {
       b.onclick = function () { startTimer(+b.dataset.s, b.dataset.l); };
+    });
+    /* ⏱️ EGEN TID PER MASKIN: skriv minuter → sparas + listan målas om */
+    overlay.querySelectorAll('.cmKockTid').forEach(function (inp) {
+      inp.onchange = function () {
+        var m = inp.getAttribute('data-m') || '';
+        var v = parseInt(inp.value, 10);
+        if (!isNaN(v) && v > 0) {
+          sparaKockTid(m, v);
+          if (window.__MK_TOAST) window.__MK_TOAST('⏱️ Din tid för ' + m + ': ' + v + ' min – ▶ Starta finns i maskinstegen');
+        } else {
+          sparaKockTid(m, 0);
+          if (window.__MK_TOAST) window.__MK_TOAST('⏱️ Din tid för ' + m + ' borttagen – programmets tid gäller');
+        }
+        render();
+      };
     });
     if (ingHTML) {
       overlay.querySelector('#cmIng').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'block'; };
