@@ -4640,14 +4640,34 @@
   "⏱️ Säg t.ex.": "⏱️ Sagen Sie z.B.",
   "📅 Lagat-kalender": "📅 Lagat-Kalender",
   "📅 Lagat-kalender – Mitt Maskinkök": "📅 Gekochter Kalender – My Machine Kitchen",
-  "🤖 Kylskåp": "🤖 Kühlschrank"
+  "🤖 Kylskåp": "🤖 Kühlschrank",
+  "4 portioner à ca 350 g": "4 Portionen à ca. 350 g",
+  "Allt läggs i bakmaskinen direkt – även yoghurten. Jam-programmet kör på lägre temperatur än kokning (ca 90–95°C snarare än 100°C) och rör om hela tiden, vilket gör att yoghurten inte skär sig som den kan göra i en öppen kastrull.": "Alles kommt direkt in den Backautomaten – auch der Joghurt. Das Marmeladenprogramm läuft bei einer niedrigeren Temperatur als beim Kochen (etwa 90-95 °C statt 100 °C) und rührt ständig um, wodurch verhindert wird, dass der Joghurt gerinnt, wie es in einer offenen Pfanne der Fall wäre.",
+  "Du använder": "Sie verwenden",
+  "Jam-programmet kör 1:05 h med kontrollerad värme och omrörning med jämna mellanrum. Eftersom ALLT läggs i från början (inkl. yoghurt) blir gröten genomkrämig med jämn smak hela vägen.": "Das Jam-Programm läuft 1:05 h bei kontrollierter Hitze und regelmäßigem Rühren. Da ALLES von Anfang an hineingegeben wird (inkl. Joghurt), wird der Brei cremig und gleichmäßig im Geschmack.",
+  "Klassisk krämig gröt · ALLT från början · 700 g vatten + 400 g mjölk (lösare gröt) · P9 Jam · apelsin som tillbehör · mandel & kanel valfritt i eller topping · 4 port à ca 350 g": "Klassischer cremiger Porridge · ALLES von Grund auf · 700 g Wasser + 400 g Milch (lockerer Porridge) · P9 Marmelade · Orange als Beilage · Mandeln & Zimt wahlweise als Beilage oder Topping · 4 Portionen à ca. 350 g",
+  "Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – apelsinen läggs på som färskt tillbehör på tallriken. 4 portioner à ca 350 g.": "Cremiger Reisbrei auf Brei, im Backautomaten im Jam-Programm gegart. ALLE Zutaten kommen von Anfang an hinzu – die Orange kommt als frische Beilage auf den Teller. 4 Portionen à ca. 350 g.",
+  "Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – vatten, mjölk, yoghurt och ris. Mandel och kanel är valfria (i gröten eller som topping). Apelsin/clementin läggs på som tillbehör på tallriken. 4 portioner à ca 350 g.": "Cremiger Reisbrei auf Brei, im Backautomaten im Jam-Programm gegart. ALLE Zutaten werden von Anfang an hinzugefügt – Wasser, Milch, Joghurt und Reis. Mandeln und Zimt sind optional (im Porridge oder als Topping). Als Beilage wird Orange/Clementine auf den Teller gelegt. 4 Portionen à ca. 350 g.",
+  "Lägg i bakmaskinen i ordningen: vatten, mjölk, yoghurt, sköljt ris, ev. hackad mandel, salt och ev. kanelstång eller ½ tsk mald kanel. Mandel och kanel är VALFRITTA – lägg dem i gröten, eller hoppa över dem i maskinen och strö/pålägg som topping på tallriken istället. Rör om lätt med en sked.": "In der folgenden Reihenfolge in die Backmaschine geben: Wasser, Milch, Joghurt, abgespülter Reis, evtl. gehackte Mandeln, Salz und evtl. Zimtstange oder ½ TL gemahlener Zimt. Mandeln und Zimt sind OPTIONAL – geben Sie sie in den Brei oder geben Sie sie in die Maschine und streuen Sie sie stattdessen als Topping auf den Teller. Mit einem Löffel leicht umrühren.",
+  "Risgrynsgröt i bakmaskin med Turkisk yoghurt": "Reisbrei in einer Backmaschine mit türkischem Joghurt",
+  "Risgrynsgröt i bakmaskin med Turkisk yoghurt. Krämig risgrynsgröt på grötris som kokas i bakmaskinen på Jam-programmet. ALLA ingredienser läggs i från början – vatten, mjölk, yoghurt och ris. Mandel och kanel är valfria (i gröten eller som topping). Apelsin/clementin läggs på som tillbehör på tallriken. 4 portioner à ca 350 g.": "Reisbrei in einer Backmaschine mit türkischem Joghurt. Cremiger Reisbrei auf Brei, im Backautomaten im Jam-Programm gegart. ALLE Zutaten werden von Anfang an hinzugefügt – Wasser, Milch, Joghurt und Reis. Mandeln und Zimt sind optional (im Porridge oder als Topping). Als Beilage wird Orange/Clementine auf den Teller gelegt. 4 Portionen à ca. 350 g.",
+  "Tidigare versioner hade 50 g Whey-80 i koket – det gav klumpiga partier (proteinet gäller där det ligger torrt och binder ihop riset omkring). Vill du ha extra protein: rör ner det i den FÄRDIGA varma gröten efter koket istället (ca 1 skopa per portion), eller lös det i mjölken först och räkna med extra omrörning. Gröten görs bäst utan protein i koket.": "Frühere Versionen enthielten 50 g Whey-80 beim Kochen – es erzeugte klumpige Teile (das Protein wirkt dort, wo es trocken liegt und bindet den Reis um ihn herum). Wenn Sie zusätzliches Protein wünschen: Rühren Sie es stattdessen nach dem Kochen in den FERTIG warmen Brei ein (ca. 1 Messlöffel pro Portion) oder lösen Sie es zuerst in der Milch auf und rechnen Sie mit zusätzlichem Rühren. Der Brei wird am besten ohne Eiweiß beim Kochen zubereitet.",
+  "med den gamla vätskan (200 g vatten + 400 g mjölk) blev gröten limmig och brände fast i botten. Därför: receptet har nu ännu mer vätska och större vattenandel (700 g vatten + 400 g mjölk = 1100 g, ~5,5 dl per dl ris + 80 g yoghurt) – vatten bränner inte som mjölk – och rör om EN gång efter ca 20 minuter – tjock gröt fäster i botten om den står orörd. Öppna försiktigt, det ångar!": "Mit der alten Flüssigkeit (200 g Wasser + 400 g Milch) wurde der Brei klebrig und brannte am Boden an. Deshalb: Das Rezept hat jetzt noch mehr Flüssigkeit und einen größeren Wasseranteil (700 g Wasser + 400 g Milch = 1100 g, ~5,5 dl pro dl Reis + 80 g Joghurt) – Wasser brennt nicht wie Milch – und nach ca. 20 Minuten EINMAL umrühren – dicker Brei bleibt am Boden kleben, wenn er nicht angerührt wird. Vorsichtig öffnen, es dampft!",
+  "passar och EN körning räcker: ställ 0:45 (programmets max, det är ställbart 10–45 min). VIKTIGT efter provlagning: rör om EN gång efter ca 20 minuter (öppna försiktigt – ånga) och kör receptet med dess nuvarande vätska (700 g vatten + 400 g mjölk – stor vattenandel, eftersom det är mjölkproteinet som bränner fast) – en tjock risgrynsgröt fäster i botten om den står helt orörd. Gröten kan se lite lös ut efteråt – rör om ordentligt och vila 5–10 minuter i eftervärmen, då tjocknar den. Programmet kan inte fördröjas (starta direkt).": "passt und EIN Lauf reicht: 0:45 einstellen (das Maximum des Programms, es sind 10-45 min einstellbar). WICHTIG nach dem Probekochen: Nach ca. 20 Minuten EINMAL umrühren (vorsichtig öffnen – dämpfen) und das Rezept mit der aktuellen Flüssigkeit (700 g Wasser + 400 g Milch – großer Wasseranteil, da das Milcheiweiß verbrennt) durchlaufen lassen – völlig unberührt bleibt ein dicker Reisbrei am Boden kleben. Der Brei sieht danach vielleicht etwas locker aus – gut umrühren und 5-10 Minuten in der Nachwärme ruhen lassen, dann wird er dicker. Das Programm kann nicht verzögert werden (sofort starten).",
+  "risgrynsgrot, grotris, yoghurt, turkisk-yoghurt, apelsin, clementin, mandel, frukost, mellanmal, bakmaskin, clatronic, jam, klassisk": "Reisgrütze, Reisgrütze, Joghurt, türkischer Joghurt, Orange, Clementine, Mandel, Frühstück, Snack, Backmaschine, Clatronic, Marmelade, klassisch",
+  "⚙️ Du använder Tefal: 15. Gröt (Porridge) 0:45 h … i stället för Clatronic · 9 Jam · 1:05 h": "⚙️ Du verwendest Tefal: 15. Gröt (Porridge) 0:45 h ... statt Clatronic · 9 Jam · 1:05 h",
+  "⚙️ Kockläget anpassat till": "⚙️ Chef-Modus angepasst an",
+  "⚙️ Receptets maskin (som filen är skriven)": "⚙️ Die Maschine des Rezepts (wie die Datei geschrieben wird)",
+  "🔧 Vilken maskin använder du?": "🔧 Welche Maschine benutzt du?",
+  "🥣 Risgrynsgröt i bakmaskin med yoghurt – Clatronic BBA 3774 | Mitt Maskinkök": "🥣 Reisbrei im Backautomaten mit Joghurt – Clatronic BBA 3774 | Meine Maschinenküche",
+  "🥣 Risgrynsgröt i bakmaskin – med yoghurt": "🥣 Reisbrei im Backautomaten – mit Joghurt"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4639,
+ "_auto_genererade": 4659,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4679,5 +4699,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-25"
+ "_senast_robot": "2026-12-26"
 }
