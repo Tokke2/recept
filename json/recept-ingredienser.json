@@ -1,6 +1,6 @@
 {
  "_plats": "/json/recept-ingredienser.json  (byggs av bygg-ingredienser.py – ändra ALDRIG för hand)",
- "byggd": "2026-12-26 15:30",
+ "byggd": "2026-12-26 15:54",
  "antal": 42,
  "recept": [
   {
@@ -67,6 +67,21 @@
     "Salt",
     "Svartpeppar (mald)",
     "Paprikapulver (rosenpaprika)"
+   ]
+  },
+  {
+   "fil": "bakning/proteinsockerkaka.html",
+   "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
+   "ings": [
+    "Ägg",
+    "Strösocker",
+    "Smör (smält) eller rapsolja",
+    "Turkisk yoghurt 10%",
+    "Vaniljsocker",
+    "Vetemjöl",
+    "Whey-80 proteinpulver",
+    "Bikarbonat",
+    "Salt"
    ]
   },
   {
@@ -337,21 +352,6 @@
     "💧 Vatten",
     "🍍 Krossad ananas (mixad slät)",
     "🧂 Strösocker"
-   ]
-  },
-  {
-   "fil": "saft/proteinsockerkaka.html",
-   "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
-   "ings": [
-    "Ägg",
-    "Strösocker",
-    "Smör (smält) eller rapsolja",
-    "Turkisk yoghurt 10%",
-    "Vaniljsocker",
-    "Vetemjöl",
-    "Whey-80 proteinpulver",
-    "Bikarbonat",
-    "Salt"
    ]
   },
   {

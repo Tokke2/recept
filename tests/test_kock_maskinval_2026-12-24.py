@@ -42,7 +42,7 @@ krav('stegen får .maskin = närmast föregående machine-step-rubrik',
      "querySelectorAll('.machine-step, .card ol li, .machine-step ol li')" in rj and 'steps[i].maskin = senaste' in rj)
 
 # ---------- väljarraden ----------
-krav('väljarrad: "🔧 Vilken maskin använder du?"', '🔧 Vilken maskin använder du?' in rj)
+krav('väljarrad: "🔧 STEG 1: Vilken maskin använder du?"', '<b>🔧 STEG 1:</b> Vilken maskin använder du?' in rj)
 krav('knappar .cmMsk för primär + alternativ, ✓ på valt', "class=\"cmMsk\"" in rj and "' ✓'" in rj)
 krav('utan alternativ: passiv "🔧 Maskin: …"-etikett', '🔧 Maskin: <b>' in rj)
 krav('valet sparas (mk-maskin-valj) + förväljs vid nästa öppning',
@@ -58,14 +58,14 @@ krav('kort: "⚙️ Du använder …" i stället för receptets maskin',
 krav('kortet matchar steg via s.maskin ELLER stegtext', "String(s.maskin || '').toLowerCase().indexOf(mkNyckel)" in rj)
 krav('kortets tid blir klickbar timer: findTimes(visPlain)', 'times = findTimes(visPlain)' in rj)
 krav('TTS läser anpassningen: visPlain = "Du använder …"', "visPlain = 'Du använder ' + valdAlt.namn" in rj)
-krav('render använder visSektion/visText/visPlain',
-     "(visSektion || 'Steg')" in rj and 'klickTider(visText, visPlain)' in rj)
+krav('anpassningen gäller korten i scroll-listan (vt2/vp2 + STEG 1-maskinval)',
+     'klickTider(vt2, vp2)' in rj and "vs2 = '⚙️ ' + valdAlt.namn" in rj)
 krav('blå anpassningskort-stil (#2980b9)', '#2980b9' in rj)
 
 # ---------- js-syntax + sw ----------
 krav('recept.js: MK_META-blocket avslutas korrekt', 'return { prim: prim, alt: alt };' in rj)
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad (>= v308)', bool(re.search(r'maskinkok-v(30[8-9]|[4-9][0-9]{2})', sw)))
+krav('sw bumpad (>= v308)', bool(re.search(r'maskinkok-v(30[8-9]|3[1-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:

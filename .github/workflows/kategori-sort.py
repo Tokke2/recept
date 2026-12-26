@@ -121,8 +121,8 @@ def samla():
                 verif = ''
             namn = _meta(s, 'namn') or rel
             # 2) mappen ser fel ut? (varning i utdata – flyttar aldrig)
-            text = (namn + ' ' + _meta(s, 'taggar')).lower()
-            gissat = next((k for o, k in NYCKEL if o in text), None)
+            text = _fulltext(s)   # 🏷️ hela receptet + HELA ORD (sockerkaka ≠ saft)
+            gissat = next((k for o, k in NYCKEL if _hela_ord(text, o)), None)
             if gissat and gissat != kat_mapp:
                 print('  ⚠️ mappen %s kan vara fel för "%s" (nyckelord säger %s) – flyttar EJ, flytta för hand + stub' % (kat_mapp, rel, gissat))
             poster.append({
@@ -183,9 +183,64 @@ FLYTT_TABELL = {
     'saft/ragbrod-med-yoghurt-protein.html': ('brod', 'rågbröd = bröd'),
     'brod/janssons-frestelse-med-bacon-palsternacka.html': ('varmratt', 'janssons frestelse = varmrätt'),
     'sas/rostade-kalrotsstavar.html': ('snacks', 'kålrotsstavar = snacks'),
+    # 🍰 läst ur HELA receptet (ägarens order 2026-12-26: sockerkaka
+    # är bakning – ämnesordet 'saft[ig]' i 'sockerkaka' vilsegledde)
+    'saft/proteinsockerkaka.html': ('bakning', 'sockerkaka = bakning & fika'),
 }
 
 SIDA = 'https://tokke2.github.io/recept/'
+
+# 🏷️ FULLTEXT-LÄSNINGEN (ägarens order 2026-12-26: "Kategoriroboten
+# ska läsa av hela receptet och lägga recepten rätt"). Nyckelorden
+# matchas som HELA ORD (\b) – tidigare delsträngsvillkor gjorde att
+# "sockerkaka" innehöll "saft" och receptet landade i Saft & dryck!
+def _fulltext(s):
+    t = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', s, flags=re.S | re.I)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    t = re.sub(r'\s+', ' ', t)
+    return t.lower()
+
+
+def _hela_ord(text, ord_):
+    return re.search(r'\b' + re.escape(ord_) + r'\b', text) is not None
+
+
+def _kat_stod(fulltext, kat):
+    '''Hur många kategori-nyckelord för `kat` träffar HELA receptet?'''
+    return sum(1 for o, k in NYCKEL if k == kat and _hela_ord(fulltext, o))
+
+
+def auto_flytt():
+    '''Läser av HELA receptet → recept som ligger i en kategori som
+    INGET nyckelord stödjer, medan ett annat kategoriord matchar som
+    helt ord, flyttas dit (git mv + stub + referenser, samma maskiner
+    som FLYTT_TABELL). Flyttar ALDRIG på gissning: nuvarande kategori
+    måste ha NOLL stöd i texten och målet minst EEN heltords-träff.'''
+    extra = []
+    mapp = os.path.join(ROT, 'recept')
+    for rot_dir, _dirs, filer in os.walk(mapp):
+        for namn in sorted(filer):
+            if not namn.endswith('.html') or namn.upper().startswith('MALL'):
+                continue
+            full = os.path.join(rot_dir, namn)
+            rel = os.path.relpath(full, mapp).replace(os.sep, '/')
+            try:
+                s = open(full, encoding='utf-8').read()
+            except OSError:
+                continue
+            if STUB_MÄRK in s[:400]:
+                continue
+            ft = _fulltext(s)
+            if len(ft) < 400:
+                continue    # tunn text (t.ex. rättelsesida) – aldrig gissning
+            gissat = next((k for o, k in NYCKEL if _hela_ord(ft, o)), None)
+            kat_mapp = rel.split('/')[0] if '/' in rel else 'ovrigt'
+            if (gissat and gissat != kat_mapp and gissat in KAT_ORDNING
+                    and _kat_stod(ft, kat_mapp) == 0 and rel not in FLYTT_TABELL):
+                extra.append((rel, gissat))
+                print('  🏷️ fulltext: %s ligger i %s men hela receptet säger %s → flyttar' % (rel, kat_mapp, gissat))
+    for rel, kat in extra:
+        FLYTT_TABELL[rel] = (kat, 'robotens fulltext-läsning av hela receptet')
 
 
 def _skriv_stub(gammal_rel, ny_rel):
@@ -289,6 +344,7 @@ def flytt():
 
 
 def kör():
+    auto_flytt()          # 🏷️ läs hela recepten först → fyll FLYTT_TABELL
     flytt_fixar = flytt()
     poster, meta_fixar = samla()
     poster.sort(key=ordningsnyckel)

@@ -79,7 +79,7 @@ krav('receptroboten OCR:ar bilderna (swe+eng)', "lang='swe+eng'" in rp)
 
 # ---------- 6) sw ----------
 sw = open('sw.js', encoding='utf-8').read()
-krav('root-sw bumpad (>= v305)', bool(re.search(r'maskinkok-v(30[5-9]|[4-9][0-9]{2})', sw)))
+krav('root-sw bumpad (>= v305)', bool(re.search(r'maskinkok-v(30[5-9]|3[1-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:

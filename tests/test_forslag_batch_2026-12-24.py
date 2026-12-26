@@ -106,7 +106,7 @@ krav('recept.html: länk till kalendern i verktygsraden',
 
 # ---------- 9) sw ----------
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad (>= v307)', bool(re.search(r'maskinkok-v(30[7-9]|[4-9][0-9]{2})', sw)))
+krav('sw bumpad (>= v307)', bool(re.search(r'maskinkok-v(30[7-9]|3[1-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:
