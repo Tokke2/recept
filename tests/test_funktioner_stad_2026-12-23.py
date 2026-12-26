@@ -63,7 +63,7 @@ krav('ratt.js: receptPerGram inkluderar varav-fälten', 'tot.matat += (+ing.mata
 
 # ---------- 3) #11 klickbara stegtider i kockläget ----------
 rec = open('assets/recept.js', encoding='utf-8').read()
-krav('kockläget: tider i stegtexten blir knappar (klickTider)', 'function klickTider' in rec and 'klickTider(s.text, s.plain)' in rec)
+krav('kockläget: tider i stegtexten blir knappar (klickTider)', 'function klickTider' in rec and ('klickTider(s.text, s.plain)' in rec or 'klickTider(visText, visPlain)' in rec))
 krav('kockläget: knapp-klick startar multitimern (.cmTid → startTimer)', "querySelectorAll('.cmTid')" in rec and 'startTimer(sec, lbl)' in rec)
 krav('kockläget: toast "Timer startad"', 'Timer startad' in rec)
 
