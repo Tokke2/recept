@@ -1,0 +1,7 @@
+{
+  "name": "mk-kock-beteende",
+  "private": true,
+  "description": "jsdom-beteendetester för kockläget (recept.js) – mönstertesterna ser inte kastade fel i render(), detta gör det",
+  "scripts": { "test": "node test_kock_beteende.js" },
+  "dependencies": { "jsdom": "^26.0.0" }
+}
