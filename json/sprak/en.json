@@ -4588,7 +4588,8 @@
   "timern fortfarande på om du stänger appen": "the timer is still on if you close the app",
   "Öppna kockläget": "Enter the cook mode",
   "– bakpulvern har syran inbyggd, bikarbonatet får syran av smetens yoghurt + citronskal. Använd EN av dem (inte båda – då reser kakan).": "- the baking powder has the acid built in, the bicarbonate gets the acid from the batter's yogurt + lemon peel. Use ONE of them (not both - then the cake rises).",
-  "⏱️ Din tid för": "⏱️ Your time for"
+  "⏱️ Din tid för": "⏱️ Your time for",
+  "Lägg i inköpslistan": "Add to shopping list"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4598,7 +4599,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4587,
+ "_auto_genererade": 4588,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",

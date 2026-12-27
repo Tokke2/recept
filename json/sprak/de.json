@@ -4741,14 +4741,15 @@
   "timern fortfarande på om du stänger appen": "Der Timer läuft immer noch, wenn Sie die App schließen",
   "Öppna kockläget": "Rufen Sie den Kochmodus auf",
   "– bakpulvern har syran inbyggd, bikarbonatet får syran av smetens yoghurt + citronskal. Använd EN av dem (inte båda – då reser kakan).": "- Im Backpulver ist die Säure eingebaut, das Bikarbonat erhält die Säure aus dem Joghurt + der Zitronenschale des Teigs. Verwenden Sie EINEN davon (nicht beide – dann geht der Kuchen auf).",
-  "⏱️ Din tid för": "⏱️ Deine Zeit für"
+  "⏱️ Din tid för": "⏱️ Deine Zeit für",
+  "Lägg i inköpslistan": "Zur Einkaufsliste hinzufügen"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4740,
+ "_auto_genererade": 4741,
  "_handfixade": [
   "Auto",
   "A–Ö",
