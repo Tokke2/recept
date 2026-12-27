@@ -190,7 +190,7 @@
   {
    "byte": 9928,
    "fil": "prishistorik.json",
-   "sha256": "990945b91950efb89108aa0a4cee096185c28ec7922733faee40b01844963d26"
+   "sha256": "9e8a415213aa741432f97eba67405b6ad639389fe3f2559e5b369513ad786275"
   },
   {
    "byte": 2570,
@@ -220,17 +220,17 @@
   {
    "byte": 618938,
    "fil": "sprak/de.json",
-   "sha256": "79c809815390110221e4c7a596fa669a5a7f66016bc711d9ebd11728f8d83f45"
+   "sha256": "16ac150414acf6e7af06b5ae6528aa7156130f3bb9e1dc3eec53d7cd42c6ea74"
   },
   {
    "byte": 574091,
    "fil": "sprak/en.json",
-   "sha256": "6125868ed85f4cb01bc93de886bf8dd86230297d8230ff4a41ccd2f2b196fdb6"
+   "sha256": "d380e6c1a23a58d58dd8f82ef45728f52da0ebaba496c4758c5cd2ec37b0969f"
   },
   {
    "byte": 7832,
    "fil": "sprak/granskning.json",
-   "sha256": "8a8e97e04466cc5e18ea13c1f61716beb0f81e5b6a15d151ecd893ecfd5eba60"
+   "sha256": "bac537ac29698ecb91c5769fee37d49e6fa4b9db749c9e9fca1ec1cc6305c740"
   },
   {
    "byte": 2558,
