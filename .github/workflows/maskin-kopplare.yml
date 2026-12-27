@@ -1,0 +1,43 @@
+# ============================================================
+# PLATS: /.github/workflows/maskin-kopplare.yml
+# 🤝 MASKINKOPPLAREN (maskin-kopplare.py)
+# ------------------------------------------------------------
+# Granskar alla program på alla maskiner (json/maskiner/) mot
+# alla recept och skriver programförslag i recept:maskinalt
+# (robotägd meta – ägarens recept:maskiner RÖRS ALDRIG).
+# Kockläget visar förslagen som alternativa maskiner i 🔧 STEG 1
+# – valet av maskin görs alltid I KOCKLÄGET.
+# Matchning: rättsnamnet (titel + meta namn), hela ord + svensk
+# sammansättning; anvands_ej/rengöring/näringsord/glass-guardar.
+# Körs på varje push + nattligt + manuellt.
+# ============================================================
+name: Maskinkopplaren (programförslag)
+
+on:
+  push: {}
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  koppla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Koppla maskinprogram till passande recept
+        run: python3 .github/workflows/maskin-kopplare.py
+      - name: Committa
+        run: |
+          git config user.name  "Maskinkopplaren"
+          git config user.email "actions@users.noreply.github.com"
+          git add recept/
+          if git diff --cached --quiet; then
+            echo "Inga nya programförslag – inget att committa."
+          else
+            git commit -m "🤝 Maskinkopplaren: programförslag kopplade till passande recept"
+            git pull --rebase origin main
+            git push
+          fi

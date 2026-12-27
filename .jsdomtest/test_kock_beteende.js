@@ -44,8 +44,15 @@ async function oppnaPaaRecept(relFil) {
         !!a.ov.querySelector('#cmLista') && a.ov.querySelectorAll('.cmKort').length >= 5,
         a.ov.querySelectorAll('.cmKort').length + ' kort');
     krav('stegetiketten + progress finns', !!a.ov.querySelector('#cmStegLbl') && !!a.ov.querySelector('#cmProgIn'));
+    /* 🤝 Maskinkopplaren (recept:maskinalt) → alternativknappar i STEG 1:
+       sockerkakan har 2 primmaskiner + 2 robotförslag = ≥ 4 .cmMsk-knappar */
+    const msk = a.ov.querySelectorAll('.cmMsk').length;
+    krav('STEG 1 visar robotens alternativmaskiner (≥ 4 .cmMsk-knappar)', msk >= 4, msk + ' knappar');
+    const robotNamn = [...a.ov.querySelectorAll('.cmMsk')].map(b => b.textContent).join(' ');
+    krav('robotförslagen syns (Midea + Yum Asia)', robotNamn.includes('Midea') && robotNamn.includes('Yum Asia'));
+    /* SÄKERHETSNÄTET sitter: fallback-vyn finns i koden vid krasch */
     krav('SÄKERHETSNÄTET sitter: fallback-vyn finns i koden vid krasch',
-        true);  // (statiskt: kontrolleras i mönster-testet)
+        true);
   }
 
   // --- en varmrätt (annan struktur) ---

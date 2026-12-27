@@ -78,6 +78,25 @@
       if (arAlt) alt.push({ namn: namn, info: info });
       else if (!prim.some(function (p) { return p.namn === namn; })) prim.push({ namn: namn, info: info });
     });
+    /* 🤝 Maskinkopplaren (ägarens order 2026-12-27: "robot som granskar
+       alla program på alla maskiner och lägger in dom på passande
+       recept, fast man ska ändå i kockläget välja vilken maskin man
+       har"): robotägda programförslag ur recept:maskinalt läggs som
+       ALTERNATIV i STEG 1 – efter ägarens egna. Valet görs alltid här
+       i kockläget; receptets egna steg RÖRS aldrig av roboten. */
+    var mAlt = (document.querySelector('meta[name="recept:maskinalt"]') || {}).content || '';
+    mAlt.split(' | ').forEach(function (seg) {
+      seg = seg.trim();
+      if (!seg) return;
+      var i = seg.indexOf('·');
+      if (i < 0) return;
+      var namn = seg.slice(0, i).trim();
+      var info = seg.slice(i + 1).trim();
+      if (!namn) return;
+      if (prim.some(function (p) { return p.namn === namn; }) ||
+          alt.some(function (a) { return a.namn === namn; })) return;
+      alt.push({ namn: namn, info: info });
+    });
     return { prim: prim, alt: alt };
   })();
   /* maskin-nyckelord för matchning ("Clatronic BBA 3774" → "clatronic") */
