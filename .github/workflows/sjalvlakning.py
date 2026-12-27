@@ -472,6 +472,20 @@ def steg8_rss():
     poster.sort(key=lambda p: p['laggd'] or '', reverse=True)
     senaste = poster[:30]
 
+    # 🖼️ GALLERI-ROBOTENS BILDER (förslag 20): robotens "_auto"-poster
+    # ur json/galleri.json blir "Ny bild"-poster i flödet (de 5 senaste).
+    # Galleri-roboten äger galleri.json – steg8 skriver bara rss.xml.
+    galleri_poster = []
+    try:
+        for b in json.load(open('json/galleri.json', encoding='utf-8')).get('bilder', []):
+            if b.get('_auto') and b.get('datum') and b.get('recept') and b.get('src'):
+                galleri_poster.append(b)
+    except Exception:
+        pass
+    galleri_poster.sort(key=lambda b: b.get('datum') or '', reverse=True)
+    galleri_poster = galleri_poster[:5]
+    g_bild_max = max((b.get('datum') or '' for b in galleri_poster), default='')
+
     def xml_t(t):
         return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
@@ -482,9 +496,10 @@ def steg8_rss():
         return ''
 
     item_rader = []
+    flode = []   # (sorteringsdatum, xml) – recept + bilder blandas, nyast först
     for p in senaste:
         pub = pub_datum(p['laggd'])
-        item_rader.append(
+        flode.append((p['laggd'] or '',
             '    <item>\n'
             '      <title>%s</title>\n'
             '      <link>%s</link>\n'
@@ -495,16 +510,35 @@ def steg8_rss():
             % (xml_t(p['titel']), p['lank'], p['lank'],
                ('      <description>%s</description>\n' % xml_t(p['besk'])) if p['besk'] else '',
                ('      <pubDate>%s</pubDate>\n' % pub) if pub else '',
-               xml_t(p['kat'])))
+               xml_t(p['kat']))))
+    for b in galleri_poster:
+        pub = pub_datum(b.get('datum'))
+        flode.append((b.get('datum') or '',
+            '    <item>\n'
+            '      <title>%s</title>\n'
+            '      <link>%s</link>\n'
+            '      <guid isPermaLink="true">%s</guid>\n'
+            '      <description>Ny receptbild i galleriet: %s</description>\n'
+            '%s'
+            '      <category>galleri</category>\n'
+            '    </item>\n'
+            % (xml_t('🖼️ Ny bild: ' + (b.get('text') or 'Receptbild')),
+               bas + b['recept'], xml_t(bas + b['src']),
+               xml_t(b.get('text') or ''),
+               ('      <pubDate>%s</pubDate>\n' % pub) if pub else '')))
+    flode.sort(key=lambda t: t[0], reverse=True)
+    item_rader = [xml for _, xml in flode]
     byggdatum = pub_datum(senaste[0]['laggd']) if senaste and senaste[0]['laggd'] else \
         format_datetime(datetime.now(timezone.utc))
+    if g_bild_max and g_bild_max > (senaste[0]['laggd'] if senaste else ''):
+        byggdatum = pub_datum(g_bild_max)   # nyaste bilden styr flödesdatumet
     rss = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<!-- PLATS: /rss.xml (AUTOGENERERAD av sjalvlakning.py steg8 - redigera inte for hand) -->\n'
            '<rss version="2.0">\n'
            '  <channel>\n'
            '    <title>Mitt Maskinkök – recept</title>\n'
            '    <link>%s</link>\n'
-           '    <description>Verifierade recept för kökets maskiner – bakmaskin, airfryer, riskokare, blender med flera. De 30 senaste recepten.</description>\n'
+           '    <description>Verifierade recept för kökets maskiner – bakmaskin, airfryer, riskokare, blender med flera. De 30 senaste recepten + de 5 senaste receptbilderna.</description>\n'
            '    <language>sv</language>\n'
            '    <lastBuildDate>%s</lastBuildDate>\n'
            '%s'
@@ -515,7 +549,7 @@ def steg8_rss():
     if rss != gammal:
         with open('rss.xml', 'w', encoding='utf-8') as fp:
             fp.write(rss)
-        rader.append('| rss.xml | 📰 RSS-flöde omgenererat (%d recept i flödet) |' % len(senaste))
+        rader.append('| rss.xml | 📰 RSS-flöde omgenererat (%d recept + %d galleribilder i flödet) |' % (len(senaste), len(galleri_poster)))
 
 
 KAT_ORD = [

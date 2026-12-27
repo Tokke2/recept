@@ -1,0 +1,38 @@
+# ============================================================
+# PLATS: /.github/workflows/galleri.yml
+# 🖼️ GALLERI-ROBOTEN (galleri-robot.py)
+# Nya receptbilder (images/recept/) in i galleriet automatiskt
+# (json/galleri.json, poster "_auto": true – ägarens bilder rörs
+# aldrig). RSS-flödet hämtar "🖼️ Ny bild"-poster ur galleri.json
+# (självläkningssteg8). Körs på push + nattligt + manuellt.
+# ============================================================
+name: Galleri-roboten (nya receptbilder)
+
+on:
+  push: {}
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  galleri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Koppla nya receptbilder till galleriet
+        run: python3 .github/workflows/galleri-robot.py
+      - name: Committa
+        run: |
+          git config user.name  "Galleri-roboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/galleri.json
+          if git diff --cached --quiet; then
+            echo "Inga nya galleribilder – inget att committa."
+          else
+            git commit -m "🖼️ Galleri-roboten: nya receptbilder i galleriet"
+            git pull --rebase origin main
+            git push
+          fi

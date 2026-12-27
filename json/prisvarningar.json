@@ -1,0 +1,15 @@
+{
+  "_plats": "/json/prisvarningar.json  (robotägd – pris-varningsrobot.py regenererar varje körning; prishistoriken ändras ALDRIG här)",
+  "byggd": "2026-12-27",
+  "jfr": "kostnad/portion vid råvarornas två senaste prisbyten (samma gram-logik som kalkyl.js)",
+  "varningar": [],
+  "ragor": [
+    {
+      "namn": "Captain Morgan Spiced Rum",
+      "forr": 327.0,
+      "nu": 399.55,
+      "procent": 22.2,
+      "datum": "2026-12-27"
+    }
+  ]
+}

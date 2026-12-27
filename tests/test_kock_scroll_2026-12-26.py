@@ -56,10 +56,10 @@ krav('FAB lyfts över dockan i app-läge', 'body.mk-has-bottomnav #mk-fab{bottom
 # ---------- 2) knappstacken vänster ----------
 krav('tema-knappen: egen höjd (bottom:70px!important)', '.mk-tema-knapp{bottom:70px!important;}' in st)
 krav('syn-knappen: egen höjd (bottom:126px!important)', '#mk-syn-knapp{bottom:126px!important;}' in st)
-krav('app-läge: stacken lyfts över dockan (tema 134 / syn 190 / topp 78)',
+krav('app-läge: stacken lyfts över dockan (tema 134 / syn 190 / topp 86)',
      'body.mk-has-bottomnav .mk-tema-knapp{bottom:134px!important;}' in st and
      'body.mk-has-bottomnav #mk-syn-knapp{bottom:190px!important;}' in st and
-     'body.mk-has-bottomnav #mk-topp{bottom:78px!important;}' in st)
+     'body.mk-has-bottomnav #mk-top{bottom:86px!important;}' in st)
 
 # ---------- 3+4+5) kockläget: scroll-läge ----------
 rj = open('assets/recept.js', encoding='utf-8').read()

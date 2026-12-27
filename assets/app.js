@@ -179,6 +179,17 @@
   function buildFab() {
     if (document.getElementById('mk-fab') || document.querySelector('.share-btn')) return;
 
+    /* 📱 ÄGARORDERN 2026-12-27: "osynliga chip vid plustecknet i mobilappen
+       ska ej finnas" – i appen (installerad PWA) byggs chip-menyn vid + ALDRIG.
+       Receptsidorna har kockläget i verktygsraden (#mk-rnav); i webbläsaren
+       (dator + mobil Safari) behåller sidorna + -menyn som vanligt. */
+    var arPwa = false;
+    try {
+      arPwa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+              window.navigator.standalone === true;
+    } catch (eApp) {}
+    if (arPwa) return;
+
     var css = document.createElement('style');
     css.textContent =
       '#mk-fab{position:fixed;bottom:22px;right:22px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:inherit;}' +

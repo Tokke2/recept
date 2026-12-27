@@ -185,8 +185,9 @@ try:
               if 'STUB - receptet har flyttat' not in open(f, encoding='utf-8').read(400)
               and not f.split('/')[-1].upper().startswith('MALL')]
     krav('rss.xml är giltig RSS med channel', rss_trad.tag == 'rss' and kanal is not None)
-    krav('rss.xml: 30 senaste recepten (%d items, %d aktiva)' % (len(items), len(aktiva)),
-         len(items) == 30)
+    g_items = [i for i in items if (i.findtext('category') or '') == 'galleri']
+    krav('rss.xml: 30 senaste recepten + galleri-robotens bilder (%d items, %d aktiva)' % (len(items), len(aktiva)),
+         len(items) == 30 + len(g_items) and 30 <= len(items) <= 35)
     krav('rss.xml: varje item har title + link + guid',
          all(i.find('title') is not None and i.find('link') is not None and i.find('guid') is not None
              for i in items))

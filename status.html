@@ -322,6 +322,28 @@ async function run() {
       r.ok ? 'Svarar – globala betyg fungerar' : 'Svarar inte (' + r.status + ') – betyg visas inte just nu');
   } catch (e) { add(s6, 'warn', 'abacus.jasoncameron.dev', 'Kunde inte nås – betyg visas inte just nu'); }
 
+  /* ---------- 7) 💰 Prisvarningar (pris-varningsroboten) ---------- */
+  const s7 = sec('💰 Prisvarningar');
+  try {
+    const pv = await (await fetch('json/prisvarningar.json', { cache: 'no-store' })).json();
+    const v = pv.varningar || [];
+    if (v.length) {
+      add(s7, 'warn', v.length + ' recept med kostnadsuppdrag ≥10 %', pv.jfr || '');
+      v.slice(0, 8).forEach(x => add(s7, 'warn', x.namn,
+        `${x.forr} → ${x.nu} kr/portion (+${x.procent} %)` +
+        (x.drive && x.drive.length ? ' · ' + x.drive.map(d => `${d.namn} +${d.procent} %`).join(', ') : '')));
+    } else {
+      add(s7, 'ok', 'Inga prisrörelser ≥10 % just nu', pv.byggd ? 'Prishistoriken kollad ' + pv.byggd : '');
+    }
+    const rr = pv.ragor || [];
+    if (rr.length) {
+      add(s7, rr[0].procent > 0 ? 'warn' : 'ok', 'Största råvarurörelsen: ' + rr[0].namn,
+        `${rr[0].forr} → ${rr[0].nu} kr/kg (${rr[0].procent > 0 ? '+' : ''}${rr[0].procent} %) ${rr[0].datum || ''}`);
+    }
+  } catch (e) {
+    add(s7, 'warn', 'json/prisvarningar.json', 'Kunde inte läsas – pris-roboten kör på nästa push.');
+  }
+
   paint();
 }
 </script>
