@@ -103,6 +103,17 @@
 
   /* För generiska ord som annars ger tokiga tips (glassmaskin på kakrecept) */
   var GENERIC = ['efterrätt', 'dessert', 'fika', 'fest', 'snack', 'mat'];
+  /* 🥛 NÄRINGS-/VARA-ORD (ägarens felrapport 2026-12-26: sockerkakan
+     föreslog GreenPan Frost "Milkshake" – nyckelordet "protein" fångade
+     ordet protein i titeln). Speglar receptsidans regel "ingredienserna
+     är ALDRIG med": närings-/ingrediensord räknar aldrig som programtips. */
+  var EJ_PROG_ORD = ['protein', 'proteinpulver', 'kalorie', 'kcal', 'vitamin',
+                     'kolhydrat', 'fett', 'fiber', 'gluten'];
+  /* 🥤 GLASS-/DRINK-maskiner (Glassmaskin/Slush/Frozen Drink) föreslås
+     bara till dryck/glass-benägna kategorier – recept:kategori styr.
+     Kategorimetan saknas = guardan gäller inte (aldrig gissning). */
+  var GLASS_TYPER = /glass|slush|frozen|drink|smoothie/i;
+  var GLASS_KAT = ['glass', 'efterratt', 'saft', 'ovrigt'];
 
   /* ---------- Poängsätt: klarar maskinen receptet? ---------- */
   function bestProgram(machine, text) {
@@ -112,6 +123,7 @@
       (p.nyckelord || []).forEach(function (k) {
         k = String(k).toLowerCase().trim();
         if (k.length < 3 || GENERIC.indexOf(k) !== -1) return;
+        if (EJ_PROG_ORD.indexOf(k) !== -1) return;   /* 🥛 näringsord räknar aldrig */
         /* Hela ord – "ost" får inte matcha inuti "frost" */
         var re = new RegExp('(^|[^a-zåäö])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-zåäö])');
         if (re.test(text)) score++;
@@ -540,6 +552,7 @@
 
   async function run() {
     var text = recipeText();
+    var glaskat = (meta('kategori') || '').toLowerCase();   /* 🥤 receptets kategori */
     var known = mentioned();
     var machines = await loadMachines();
     if (!machines.length) return;
@@ -900,6 +913,8 @@
       name = window.__MK_MED_TYP ? window.__MK_MED_TYP(name || m.namn || m.id, m.typ) : name;
       /* hoppa över maskiner som redan står i receptet */
       if (arKand(m)) return;
+      /* 🥤 glass-/drink-maskin + receptkategori utanför glass/dryck?  */
+      if (GLASS_TYPER.test(String(m.typ || '')) && glaskat && GLASS_KAT.indexOf(glaskat) === -1) return;
       var b = bestProgram(m, text);
       if (b) {
         /* ✅ manuellt markerad som testad & lyckad? annars ⚠️ om typ-krock */

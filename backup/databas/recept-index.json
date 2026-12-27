@@ -274,6 +274,14 @@
    "verif_datum": ""
   },
   {
+   "fil": "bakning/proteinsockerkaka.html",
+   "kategori": "bakning",
+   "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
+   "laggd": "2026-12-26",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "bakning/syltfyllda-vafflor-i-airfryer.html",
    "kategori": "bakning",
    "namn": "Syltfyllda våfflor i airfryer",
@@ -286,14 +294,6 @@
    "kategori": "bakning",
    "namn": "Äpplekaka i riskokare",
    "laggd": "2026-12-26",
-   "verifierad": false,
-   "verif_datum": ""
-  },
-  {
-   "fil": "bakning/proteinsockerkaka.html",
-   "kategori": "bakning",
-   "namn": "Proteinsockerkaka – gräddas i Tefal eller airfryer",
-   "laggd": "",
    "verifierad": false,
    "verif_datum": ""
   },
