@@ -87,7 +87,7 @@ krav('JSON-LD stegtexter följt med (robotens dynamiska schema)',
 
 # ---------- 8) sw ----------
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad (>= v312)', bool(re.search(r'maskinkok-v(312|3[3-9][0-9]|[4-9][0-9]{2})', sw)))
+krav('sw bumpad (>= v312)', bool(re.search(r'maskinkok-v(312|31[3-9]|3[2-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:
