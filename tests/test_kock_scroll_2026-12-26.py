@@ -92,12 +92,12 @@ krav('robot: _fulltext (slänger script/style + taggar)', 'def _fulltext' in ks)
 krav('robot: HELA ORD-matchning (\\b – sockerkaka ≠ saft)', 'def _hela_ord' in ks and "re.escape(ord_)" in ks)
 krav('robot: auto_flytt() före flytt() (läsa av hela receptet → lägga rätt)',
      'def auto_flytt' in ks and 'auto_flytt()          # 🏷️ läs hela recepten först' in ks)
-krav('robot: flyttar bara när nuvarande kategori har NOLL stöd (aldrig på gissning)',
-     '_kat_stod(ft, kat_mapp) == 0' in ks and 'rel not in FLYTT_TABELL' in ks)
+krav('robot: flyttar bara när nuvarande kategori har NOLL viktad poäng (aldrig på gissning)',
+     'poang.get(kat_mapp, 0.0) == 0 and poang[basta] >= 1.0' in ks and 'rel not in FLYTT_TABELL' in ks)
 krav('proteinsockerkaka i flytt-tabellen → bakning',
      "'saft/proteinsockerkaka.html': ('bakning', 'sockerkaka = bakning & fika')" in ks)
-krav('varnings-heuristiken läser också fulltext med hela ord',
-     'text = _fulltext(s)   # 🏷️ hela receptet + HELA ORD' in ks)
+krav('varnings-heuristiken läser fulltext viktat med identitetsregeln',
+     'gissat = (_basta if _bp.get(_basta, 0.0) >= 1.0' in ks)
 krav('flyttad: recept/bakning/proteinsockerkaka.html finns',
      os.path.exists('recept/bakning/proteinsockerkaka.html'))
 stub = open('recept/saft/proteinsockerkaka.html', encoding='utf-8').read()

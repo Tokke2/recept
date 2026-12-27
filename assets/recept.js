@@ -374,7 +374,11 @@
   }
 
   function close() {
-    stopAllaTimers();
+    /* ⏲️ TIMERS ÖVERLEVER STÄNGNING (ägarens order 2026-12-26: "timern
+       fortfarande på om du stänger appen") – kockläget kan stängas utan
+       att timrarna dör: de räknar vidare (absoluta sluttider i
+       localStorage) och visas i en flytande banner med pip när klart.
+       Stoppra: ✕ på chipet, 🎤 "stoppa timern" eller ⏹️ i bannern. */
     stopSpeak();
     rostStopp();   /* 🎤 mikrofonen ALLTID av när kockläget stängs */
     if (window.__MK_RADIO) window.__MK_RADIO.stopp();   /* 📻 radion ALLTID av när kockläget stängs */
@@ -472,50 +476,83 @@
   var timers = [];          /* [{id, label, left, done}] */
   var timerInt2 = null;
 
+  var tickN = 0;
+  function tickTimers() {
+    var aktiva = false, klaarde = false;
+    tickN++;
+    timers.forEach(function (t) {
+      if (t.done) return;
+      t.left--;
+      if (t.left <= 0) {
+        t.done = true; klaarde = true;
+        beep();
+        /* 📳 vibration vid timerklart (bättre kockläge – som köksskärmen) */
+        try { if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } catch (e2) {}
+        if (overlay) {
+          overlay.style.background = '#c0392b';
+          setTimeout(function () { if (overlay) overlay.style.background = '#2c3e50'; }, 400);
+          setTimeout(function () { if (overlay) overlay.style.background = '#c0392b'; }, 800);
+          setTimeout(function () { if (overlay) overlay.style.background = '#2c3e50'; }, 1200);
+        }
+      } else aktiva = true;
+    });
+    paintTimers();
+    if (klaarde || tickN % 10 === 0) sparaTimers();   /* sluttiden sparad → appstängning överlevs */
+  }
   function startTimer(sec, label) {
     /* samma etikett redan igång? starta om den istället för dubblett */
     var bef = timers.find(function (t) { return t.label === label && !t.done; });
-    if (bef) { bef.left = sec; paintTimers(); return; }
+    if (bef) { bef.left = sec; sparaTimers(); paintTimers(); return; }
     timers.push({ id: Date.now() + Math.random(), label: label, left: sec, done: false });
-    if (!timerInt2) {
-      timerInt2 = setInterval(function () {
-        var aktiva = false;
-        timers.forEach(function (t) {
-          if (t.done) return;
-          t.left--;
-          if (t.left <= 0) {
-            t.done = true;
-            beep();
-            /* 📳 vibration vid timerklart (bättre kockläge – som köksskärmen) */
-            try { if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } catch (e2) {}
-            if (overlay) {
-              overlay.style.background = '#c0392b';
-              setTimeout(function () { if (overlay) overlay.style.background = '#2c3e50'; }, 400);
-              setTimeout(function () { if (overlay) overlay.style.background = '#c0392b'; }, 800);
-              setTimeout(function () { if (overlay) overlay.style.background = '#2c3e50'; }, 1200);
-            }
-          } else aktiva = true;
-        });
-        paintTimers();
-        if (!aktiva && !timers.some(function (t) { return !t.done; })) { /* alla klara – låt raden stå kvar */ }
-      }, 1000);
-    }
+    if (!timerInt2) timerInt2 = setInterval(tickTimers, 1000);
+    sparaTimers();
     paintTimers();
   }
+  /* ⏲️ TIMERS ÖVERLEVER APP-STÄNGNING (ägarens order 2026-12-26:
+     "timern fortfarande på om du stänger appen"): sluttiden sparas som
+     ABSOLUT timestamp (mk-timers) – efter omladdning/appstart räknas
+     kvarvarande tid rätt och pipet kommer i tid. KLART-chip visas i 15
+     min efteråt. Utanför kockläget visas en flytande banner. */
+  var TIMER_LS = 'mk-timers';
+  function sparaTimers() {
+    try {
+      var ut = timers.filter(function (t) { return !t.done; }).map(function (t) {
+        return { label: t.label, end: Date.now() + t.left * 1000 };
+      });
+      localStorage.setItem(TIMER_LS, JSON.stringify(ut));
+    } catch (e) {}
+  }
+  function lasaTimers() {
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem(TIMER_LS) || '[]') || []; } catch (e) { arr = []; }
+    if (!arr.length) return;
+    var nu = Date.now();
+    arr.forEach(function (t) {
+      var left = Math.round(((t.end || 0) - nu) / 1000);
+      if (left > -900) timers.push({ id: Date.now() + Math.random(), label: String(t.label || 'Timer'), left: Math.max(left, 0), done: left <= 0 });
+    });
+    if (timers.length) {
+      if (!timerInt2) timerInt2 = setInterval(tickTimers, 1000);
+      paintTimers();   /* ingen overlay → flytande bannern */
+    }
+  }
+  lasaTimers();
   function stopTimer() { /* multitimer: stoppa ALDRIG automatiskt vid stegbyte */ }
   function stopAllaTimers() {
     timers = [];
     if (timerInt2) { clearInterval(timerInt2); timerInt2 = null; }
+    sparaTimers();   /* lagringen töms också */
+    paintTimers();   /* bannern/raden stängs direkt */
   }
 
   function paintTimers() {
-    if (!overlay) return;
     if (!document.getElementById('mk-blink-css')) {
       var bc = document.createElement('style');
       bc.id = 'mk-blink-css';
       bc.textContent = '@keyframes mkBlink{0%,100%{opacity:1;}50%{opacity:.5;}}';
       document.head.appendChild(bc);
     }
+    if (!overlay) { paintTimerBanner(); return; }   /* ⏲️ banner utanför kockläget */
     var rad = overlay.querySelector('#cmTimers');
     if (!rad) return;
     if (!timers.length) { rad.innerHTML = ''; rad.style.display = 'none'; return; }
@@ -534,9 +571,49 @@
       b.onclick = function () {
         timers = timers.filter(function (t) { return String(t.id) !== b.getAttribute('data-del'); });
         if (!timers.length && timerInt2) { clearInterval(timerInt2); timerInt2 = null; }
+        sparaTimers();
         paintTimers();
       };
     });
+  }
+  /* ⏲️ flytande timer-banner UTANFÖR kockläget (syns när overlay är
+     stängt – t.ex. efter app-omstart): chips + ⏹️ stopp alla + 👨‍🍳 öppna */
+  function paintTimerBanner() {
+    var ban = document.getElementById('mk-timerBan');
+    if (!timers.length) { if (ban) ban.remove(); return; }
+    if (!ban) {
+      ban = document.createElement('div');
+      ban.id = 'mk-timerBan';
+      ban.className = 'no-print';
+      document.body.appendChild(ban);
+    }
+    var app = false;
+    try { app = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+    ban.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);' +
+      'bottom:' + (app ? '88' : '14') + 'px;z-index:96;display:flex;align-items:center;gap:8px;max-width:94vw;' +
+      'background:#2c3e50;color:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 8px 30px rgba(0,0,0,.45);overflow-x:auto;';
+    ban.innerHTML = timers.map(function (t) {
+      return '<span data-tid="' + t.id + '" style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;' +
+        (t.done
+          ? 'background:#c0392b;animation:mkBlink 1s infinite;'
+          : 'background:rgba(243,156,18,.25);border:1px solid rgba(243,156,18,.7);') +
+        'border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;">' +
+        (t.done ? '⏰ KLART! ' : '⏱️ ' + fmt(t.left) + ' ') + t.label +
+        '<button data-del="' + t.id + '" style="background:rgba(255,255,255,.25);color:#fff;border:none;' +
+        'border-radius:99px;width:20px;height:20px;line-height:1;cursor:pointer;font-size:.7rem;">✕</button></span>';
+    }).join('') +
+      '<button id="tmStop" title="Stoppa alla timers" style="background:#c0392b;color:#fff;border:none;border-radius:99px;padding:5px 11px;font-weight:700;font-size:.85rem;cursor:pointer;flex:0 0 auto;">⏹️</button>' +
+      '<button id="tmOppna" title="Öppna kockläget" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:99px;padding:5px 11px;font-weight:700;font-size:.85rem;cursor:pointer;flex:0 0 auto;">👨‍🍳</button>';
+    ban.querySelectorAll('[data-del]').forEach(function (b) {
+      b.onclick = function () {
+        timers = timers.filter(function (t) { return String(t.id) !== b.getAttribute('data-del'); });
+        if (!timers.length && timerInt2) { clearInterval(timerInt2); timerInt2 = null; }
+        sparaTimers();
+        paintTimers();
+      };
+    });
+    ban.querySelector('#tmStop').onclick = stopAllaTimers;
+    ban.querySelector('#tmOppna').onclick = function () { open(); };
   }
   function fmt(s) {
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;

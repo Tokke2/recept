@@ -121,8 +121,13 @@ def samla():
                 verif = ''
             namn = _meta(s, 'namn') or rel
             # 2) mappen ser fel ut? (varning i utdata – flyttar aldrig)
-            text = _fulltext(s)   # 🏷️ hela receptet + HELA ORD (sockerkaka ≠ saft)
-            gissat = next((k for o, k in NYCKEL if _hela_ord(text, o)), None)
+            # 🏷️ viktad läsning av HELA receptet: varna bara när rubriken/
+            # metan INTE stödjer mappen (brödtext-brus som "servera som
+            # sås" räknar ej) och ett annat kategoriord har riktiga träffar
+            _delar = _vikt_delar(s)
+            _basta, _bp = _basta_kat(_delar)
+            gissat = (_basta if _bp.get(_basta, 0.0) >= 1.0
+                      and _poang(_identitet(s), kat_mapp) == 0 else None)
             if gissat and gissat != kat_mapp:
                 print('  ⚠️ mappen %s kan vara fel för "%s" (nyckelord säger %s) – flyttar EJ, flytta för hand + stub' % (kat_mapp, rel, gissat))
             poster.append({
@@ -205,17 +210,76 @@ def _hela_ord(text, ord_):
     return re.search(r'\b' + re.escape(ord_) + r'\b', text) is not None
 
 
-def _kat_stod(fulltext, kat):
-    '''Hur många kategori-nyckelord för `kat` träffar HELA receptet?'''
-    return sum(1 for o, k in NYCKEL if k == kat and _hela_ord(fulltext, o))
+def _ord_slut(text, ord_):
+    '''🧩 SAMMANSÄTTNING: "Baconmuffins" innehåller "muffins" som ord-
+    slut – svensk sammansättning ska klassas som sitt huvudord. Bara
+    nyckelord ≥ 4 bokstäver (annars matchar "ost" inuti "frost").'''
+    if len(ord_) < 4 or ' ' in ord_:
+        return False
+    return re.search(r'[a-zåäö]' + re.escape(ord_) + r'\b', text) is not None
+
+
+def _vikt_delar(s):
+    '''🏷️ VIKTAD FULLTEXT (ägarens order 2026-12-26: "bättre robotar,
+    läs hela receptet"): titel/namn väger 3, taggar/beskrivning 2,
+    rubriker 1, brödtext 0,25. Rubriken talar vad rätten ÄR – bröd-
+    texten bara vad den NÄMNER (serveringsförslag: "servera som sås"
+    får aldrig slå "kycklinggryta" i titeln).'''
+    delar = []
+    t = re.search(r'<title[^>]*>([\s\S]*?)</title>', s, re.I)
+    if t:
+        delar.append((re.sub(r'<[^>]+>', ' ', t.group(1)), 3.0))
+    for f, v in (('namn', 3.0), ('taggar', 2.0), ('beskrivning', 2.0)):
+        m = _meta(s, f)
+        if m:
+            delar.append((m, v))
+    for r in re.findall(r'<h[1-3][^>]*>([\s\S]*?)</h[1-3]>', s, re.I):
+        delar.append((re.sub(r'<[^>]+>', ' ', r), 1.0))
+    delar.append((_fulltext(s), 0.25))
+    return delar
+
+
+def _identitet(s):
+    '''Rubrik + meta = vad rätten HETER (brödtexten räknas ej).'''
+    delar = []
+    t = re.search(r'<title[^>]*>([\s\S]*?)</title>', s, re.I)
+    if t:
+        delar.append((re.sub(r'<[^>]+>', ' ', t.group(1)), 3.0))
+    for f in ('namn', 'taggar', 'beskrivning'):
+        m = _meta(s, f)
+        if m:
+            delar.append((m, 2.0))
+    return delar
+
+
+def _poang(delar, kat):
+    '''Viktad poäng för kategori `kat` – en träff per fält räcker
+    (hela ord ELLER svensk sammansättning: "Baconmuffins" → muffins).'''
+    poang = 0.0
+    for text, vikt in delar:
+        t = text.lower()
+        if any(_hela_ord(t, o) or _ord_slut(t, o) for o, k in NYCKEL if k == kat):
+            poang += vikt
+    return poang
+
+
+def _basta_kat(delar):
+    '''Kategorin med högst viktad poäng (oavgjort: första i KAT_ORDNING).'''
+    poang = {k: _poang(delar, k) for k in KAT_ORDNING}
+    basta = KAT_ORDNING[0]
+    for k in KAT_ORDNING:
+        if poang[k] > poang[basta]:
+            basta = k
+    return basta, poang
 
 
 def auto_flytt():
-    '''Läser av HELA receptet → recept som ligger i en kategori som
-    INGET nyckelord stödjer, medan ett annat kategoriord matchar som
-    helt ord, flyttas dit (git mv + stub + referenser, samma maskiner
-    som FLYTT_TABELL). Flyttar ALDRIG på gissning: nuvarande kategori
-    måste ha NOLL stöd i texten och målet minst EEN heltords-träff.'''
+    '''Läser av HELA receptet (viktat: rubrik > meta > rubriker >
+    brödtext) → recept som sin rubrik/meta INTE stödjer men som ett
+    annat kategoriord tydligt stödjer flyttas dit (git mv + stub +
+    referenser, samma maskiner som FLYTT_TABELL). Flyttar ALDRIG på
+    brödtext-brus: nuvarande kategori måste ha NOLL viktad poäng och
+    målet minst 1,0 (rubrik-/meta-/rubrikträff).'''
     extra = []
     mapp = os.path.join(ROT, 'recept')
     for rot_dir, _dirs, filer in os.walk(mapp):
@@ -230,17 +294,19 @@ def auto_flytt():
                 continue
             if STUB_MÄRK in s[:400]:
                 continue
-            ft = _fulltext(s)
-            if len(ft) < 400:
+            delar = _vikt_delar(s)
+            if not delar or len(delar[-1][0]) < 400:
                 continue    # tunn text (t.ex. rättelsesida) – aldrig gissning
-            gissat = next((k for o, k in NYCKEL if _hela_ord(ft, o)), None)
+            basta, poang = _basta_kat(delar)
             kat_mapp = rel.split('/')[0] if '/' in rel else 'ovrigt'
-            if (gissat and gissat != kat_mapp and gissat in KAT_ORDNING
-                    and _kat_stod(ft, kat_mapp) == 0 and rel not in FLYTT_TABELL):
-                extra.append((rel, gissat))
-                print('  🏷️ fulltext: %s ligger i %s men hela receptet säger %s → flyttar' % (rel, kat_mapp, gissat))
+            if (basta != kat_mapp and basta in KAT_ORDNING
+                    and poang.get(kat_mapp, 0.0) == 0 and poang[basta] >= 1.0
+                    and rel not in FLYTT_TABELL):
+                extra.append((rel, basta))
+                print('  🏷️ fulltext: %s ligger i %s men receptet säger %s (viktat %.1f) → flyttar'
+                      % (rel, kat_mapp, basta, poang[basta]))
     for rel, kat in extra:
-        FLYTT_TABELL[rel] = (kat, 'robotens fulltext-läsning av hela receptet')
+        FLYTT_TABELL[rel] = (kat, 'robotens viktade fulltext-läsning av hela receptet')
 
 
 def _skriv_stub(gammal_rel, ny_rel):
