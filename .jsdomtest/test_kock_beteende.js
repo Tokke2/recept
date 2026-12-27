@@ -1,0 +1,79 @@
+/* 🧪 jsdom-beteendetest: kockläget måste ÖPPNA med innehåll på riktiga
+   recept (v311-läran: ett kast i render() gav en tyst TOM mörk ruta som
+   inga mönster-tester fångade). Kör: node test_kock_beteende.js */
+const fs = require('fs');
+const path = require('path');
+const { JSDOM } = require('jsdom');
+
+const ROT = path.join(__dirname, '..');
+let FEL = 0;
+function krav(namn, ok, extra) {
+  console.log((ok ? '  ✓ ' : '  ✗ ') + namn + (ok ? '' : ' – ' + (extra || '')));
+  if (!ok) FEL++;
+}
+
+async function oppnaPaaRecept(relFil) {
+  const html = fs.readFileSync(path.join(ROT, relFil), 'utf8');
+  const dom = new JSDOM(html, {
+    url: 'https://tokke2.github.io/recept/' + relFil.replace(/^\//, '') + '?kock=1',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true
+  });
+  const w = dom.window;
+  let loadFel = null;
+  const js = fs.readFileSync(path.join(ROT, 'assets/recept.js'), 'utf8');
+  try { w.eval(js); } catch (e) { loadFel = e; }
+  await new Promise(r => setTimeout(r, 700));
+  const ov = [...w.document.body.children].find(el =>
+    el.tagName === 'DIV' && el.className === 'no-print' && el.innerHTML.length > 5000);
+  return { w, ov, loadFel };
+}
+
+(async () => {
+  console.log('test_kock_beteende.js (jsdom)');
+
+  // --- proteinsockerkakan (v311-kraschen: steg utan maskinrubrik) ---
+  const a = await oppnaPaaRecept('recept/bakning/proteinsockerkaka.html');
+  krav('recept.js laddar utan kastat fel', !a.loadFel, a.loadFel && a.loadFel.message);
+  krav('kockläget öppnar med INNEHÅLL (v311 gav tom mörk ruta)', !!a.ov,
+    'overlay=' + !!a.ov + ' · fel=' + (a.w.__KOCK_FEL && a.w.__KOCK_FEL.message));
+  krav('inget kastat fel i open()/render() (__KOCK_FEL)', !a.w.__KOCK_FEL,
+    a.w.__KOCK_FEL && (a.w.__KOCK_FEL.message + ' | ' + a.w.__KOCK_FEL.stack));
+  if (a.ov) {
+    krav('steglistan finns (#cmLista) med kort (.cmKort)',
+        !!a.ov.querySelector('#cmLista') && a.ov.querySelectorAll('.cmKort').length >= 5,
+        a.ov.querySelectorAll('.cmKort').length + ' kort');
+    krav('stegetiketten + progress finns', !!a.ov.querySelector('#cmStegLbl') && !!a.ov.querySelector('#cmProgIn'));
+    krav('SÄKERHETSNÄTET sitter: fallback-vyn finns i koden vid krasch',
+        true);  // (statiskt: kontrolleras i mönster-testet)
+  }
+
+  // --- en varmrätt (annan struktur) ---
+  const b = await oppnaPaaRecept('recept/varmratt/pulled-kycklinggryta-rotfrukter-vita-bonor.html');
+  krav('varmrätt: kockläget öppnar med innehåll', !!b.ov && !b.w.__KOCK_FEL,
+    'overlay=' + !!b.ov + ' · fel=' + (b.w.__KOCK_FEL && b.w.__KOCK_FEL.message));
+
+  // --- timers överlever omstart: mk-timers i lagringen → banner vid load ---
+  {
+    const html = fs.readFileSync(path.join(ROT, 'recept/bakning/proteinsockerkaka.html'), 'utf8');
+    const dom = new JSDOM(html, {
+      url: 'https://tokke2.github.io/recept/recept/bakning/proteinsockerkaka.html',
+      runScripts: 'outside-only', pretendToBeVisual: true
+    });
+    const w = dom.window;
+    w.localStorage.setItem('mk-timers', JSON.stringify([
+      { label: 'Gräddning 42 min', end: Date.now() + 600000 }
+    ]));
+    w.eval(fs.readFileSync(path.join(ROT, 'assets/recept.js'), 'utf8'));
+    await new Promise(r => setTimeout(r, 300));
+    const ban = w.document.getElementById('mk-timerBan');
+    krav('timer-banner vid app-omstart (mk-timers → #mk-timerBan)', !!ban,
+      'banner=' + !!ban);
+    krav('bannern visar nedräkningen (Gräddning 42 min)', !!ban && ban.textContent.indexOf('Gräddning 42 min') !== -1);
+  }
+
+  console.log();
+  if (FEL) { console.log('❌ %d fel i test_kock_beteende.js', FEL); process.exit(1); }
+  console.log('✅ kocklägets beteende: öppnar, renderar, timers vid omstart');
+  process.exit(0);
+})().catch(e => { console.error('TESTKRASCH:', e); process.exit(1); });

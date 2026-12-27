@@ -2,3 +2,7 @@
 # Python-bytecode från lokala robotkörningar
 __pycache__/
 *.pyc
+
+# jsdom-beteendetesternas beroenden
+.jsdomtest/node_modules/
+.jsdomtest/package-lock.json

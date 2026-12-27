@@ -84,7 +84,9 @@
   function maskinNyckel(namn) {
     var w = String(namn || '').split(/\s+/).filter(Boolean);
     if (w[0] && w[0].length >= 4) return w[0].toLowerCase();
-    return (w.slice(0, 2).join(' ') || namn).toLowerCase();
+    /* 🐛 härdad: tom/undefined in → tom nyckel (kastar ALDRIG – ett kast
+       här dödade hela kockläget och lämnade en tom mörk ruta) */
+    return (w.slice(0, 2).join(' ') || String(namn || '')).toLowerCase();
   }
   /* varje steg får .maskin = närmast föregående ⚙️ machine-step-rubrik */
   (function () {
@@ -138,6 +140,7 @@
   }
   /* matchar steg-maskinen till en maskin från receptMaskiner (första ordet: "tefal", "cosori") */
   function kockTidForSteg(maskinStr) {
+    if (!maskinStr) return 0;   /* 🐛 steg utan ⚙️-rubrik har ingen .maskin */
     var nk = maskinNyckel(maskinStr);
     if (!nk) return 0;
     var m = receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === nk; })
@@ -247,7 +250,7 @@
      på receptsidan länkar hit – kockläget öppnas DIREKT vid maskinen. */
   try {
     if (new URLSearchParams(location.search).get('kock') === '1') {
-      setTimeout(function () { try { open(); } catch (e1) {} }, 350);
+      setTimeout(function () { try { open(); } catch (e1) { if (window.console) console.warn('MK kockläge:', e1); } }, 350);
     }
   } catch (eKock) {}
 
@@ -352,7 +355,23 @@
     document.addEventListener('visibilitychange', relock);
     /* 🔄 scroll-läget: svepgesterna bort – lodrät scroll äger botten,
        vågrät svep störde listan (ägarens order: "endast scroll ner upp") */
-    render();
+    /* 🛟 SÄKERHETSNÄT: kraschar render (t.ex. ett oväntat datavärde)
+       visar vi en enkel läslig steglista i stället – aldrig en tom
+       mörk ruta (v311-läran: ett kast i render var osynligt för
+       mönster-testerna men dödade hela kockläget). */
+    try {
+      render();
+    } catch (eR) {
+      try {
+        overlay.innerHTML = '<div style="padding:22px;font-size:1.05rem;line-height:1.55;overflow-y:auto;height:100%;">' +
+          '<b>👨‍🍳 Kockläget – enklare vy</b><div style="opacity:.7;font-size:.85rem;margin:6px 0 12px;">Fullvyn kunde inte byggas (felet loggas) – stegen funkar ändå:</div>' +
+          steps.map(function (st, i) {
+            return '<div style="margin:10px 0;padding-bottom:10px;border-bottom:1px dashed rgba(255,255,255,.25);"><b>' + (i + 1) + '.</b> ' + String(st.plain || '').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>';
+          }).join('') +
+          '<button onclick="location.reload()" style="margin-top:14px;padding:11px 18px;border:none;border-radius:10px;background:#27ae60;color:#fff;font-weight:700;cursor:pointer;">🔄 Ladda om sidan</button></div>';
+        if (window.console) console.warn('MK kockläge (fallback-vy):', eR);
+      } catch (e2) {}
+    }
     /* ✅ fortsätt där du var → scrolla direkt till kortet */
     if (saved.idx > 0) setTimeout(function () { paintAktiv(true); }, 60);
     /* Fortsätt-frågan som banner ÖVER stegvyn (ett tryck – aldrig confirm) */
