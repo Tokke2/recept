@@ -41,6 +41,13 @@
     '#mk-top{bottom:108px!important;right:14px!important;}' +
     /* Luft i botten så raden inte täcker innehållet */
     'body{padding-bottom:86px!important;}' +
+    /* 📲 APP-LÄGET (ägarens skärmdump 2026-12-26: "dockan äger botten i
+       app-läget; mk-rnav-verktygsraden är kvar längst upp"): verktygsraden
+       flyttas HÖGST UPP när appdockan ligger i botten – förr låg BÅDA på
+       bottom:0 och dockan (z120) skuggade hela verktygsraden (z115). */
+    'body.mk-has-bottomnav #mk-rnav{top:0;bottom:auto;padding:6px 10px;' +
+      'border-radius:0 0 14px 14px;box-shadow:0 4px 18px rgba(0,0,0,.25);}' +
+    'body.mk-has-bottomnav{padding-top:62px!important;}' +
     /* 📱 ENDAST upp/ner-scroll på receptsidor: ingen sidledsscroll/
        gummiband i x-led (pan-y = vertikal panorering + nyp-zoom OK).
        Receptbyte sker ENDAST via klick på sidopilarna/bottenraden. */

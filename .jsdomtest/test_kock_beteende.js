@@ -50,6 +50,11 @@ async function oppnaPaaRecept(relFil) {
     krav('STEG 1 visar robotens alternativmaskiner (≥ 4 .cmMsk-knappar)', msk >= 4, msk + ' knappar');
     const robotNamn = [...a.ov.querySelectorAll('.cmMsk')].map(b => b.textContent).join(' ');
     krav('robotförslagen syns (Midea + Yum Asia)', robotNamn.includes('Midea') && robotNamn.includes('Yum Asia'));
+    /* 🛒 förslag 22 (ägarorder 2026-12-27): "Ställ fram allt"-steget har
+       "🛒 Lägg i inköpslistan" (skalade mängder → inkopslista.js) */
+    const ink = a.ov.querySelector('.cmInkop');
+    krav('"Ställ fram allt" har 🛒 Lägg i inköpslistan-knappen (.cmInkop)', !!ink,
+      'knappen hittas inte i checklistan');
     /* SÄKERHETSNÄTET sitter: fallback-vyn finns i koden vid krasch */
     krav('SÄKERHETSNÄTET sitter: fallback-vyn finns i koden vid krasch',
         true);

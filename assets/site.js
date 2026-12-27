@@ -171,13 +171,13 @@ window.__MK_UNDERKAT = {
          i botten – ser ut som en riktig app (roadmap 48) */
       '#mk-nav.app-bottom{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:120;' +
         'border-bottom:none;border-top:1px solid #e5ddd0;justify-content:space-around;' +
-        'padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:visible;' +
+        'padding:9px 4px calc(9px + env(safe-area-inset-bottom,0px));overflow-x:visible;' +
         'box-shadow:0 -4px 16px rgba(0,0,0,.08);}' +
       '#mk-nav.app-bottom .brand{display:none;}' +
-      '#mk-nav.app-bottom a.lnk{display:flex;flex-direction:column;align-items:center;gap:2px;' +
-        'flex:1;min-width:0;font-size:1.4rem;line-height:1;padding:7px 2px;border-radius:12px;}' +
+      '#mk-nav.app-bottom a.lnk{display:flex;flex-direction:column;align-items:center;gap:3px;' +
+        'flex:1;min-width:0;font-size:1.4rem;line-height:1;padding:8px 2px;border-radius:12px;}' +
       '#mk-nav.app-bottom a.lnk span{display:block;font-size:.7rem;font-weight:700;}' +
-      'body.mk-has-bottomnav{padding-bottom:76px!important;}' +
+      'body.mk-has-bottomnav{padding-bottom:86px!important;}' +
       /* flytande knappar lyfts över bottenflikar i app-läge */
       'body.mk-has-bottomnav #mk-top{bottom:88px;}' +
       /* 🥊 KNAPPSTACKEN (ägarens order 2026-12-26: "tema-knappen
@@ -188,7 +188,10 @@ window.__MK_UNDERKAT = {
       '#mk-syn-knapp{bottom:126px!important;}' +
       'body.mk-has-bottomnav .mk-tema-knapp{bottom:134px!important;}' +
       'body.mk-has-bottomnav #mk-syn-knapp{bottom:190px!important;}' +
-      'body.mk-has-bottomnav #mk-topp{bottom:78px!important;}' +
+      /* 🐛 id:t är "mk-top" (knappen) – "#mk-topp" var en död selector som
+         aldrig trädde i kraft: ⬆️ låg kvar på 84px och skuggade + -knappen
+         i app-läget (ägarorder 2026-12-27: luftigare mobilapp utan krockar) */
+      'body.mk-has-bottomnav #mk-top{bottom:86px!important;}' +
       'body.mk-has-bottomnav #mk-fab{bottom:88px;}' +
       /* Till toppen-knapp */
       '#mk-top{position:fixed;bottom:22px;left:22px;z-index:98;width:46px;height:46px;border-radius:50%;' +
@@ -639,27 +642,11 @@ window.__MK_UNDERKAT = {
   /* Receptskaparen laddar varianter.js separat under /bw-admin/; den gamla URL:en är bara information. */
   if (/(index\.html$|\/recept\/?$)/i.test(location.pathname)) scripts.push('hem.js');   /* 🏠 Startsidan 2.0 */
 
-  /* 🧲 TILL TOPPEN-KNAPPEN (roadmap 126): endast långa listsidor –
-     aldrig på receptsidor (mk-rnav äger botten där). Vänster hörn
-     (höger hörn har +-FAB på receptsamlingen). */
-  (function () {
-    if (!/(recept\.html|maskindatabas\.html|ingredienser\.html|matratter\.html)$/i.test(location.pathname)) return;
-    var b = document.createElement('button');
-    b.id = 'mk-topp';
-    b.className = 'no-print';
-    b.setAttribute('aria-label', 'Till toppen av sidan');
-    b.textContent = '⬆️';
-    b.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:90;display:none;width:46px;height:46px;' +
-      'border-radius:50%;border:none;background:#2c3e50;color:#fff;font-size:1.15rem;cursor:pointer;' +
-      'box-shadow:0 4px 14px rgba(0,0,0,.25);';
-    b.onclick = function () { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } };
-    document.body.appendChild(b);
-    var synlig = false;
-    window.addEventListener('scroll', function () {
-      var vis = window.scrollY > window.innerHeight;
-      if (vis !== synlig) { synlig = vis; b.style.display = vis ? 'block' : 'none'; }
-    }, { passive: true });
-  })();
+  /* 🧲 TILL TOPPEN-KNAPPEN (roadmap 126): byggs nu på ALLA sidor av
+     toppen()-byggaren (id "mk-top", höger hörn) – den gamla dubletten
+     "mk-topp" (vänster hörn) är BORTTAGEN (ägarorder 2026-12-27:
+     "osynliga chip … ska ej finnas" – i app-läget låg den osynlig UNDER
+     appdockan och på listsidor fanns två ⬆️ samtidigt). */
 
   Promise.all(scripts.map(function (f) { return loadScript(f); }))
     .then(function () { printReport(checkMeta()); });

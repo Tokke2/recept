@@ -277,7 +277,11 @@
      inga egna flytande knappar = inga överlapp), 3) sista utväg: egen knapp
      placerad OVANFÖR där FAB/print-knappen bor. */
   var toolbar = document.querySelector('.toolbar');
-  if (toolbar) {
+  if (window.__MK_RECEPTNAV_LOADED || document.getElementById('mk-rnav')) {
+    /* 📱 ÄGARORDERN 2026-12-27 ("osynliga chip vid plustecknet i mobilappen
+       ska ej finnas"): receptnavet äger kockläget (stor mittknapp i
+       #mk-rnav) → INGA extra kockläges-chip i FAB-menyn. */
+  } else if (toolbar) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tool-btn';
@@ -293,7 +297,9 @@
       } else if (++tries < 25) {
         setTimeout(hookFab, 200);
       } else {
-        // FAB finns inte alls → egen knapp, säkert ovanför print-knappens plats
+        // FAB finns inte alls → receptnavet kan ha hunnit bygga sin rad
+        // (den äger kockläget) – i annat fall: egen knapp som sista utväg
+        if (document.getElementById('mk-rnav')) return;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'no-print';
@@ -315,7 +321,11 @@
     /* ✅ CHECKLISTA (ägarens order 2026-12-26: "Checklista för
        ingredienser man mätt upp") – kryssruta per råvara; bocken bor i
        samma lager som röstbockningen (mk-cock-avb) och följer receptet. */
-    var listHtml = '<div style="font-size:.75em;opacity:.85;margin-bottom:10px;">Ställ fram allt innan du börjar – ☑️ bockar av det du mätt upp:</div>' +
+    var listHtml = '<div style="font-size:.75em;opacity:.85;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+      '<span style="flex:1;min-width:180px;">Ställ fram allt innan du börjar – ☑️ bockar av det du mätt upp:</span>' +
+      /* 🛒 Inköpslista ur kockläget (förslag 22, ägarorder 2026-12-27):
+         skalade mängder (×½/×2) går rakt till inköpslistan */
+      '<button type="button" class="cmInkop" style="background:#27ae60;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.9em;cursor:pointer;font-family:inherit;white-space:nowrap;">🛒 Lägg i inköpslistan</button></div>' +
       '<ul style="list-style:none;padding:0;font-size:.85em;line-height:1.8;">' +
       ingList.map(function (ing) {
         var kk = 'matt:' + ing.namn.toLowerCase().replace(/\s+/g, ' ').trim();
@@ -991,6 +1001,18 @@
         if (!kort || e.target.closest('button') || e.target.classList.contains('cmMatt')) return;
         var i2 = parseInt(kort.getAttribute('data-i'), 10);
         if (!isNaN(i2) && i2 !== idx) { idx = i2; save(); paintAktiv(false); }
+      });
+      /* 🛒 "Lägg i inköpslistan" (förslag 22): hela "Ställ fram allt"-
+         listan med NUVARANDE skalning → inkopslista.js (mk-inkop) */
+      lista.addEventListener('click', function (e) {
+        var ib = e.target.closest ? e.target.closest('.cmInkop') : null;
+        if (!ib) return;
+        e.stopPropagation();
+        if (window.__MK_INKOP && window.__MK_INKOP.laggTill) {
+          var n = 0;
+          ingList.forEach(function (ig) { if (window.__MK_INKOP.laggTill(ig.namn, ig.mangd)) n++; });
+          if (window.__MK_TOAST) window.__MK_TOAST(n ? ('🛒 ' + n + ' varor i inköpslistan') : '🛒 Allt ligger redan i inköpslistan');
+        }
       });
       lista.addEventListener('change', function (e) {
         if (!e.target.classList || !e.target.classList.contains('cmMatt')) return;

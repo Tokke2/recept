@@ -105,6 +105,28 @@
   function sparaInkop(l) {
     try { localStorage.setItem('mk-inkop', JSON.stringify(l.slice(0, 200))); } catch (e) {}
   }
+  /* 🛒 Publikt API (förslag 22, ägarorder 2026-12-27): kocklägets
+     "Ställ fram allt"-steg lägger HELA råvarulistan – med DE SKALADE
+     mängderna som visas just nu (×½/×2) – rakt i inköpslistan. */
+  function laggTill(namn, mangd) {
+    if (!namn) return false;
+    var l = lasInkop();
+    var gammal = null;
+    for (var i = 0; i < l.length; i++) {
+      if (!l[i].klar && String(l[i].n).toLowerCase() === String(namn).toLowerCase()) { gammal = l[i]; break; }
+    }
+    if (gammal) {
+      if (mangd) gammal.m = mangd;      /* nyaste skalningen vinner */
+      sparaInkop(l);
+      uppdateraBadge();
+      return false;                     /* fanns redan – inte "ny" */
+    }
+    l.unshift({ n: String(namn).slice(0, 60), m: mangd ? String(mangd).slice(0, 24) : '', d: new Date().toISOString().slice(0, 10), klar: false });
+    sparaInkop(l);
+    uppdateraBadge();
+    return true;
+  }
+  window.__MK_INKOP = { laggTill: laggTill, visa: visaLista, skrivUt: skrivUt, las: lasInkop };
   function rentNamn(td) {
     /* bara själva varan: text före parentes/komma/tankstreck */
     return cellText(td).split(/[(,–—]| - /)[0].trim().slice(0, 60);
@@ -125,6 +147,7 @@
         '<input type="checkbox" data-ix="' + ix + '" ' + (p.klar ? 'checked' : '') + ' style="width:19px;height:19px;">' +
         '<span style="flex:1;font-size:.92rem;' + (p.klar ? 'text-decoration:line-through;opacity:.55;' : '') + '">' +
         String(p.n).replace(/</g, '&lt;') + '</span>' +
+        (p.m ? '<span style="color:#8a7f6f;font-size:.82rem;white-space:nowrap;">' + String(p.m).replace(/</g, '&lt;') + '</span>' : '') +
         '<button type="button" data-bort="' + ix + '" title="Ta bort" style="border:none;background:none;color:#c0392b;font-size:1rem;cursor:pointer;">🗑️</button></label>';
     }).join('') : '<p style="color:#7f8c8d;font-size:.9rem;">Listan är tom. Tryck 🛒 vid en ingrediens för att lägga till.</p>';
     bg.innerHTML = '<div style="background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;max-height:80vh;overflow:auto;">' +

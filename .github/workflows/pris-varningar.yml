@@ -1,0 +1,38 @@
+# ============================================================
+# PLATS: /.github/workflows/pris-varningar.yml
+# 💰 PRIS-VARNINGSROBOTEN (pris-varningar.py)
+# Läser prishistoriken (självläkningens steg 23) + receptens
+# ingrediensabeller → flaggar recept vars kostnad/portion hoppat
+# ≥10 % (json/prisvarningar.json – robotägd). Syns i 🩺 status.html.
+# Körs på push + nattligt + manuellt.
+# ============================================================
+name: Pris-varningsroboten (kostnad/portion)
+
+on:
+  push: {}
+  schedule:
+    - cron: '25 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  pris:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Räkna prisvarningar ur prishistoriken
+        run: python3 .github/workflows/pris-varningar.py
+      - name: Committa
+        run: |
+          git config user.name  "Pris-varningsroboten"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/prisvarningar.json
+          if git diff --cached --quiet; then
+            echo "Inga nya prisvarningar – inget att committa."
+          else
+            git commit -m "💰 Pris-varningsroboten: recept med kostnadsuppdrag flaggade"
+            git pull --rebase origin main
+            git push
+          fi

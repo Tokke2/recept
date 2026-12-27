@@ -1,6 +1,6 @@
 {
  "_plats": "/backup/databas/MANIFEST.json (BACKUPROBOTEN – rullande backup av json/, fylls på: samma vägar skrivs över, inga nya daterade arkiv)",
- "antal": 47,
+ "antal": 48,
  "filer": [
   {
    "byte": 2101,
@@ -38,9 +38,9 @@
    "sha256": "fa4d192db5483fa2a1b25de47667072336520a0549a3a33a6692de7893210043"
   },
   {
-   "byte": 171,
+   "byte": 11391,
    "fil": "galleri.json",
-   "sha256": "0dd043736d5d7b9f4f2f132cb221304f2ef8297b838203fe373ea44af0c53b61"
+   "sha256": "b20744746b45f200e477b4d079925b057605a5b4cf0053aa0cc6fbc29dd4c6ec"
   },
   {
    "byte": 3105,
@@ -193,6 +193,11 @@
    "sha256": "9e8a415213aa741432f97eba67405b6ad639389fe3f2559e5b369513ad786275"
   },
   {
+   "byte": 454,
+   "fil": "prisvarningar.json",
+   "sha256": "b39d30b56038b3ccea5a8a8d2ad0266cd70b77da202d6cfc37fe13f4fee92768"
+  },
+  {
    "byte": 2570,
    "fil": "radio.json",
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
@@ -205,7 +210,7 @@
   {
    "byte": 12748,
    "fil": "recept-ingredienser.json",
-   "sha256": "0f3b07caad1985cb744f675366259fcf80bec21a14612873c9e097983530895a"
+   "sha256": "13625f27534725ad927825c50f34553ace49c0dcb112e5be3dc1abb99458655e"
   },
   {
    "byte": 642,
@@ -239,5 +244,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1413798
+ "totalt_byte": 1425472
 }
