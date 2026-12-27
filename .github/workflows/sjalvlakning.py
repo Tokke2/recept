@@ -1108,9 +1108,10 @@ def steg16_programvakten(maskiner):
         if 'STUB - receptet har flyttat' in html[:500]:
             continue
         mm = _re.search(r'name="recept:maskiner" content="([^"]*)"', html)
-        if not mm:
+        mm2 = _re.search(r'name="recept:maskinalt" content="([^"]*)"', html)
+        if not mm and not mm2:
             continue
-        meta = mm.group(1)
+        meta = (mm.group(1) if mm else '') + '|' + (mm2.group(1) if mm2 else '')
         for seg in meta.split('|'):
             seg_l = seg.lower()
             for mnamn, pnamn in sparr:

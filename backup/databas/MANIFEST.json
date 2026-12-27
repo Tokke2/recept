@@ -198,14 +198,14 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 9519,
+   "byte": 9499,
    "fil": "recept-index.json",
-   "sha256": "5c541df46b268bd8e4eed5f51fb50711a41ac20d4767284786594ba942a92db7"
+   "sha256": "7f29ea9e66c7b758fb20554a8c478890a6cda80dd5cd0e2f389c06115e4f1694"
   },
   {
    "byte": 12748,
    "fil": "recept-ingredienser.json",
-   "sha256": "b19906e6e39e3c26eceb2f063a05e21438b0feb67049793a695743bd633ea30c"
+   "sha256": "0f3b07caad1985cb744f675366259fcf80bec21a14612873c9e097983530895a"
   },
   {
    "byte": 642,
@@ -239,5 +239,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1413818
+ "totalt_byte": 1413798
 }
