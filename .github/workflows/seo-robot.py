@@ -338,6 +338,11 @@ def injecera_schema():
         m = re.search(r'<meta name="recept:namn" content="([^"]+)"', s)
         region = (MARKER + '\n' + _ld(d) + '\n'
                   + _ld(_breadcrumb(rel, m.group(1) if m else rel)))
+        # 🔗 CANONICAL (förslag 2026-12-26): recepten saknade canonical –
+        # roboten äger blocket och sätter den idempotent varje körning
+        if 'rel="canonical"' not in s:
+            region += '\n<link rel="canonical" href="' + BAS + '/'.join(
+                quote(x) for x in rel.split('/')) + '">' 
         fq = _faq_schema(s)   # ❓ FAQPage om receptet har synliga vanliga frågor
         if fq:
             region += '\n' + _ld(fq)
@@ -427,6 +432,21 @@ def skriv_llms():
     return len(rec), len(mask)
 
 
+def synka_index_raknare(n_rec, n_mask):
+    """🧮 FAQ-SIFFRORNA PÅ STARTSIDAN HÅLLS ALLTID RÄTT (förslag
+    2026-12-26: FAQ:sade "44 recept" men det är 42). Alla
+    "N maskiner" och "N recept" i index.html synkas mot verkligheten
+    varje körning – aldrig fel igen när recept 43 landar."""
+    ix = os.path.join(ROT, 'index.html')
+    s = open(ix, encoding='utf-8').read()
+    ny = re.sub(r'\d+( maskiner\b)', str(n_mask) + r'\1', s)
+    ny = re.sub(r'\d+( recept\b)', str(n_rec) + r'\1', ny)
+    if ny != s:
+        open(ix, 'w', encoding='utf-8').write(ny)
+        return True
+    return False
+
+
 def kör():
     ändrade = injecera_schema()
     # WebSite + Organization på startsidan (markerat block – idempotent)
@@ -441,9 +461,11 @@ def kör():
     index_fixad = _satt_block(ROT, 'index.html',
                               '<!-- SEO-JSON-LD auto av seo-robot.py -->\n' + block)
     n_rec, n_mask = skriv_llms()
+    raknare = synka_index_raknare(n_rec, n_mask)
     print('🔍 SEO-roboten: schema i %d recept · WebSite-schema på index: %s · '
-          'llms-full (%d recept, %d maskiner)'
-          % (ändrade, 'uppdaterad' if index_fixad else 'orörd', n_rec, n_mask))
+          'llms-full (%d recept, %d maskiner) · FAQ-siffror: %s'
+          % (ändrade, 'uppdaterad' if index_fixad else 'orörd', n_rec, n_mask,
+             'synkade' if raknare else 'rätta redan'))
     return ändrade
 
 

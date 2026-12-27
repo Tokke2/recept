@@ -66,7 +66,7 @@ krav('tomt/ogiltigt fält → borttagning + "programmets tid gäller"',
 
 # sw
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad (>= v311)', bool(re.search(r'maskinkok-v(311|[4-9][0-9]{2})', sw)))
+krav('sw bumpad (>= v311)', bool(re.search(r'maskinkok-v(311|31[2-9]|3[2-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:
