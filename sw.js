@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v318';   /* ⏱️ testade tider sätts ENDAST i adminpanelen (json/kocktider.json) – kockläget visar "Testad tid" eller "Ej testad än" */
+const VERSION = 'maskinkok-v319';   /* 📥 recept-inlämningar: besökarrecept i testkö (forslag.html flik) – publiceras först efter provlagat */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder

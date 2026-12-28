@@ -110,6 +110,14 @@
   <p>Har du en idé på en ny funktion, ett recept eller en förbättring? Skicka in den här – och rösta på andras förslag! De populäraste byggs först.</p>
 </header>
 
+<!-- 🍳 FLIKAR (ägarorder 2026-12-27): förslag ELLER skicka in recept -->
+<div style="display:flex;gap:8px;margin-bottom:14px;">
+  <button id="tabForslag" class="btn sec" style="margin-top:0;" onclick="visaReceptFlik(false)">💡 Förslag</button>
+  <button id="tabRecept" class="btn sec" style="margin-top:0;opacity:.75;" onclick="visaReceptFlik(true)">🍳 Skicka in recept</button>
+</div>
+
+<div id="flikIde">
+
 <div class="card">
   <h2>✍️ Skicka in ett förslag</h2>
   <input type="text" id="fTitel" placeholder="Kort rubrik, t.ex. 'Veckomeny-planerare' eller 'Timer-ljud i kockläget'..." maxlength="100">
@@ -124,6 +132,33 @@
   <div id="ideaList"><div class="loading">⏳ Hämtar förslag...</div></div>
 </div>
 
+</div>
+
+<div id="flikRecept" style="display:none;">
+
+<div class="card">
+  <h2>🍳 Skicka in ditt eget recept</h2>
+  <p style="color:var(--muted);font-size:.85rem;">Ditt recept går till sajtens ägare och <b>provlagas &amp; testas i köket först</b> – håller det måttet publiceras det på sajten. Skriv ingredienser och steg <b>en per rad</b>.</p>
+  <input type="text" id="fRNamn" placeholder="Receptets namn, t.ex. 'Snabba grytbullar i airfryer'" maxlength="90" style="margin-top:10px;">
+  <input type="text" id="fRMaskin" placeholder="Vilken maskin + program/tid, t.ex. 'Ninja AF500EUCP · Airfry 180 °C, 10–12 min'" maxlength="140" style="margin-top:10px;">
+  <select id="fRKat" style="width:100%;padding:12px 14px;border:2px solid #e8e2d8;border-radius:10px;font-size:.95rem;font-family:inherit;margin-top:10px;background:#fff;">
+    <option value="ovrigt">Kategori (önskan)…</option>
+  </select>
+  <textarea id="fRIng" placeholder="Ingredienser – en per rad, t.ex.&#10;5 dl vetemjöl&#10;2 dl mjölk&#10;50 g smör"></textarea>
+  <textarea id="fRSteg" placeholder="Så gör du – ett steg per rad, t.ex.&#10;Blanda allt i en skål&#10;Rulla bollar&#10;Ställ in 180 °C i 10–12 min"></textarea>
+  <textarea id="fRTips" placeholder="Tips &amp; varianter (valfritt) – t.ex. 'Serveras med kanel, funkar också i ugn 200 °C'" style="min-height:70px;"></textarea>
+  <input type="text" id="fRVem" placeholder="Ditt namn/alias (valfritt – syns i tack-raden om receptet publiceras)" maxlength="40" style="margin-top:10px;">
+  <label style="display:flex;align-items:center;gap:9px;margin-top:12px;font-size:.9rem;cursor:pointer;">
+    <input type="checkbox" id="fRTest" style="width:19px;height:19px;accent-color:#27ae60;">
+    <span>Jag har <b>provlagat</b> receptet själv – det funkar med maskinen jag skrivit</span>
+  </label>
+  <button class="btn" onclick="skickaRecept()">📤 Skicka receptet till testkön</button>
+  <button class="btn sec" onclick="skickaReceptGithub()" style="opacity:.85;">📄 Skicka via GitHub-ärende</button>
+  <div class="hint" id="receptHint">💡 Receptet mailas direkt till sajtens ägaren – inget konto behövs. Det ligger sedan i testkön tills det provlagats &amp; testats; först därefter publiceras det på sajten. 🧪→📣</div>
+</div>
+
+</div>
+
 <footer>Förslagen lagras som GitHub Issues på Tokke2/recept · rösterna räknas via Abacus</footer>
 
 <script>
@@ -131,12 +166,133 @@
    FÖRSLAGSLÅDAN
    · Förslag = GitHub Issues (öppna/stängda) – gratis, publikt
    · Inskick via förifylld GitHub-issue-länk (kräver GH-konto)
-   · Röster 👍 = Abacus-räknare (samma tjänst som receptbetygen),
+   · Roster 👍 = Abacus-räknare (samma tjänst som receptbetygen),
      en röst per webbläsare (localStorage)
    ============================================================ */
 const REPO = 'Tokke2/recept';
 const API = 'https://abacus.jasoncameron.dev';
 const NS = 'mitt-maskinkok-tokke2';
+
+/* 🍳 RECEPT-FLIKEN (ägarorder 2026-12-27: "Flik där användare kan skicka
+   in sina egna recept till admin panelen, som ska testas innan dom
+   publiceras") – inskick landar i ägarens adminpanel (roboten arkiverar
+   GitHub-ärendena i json/recept-inlamningar.json) och publiceras först
+   NÄR ägaren provlagat & testat dem. */
+const KATEGORIER = ['bakning', 'brod', 'deg', 'efterratt', 'glass', 'husdjur', 'ovrigt', 'saft', 'sas', 'snacks', 'sylt', 'tillbehor', 'varmratt'];
+function visaReceptFlik(ja) {
+  document.getElementById('flikIde').style.display = ja ? 'none' : '';
+  document.getElementById('flikRecept').style.display = ja ? '' : 'none';
+  document.getElementById('tabForslag').classList.toggle('on', !ja);
+  document.getElementById('tabRecept').classList.toggle('on', !!ja);
+  try { localStorage.setItem('mk-forslag-flik', ja ? 'recept' : 'ide'); } catch (e) {}
+}
+function receptStatus(txt, farg) {
+  const el = document.getElementById('receptHint');
+  if (el) { el.innerHTML = txt; el.style.color = farg || ''; }
+}
+function receptBody() {
+  const g = id => (document.getElementById(id) || {}).value || '';
+  const rader = id => g(id).split('\n').map(x => x.replace(/^[\s\-\d.]*\s*/, '').trim()).filter(Boolean);
+  const kat = g('fRKat');
+  return {
+    namn: g('fRNamn').trim(),
+    maskin: g('fRMaskin').trim(),
+    kategori: KATEGORIER.indexOf(kat) !== -1 ? kat : 'ovrigt',
+    vem: g('fRVem').trim() || '(okänd besökare)',
+    ingredienser: rader('fRIng'),
+    steg: rader('fRSteg'),
+    tips: g('fRTips').trim()
+  };
+}
+function receptText(r, kalla) {
+  return '### 📥 Recept-inlämning\n\n' +
+    '**Recept:** ' + r.namn + '\n' +
+    '**Maskin:** ' + (r.maskin || '(ingen angiven)') + '\n' +
+    '**Kategori (önskan):** ' + r.kategori + '\n' +
+    '**Inskickat av:** ' + r.vem + '\n\n' +
+    '**Ingredienser:**\n```\n' + r.ingredienser.join('\n') + '\n```\n\n' +
+    '**Så gör du:**\n```\n' + r.steg.join('\n') + '\n```\n\n' +
+    '**Tips:**\n\n' + (r.tips || '(inga tips)') + '\n\n' +
+    '---\n' + kalla + ' på tokke2.github.io/recept · ' + new Date().toISOString().slice(0, 10);
+}
+function valideraRecept(r) {
+  if (!r.namn) return '⚠️ Skriv receptets namn först!';
+  if (r.ingredienser.length < 2) return '⚠️ Skriv minst två ingredienser (en per rad)!';
+  if (r.steg.length < 2) return '⚠️ Skriv minst två steg (en per rad)!';
+  if (!document.getElementById('fRTest').checked) return '⚠️ Kryssa i att du provlagat receptet – vi publicerar bara testade recept!';
+  return '';
+}
+async function skickaRecept() {
+  const r = receptBody();
+  const fel = valideraRecept(r);
+  if (fel) { receptStatus(fel, '#c0392b'); return; }
+  const text = receptText(r, 'Skickat via Recept-fliken');
+  const namn = r.namn;
+
+  /* --- 📧 WEB3FORMS: mailas direkt till ägaren (inget konto behövs) --- */
+  if (CFG.metod === 'web3forms') {
+    receptStatus('⏳ Skickar receptet…', '');
+    try {
+      const resp = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: String(CFG.web3forms_nyckel).trim(),
+          subject: '📥 Recept-inlämning: ' + namn,
+          from_name: 'Recept-inlämningar – Mitt Maskinkök',
+          namn: namn,
+          message: text
+        })
+      });
+      const d = await resp.json();
+      if (d && d.success) {
+        document.getElementById('fRNamn').value = '';
+        document.getElementById('fRMaskin').value = '';
+        document.getElementById('fRIng').value = '';
+        document.getElementById('fRSteg').value = '';
+        document.getElementById('fRTips').value = '';
+        document.getElementById('fRTest').checked = false;
+        receptStatus('🎉 Tack! Receptet är skickat till sajtens ägaren – det <b>testas i köket</b> först, publiceras det sedan på sajten om det håller måttet. 🍳', '#27ae60');
+        return;
+      }
+      throw new Error((d && d.message) || 'okänt svar');
+    } catch (e) {
+      receptStatus('⚠️ Mailet gick inte fram (' + e.message + ') – prova GitHub-knappen i stället.', '#c0392b');
+      return;
+    }
+  }
+
+  /* --- GITHUB-ÄRENDE: roboten arkiverar det direkt i adminpanelen --- */
+  const url = 'https://github.com/' + REPO + '/issues/new' +
+    '?title=' + encodeURIComponent('🍳 Recept: ' + namn) +
+    '&body=' + encodeURIComponent(text) +
+    '&labels=' + encodeURIComponent('recept-inlamning');
+  window.open(url, '_blank', 'noopener');
+  receptStatus('📄 GitHub öppnas med allt förifyllt – skicka ärendet så hamnar receptet direkt i ägarens testkö! (gratis konto krävs)', '');
+}
+/* GitHub-knappen: öppnar alltid ärendet (roboten arkiverar det automatiskt
+   i adminpanelens testkö – även när mailet redan skickats) */
+function skickaReceptGithub() {
+  const r = receptBody();
+  const fel = valideraRecept(r);
+  if (fel) { receptStatus(fel, '#c0392b'); return; }
+  const url = 'https://github.com/' + REPO + '/issues/new' +
+    '?title=' + encodeURIComponent('🍳 Recept: ' + r.namn) +
+    '&body=' + encodeURIComponent(receptText(r, 'Skickat via Recept-fliken (GitHub-ärende)')) +
+    '&labels=' + encodeURIComponent('recept-inlamning');
+  window.open(url, '_blank', 'noopener');
+  receptStatus('📄 GitHub öppnas med allt förifyllt – skicka ärendet så hamnar receptet direkt i ägarens testkö! (gratis konto krävs)', '');
+}
+/* flikvalet sparas per webbläsare */
+(function () {
+  const sel = document.getElementById('fRKat');
+  KATEGORIER.forEach(k => {
+    const o = document.createElement('option');
+    o.value = k; o.textContent = k;
+    sel.appendChild(o);
+  });
+  try { if (localStorage.getItem('mk-forslag-flik') === 'recept') visaReceptFlik(true); } catch (e) {}
+})();
 
 /* ============================================================
    INSKICKSMETOD – styrs centralt av json/forslag.json:

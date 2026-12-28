@@ -1,0 +1,66 @@
+# ============================================================
+# PLATS: /.github/workflows/recept-inlamning.yml
+# 📥 RECEPT-INLÄMNINGSROBOTEN (recept-inlamning.py)
+# Besökarnas recept (fliken "🍳 Skicka in recept" på forslag.html,
+# GitHub-ärenden med markören "### 📥 Recept-inlämning") arkiveras
+# i json/recept-inlamningar.json med status "ny" (= 🧪 Ej testad).
+# Adminpanelen (📥-fliken) visar testkön – publiceras ENDAST efter
+# att ägaren provlagat & markerat ✅ Testad. Körs när ett issue
+# öppnas + manuellt.
+# ============================================================
+name: Recept-inlamningen (besokarares recept)
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue-nummer att arkivera (tomt = bara kolla)'
+        required: false
+        default: ''
+
+permissions:
+  issues: write
+  contents: write
+
+jobs:
+  arkivera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arkivera recept-inlämningen i testkön
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: |
+          python3 .github/workflows/recept-inlamning.py
+          if [ -n "${{ github.event.inputs.issue }}" ]; then
+            python3 - <<'PY'
+            import os, subprocess, sys
+            sys.path.insert(0, '.github/workflows')
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('ri', '.github/workflows/recept-inlamning.py')
+            ri = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(ri)
+            nr = int('${{ github.event.inputs.issue }}')
+            out = subprocess.run(['gh', 'issue', 'view', str(nr), '--json', 'title,body'],
+                                 capture_output=True, text=True).stdout
+            import json as j
+            d = j.loads(out)
+            st, _ = ri.process_issue(nr, d.get('title', ''), d.get('body', ''))
+            print('Issue #%s: %s' % (nr, st))
+            PY
+          fi
+      - name: Committa
+        run: |
+          git config user.name  "Recept-inlamningen"
+          git config user.email "actions@users.noreply.github.com"
+          git add json/recept-inlamningar.json
+          if git diff --cached --quiet; then
+            echo "Ingen ny inlämning – inget att committa."
+          else
+            git commit -m "📥 Recept-inlämning i testkön (besökarens recept, ej testad än)"
+            git pull --rebase origin main
+            git push
+          fi
