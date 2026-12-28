@@ -12,7 +12,8 @@ function krav(namn, ok, extra) {
   if (!ok) FEL++;
 }
 
-async function oppnaPaaRecept(relFil) {
+async function oppnaPaaRecept(relFil, opt) {
+  opt = opt || {};
   const html = fs.readFileSync(path.join(ROT, relFil), 'utf8');
   const dom = new JSDOM(html, {
     url: 'https://tokke2.github.io/recept/' + relFil.replace(/^\//, '') + '?kock=1',
@@ -22,6 +23,14 @@ async function oppnaPaaRecept(relFil) {
   const w = dom.window;
   let loadFel = null;
   const js = fs.readFileSync(path.join(ROT, 'assets/recept.js'), 'utf8');
+  if (opt.mockFetch) {
+    const orig = w.fetch;
+    w.fetch = function (u) {
+      const m = opt.mockFetch(u);
+      if (m) return Promise.resolve(m);
+      return orig ? orig.call(w, u) : new Promise(function () {});
+    };
+  }
   try { w.eval(js); } catch (e) { loadFel = e; }
   await new Promise(r => setTimeout(r, 700));
   const ov = [...w.document.body.children].find(el =>
@@ -76,9 +85,11 @@ async function oppnaPaaRecept(relFil) {
     krav('STEG 2 i listan = Ingredienser med kryssfunktion (.cmMatt + .cmInkop)',
       !!kort[1] && kort[1].querySelector('.cmMatt') && kort[1].querySelector('.cmInkop'),
       kort[1] ? kort[1].textContent.slice(0, 80) : 'inget kort 2');
-    krav('ENDAST EN tid-räd i steg 1 (väggen av fält per maskin borta)',
-      a.ov.querySelectorAll('.cmKockTid').length === 1,
-      a.ov.querySelectorAll('.cmKockTid').length + ' fält');
+    krav('INGEN tidinmatning i kockläget (endast admin ska kunna ange tid)',
+      a.ov.querySelectorAll('.cmKockTid').length === 0,
+      a.ov.querySelectorAll('.cmKockTid').length + ' fält kvar');
+    krav('STEG 1: "🧪 Ej testad än" när ingen testad tid finns (ägarorder 2026-12-27)',
+      a.ov.textContent.indexOf('Ej testad än') !== -1);
   }
 
   // --- pizzadegen (skärmdump 2026-12-27: "30 h" + KLAIF dubbelt) ---
@@ -92,9 +103,28 @@ async function oppnaPaaRecept(relFil) {
       msk.filter(n => n.indexOf('KLAIF') !== -1).length === 1 &&
       msk.some(n => n.indexOf('Clatronic BBA 3774') !== -1),
       JSON.stringify(msk));
-    const falt = [...p.ov.querySelectorAll('.cmKockTid')].map(x => x.getAttribute('data-m'));
-    krav('pizzadeg: inget tid-fält med maskinnamn "30 h"',
-      falt.every(m => !/\b30 h\b/.test(m)), JSON.stringify(falt));
+    krav('pizzadeg: "🧪 Ej testad än" på maskinstegen utan testad tid',
+      p.ov.querySelectorAll('.cmEjTestad').length >= 2,
+      p.ov.querySelectorAll('.cmEjTestad').length + ' noteringar');
+  }
+
+  // --- pizzadeg MED adminpanelens testade tid (json/kocktider.json) ---
+  const pt = await oppnaPaaRecept('recept/deg/pizzadeg-bakmaskin-4x250g.html', {
+    mockFetch: u => /kocktider\.json/.test(u)
+      ? { ok: true, json: () => Promise.resolve({ tider: { 'pizzadeg-bakmaskin-4x250g.html': { 'klaif pizzaugn': 3 } } }) }
+      : null
+  });
+  {
+    krav('admin-tid: "⏱️ Testad tid: 3 min" i KLAIF-steget (ur json/kocktider.json)',
+      [...pt.ov.querySelectorAll('.cmEgenTid')].filter(x => x.textContent.indexOf('Testad tid: 3 min') !== -1).length === 3,
+      pt.ov.querySelectorAll('.cmEgenTid').length + ' chips');
+    krav('admin-tid: ▶ Starta-timern = 3 min (data-sec=180)',
+      !!pt.ov.querySelector('.cmEgenTid .cmTid[data-sec="180"]'));
+    krav('admin-tid: Clatronic-steget står fortfarande "Ej testad än"',
+      pt.ov.querySelectorAll('.cmEjTestad').length >= 2,
+      pt.ov.querySelectorAll('.cmEjTestad').length + ' noteringar');
+    krav('admin-tid: fortfarande INGEN tidinmatning i kockläget',
+      pt.ov.querySelectorAll('.cmKockTid').length === 0);
   }
 
   // --- timers överlever omstart: mk-timers i lagringen → banner vid load ---

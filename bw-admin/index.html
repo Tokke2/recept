@@ -116,6 +116,7 @@
   <button data-flik="shorts">🎬 Shorts</button>
   <button data-flik="merch">🛍️ Merch</button>
   <button data-flik="inkorg">📬 Inkorg</button>
+  <button data-flik="tider">⏱️ Tider</button>
   <button data-flik="statistik">📊 Statistik</button>
   <button data-flik="install">⚙️ Inställningar</button>
 </div>
@@ -296,6 +297,25 @@
   <div class="card" style="--tc:var(--line);">
     <h2>Arkiverade meddelanden</h2>
     <div class="lista" id="ik-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= ⏱️ TESTADE TIDER (ägarorder 2026-12-27) ================= -->
+<section class="panel" id="panel-tider">
+  <div class="card" style="--tc:var(--gron);">
+    <h2>⏱️ Testade tider per maskin <span class="mini">→ kockläget visar "⏱️ Testad tid" när den finns, annars "🧪 Ej testad än"</span></h2>
+    <p class="mini">Välj recept → skriv in <b>minuter</b> för varje maskin du <b>provlagat</b> receptet med → 📤 Spara.
+    Tiden syns sedan i kockläget på ALLA enheter ("⏱️ Testad tid: X min" med ▶-timer i maskinstegen).
+    Lämna tomt eller skriv 0 = ej testad (raden tas bort). Kockläget har <b>ingen</b> tidinmatning längre – endast här.</p>
+    <label for="tid-recept">Recept</label>
+    <select id="tid-recept"><option value="">Välj recept…</option></select>
+    <div id="tid-maskiner" class="mini" style="margin:10px 0;">Välj recept först.</div>
+    <button class="knapp" id="tid-spara">📤 Spara testade tider</button>
+    <div class="status" id="tid-status"></div>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>Sparade recept med testade tider</h2>
+    <div class="lista" id="tid-lista"><span class="mini">Laddar…</span></div>
   </div>
 </section>
 
@@ -1314,6 +1334,115 @@ if ('serviceWorker' in navigator) {
   if (kn) kn.addEventListener('click', prisgrafInit, { once: true });
   var p = document.getElementById('panel-statistik');
   if (p && p.classList.contains('on')) prisgrafInit();
+
+  /* ============================================================
+     ⏱️ TESTADE TIDER (ägarorder 2026-12-27: "Ej kunna ange tid på
+     steg 1, endast admin ska kunna göra det, ska endast visas om
+     det finns – annars stå att det ej är testat än"): ENDAST här
+     sätts tiderna (json/kocktider.json, committas till repot).
+     Kockläget läser dem och visar "⏱️ Testad tid: X min" när den
+     finns – annars "🧪 Ej testad än". Nycklar: receptfilnamn →
+     maskin (gemener) → minuter.
+     ============================================================ */
+  var KT_FIL = 'json/kocktider.json';
+  var ktData = { tider: {} };
+  var ktValdFil = '';
+  function ktNyckel(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function ktMetaMaskiner(html) {
+    var ut = [], sedda = {};
+    function laggtill(n) {
+      var k = ktNyckel(n);
+      if (!n || !k || sedda[k]) return;
+      sedda[k] = true; ut.push(n);
+    }
+    ['recept:maskiner', 'recept:maskinalt'].forEach(function (meta) {
+      var m = html.match(new RegExp('<meta name="' + meta + '" content="([^"]+)"'));
+      if (!m) return;
+      m[1].split(' | ').forEach(function (seg) {
+        seg = seg.trim().replace(/^Alternativ:\s*/i, '');
+        var i = seg.indexOf('·');
+        if (i < 0) return;
+        var namn = seg.slice(0, i).trim().replace(/^(?:Steg \d+|[^·:]+):\s*/, '').replace(/^[^a-zA-ZåäöÅÄÖ0-9]+/, '').trim();
+        if (namn && namn.length < 60) laggtill(namn);
+      });
+    });
+    return ut;
+  }
+  (async function ktInit() {
+    ktData = await lasJson('../' + KT_FIL, { tider: {} });
+    if (!ktData || !ktData.tider) ktData = { tider: {} };
+    var idx = await lasJson('../json/recept-index.json', { recept: [] });
+    var sel = document.getElementById('tid-recept');
+    sel.innerHTML = '<option value="">Välj recept…</option>' + (idx.recept || []).map(function (r) {
+      return '<option value="' + esc(r.fil) + '">' + esc((r.namn || r.fil)) + '</option>';
+    }).join('');
+    sel.onchange = ktVisa;
+    ktVisaLista();
+  })();
+  async function ktVisa() {
+    ktValdFil = document.getElementById('tid-recept').value;
+    var ruta = document.getElementById('tid-maskiner');
+    if (!ktValdFil) { ruta.innerHTML = 'Välj recept först.'; return; }
+    ruta.innerHTML = '<span class="mini">Laddar receptet…</span>';
+    var html = '';
+    try {
+      var r = await fetch('../recept/' + ktValdFil.split('/').map(encodeURIComponent).join('/') + '?x=' + Date.now(), { cache: 'no-store' });
+      html = await r.text();
+    } catch (e) {}
+    var namn = ktMetaMaskiner(html);
+    var egna = ktData.tider[ktValdFil.split('/').pop()] || {};
+    ruta.innerHTML = namn.length ? namn.map(function (m) {
+      var k = ktNyckel(m);
+      var v = egna[k] || '';
+      return '<label style="display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem;">' +
+        '<span style="flex:1;">🔧 ' + esc(m) + '</span>' +
+        '<input type="number" class="tid-min" data-m="' + esc(k) + '" min="0" max="1440" inputmode="numeric" value="' + esc(String(v)) + '"' +
+        ' placeholder="ej testad" style="width:90px;padding:9px 10px;border:2px solid #e0d9cd;border-radius:10px;font-size:.92rem;font-family:inherit;text-align:center;">' +
+        '<span class="mini">min</span></label>';
+    }).join('') : '<span class="mini">Inga maskiner i receptets meta (recept:maskiner / recept:maskinalt).</span>';
+  }
+  function ktVisaLista() {
+    var rutor = Object.keys(ktData.tider || {});
+    document.getElementById('tid-lista').innerHTML = rutor.length ? rutor.map(function (f) {
+      var t = ktData.tider[f];
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:.9rem;">' +
+        '<span>📄 ' + esc(f) + '</span><span class="mini">' + esc(Object.keys(t).map(function (k) { return k + ': ' + t[k] + ' min'; }).join(' · ')) + '</span>' +
+        '<button type="button" data-tidbort="' + esc(f) + '" class="mini" style="border:1.5px solid var(--rod);color:var(--rod);background:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;">🗑️</button></div>';
+    }).join('') : '<span class="mini">Inga testade tider sparade än.</span>';
+    document.querySelectorAll('[data-tidbort]').forEach(function (b) {
+      b.onclick = async function () {
+        var f = b.getAttribute('data-tidbort');
+        if (!confirm('Ta bort alla testade tider för ' + f + '?')) return;
+        delete ktData.tider[f];
+        var dok = ktDok();
+        var r = await S.save(KT_FIL, JSON.stringify(dok, null, 1), '⏱️ Adminpanelen: testade tider borttagna för ' + f);
+        if (r.ok) { sattStatus('tid-status', '✅ Tiderna för ' + f + ' borttagna.', true); ktVisaLista(); }
+        else sattStatus('tid-status', '❌ ' + (r.error || 'Kunde inte spara'), false);
+      };
+    });
+  }
+  function ktDok() {
+    ktData.uppdaterad = idag();
+    return { _plats: '/json/kocktider.json  (ÄGARENS TESTADE tider per recept+maskin – sätts ENDAST i adminpanelens ⏱️-flik; kockläget visar tiden bara när den finns, annars "🧪 Ej testad än")', uppdaterad: ktData.uppdaterad, tider: ktData.tider };
+  }
+  document.getElementById('tid-spara').onclick = async function () {
+    if (!ktValdFil) { sattStatus('tid-status', 'Välj ett recept först.', false); return; }
+    var knapp = this; knapp.disabled = true;
+    var filnamn = ktValdFil.split('/').pop();
+    var egna = ktData.tider[filnamn] || {};
+    document.querySelectorAll('#tid-maskiner .tid-min').forEach(function (inp) {
+      var k = inp.getAttribute('data-m');
+      var v = parseInt(inp.value, 10);
+      if (v > 0 && v <= 1440) egna[k] = v;
+      else delete egna[k];   /* tomt/0 = ej testad → raden försvinner */
+    });
+    if (Object.keys(egna).length) ktData.tider[filnamn] = egna;
+    else delete ktData.tider[filnamn];
+    var r = await S.save(KT_FIL, JSON.stringify(ktDok(), null, 1), '⏱️ Adminpanelen: testade tider för ' + filnamn);
+    if (r.ok) { sattStatus('tid-status', '✅ Sparat! Kockläget visar tiderna när Pages byggt klart (~1–2 min).', true); ktVisaLista(); }
+    else sattStatus('tid-status', '❌ ' + (r.error || 'Kunde inte spara'), false);
+    knapp.disabled = false;
+  };
 })();
 </script>
 </body>
