@@ -131,27 +131,53 @@
      standardtid, men man kör ofta en annan (42 min i stället för 50).
      Tiden skrivs in i 🔧 STEG 1-raden i kockläget, sparas per recept +
      maskin och ger en grön "Din tid"-rad med ▶ Starta-timer i maskinstegen. */
+  /* 🧪 TESTADE TIDER (ägarorder 2026-12-27: "Ej kunna ange tid på steg 1,
+     endast admin ska kunna göra det, ska endast visas om det finns –
+     annars stå att det ej är testat än"): tiden per recept+maskin sätts
+     ENDAST i adminpanelen (json/kocktider.json, committas av ⏱️-fliken).
+     Kockläget visar tiden bara NÄR den finns – annars "🧪 Ej testad än".
+     gamla mk-kocktid-värden i localStorage läses endast som reserv så
+     ägarens egna tider från innan admin-fliken överlever (skrivs aldrig
+     härifrån längre). */
+  var KOCKTIDER = {};   /* maskinnyckel → minuter (ur adminpanelens databas) */
+  (function lasaKocktider() {
+    var fil = 'recept';
+    try { fil = decodeURIComponent(location.pathname.split('/').pop() || 'recept'); } catch (e0) {}
+    function app(d) {
+      try {
+        var t = (d && d.tider) || {};
+        KOCKTIDER = t[fil] || {};
+        if (overlay && steps[0] && steps[0].isMaskinval) { try { render(); } catch (e2) {} }
+      } catch (e1) {}
+    }
+    try {
+      fetch((window.__MK_ROT || '../') + 'json/kocktider.json?_=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(app).catch(function () {});
+    } catch (eF) {}
+  })();
+  /* ⚙️-stegrubrik → rent maskinnamn ("⚙️ Clatronic … · Program 8 · 1:30 h"
+     → "Clatronic BBA 3774"): ·-svansen FÖRE kolon-prefixet ("1:30 h"
+     klyvs aldrig på kolonet), inledande emoji + parenteser bort */
+  function stegRubrikMaskin(rubrik) {
+    return String(rubrik || '').replace(/\s*·[\s\S]*$/, '').replace(/^[^:]+:\s*/, '')
+      .replace(/\([^)]*\)/g, ' ').replace(/^[^a-zA-ZåäöÅÄÖ0-9]+/, '').replace(/\s+/g, ' ').trim();
+  }
   function kockTidNyckel(mnamn) {
     var fil = 'recept';
     try { fil = decodeURIComponent(location.pathname.split('/').pop() || 'recept'); } catch (e) {}
     return 'mk-kocktid:' + fil + ':' + String(mnamn || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
   function hamtaKockTid(mnamn) {
+    var k = String(mnamn || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    if (k && KOCKTIDER[k] > 0 && KOCKTIDER[k] <= 1440) return KOCKTIDER[k];   /* adminpanelen vinner */
     try { var v = parseInt(localStorage.getItem(kockTidNyckel(mnamn)), 10); return (v > 0 && v <= 1440) ? v : 0; } catch (e) { return 0; }
-  }
-  function sparaKockTid(mnamn, min) {
-    try {
-      if (min > 0) localStorage.setItem(kockTidNyckel(mnamn), String(min));
-      else localStorage.removeItem(kockTidNyckel(mnamn));
-    } catch (e2) {}
   }
   /* receptets maskiner (ur ⚙️-rubrikerna + meta-maskinerna) */
   /* 🐛 FIX 2026-12-27 (ägarens skärmdump: "🔧 30 h" + KLAIF dubbelt i
-     tid-listan): ·-svansen ("· Program 8 "Dough" · 1:30 h") strippas
-     FÖRE kolon-prefixet – annars klyvs "1:30 h" på kolonet till maskinen
-     "30 h". Inledande emoji (⚙️) strippas och dubletter räknas per
-     maskinNyckel ("⚙️ KLAIF Pizzaugn" ≡ "KLAIF Pizzaugn") – meta-namnen
-     (de renaste) får företräde. */
+     tid-listan): stegrubriken städas via stegRubrikMaskin (·-svansen
+     FÖRE kolon-prefixet, emoji bort) och dubletter räknas per
+     maskinNyckel – meta-namnen (de renaste) får företräde. */
   function receptMaskiner() {
     var ut = [], nycklar = {};
     function laggTill(namn) {
@@ -164,7 +190,7 @@
       laggTill(p.namn);
     });
     steps.forEach(function (st) {
-      var m = String(st.maskin || '').replace(/\s*·[\s\S]*$/, '').replace(/^[^:]+:\s*/, '').replace(/\([^)]*\)/g, ' ').replace(/^[^a-zA-ZåäöÅÄÖ0-9]+/, '').replace(/\s+/g, ' ').trim();
+      var m = stegRubrikMaskin(st.maskin);
       if (m && m.length < 60) laggTill(m);
     });
     return ut;
@@ -172,7 +198,7 @@
   /* matchar steg-maskinen till en maskin från receptMaskiner (första ordet: "tefal", "cosori") */
   function kockTidForSteg(maskinStr) {
     if (!maskinStr) return 0;   /* 🐛 steg utan ⚙️-rubrik har ingen .maskin */
-    var nk = maskinNyckel(maskinStr);
+    var nk = maskinNyckel(stegRubrikMaskin(maskinStr));   /* 🐛 rubriken städas först ("⚙️ KLAIF …" ≠ "klaif") */
     if (!nk) return 0;
     var m = receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === nk; })
       .filter(function (mn) { return hamtaKockTid(mn) > 0; })[0];
@@ -331,22 +357,26 @@
     function mskB(on) {
       return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;';
     }
-    function kockTidValdRad() {
+    /* ⏱️ Testad tid – READ-ONLY (ägarorder 2026-12-27: "Ej kunna ange tid
+       på steg 1, endast admin ska kunna göra det, ska endast visas om det
+       finns – annars stå att det ej är testat än"): inget fält här; tiden
+       sätts i adminpanelen (⏱️-fliken → json/kocktider.json). */
+    function kockTidStatusRad() {
       var m = (valdAlt ? valdAlt.namn : (MK_META.prim[0] ? MK_META.prim[0].namn : (receptMaskiner()[0] || '')));
       if (!m) return '';
       var gt = hamtaKockTid(m);
-      return '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap;">' +
-        '<span style="opacity:.8;">⏱️ Din tid för <b>' + escM(m) + '</b> (valfritt – ger en "▶ Din tid"-timer i maskinstegen):</span>' +
-        '<input type="number" class="cmKockTid" data-m="' + escM(m) + '" min="1" max="1440" inputmode="numeric"' + (gt ? ' value="' + gt + '"' : '') +
-        ' placeholder="standard" style="width:76px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;text-align:center;-webkit-appearance:none;appearance:none;">' +
-        '<span style="opacity:.7;">min</span></div>';
+      return '<div style="margin-top:10px;font-size:.85rem;">' +
+        (gt
+          ? '<span style="background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.6);border-radius:9px;padding:6px 12px;display:inline-block;">⏱️ Testad tid för <b>' + escM(m) + '</b>: <b>' + gt + ' min</b></span>'
+          : '<span style="opacity:.7;">🧪 Ej testad än – tiden sätts i adminpanelen när du provlagat receptet</span>') +
+        '</div>';
     }
     if (!MK_META.alt.length) {
       if (!MK_META.prim.length) {
         var rm = receptMaskiner();
-        return '<div style="font-size:.85rem;opacity:.8;">🔧 Maskin: <b>' + escM(rm.length ? rm.join(' + ') : 'enligt receptets steg') + '</b></div>' + kockTidValdRad();
+        return '<div style="font-size:.85rem;opacity:.8;">🔧 Maskin: <b>' + escM(rm.length ? rm.join(' + ') : 'enligt receptets steg') + '</b></div>' + kockTidStatusRad();
       }
-      return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>' + kockTidValdRad();
+      return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>' + kockTidStatusRad();
     }
     return '<div style="font-size:.85rem;opacity:.85;margin-bottom:2px;"><b>🔧 STEG 1:</b> Vilken maskin använder du?</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
@@ -357,7 +387,7 @@
         var on = valdAlt && valdAlt.namn === a.namn;
         return '<button class="cmMsk" data-m="' + escM(a.namn) + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
       }).join('') +
-      '</div>' + kockTidValdRad();
+      '</div>' + kockTidStatusRad();
   }
 
   /* ================== ÖPPNA/STÄNG ================== */
@@ -955,15 +985,18 @@
             vp2 = 'Du använder ' + valdAlt.namn + ': ' + valdAlt.info + '. ' + st2.plain;
             vs2 = '⚙️ ' + valdAlt.namn;
           }
-          /* ⏱️ EGEN TID PER MASKIN: "Din tid"-rad med ▶ Starta i de steg
-             som hör till maskinen (sparad tid vinner över programmets) */
+          /* ⏱️ TESTAD TID (ägarorder 2026-12-27): adminpanelens tid visas
+             i de steg som hör till maskinen NÄR den finns – annars står
+             "🧪 Ej testad än". Ingen tid kan anges här (endast admin). */
           var tidChip2 = '';
           var egen2 = kockTidForSteg(st2.maskin);
           if (egen2) {
-            var mNamn2 = (receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === maskinNyckel(String(st2.maskin || '')); })[0]) || String(st2.maskin || 'maskinen');
+            var mNamn2 = (receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === maskinNyckel(stegRubrikMaskin(String(st2.maskin || ''))); })[0]) || stegRubrikMaskin(String(st2.maskin || '')) || 'maskinen';
             tidChip2 = '<div class="cmEgenTid" style="background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.6);border-radius:10px;padding:8px 12px;font-size:.8em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
-              '<span>⏱️ <b>Din tid: ' + egen2 + ' min</b> · ' + escM(mNamn2) + '</span>' +
-              '<button class="cmTid" data-sec="' + (egen2 * 60) + '" data-label="Din tid ' + egen2 + ' min · ' + escM(mNamn2) + '" style="background:#27ae60;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font:inherit;flex:0 0 auto;">▶ Starta</button></div>';
+              '<span>⏱️ <b>Testad tid: ' + egen2 + ' min</b> · ' + escM(mNamn2) + '</span>' +
+              '<button class="cmTid" data-sec="' + (egen2 * 60) + '" data-label="Testad tid ' + egen2 + ' min · ' + escM(mNamn2) + '" style="background:#27ae60;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font:inherit;flex:0 0 auto;">▶ Starta</button></div>';
+          } else if (st2.maskin) {
+            tidChip2 = '<div class="cmEjTestad" style="opacity:.6;font-size:.75em;margin:0 0 10px;">🧪 Ej testad än (programmets tid kan behöva justeras)</div>';
           }
           /* ✅ CHECKLISTA "mätt upp" i ingrediens-steget (samma lager som
              röstbockningen + 🧾-panelen) */
@@ -1123,21 +1156,8 @@
     overlay.querySelectorAll('.cmT').forEach(function (b) {
       b.onclick = function () { startTimer(+b.dataset.s, b.dataset.l); };
     });
-    /* ⏱️ EGEN TID PER MASKIN: skriv minuter → sparas + listan målas om */
-    overlay.querySelectorAll('.cmKockTid').forEach(function (inp) {
-      inp.onchange = function () {
-        var m = inp.getAttribute('data-m') || '';
-        var v = parseInt(inp.value, 10);
-        if (!isNaN(v) && v > 0) {
-          sparaKockTid(m, v);
-          if (window.__MK_TOAST) window.__MK_TOAST('⏱️ Din tid för ' + m + ': ' + v + ' min – ▶ Starta finns i maskinstegen');
-        } else {
-          sparaKockTid(m, 0);
-          if (window.__MK_TOAST) window.__MK_TOAST('⏱️ Din tid för ' + m + ' borttagen – programmets tid gäller');
-        }
-        render();
-      };
-    });
+    /* ⏱️ Testade tider sätts ENDAST i adminpanelen (⏱️-fliken →
+       json/kocktider.json) – inget fält här (ägarorder 2026-12-27). */
     if (ingHTML) {
       overlay.querySelector('#cmIng').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'block'; };
       overlay.querySelector('#cmIngClose').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'none'; };

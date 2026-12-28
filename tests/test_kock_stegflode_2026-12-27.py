@@ -35,15 +35,18 @@ print('test_kock_stegflode_2026-12-27.py')
 rj = open('assets/recept.js', encoding='utf-8').read()
 
 # ---------- receptMaskiner: 30 h-buggen + dubbletten ----------
-krav('receptMaskiner: ·-svansen strippas FÖRE kolon-prefixet ("1:30 h" klyvs aldrig)',
-     "String(st.maskin || '').replace(/\\s*·[\\s\\S]*$/, '').replace(/^[^:]+:\\s*/, '')" in rj)
+# 🔄 2026-12-27 (kväll): städningen bor nu i stegRubrikMaskin (delad med kockTidForSteg)
+krav('receptMaskiner: ·-svansen strippas FÖRE kolon-prefixet (stegRubrikMaskin: "1:30 h" klyvs aldrig)',
+     'function stegRubrikMaskin' in rj
+     and ".replace(/\\s*·[\\s\\S]*$/, '').replace(/^[^:]+:\\s*/, '')" in rj
+     and 'var m = stegRubrikMaskin(st.maskin);' in rj)
 krav('receptMaskiner: inledande emoji (⚙️) strippas',
      "replace(/^[^a-zA-ZåäöÅÄÖ0-9]+/, '')" in rj)
 krav('receptMaskiner: dubletter per maskinNyckel (⚙️ KLAIF = KLAIF)',
      'var ut = [], nycklar = {};' in rj and 'var k = maskinNyckel(namn);' in rj and 'if (!namn || !k || nycklar[k]) return;' in rj)
 krav('receptMaskiner: meta-namnen först (de renaste vinner)',
      "MK_META.prim.concat(MK_META.alt).forEach(function (p) {" in rj
-     and rj.index("MK_META.prim.concat(MK_META.alt).forEach") < rj.index("steps.forEach(function (st) {\n      var m = String(st.maskin"))
+     and rj.index("MK_META.prim.concat(MK_META.alt).forEach") < rj.index("steps.forEach(function (st) {\n      var m = stegRubrikMaskin(st.maskin);"))
 
 # ---------- stegflödet ----------
 krav('STEG 1 = Välj maskin: isMaskinval-steget läggs först (uppdateraMaskinValSteg)',
