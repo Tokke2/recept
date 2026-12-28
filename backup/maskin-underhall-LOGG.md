@@ -68,3 +68,8 @@
 | clatronic-bba3774.json | 🔗 död tillverkarlänk ersatt |
 | 2026-12-07 | ✅ allt friskt – inga åtgärder |
 | 2026-12-14 | ✅ allt friskt – inga åtgärder |
+
+**2026-12-28**
+
+| tefal-pain-delices-pf240e.json | 🔗 död manuallänk borttagen |
+| tefal-pain-delices-pf240e.json | 📖 manual hittad: https://dam.groupeseb.com/m/1aa464a3a462d914/original/152001 |

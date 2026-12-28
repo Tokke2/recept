@@ -27,7 +27,7 @@
  "lankar": {
   "kop": "https://www.amazon.se/dp/B01I6H17XW",
   "tillverkare": "https://www.tefal.com/instructions-for-use/csp/7211004475",
-  "bruksanvisning": "https://www.manualslib.com/manual/2364772/Tefal-Pain-And-Delices-Pf240e40.html"
+  "bruksanvisning": "https://dam.groupeseb.com/m/1aa464a3a462d914/original/1520014562-Safety.pdf?timestamp=20260916173554"
  },
  "program": [
   {
@@ -36,7 +36,10 @@
    "standardtid": "2:01 h (1000 g)",
    "beskrivning": "Glutenfria recept med lite socker och fett. Färdig glutenfri mix rekommenderas.",
    "bast_for": "Glutenfritt bröd",
-   "nyckelord": ["glutenfritt bröd", "glutenfri"],
+   "nyckelord": [
+    "glutenfritt bröd",
+    "glutenfri"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): bakmaskinen används ENDAST för deg och sylt – all gräddning sker i airfryer."
   },
@@ -46,7 +49,10 @@
    "standardtid": "2:15 h (1000 g)",
    "beskrivning": "Glutenfria recept MED socker och fett (t.ex. brioche). Färdig mix rekommenderas.",
    "bast_for": "Glutenfri brioche, glutenfritt sött bröd",
-   "nyckelord": ["glutenfritt sött bröd", "glutenfri brioche"],
+   "nyckelord": [
+    "glutenfritt sött bröd",
+    "glutenfri brioche"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -56,7 +62,9 @@
    "standardtid": "1:45 h (750 g)",
    "beskrivning": "Glutenfria kakor med bakpulver. Färdig mix rekommenderas.",
    "bast_for": "Glutenfri kaka",
-   "nyckelord": ["glutenfri kaka"],
+   "nyckelord": [
+    "glutenfri kaka"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -66,7 +74,13 @@
    "standardtid": "2:57–3:07 h",
    "beskrivning": "Standardprogram för vitt sandwichbröd med mjuk skorpa.",
    "bast_for": "Vitt bröd, matbröd, limpa, blandbröd",
-   "nyckelord": ["vitt bröd", "matbröd", "basbröd", "limpa", "blandbröd"],
+   "nyckelord": [
+    "vitt bröd",
+    "matbröd",
+    "basbröd",
+    "limpa",
+    "blandbröd"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): bakmaskinen används ENDAST för deg och sylt – all gräddning sker i airfryer."
   },
@@ -76,7 +90,11 @@
    "standardtid": "1:25–1:35 h",
    "beskrivning": "Samma bröd som program 4 men snabbare (under 90 min på 500 g). Ingen fördröjd start.",
    "bast_for": "Snabbt vitt bröd, expresslimpa",
-   "nyckelord": ["snabbt bröd", "snabbprogram", "express"],
+   "nyckelord": [
+    "snabbt bröd",
+    "snabbprogram",
+    "express"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -86,7 +104,12 @@
    "standardtid": "2:55–3:10 h",
    "beskrivning": "Traditionellt franskt vitt bröd med tjockare, krispigare skorpa.",
    "bast_for": "Franskbröd, baguette, krispig skorpa",
-   "nyckelord": ["franskbröd", "franskt bröd", "baguette", "krispig skorpa"],
+   "nyckelord": [
+    "franskbröd",
+    "franskt bröd",
+    "baguette",
+    "krispig skorpa"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -96,7 +119,12 @@
    "standardtid": "3:20–3:30 h",
    "beskrivning": "Brioche-liknande recept med mer fett och socker. Max 750 g deg vid färdiga mixar.",
    "bast_for": "Brioche, sött bröd, vetebröd, russinbröd",
-   "nyckelord": ["sött bröd", "brioche", "vetebröd", "russinbröd"],
+   "nyckelord": [
+    "sött bröd",
+    "brioche",
+    "vetebröd",
+    "russinbröd"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -106,7 +134,12 @@
    "standardtid": "2:40–2:50 h",
    "beskrivning": "För recept baserade på fullkornsmjöl – längre jäsning.",
    "bast_for": "Fullkornsbröd, grovt bröd, grahambröd",
-   "nyckelord": ["fullkorn", "fullkornsbröd", "grovt bröd", "grahamsbröd"],
+   "nyckelord": [
+    "fullkorn",
+    "fullkornsbröd",
+    "grovt bröd",
+    "grahamsbröd"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -116,7 +149,9 @@
    "standardtid": "2:00–2:10 h",
    "beskrivning": "Samma som program 8 men snabbare. Ingen fördröjd start.",
    "bast_for": "Snabbt fullkornsbröd",
-   "nyckelord": ["snabbt fullkornsbröd"],
+   "nyckelord": [
+    "snabbt fullkornsbröd"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -126,7 +161,12 @@
    "standardtid": "2:40–2:50 h",
    "beskrivning": "För stora mängder rågmjöl eller andra grova gryn (bovete, spelt).",
    "bast_for": "Rågbröd, speltbröd, bovetebrot",
-   "nyckelord": ["rågbröd", "råg", "spelt", "bovete"],
+   "nyckelord": [
+    "rågbröd",
+    "råg",
+    "spelt",
+    "bovete"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -136,7 +176,20 @@
    "standardtid": "1:09 h",
    "beskrivning": "Knådar och jäser – BAKAR EJ. För pizza-, bröd- och våffeldeg. Kan inte fördröjas.",
    "bast_for": "Pizzadeg, bröddeg, bulldeg, våffeldeg, fralldegen, limpdeg",
-   "nyckelord": ["deg", "pizzadeg", "pizza", "bulldeg", "våffeldeg", "våfflor", "frallor", "bullar", "limpa", "knåda", "jäsa deg", "bröddeg"]
+   "nyckelord": [
+    "deg",
+    "pizzadeg",
+    "pizza",
+    "bulldeg",
+    "våffeldeg",
+    "våfflor",
+    "frallor",
+    "bullar",
+    "limpa",
+    "knåda",
+    "jäsa deg",
+    "bröddeg"
+   ]
   },
   {
    "namn": "12. Pasta & pajdeg",
@@ -144,7 +197,13 @@
    "standardtid": "0:15 h",
    "beskrivning": "Knåder italiensk pastadeg eller pajskorpa/pajdeg. Bakar inte. Kan inte fördröjas.",
    "bast_for": "Pajdeg, pajskorpa, pastadeg",
-   "nyckelord": ["pajdeg", "pajskorpa", "paj", "pasta", "pastadeg"]
+   "nyckelord": [
+    "pajdeg",
+    "pajskorpa",
+    "paj",
+    "pasta",
+    "pastadeg"
+   ]
   },
   {
    "namn": "13. Kaka",
@@ -152,7 +211,13 @@
    "standardtid": "1:45 h (1000 g)",
    "beskrivning": "Kakor med bakpulver. Endast 1000 g-inställningen kan väljas. Kan inte fördröjas.",
    "bast_for": "Mjuk kaka, sockerkaka, pound cake",
-   "nyckelord": ["kaka", "mjuk kaka", "sockerkaka", "bakpulver", "pound cake"],
+   "nyckelord": [
+    "kaka",
+    "mjuk kaka",
+    "sockerkaka",
+    "bakpulver",
+    "pound cake"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): bakmaskinen används ENDAST för deg och sylt – all gräddning sker i airfryer."
   },
@@ -162,7 +227,11 @@
    "standardtid": "0:10–1:10 h (ställbart)",
    "beskrivning": "Gräddning utan knådning/jäsning: avsluta en deg efter strömavbrott, eftergrädda eller krispa upp färdigbakat. Kan inte fördröjas.",
    "bast_for": "Eftergräddning, krispa upp bröd",
-   "nyckelord": ["grädda", "eftergrädda", "endast gräddning"],
+   "nyckelord": [
+    "grädda",
+    "eftergrädda",
+    "endast gräddning"
+   ],
    "anvands_ej": true,
    "anvands_ej_skal": "Ägarens regel (SPEC 225): all gräddning sker i airfryer."
   },
@@ -172,7 +241,12 @@
    "standardtid": "0:10–0:45 h (ställbart)",
    "beskrivning": "Kokar gröt och risgrynsgröt. Kan inte fördröjas. Ånga ur locket vid öppning.",
    "bast_for": "Risgrynsgröt, havregrynsgröt, rispudding",
-   "nyckelord": ["risgrynsgröt", "gröt", "porridge", "rispudding"]
+   "nyckelord": [
+    "risgrynsgröt",
+    "gröt",
+    "porridge",
+    "rispudding"
+   ]
   },
   {
    "namn": "16. Flingor (Cereals)",
@@ -180,7 +254,13 @@
    "standardtid": "0:10–0:45 h (ställbart)",
    "beskrivning": "Kokar vitt ris, semolina (mannagryn) och bovete. Kan inte fördröjas.",
    "bast_for": "Kokt ris, mannagrynsgröt, bovetegryn",
-   "nyckelord": ["ris", "vitt ris", "kokt ris", "mannagryn", "flingor"]
+   "nyckelord": [
+    "ris",
+    "vitt ris",
+    "kokt ris",
+    "mannagryn",
+    "flingor"
+   ]
   },
   {
    "namn": "17. Sylt (Jam)",
@@ -188,7 +268,12 @@
    "standardtid": "0:55 h",
    "beskrivning": "Kokar hemgjord sylt/marmelad. Kan inte fördröjas. Ånga & het luft ur locket – öppna försiktigt.",
    "bast_for": "Bärssylt, marmelad, fruktsylt",
-   "nyckelord": ["sylt", "marmelad", "jam", "bär"]
+   "nyckelord": [
+    "sylt",
+    "marmelad",
+    "jam",
+    "bär"
+   ]
   },
   {
    "namn": "18. Yoghurt",
