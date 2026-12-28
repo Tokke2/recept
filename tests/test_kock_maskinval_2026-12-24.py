@@ -64,6 +64,11 @@ krav('blå anpassningskort-stil (#2980b9)', '#2980b9' in rj)
 
 # ---------- js-syntax + sw ----------
 krav('recept.js: MK_META-blocket avslutas korrekt', 'return { prim: prim, alt: alt };' in rj)
+# 🔄 2026-12-27 (ägarorder "Kockläget ska ha steg: Välj maskin - ingredienser
+#    med kryssfunktion -"): väljarraden är nu STEG 1 I LISTAN (isMaskinval),
+#    inte panelen ovanför listan
+krav('2026-12-27: maskinvalet = riktigt steg i listan (isMaskinval + uppdateraMaskinValSteg)',
+     'isMaskinval' in rj and 'function uppdateraMaskinValSteg' in rj and 'maskinValHtml' in rj)
 sw = open('sw.js', encoding='utf-8').read()
 krav('sw bumpad (>= v308)', bool(re.search(r'maskinkok-v(30[8-9]|3[1-9][0-9]|[4-9][0-9]{2})', sw)))
 

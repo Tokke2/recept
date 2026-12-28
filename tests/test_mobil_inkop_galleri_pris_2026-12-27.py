@@ -122,7 +122,7 @@ krav('design.css: mobil luftighet (body 15px, kort 16/14 + marginal 18px, radavs
 
 # ==================== sw ====================
 sw = open('sw.js', encoding='utf-8').read()
-krav('sw bumpad till v316', 'maskinkok-v316' in sw)
+krav('sw bumpad (>= v316)', bool(re.search(r'maskinkok-v(31[6-9]|3[2-9][0-9]|[4-9][0-9]{2})', sw)))
 
 print()
 if FEL:

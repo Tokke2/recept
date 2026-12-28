@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v316';   /* 🥖 ny maskin Tefal Pain & Delices PF240E + alternativ-steg i 8 recept */
+const VERSION = 'maskinkok-v317';   /* 👨‍🍳 kockläget: STEG 1 = Välj maskin, STEG 2 = ingredienser (kryss) – fixad "30 h"-maskin + dubbletter */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder

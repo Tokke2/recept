@@ -146,14 +146,26 @@
     } catch (e2) {}
   }
   /* receptets maskiner (ur ⚙️-rubrikerna + meta-maskinerna) */
+  /* 🐛 FIX 2026-12-27 (ägarens skärmdump: "🔧 30 h" + KLAIF dubbelt i
+     tid-listan): ·-svansen ("· Program 8 "Dough" · 1:30 h") strippas
+     FÖRE kolon-prefixet – annars klyvs "1:30 h" på kolonet till maskinen
+     "30 h". Inledande emoji (⚙️) strippas och dubletter räknas per
+     maskinNyckel ("⚙️ KLAIF Pizzaugn" ≡ "KLAIF Pizzaugn") – meta-namnen
+     (de renaste) får företräde. */
   function receptMaskiner() {
-    var ut = [];
-    steps.forEach(function (st) {
-      var m = String(st.maskin || '').replace(/^[^:]+:\s*/, '').replace(/\s*·[\s\S]*$/, '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-      if (m && m.length < 60 && ut.indexOf(m) === -1) ut.push(m);
-    });
+    var ut = [], nycklar = {};
+    function laggTill(namn) {
+      var k = maskinNyckel(namn);
+      if (!namn || !k || nycklar[k]) return;
+      nycklar[k] = true;
+      ut.push(namn);
+    }
     MK_META.prim.concat(MK_META.alt).forEach(function (p) {
-      if (p.namn && ut.indexOf(p.namn) === -1) ut.push(p.namn);
+      laggTill(p.namn);
+    });
+    steps.forEach(function (st) {
+      var m = String(st.maskin || '').replace(/\s*·[\s\S]*$/, '').replace(/^[^:]+:\s*/, '').replace(/\([^)]*\)/g, ' ').replace(/^[^a-zA-ZåäöÅÄÖ0-9]+/, '').replace(/\s+/g, ' ').trim();
+      if (m && m.length < 60) laggTill(m);
     });
     return ut;
   }
@@ -311,8 +323,61 @@
     })();
   }
 
+  /* 🔧 väljarraden (ägarorder 2026-12-27: maskinvalet = STEG 1 i listan)
+     – knappar för receptets maskiner + alternativa maskiner, och EN
+     tid-rad för den maskin du faktiskt använder (förr: en rad per
+     maskin = en hel vägg av fält som pressade stegen ur sikte). */
+  function maskinValHtml() {
+    function mskB(on) {
+      return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;';
+    }
+    function kockTidValdRad() {
+      var m = (valdAlt ? valdAlt.namn : (MK_META.prim[0] ? MK_META.prim[0].namn : (receptMaskiner()[0] || '')));
+      if (!m) return '';
+      var gt = hamtaKockTid(m);
+      return '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap;">' +
+        '<span style="opacity:.8;">⏱️ Din tid för <b>' + escM(m) + '</b> (valfritt – ger en "▶ Din tid"-timer i maskinstegen):</span>' +
+        '<input type="number" class="cmKockTid" data-m="' + escM(m) + '" min="1" max="1440" inputmode="numeric"' + (gt ? ' value="' + gt + '"' : '') +
+        ' placeholder="standard" style="width:76px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;text-align:center;-webkit-appearance:none;appearance:none;">' +
+        '<span style="opacity:.7;">min</span></div>';
+    }
+    if (!MK_META.alt.length) {
+      if (!MK_META.prim.length) {
+        var rm = receptMaskiner();
+        return '<div style="font-size:.85rem;opacity:.8;">🔧 Maskin: <b>' + escM(rm.length ? rm.join(' + ') : 'enligt receptets steg') + '</b></div>' + kockTidValdRad();
+      }
+      return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>' + kockTidValdRad();
+    }
+    return '<div style="font-size:.85rem;opacity:.85;margin-bottom:2px;"><b>🔧 STEG 1:</b> Vilken maskin använder du?</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+      MK_META.prim.map(function (p) {
+        return '<button class="cmMsk" data-m="" style="' + mskB(!valdAlt) + '">' + escM(p.namn) + (!valdAlt ? ' ✓' : '') + '</button>';
+      }).join('') +
+      MK_META.alt.map(function (a) {
+        var on = valdAlt && valdAlt.namn === a.namn;
+        return '<button class="cmMsk" data-m="' + escM(a.namn) + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
+      }).join('') +
+      '</div>' + kockTidValdRad();
+  }
+
   /* ================== ÖPPNA/STÄNG ================== */
   var ingStepAdded = false;
+  /* 🔧 STEG 1 = "Välj maskin" (ägarorder 2026-12-27: "Kockläget ska ha
+     steg: Välj maskin - ingredienser med kryssfunktion -"): maskinvalet
+     är ett RIKTIGT steg i listan (steg 1) och ingredienserna steg 2
+     (med kryssrutorna). Panelen ovanför listan visar bara timers/röst/
+     radio – ingen vägg av tid-fält längre. */
+  var mkValStegAdded = false;
+  function uppdateraMaskinValSteg() {
+    if (mkValStegAdded) return;
+    if (!receptMaskiner().length) return;   /* recept helt utan maskiner → ingen maskinsteg */
+    mkValStegAdded = true;
+    steps.unshift({
+      text: maskinValHtml(),
+      plain: 'Välj maskin: ' + receptMaskiner().join(', '),
+      section: '🔧 Maskin', done: false, isMaskinval: true
+    });
+  }
   /* 🔄 Läser tabellen färskt och bygger/uppdaterar "Ställ fram allt"-steget
      (punkt 132/133) – anropas vid öppning OCH när ⚖️-satsen byts i kockläget */
   function uppdateraIngSteg() {
@@ -352,6 +417,9 @@
        VARJE öppning – satsväljarens ×½/×2 syns i "Ställ fram allt"
        och stegchipsen (förr lästes de bara en gång vid sidladdning). */
     uppdateraIngSteg();
+    /* 🔧 STEG 1 = maskinvalet (ägarorder 2026-12-27) – läggs FÖRE
+       ingredienssteget: [1] Välj maskin, [2] Ingredienser (kryss), [3+] steg */
+    uppdateraMaskinValSteg();
     /* 🧬 SPEC 298 (förslag 1192): aktiv variant → eget steg i kockläget.
        varianter.js lägger valet i sessionStorage mk-variant-test. */
     steps = steps.filter(function (st) { return !st.isVariant; });
@@ -359,7 +427,8 @@
       var vt = JSON.parse(sessionStorage.getItem('mk-variant-test') || 'null');
       if (vt && vt.namn && location.pathname.indexOf(String(vt.nyckel || '').replace(/^recept\//, '')) !== -1) {
         var ve = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-        var pos = (steps[0] && steps[0].isIngredients) ? 1 : 0;
+        var pos = (steps[0] && steps[0].isMaskinval) ? 1 : 0;
+        if (steps[pos] && steps[pos].isIngredients) pos++;   /* efter maskin + ingredienser */
         steps.splice(pos, 0, {
           text: '<b>🧬 Variant: ' + ve(vt.namn) + '</b><div style="font-size:.7em;opacity:.9;margin-top:12px;">' + ve(vt.beskrivning) +
             (vt.ingredienser && vt.ingredienser.length ? '<br>🥕 Extra: ' + ve(vt.ingredienser.join(' · ')) : '') + '</div>',
@@ -807,6 +876,9 @@
   /* ================== RENDERING ================== */
   function render() {
     stopSpeak();   /* multitimern rullar vidare över stegbyten */
+    /* 🔧 maskinval-steget (steg 1) byggs FÄRSKT varje render – knappar-
+       markering och tid-raden följer valet (ägarorder 2026-12-27) */
+    if (steps[0] && steps[0].isMaskinval) steps[0].text = maskinValHtml();
     var scY = 0;
     if (overlay) { var sc0 = overlay.querySelector('#cmLista'); if (sc0) scY = sc0.scrollTop; }
     var s = steps[idx];
@@ -849,41 +921,9 @@
       '<div style="background:rgba(255,255,255,.15);border-radius:99px;height:8px;margin-bottom:10px;">' +
         '<div id="cmProgIn" style="background:#27ae60;height:8px;border-radius:99px;width:' + pct + '%;transition:width .3s;"></div>' +
       '</div>' +
-      /* 🔧 väljarrad: vilken maskin använder du? (receptets maskin + alternativ) */
-      (function () {
-        function kockTidRader() {
-          var ms = receptMaskiner();
-          if (!ms.length) return '';
-          return '<div style="margin-top:8px;">' +
-            '<span style="font-size:.8rem;opacity:.75;">⏱️ Din tid per maskin (valfritt – ger en "▶ Din tid"-timer i maskinstegen):</span>' +
-            ms.map(function (m) {
-              var gt = hamtaKockTid(m);
-              return '<label style="display:flex;align-items:center;gap:8px;margin-top:5px;font-size:.85rem;">' +
-                '<span style="flex:1;">🔧 ' + escM(m) + '</span>' +
-                '<input type="number" class="cmKockTid" data-m="' + escM(m) + '" min="1" max="1440" inputmode="numeric"' + (gt ? ' value="' + gt + '"' : '') +
-                ' placeholder="standard" style="width:76px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;text-align:center;-webkit-appearance:none;appearance:none;">' +
-                '<span style="opacity:.7;">min</span></label>';
-            }).join('') + '</div>';
-        }
-        if (!MK_META.alt.length) {
-          if (!MK_META.prim.length) return '';
-          return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>' + kockTidRader();
-        }
-        function mskB(on) {
-          return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;';
-        }
-        return '<div style="margin-bottom:8px;">' +
-          '<span style="font-size:.8rem;opacity:.75;"><b>🔧 STEG 1:</b> Vilken maskin använder du?</span>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">' +
-            MK_META.prim.map(function (p) {
-              return '<button class="cmMsk" data-m="" style="' + mskB(!valdAlt) + '">' + escM(p.namn) + (!valdAlt ? ' ✓' : '') + '</button>';
-            }).join('') +
-            MK_META.alt.map(function (a) {
-              var on = valdAlt && valdAlt.namn === a.namn;
-              return '<button class="cmMsk" data-m="' + escM(a.namn) + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
-            }).join('') +
-          '</div>' + kockTidRader() + '</div>';
-      })() +
+      /* 🔧 väljarraden bor nu I LISTAN som STEG 1 (ägarorder 2026-12-27:
+         "Kockläget ska ha steg: Välj maskin - ingredienser med kryssfunktion -")
+         – panelen visar bara progress/timers/röst/radio. */
       '<div style="display:flex;justify-content:space-between;align-items:center;font-size:.95rem;margin-bottom:6px;gap:8px;">' +
         '<span id="cmStegLbl" style="opacity:.75;flex-shrink:0;">Steg ' + (idx + 1) + ' av ' + steps.length + '</span>' +
         /* 🔘 stegprickarna borta i scroll-läget (17 prickar flöt över
