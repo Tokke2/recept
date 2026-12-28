@@ -43,10 +43,13 @@ krav('kockTidForSteg: matchar stegmaskinen (maskinNyckel) mot sparad tid',
 krav('inmatningsrad: cmKockTid input med data-m, min/max, numeriskt tangentbord',
      'class="cmKockTid" data-m=' in rj and 'inputmode="numeric"' in rj and 'max="1440"' in rj)
 krav('placeholder "standard" när ingen egen tid sparad', 'placeholder="standard"' in rj)
-krav('raderna i STEG 1: med alternativmaskiner (efter knappar)',
-     "'</div>' + kockTidRader() + '</div>'" in rj)
-krav('raderna i STEG 1: utan alternativ (prim-grenen)',
-     "'</b></div>' + kockTidRader()" in rj)
+# 🔄 2026-12-27 (ägarorder "Kockläget ska ha steg: Välj maskin - ingredienser
+#    med kryssfunktion -"): EN tid-rad för DEN VALDA maskinen i steg-1-kortet
+#    (förr: en hel vägg av fält per maskin i panelen – borta)
+krav('EN tid-rad för vald maskin (kockTidValdRad) – väggen av fält borta',
+     'function kockTidValdRad' in rj and 'kockTidRader' not in rj and 'Din tid för <b>' in rj)
+krav('tid-raden följer valet (valdAlt → alt-namnet, annars prim, annars stegmaskin)',
+     "var m = (valdAlt ? valdAlt.namn : (MK_META.prim[0] ? MK_META.prim[0].namn : (receptMaskiner()[0] || '')));" in rj)
 krav('raderna förifyllda med sparad tid', 'var gt = hamtaKockTid(m);' in rj and "(gt ? ' value=\"' + gt + '\"' : '')" in rj)
 
 # chipet i maskinstegen

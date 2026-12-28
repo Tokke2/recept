@@ -65,6 +65,38 @@ async function oppnaPaaRecept(relFil) {
   krav('varmrätt: kockläget öppnar med innehåll', !!b.ov && !b.w.__KOCK_FEL,
     'overlay=' + !!b.ov + ' · fel=' + (b.w.__KOCK_FEL && b.w.__KOCK_FEL.message));
 
+  // --- STEGFLÖDET (ägarorder 2026-12-27: "Kockläget ska ha steg:
+  //     Välj maskin - ingredienser med kryssfunktion -") ---
+  {
+    const kort = [...a.ov.querySelectorAll('.cmKort')];
+    const forsta = kort[0] || null;
+    krav('STEG 1 i listan = Välj maskin (.cmMsk i första kortet)',
+      !!forsta && !!forsta.querySelector('.cmMsk') && forsta.textContent.indexOf('Vilken maskin') !== -1,
+      forsta ? forsta.textContent.slice(0, 80) : 'inga kort');
+    krav('STEG 2 i listan = Ingredienser med kryssfunktion (.cmMatt + .cmInkop)',
+      !!kort[1] && kort[1].querySelector('.cmMatt') && kort[1].querySelector('.cmInkop'),
+      kort[1] ? kort[1].textContent.slice(0, 80) : 'inget kort 2');
+    krav('ENDAST EN tid-räd i steg 1 (väggen av fält per maskin borta)',
+      a.ov.querySelectorAll('.cmKockTid').length === 1,
+      a.ov.querySelectorAll('.cmKockTid').length + ' fält');
+  }
+
+  // --- pizzadegen (skärmdump 2026-12-27: "30 h" + KLAIF dubbelt) ---
+  const p = await oppnaPaaRecept('recept/deg/pizzadeg-bakmaskin-4x250g.html');
+  {
+    krav('pizzadeg: kockläget öppnar med innehåll', !!p.ov && !p.w.__KOCK_FEL,
+      'fel=' + (p.w.__KOCK_FEL && p.w.__KOCK_FEL.message));
+    const msk = [...p.ov.querySelectorAll('.cmMsk')].map(x => x.textContent.replace(' ✓', ''));
+    krav('pizzadeg: maskinerna rena – ingen "30 h", ingen ⚙️-dublett av KLAIF',
+      !msk.some(n => /\b30 h\b/.test(n)) &&
+      msk.filter(n => n.indexOf('KLAIF') !== -1).length === 1 &&
+      msk.some(n => n.indexOf('Clatronic BBA 3774') !== -1),
+      JSON.stringify(msk));
+    const falt = [...p.ov.querySelectorAll('.cmKockTid')].map(x => x.getAttribute('data-m'));
+    krav('pizzadeg: inget tid-fält med maskinnamn "30 h"',
+      falt.every(m => !/\b30 h\b/.test(m)), JSON.stringify(falt));
+  }
+
   // --- timers överlever omstart: mk-timers i lagringen → banner vid load ---
   {
     const html = fs.readFileSync(path.join(ROT, 'recept/bakning/proteinsockerkaka.html'), 'utf8');
