@@ -1,6 +1,6 @@
 {
  "_plats": "/backup/databas/MANIFEST.json (BACKUPROBOTEN – rullande backup av json/, fylls på: samma vägar skrivs över, inga nya daterade arkiv)",
- "antal": 49,
+ "antal": 50,
  "filer": [
   {
    "byte": 2101,
@@ -40,7 +40,7 @@
   {
    "byte": 11391,
    "fil": "galleri.json",
-   "sha256": "fdf8158e1fb7f715b6c47c348519678ab73b681371935ff29e8af857a96921e5"
+   "sha256": "a16019bcc33ddc419f43662c0091438282f7f0b72cb508a6a4991a142063e57a"
   },
   {
    "byte": 3105,
@@ -215,7 +215,12 @@
   {
    "byte": 12748,
    "fil": "recept-ingredienser.json",
-   "sha256": "215d32c8e03aafe7cd58bbc8c2783ed4b8bc520489e5856de61d291ae4e0b191"
+   "sha256": "b36693db256897b1012b81b46d1defb64ca801c4ca72ddb181952124a050c783"
+  },
+  {
+   "byte": 222,
+   "fil": "recept-inlamningar.json",
+   "sha256": "5b47ab4eed1f73f80f1c9ceefb1c7bb45319f557b056baceeb25a184ca4ccadd"
   },
   {
    "byte": 642,
@@ -249,5 +254,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1450356
+ "totalt_byte": 1450578
 }

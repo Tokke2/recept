@@ -116,6 +116,7 @@
   <button data-flik="shorts">🎬 Shorts</button>
   <button data-flik="merch">🛍️ Merch</button>
   <button data-flik="inkorg">📬 Inkorg</button>
+  <button data-flik="recept">📥 Recept</button>
   <button data-flik="tider">⏱️ Tider</button>
   <button data-flik="statistik">📊 Statistik</button>
   <button data-flik="install">⚙️ Inställningar</button>
@@ -297,6 +298,25 @@
   <div class="card" style="--tc:var(--line);">
     <h2>Arkiverade meddelanden</h2>
     <div class="lista" id="ik-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= 📥 RECEPT-INLÄMNINGAR (ägarorder 2026-12-27) ================= -->
+<section class="panel" id="panel-recept">
+  <div class="card" style="--tc:var(--rod);">
+    <h2>📥 Recept från besökare <span class="mini">→ testkö: 🧪 Ej testad → ✅ Testad (du provlagat) → 📣 Publicerad</span></h2>
+    <p class="mini">Besökarnas inskick (fliken "🍳 Skicka in recept" på <a href="../forslag.html" target="_blank">forslag.html</a>) arkiveras av roboten
+    (GitHub-ärenden) i <code>json/recept-inlamningar.json</code>. <b>Publicera-knappen syns först när du markerat receptet som testad</b> – provlaga i köket först!</p>
+    <div class="lista" id="ri-lista"><span class="mini">Laddar…</span></div>
+    <div class="status" id="ri-status"></div>
+  </div>
+  <div class="card" style="--tc:var(--line);">
+    <h2>📋 Klistra in från mejlet</h2>
+    <p class="mini">Inskick som kom som <b>mejl</b> (web3forms-vägen) hamnar inte automatiskt i listan – klistra in mejltexten här
+    (samma "📥 Recept-inlämning"-mall) så parsas den och läggs i testkön.</p>
+    <textarea id="ri-klistra" placeholder="Klistra in hela mejltexten här…"></textarea>
+    <button class="knapp" id="ri-klistra-btn" style="margin-top:10px;">📥 Lägg i testkön</button>
+    <div class="status" id="ri-klistra-status"></div>
   </div>
 </section>
 
@@ -1425,8 +1445,7 @@ if ('serviceWorker' in navigator) {
     ktData.uppdaterad = idag();
     return { _plats: '/json/kocktider.json  (ÄGARENS TESTADE tider per recept+maskin – sätts ENDAST i adminpanelens ⏱️-flik; kockläget visar tiden bara när den finns, annars "🧪 Ej testad än")', uppdaterad: ktData.uppdaterad, tider: ktData.tider };
   }
-  document.getElementById('tid-spara').onclick = async function () {
-    if (!ktValdFil) { sattStatus('tid-status', 'Välj ett recept först.', false); return; }
+  document.getElementById('tid-spara').onclick = async function () {    if (!ktValdFil) { sattStatus('tid-status', 'Välj ett recept först.', false); return; }
     var knapp = this; knapp.disabled = true;
     var filnamn = ktValdFil.split('/').pop();
     var egna = ktData.tider[filnamn] || {};
@@ -1442,6 +1461,213 @@ if ('serviceWorker' in navigator) {
     if (r.ok) { sattStatus('tid-status', '✅ Sparat! Kockläget visar tiderna när Pages byggt klart (~1–2 min).', true); ktVisaLista(); }
     else sattStatus('tid-status', '❌ ' + (r.error || 'Kunde inte spara'), false);
     knapp.disabled = false;
+  };
+
+  /* ============================================================
+     📥 RECEPT-INLÄMNINGAR (ägarorder 2026-12-27: "Flik där användare
+     kan skicka in sina egna recept till admin panelen, som ska testas
+     innan dom publiceras"): roboten arkiverar GitHub-ärendena i
+     json/recept-inlamningar.json (status "ny" = 🧪 Ej testad). Här:
+     ✅ Markera testad (du provlagat) → först DÅ syns 📣 Publicera,
+     som bygger receptfilen (samma struktur som recepten) och committar
+     den till recept/<kategori>/.
+     ============================================================ */
+  var RI_FIL = 'json/recept-inlamningar.json';
+  var riData = { inlamningar: [] };
+  function riEsc(t) { return esc(t); }
+  function riSlug(t) {
+    return String(t).toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'recept';
+  }
+  /* parser = robotens (samma mall från forslag.html / mejlen) */
+  function riParse(body) {
+    var MARKOR = '### 📥 Recept-inlämning';
+    if (!body || body.indexOf(MARKOR) === -1) return null;
+    function rad(nyckel) {
+      var m = body.match(new RegExp('\\*\\*' + nyckel + ':\\*\\*[ \\t]*(.*)'));
+      return m ? m[1].trim() : '';
+    }
+    function block(nyckel) {
+      var m = body.match(new RegExp('\\*\\*' + nyckel + ':\\*\\*[ \\t]*\\n?```[^\\n]*\\n([\\s\\S]*?)```'));
+      if (!m) return [];
+      return m[1].trim().split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    var tm = body.match(/\*\*Tips:\*\*\s*\n([\s\S]*?)(?=\n\n---|\n---|\n---|$)/);
+    var tips = tm ? tm[1].trim() : '';
+    if (tips === '(inga tips)' || tips === '(ingen beskrivning)') tips = '';
+    var vem = rad('Inskickat av');
+    if (vem === '(okänd besökare)') vem = '';
+    var kat = rad('Kategori (önskan)').toLowerCase().trim();
+    var KAT = ['bakning', 'brod', 'deg', 'efterratt', 'glass', 'husdjur', 'ovrigt', 'saft', 'sas', 'snacks', 'sylt', 'tillbehor', 'varmratt'];
+    if (KAT.indexOf(kat) === -1) kat = 'ovrigt';
+    var post = {
+      titel: rad('Recept').slice(0, 90),
+      maskin: rad('Maskin').slice(0, 140),
+      kategori: kat,
+      vem: vem.slice(0, 40),
+      ingredienser: block('Ingredienser'),
+      steg: block('Så gör du'),
+      tips: tips.slice(0, 600)
+    };
+    if (!post.titel || post.steg.length < 1) return null;
+    return post;
+  }
+  async function riSpara(medel) {
+    var r = await S.save(RI_FIL, JSON.stringify(riData, null, 1), medel);
+    if (!r.ok) { sattStatus('ri-status', '❌ ' + (r.error || 'Kunde inte spara'), false); return false; }
+    return true;
+  }
+  function riLista() {
+    var l = riData.inlamningar || [];
+    if (!l.length) { document.getElementById('ri-lista').innerHTML = '<span class="mini">Testkön är tom – inga inskick ännu.</span>'; return; }
+    document.getElementById('ri-lista').innerHTML = l.map(function (p, ix) {
+      var status = p.status === 'publicerad' ? ['📣 Publicerad', '#27ae60']
+        : p.status === 'testad' ? ['✅ Testad', '#27ae60']
+        : ['🧪 Ej testad', '#e67e22'];
+      return '<div style="border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+          '<b style="font-size:1.02rem;">🍳 ' + esc(p.titel) + '</b>' +
+          '<span style="background:' + status[1] + '1a;color:' + status[1] + ';border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800;">' + status[0] + '</span>' +
+        '</div>' +
+        '<div class="mini" style="margin:5px 0 8px;">🔧 ' + esc(p.maskin || '(ingen maskin angiven)') +
+          ' · 📁 önskan: ' + esc(p.kategori) + (p.vem ? ' · ✍️ ' + esc(p.vem) : '') +
+          ' · ' + esc(p.datum || '') + (p.issue ? ' · issue #' + p.issue : '') + '</div>' +
+        '<details><summary class="mini" style="cursor:pointer;">Receptet (' + (p.ingredienser || []).length + ' ingredienser · ' + (p.steg || []).length + ' steg)</summary>' +
+          '<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;align-items:flex-start;">' +
+            '<div style="flex:1 1 220px;"><b class="mini">Ingredienser</b><ul style="font-size:.88rem;margin:5px 0;padding-left:20px;">' + (p.ingredienser || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+            '<div style="flex:1 1 220px;"><b class="mini">Så gör du</b><ol style="font-size:.88rem;margin:5px 0;padding-left:20px;">' + (p.steg || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+          '</div>' +
+          (p.tips ? '<p class="mini" style="margin-top:6px;">💡 ' + esc(p.tips) + '</p>' : '') +
+        '</details>' +
+        (p.notering ? '<p class="mini" style="margin-top:6px;color:#27ae60;">📝 Testnotering: ' + esc(p.notering) + '</p>' : '') +
+        (p.publicerad ? '<p class="mini" style="margin-top:6px;color:#27ae60;">📣 Publicerad: <a href="../' + esc(p.publicerad) + '" target="_blank">' + esc(p.publicerad) + '</a></p>' : '') +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+          (p.status === 'ny' ? '<button type="button" data-ri-test="' + ix + '" class="knapp" style="margin-top:0;background:var(--green);">🧪→✅ Markera testad</button>' : '') +
+          (p.status === 'testad' ? '<button type="button" data-ri-publ="' + ix + '" class="knapp" style="margin-top:0;background:var(--green);">📣 Publicera receptet</button>' : '') +
+          '<button type="button" data-ri-bort="' + ix + '" class="knapp" style="margin-top:0;background:var(--rod);">🗑️ Ta bort</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    document.querySelectorAll('[data-ri-test]').forEach(function (b) {
+      b.onclick = async function () {
+        var ix = +b.getAttribute('data-ri-test');
+        var not = prompt('Testnotering (valfritt) – t.ex. "ändrade gräddtiden till 12 min":') || '';
+        riData.inlamningar[ix].status = 'testad';
+        riData.inlamningar[ix].testad = idag();
+        riData.inlamningar[ix].notering = not;
+        if (await riSpara('📥 Adminpanelen: "' + riData.inlamningar[ix].titel.slice(0, 40) + '" provlagat & testat (✅)')) {
+          sattStatus('ri-status', '✅ Markerad testad – 📣 Publicera-knappen är nu framme.', true);
+          riLista();
+        }
+      };
+    });
+    document.querySelectorAll('[data-ri-publ]').forEach(function (b) {
+      b.onclick = function () { riPublicera(+b.getAttribute('data-ri-publ')); };
+    });
+    document.querySelectorAll('[data-ri-bort]').forEach(function (b) {
+      b.onclick = async function () {
+        var ix = +b.getAttribute('data-ri-bort');
+        if (!confirm('Ta bort inlämningen "' + riData.inlamningar[ix].titel + '"?')) return;
+        riData.inlamningar.splice(ix, 1);
+        if (await riSpara('📥 Adminpanelen: inlämning borttagen')) { riLista(); }
+      };
+    });
+  }
+  async function riPublicera(ix) {
+    var p = riData.inlamningar[ix];
+    /* 🧪→✅-SPÄRREN (ägarorder: "ska testas innan dom publiceras") */
+    if (p.status !== 'testad') { sattStatus('ri-status', '❌ Receptet måste vara provlagat & markerat ✅ Testad först!', false); return; }
+    var kat = prompt('Kategori-mapp (bakning, brod, deg, efterratt, glass, husdjur, ovrigt, saft, sas, snacks, sylt, tillbehor, varmratt):', p.kategori || 'ovrigt');
+    kat = String(kat || '').trim().toLowerCase();
+    var KAT = ['bakning', 'brod', 'deg', 'efterratt', 'glass', 'husdjur', 'ovrigt', 'saft', 'sas', 'snacks', 'sylt', 'tillbehor', 'varmratt'];
+    if (KAT.indexOf(kat) === -1) { sattStatus('ri-status', '❌ Okänd kategori-mapp: ' + kat, false); return; }
+    var filnamn = riSlug(p.titel) + '.html';
+    var html = riByggHtml(p, kat, filnamn);
+    sattStatus('ri-status', '⏳ Publicerar receptet…', true);
+    var r = await S.save('recept/' + kat + '/' + filnamn, html, '📣 Publicerat: besökares recept "' + p.titel.slice(0, 50) + '" (provlagat & testat ' + (p.testad || idag()) + ')');
+    if (!r.ok) { sattStatus('ri-status', '❌ ' + (r.error || 'Kunde inte spara'), false); return; }
+    p.status = 'publicerad';
+    p.publicerad = 'recept/' + kat + '/' + filnamn;
+    if (await riSpara('📥 Adminpanelen: "' + p.titel.slice(0, 40) + '" publicerad')) {
+      sattStatus('ri-status', '📣 Klart! Receptet ligger nu i recept/' + kat + '/' + filnamn + ' – index/robots uppdaterar automatiskt.', true);
+      riLista();
+    }
+  }
+  function riByggHtml(p, kat, filnamn) {
+    function e(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    var namn = e(p.titel), maskin = e(p.maskin || '');
+    var beskr = e(p.tips ? p.tips.slice(0, 150) : 'Recept inskickat av ' + (p.vem || 'en besökare') + ' på Mitt Maskinkök, provlagat och testat av ägaren.');
+    var steg = (p.steg || []).map(function (s) { return '   <li>' + e(s) + '</li>'; }).join('\n');
+    var ing = (p.ingredienser || []).map(function (s) {
+      var del = s.split(/\s+/);
+      var m0 = /^([\d¼½¾⅓⅔.,]+\s*(?:dl|cl|ml|l|g|kg|msk|tsk|krm|st|bitar?))\b/i.exec(s);
+      if (m0) return '    <tr><td>' + e(s.slice(m0[0].length).trim()) + '</td><td class="matt">' + e(m0[0]) + '</td></tr>';
+      return '    <tr><td>' + e(s) + '</td><td class="matt"></td></tr>';
+    }).join('\n');
+    var maskinRubrik = maskin ? '⚙️ ' + maskin : '🍳 Så gör du';
+    return '<!DOCTYPE html>\n' +
+      '<!-- PLATS: /recept/' + kat + '/' + filnamn + '  (inlämnat recept – skickat av ' + e(p.vem || 'besökare') + ' via förslagslådan, provlagat & testat av ägaren ' + e(p.testad || idag()) + ') -->\n' +
+      '<html lang="sv"><head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+      '<title>' + namn + ' | Mitt Maskinkök</title>\n' +
+      '<!-- ===== RECEPT-METADATA ===== -->\n' +
+      '<meta name="recept:namn" content="' + namn + '"><meta name="recept:kategori" content="' + e(kat) + '">\n' +
+      '<meta name="recept:emoji" content="🍳">\n' +
+      '<meta name="recept:beskrivning" content="' + beskr + '">\n' +
+      '<meta name="recept:taggar" content="' + e(kat) + ', inskickat, besökare">\n' +
+      '<meta name="recept:maskiner" content="' + (maskin ? 'Tillagning: ' + maskin : 'Tillagning: enligt inskickat recept') + '">\n' +
+      '<link rel="stylesheet" href="../../assets/print.css">\n' +
+      '<style>\n' +
+      '  :root { --bg:#f6f3ee; --card:#fff; --accent:#c0392b; --accent2:#e67e22; --dark:#2c3e50; --muted:#5f6e70; --green:#27ae60; }\n' +
+      '  * { box-sizing:border-box; margin:0; padding:0; }\n' +
+      '  body { font-family:\'Segoe UI\',system-ui,sans-serif; background:var(--bg); color:var(--dark); padding:24px; max-width:900px; margin:0 auto; }\n' +
+      '  header { background:linear-gradient(135deg,#c0392b,#e67e22); color:#fff; border-radius:16px; padding:26px 30px; margin-bottom:20px; }\n' +
+      '  header h1 { font-size:1.5rem; margin-bottom:4px; }\n' +
+      '  header p { opacity:.95; font-size:.92rem; }\n' +
+      '  .card { background:var(--card); border-radius:14px; padding:20px 24px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.07); }\n' +
+      '  h2 { font-size:1.1rem; margin-bottom:10px; }\n' +
+      '  .mk-ing2 { width:100%; border-collapse:collapse; font-size:.92rem; }\n' +
+      '  .mk-ing2 th { text-align:left; padding:8px 10px; background:#f0ebe3; font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:#5f6e70; }\n' +
+      '  .mk-ing2 td { padding:9px 10px; border-bottom:1.5px solid #e8e2d8; }\n' +
+      '  .mk-ing2 td.matt { text-align:right; white-space:nowrap; font-weight:700; color:#27ae60; }\n' +
+      '  ol { padding-left:22px; line-height:1.7; }\n' +
+      '  .machine-step { border-left:5px solid var(--green); background:#f4fbf6; border-radius:10px; padding:14px 16px; margin-bottom:12px; }\n' +
+      '  .machine-step h3 { font-size:1rem; margin-bottom:6px; }\n' +
+      '  .tip { border-left:5px solid #f1c40f; background:#fefbea; border-radius:10px; padding:12px 16px; margin-bottom:12px; font-size:.9rem; }\n' +
+      '  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:20px; }\n' +
+      '</style>\n' +
+      '</head>\n<body>\n' +
+      '<header>\n<h1>🍳 ' + namn + '</h1>\n<p>' + beskr + '</p>\n</header>\n' +
+      '<div class="card">\n  <h2>🥫 Ingredienser</h2>\n  <table class="mk-ing2">\n    <tr><th>Ingrediens</th><th>Mängd</th></tr>\n' + ing + '\n  </table>\n</div>\n' +
+      '<div class="card">\n  <div class="machine-step">\n    <h3>' + maskinRubrik + '</h3>\n    <ol>\n' + steg + '\n    </ol>\n  </div>\n</div>\n' +
+      (p.tips ? '<div class="tip">💡 <b>Tips:</b> ' + e(p.tips) + '</div>\n' : '') +
+      '<div class="tip">✍️ <b>Skickat av</b> ' + e(p.vem || 'en besökare') + ' via Förslagslådan · <b>provlagat &amp; testat</b> av ägaren ' + e(p.testad || idag()) + '</div>\n' +
+      '<footer>Mitt Maskinkök · tokke2.github.io/recept</footer>\n' +
+      '<script src="../../assets/site.js"><\\/script>\n' +
+      '</body>\n</html>\n';
+  }
+  (async function riInit() {
+    riData = await lasJson('../' + RI_FIL, { inlamningar: [] });
+    if (!riData || !riData.inlamningar) riData = { inlamningar: [] };
+    riLista();
+  })();
+  document.getElementById('ri-klistra-btn').onclick = async function () {
+    var txt = document.getElementById('ri-klistra').value.trim();
+    if (!txt) { sattStatus('ri-klistra-status', 'Klistra in mejltexten först.', false); return; }
+    var post = riParse(txt);
+    if (!post) { sattStatus('ri-klistra-status', '❌ Kunde inte tolka texten – klistra in HELA mejltexten (mallen "### 📥 Recept-inlämning").', false); return; }
+    post.id = 'm' + Date.now();
+    post.issue = 0;
+    post.datum = idag();
+    post.status = 'ny';
+    post.testad = '';
+    post.notering = '';
+    post.publicerad = '';
+    riData.inlamningar.push(post);
+    document.getElementById('ri-klistra').value = '';
+    if (await riSpara('📥 Adminpanelen: mejl-inlämning "' + post.titel.slice(0, 40) + '" i testkön')) {
+      sattStatus('ri-klistra-status', '✅ "' + post.titel + '" ligger i testkön (🧪 Ej testad).', true);
+      riLista();
+    }
   };
 })();
 </script>
