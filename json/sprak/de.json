@@ -4742,14 +4742,39 @@
   "Öppna kockläget": "Rufen Sie den Kochmodus auf",
   "– bakpulvern har syran inbyggd, bikarbonatet får syran av smetens yoghurt + citronskal. Använd EN av dem (inte båda – då reser kakan).": "- Im Backpulver ist die Säure eingebaut, das Bikarbonat erhält die Säure aus dem Joghurt + der Zitronenschale des Teigs. Verwenden Sie EINEN davon (nicht beide – dann geht der Kuchen auf).",
   "⏱️ Din tid för": "⏱️ Deine Zeit für",
-  "Lägg i inköpslistan": "Zur Einkaufsliste hinzufügen"
+  "Lägg i inköpslistan": "Zur Einkaufsliste hinzufügen",
+  "Ditt namn/alias (valfritt – syns i tack-raden om receptet publiceras)": "Ihr Name/Alias (optional – sichtbar in der Dankeszeile, wenn das Rezept veröffentlicht wird)",
+  "Ditt recept går till sajtens ägare och": "Ihr Rezept geht an den Websitebesitzer und",
+  "Ingredienser – en per rad, t.ex. 5 dl vetemjöl 2 dl mjölk 50 g smör": "Zutaten – eine pro Reihe, z.B. 5 dl Weizenmehl 2 dl Milch 50 g Butter",
+  "Jag har": "Ich habe",
+  "Kategori (önskan)…": "Kategorie (Wunsch)…",
+  "Kockläget ska ha steg: Välj maskin - ingredienser med kryssfunktion -": "Der Kochmodus sollte folgende Schritte haben: Maschine auswählen – Zutaten mit Kreuzfunktion –",
+  "Receptets namn, t.ex. 'Snabba grytbullar i airfryer'": "Der Name des Rezepts, z.B. „Schnelle Topfbrötchen im Airfryer“",
+  "Så gör du – ett steg per rad, t.ex. Blanda allt i en skål Rulla bollar Ställ in 180 °C i 10–12 min": "So gehen Sie vor – ein Schritt pro Reihe, z.B. Alles in einer Schüssel vermischen, zu Kugeln formen und 10–12 Min. bei 180 °C backen",
+  "Testad tid": "Bewährt",
+  "Tips & varianter (valfritt) – t.ex. 'Serveras med kanel, funkar också i ugn 200 °C'": "Tipps & Variationen (optional) – z.B. „Mit Zimt serviert, geht auch im Backofen bei 200 °C“",
+  "Vilken maskin + program/tid, t.ex. 'Ninja AF500EUCP · Airfry 180 °C, 10–12 min'": "Welche Maschine + Programm/Zeit, z.B. „Ninja AF500EUCP · Airfry 180 °C, 10–12 Min.“",
+  "Välj maskin": "Maschine auswählen",
+  "Välj maskin:": "Maschine auswählen:",
+  "en per rad": "eine pro Reihe",
+  "provlagas & testas i köket först": "Zuerst in der Küche probeweise vorbereitet und getestet",
+  "provlagat": "Probe vorbereitet",
+  "receptet själv – det funkar med maskinen jag skrivit": "das Rezept selbst - es funktioniert mit der Maschine, die ich geschrieben habe",
+  "– håller det måttet publiceras det på sajten. Skriv ingredienser och steg": "- Wenn es die Kriterien erfüllt, wird es auf der Website veröffentlicht. Schreiben Sie Zutaten und Schritte auf",
+  "🍳 Skicka in ditt eget recept": "🍳 Reichen Sie Ihr eigenes Rezept ein",
+  "🍳 Skicka in recept": "🍳Rezept einreichen",
+  "💡 Förslag": "💡 Vorschläge",
+  "💡 Receptet mailas direkt till sajtens ägaren – inget konto behövs. Det ligger sedan i testkön tills det provlagats & testats; först därefter publiceras det på sajten. 🧪→📣": "💡 Das Rezept wird direkt per E-Mail an den Websitebesitzer gesendet – kein Konto erforderlich. Es befindet sich dann in der Testwarteschlange, bis ein Prototyp erstellt und getestet wird. Erst dann wird es auf der Website veröffentlicht. 🧪→📣",
+  "📄 Skicka via GitHub-ärende": "📄 Über GitHub-Ausgabe einreichen",
+  "📤 Skicka receptet till testkön": "📤 Senden Sie das Rezept an die Testwarteschlange",
+  "🧪 Ej testad än": "🧪 Noch nicht getestet"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4741,
+ "_auto_genererade": 4766,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4781,5 +4806,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-27"
+ "_senast_robot": "2026-12-28"
 }

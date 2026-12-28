@@ -4589,7 +4589,32 @@
   "Öppna kockläget": "Enter the cook mode",
   "– bakpulvern har syran inbyggd, bikarbonatet får syran av smetens yoghurt + citronskal. Använd EN av dem (inte båda – då reser kakan).": "- the baking powder has the acid built in, the bicarbonate gets the acid from the batter's yogurt + lemon peel. Use ONE of them (not both - then the cake rises).",
   "⏱️ Din tid för": "⏱️ Your time for",
-  "Lägg i inköpslistan": "Add to shopping list"
+  "Lägg i inköpslistan": "Add to shopping list",
+  "Ditt namn/alias (valfritt – syns i tack-raden om receptet publiceras)": "Your name/alias (optional - visible in the thank you line if the recipe is published)",
+  "Ditt recept går till sajtens ägare och": "Your recipe goes to the site owner and",
+  "Ingredienser – en per rad, t.ex. 5 dl vetemjöl 2 dl mjölk 50 g smör": "Ingredients – one per row, e.g. 5 dl wheat flour 2 dl milk 50 g butter",
+  "Jag har": "I have",
+  "Kategori (önskan)…": "Category (desire)…",
+  "Kockläget ska ha steg: Välj maskin - ingredienser med kryssfunktion -": "The cook mode should have steps: Select machine - ingredients with cross function -",
+  "Receptets namn, t.ex. 'Snabba grytbullar i airfryer'": "The name of the recipe, e.g. 'Quick pot buns in the airfryer'",
+  "Så gör du – ett steg per rad, t.ex. Blanda allt i en skål Rulla bollar Ställ in 180 °C i 10–12 min": "This is how you do it – one step per row, e.g. Mix everything in a bowl Roll into balls Set at 180 °C for 10–12 min",
+  "Testad tid": "Time tested",
+  "Tips & varianter (valfritt) – t.ex. 'Serveras med kanel, funkar också i ugn 200 °C'": "Tips & variations (optional) – e.g. 'Served with cinnamon, also works in oven 200 °C'",
+  "Vilken maskin + program/tid, t.ex. 'Ninja AF500EUCP · Airfry 180 °C, 10–12 min'": "Which machine + program/time, e.g. 'Ninja AF500EUCP · Airfry 180 °C, 10–12 min'",
+  "Välj maskin": "Select machine",
+  "Välj maskin:": "Select machine:",
+  "en per rad": "one per row",
+  "provlagas & testas i köket först": "trial prepared & tested in the kitchen first",
+  "provlagat": "trial prepared",
+  "receptet själv – det funkar med maskinen jag skrivit": "the recipe itself - it works with the machine I wrote",
+  "– håller det måttet publiceras det på sajten. Skriv ingredienser och steg": "- if it meets the criteria, it will be published on the site. Write ingredients and steps",
+  "🍳 Skicka in ditt eget recept": "🍳 Submit your own recipe",
+  "🍳 Skicka in recept": "🍳 Submit recipe",
+  "💡 Förslag": "💡 Suggestions",
+  "💡 Receptet mailas direkt till sajtens ägaren – inget konto behövs. Det ligger sedan i testkön tills det provlagats & testats; först därefter publiceras det på sajten. 🧪→📣": "💡 The recipe is emailed directly to the site's owner - no account needed. It is then in the test queue until it is prototyped & tested; only then is it published on the site. 🧪→📣",
+  "📄 Skicka via GitHub-ärende": "📄 Submit via GitHub issue",
+  "📤 Skicka receptet till testkön": "📤 Send the recipe to the test queue",
+  "🧪 Ej testad än": "🧪 Not tested yet"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4599,7 +4624,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4588,
+ "_auto_genererade": 4613,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4642,5 +4667,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-27"
+ "_senast_robot": "2026-12-28"
 }
