@@ -314,6 +314,39 @@
   }
 
   var dbCache = null;
+  /* Recept kan uttryckligen ange en valfri ingrediens för kalkylen.
+     Utan-val är förvalt; inga andra recept påverkas. */
+  var valfriMeta = document.querySelector('meta[name="recept:kalkyl-valfri"]');
+  var valfriNamn = valfriMeta ? norm(valfriMeta.content) : '';
+  var valfriMed = false;
+  function arValfriRad(r) { return valfriNamn && norm(r.namn) === valfriNamn; }
+  function valfriValjare(box) {
+    if (!valfriNamn) return;
+    var rad = document.createElement('div');
+    rad.style.cssText = 'margin:8px 0 12px;font-size:.9rem;';
+    var label = document.createElement('label');
+    label.htmlFor = 'mk-kalkyl-valfri';
+    label.textContent = 'Protein i kalkylen: ';
+    var sel = document.createElement('select');
+    sel.id = 'mk-kalkyl-valfri';
+    sel.style.cssText = 'padding:7px;border:1px solid #8b979e;border-radius:8px;font:inherit;';
+    sel.add(new Option('Utan proteinpulver', 'utan'));
+    sel.add(new Option('Med proteinpulver', 'med'));
+    sel.value = valfriMed ? 'med' : 'utan';
+    sel.addEventListener('change', function () {
+      valfriMed = sel.value === 'med';
+      window.__MK_KALKYL_REFRESH();
+    });
+    label.appendChild(sel);
+    rad.appendChild(label);
+    var info = document.createElement('div');
+    info.style.cssText = 'font-size:.8rem;color:#5f6e70;margin-top:4px;';
+    info.textContent = 'Valet ändrar bara kalkylen, inte ingredienslistan.';
+    rad.appendChild(info);
+    var rubrik = box.querySelector('h2');
+    if (rubrik) rubrik.insertAdjacentElement('afterend', rad);
+    else box.insertBefore(rad, box.firstChild);
+  }
 
   async function run() {
     /* Riv gammalt (så omkörning efter redigering ger färska värden) */
@@ -322,6 +355,7 @@
     document.querySelectorAll('.mk-saknas, .mk-prodlank, .mk-ingsub, .mk-bytsmak, .mk-smakval, .mk-kallval, .mk-gruppval').forEach(function (x) { x.remove(); });
 
     var rows = readRows();
+    if (valfriNamn && !valfriMed) rows = rows.filter(function (r) { return !arValfriRad(r); });
     if (rows.length < 2) return;
 
     var db = dbCache;
@@ -889,6 +923,7 @@
           }
           return null;
         })();
+      valfriValjare(liten);
       if (ingCardL) ingCardL.parentNode.insertBefore(liten, ingCardL.nextSibling);
       else document.body.appendChild(liten);
       return;
@@ -940,6 +975,7 @@
         }
         return null;
       })();
+    valfriValjare(box);
     if (ingCard) ingCard.parentNode.insertBefore(box, ingCard.nextSibling);
     else document.body.appendChild(box);
 
