@@ -4614,7 +4614,20 @@
   "💡 Receptet mailas direkt till sajtens ägaren – inget konto behövs. Det ligger sedan i testkön tills det provlagats & testats; först därefter publiceras det på sajten. 🧪→📣": "💡 The recipe is emailed directly to the site's owner - no account needed. It is then in the test queue until it is prototyped & tested; only then is it published on the site. 🧪→📣",
   "📄 Skicka via GitHub-ärende": "📄 Submit via GitHub issue",
   "📤 Skicka receptet till testkön": "📤 Send the recipe to the test queue",
-  "🧪 Ej testad än": "🧪 Not tested yet"
+  "🧪 Ej testad än": "🧪 Not tested yet",
+  "HUR GICK DET?": "HOW DID IT GO?",
+  "Hur gick det?": "How did it go?",
+  "Visa bara recept som ÄN inte är verifierade (⏳ på receptsidan) – äldst tillagd först, så de enklaste bakas först": "Only show recipes that are NOT YET verified (⏳ on the recipe page) - oldest added first, so the easiest ones are baked first",
+  "i Maskinköket": "in the Machine Kitchen",
+  "rör": "pipe",
+  "rör om EN gång vid ~20 min": "stir ONCE at ~20 min",
+  "vänd": "turn",
+  "vänd vid 8 min": "turn at 8 min",
+  "⏰ Påminnelse": "⏰ Reminder",
+  "⏰ Rör om!": "⏰ Stir!",
+  "⏰ Vänd halvvägs!": "⏰ Turn halfway!",
+  "⏳ Ej verifierade": "⏳ Not verified",
+  "✅ Verifiera i Klart-flödet": "✅ Verify in the Done flow"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4624,7 +4637,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4613,
+ "_auto_genererade": 4626,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4667,5 +4680,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-28"
+ "_senast_robot": "2026-12-29"
 }
