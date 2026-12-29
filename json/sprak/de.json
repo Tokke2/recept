@@ -4780,14 +4780,25 @@
   "⏰ Rör om!": "⏰ Umrühren!",
   "⏰ Vänd halvvägs!": "⏰ Auf halbem Weg umdrehen!",
   "⏳ Ej verifierade": "⏳ Nicht verifiziert",
-  "✅ Verifiera i Klart-flödet": "✅ Überprüfen Sie im Fertig-Flow"
+  "✅ Verifiera i Klart-flödet": "✅ Überprüfen Sie im Fertig-Flow",
+  "Lägg ägg, socker, smält smör/olja, yoghurt, 50 g mjölk eller fil och vaniljsocker i blendern. Tillsätt ev. citronskal. Lägg på vetemjöl, eventuellt proteinpulver och salt. Börja med 50 g mjölk eller fil och tillsätt lite mer vid behov: smeten ska vara tjock men hällbar. LÄGG INTE i bikarbonatet än!": "Eier, Zucker, zerlassene Butter/Öl, Joghurt, 50 g Milch oder Filet und Vanillezucker in den Mixer geben. Bei Bedarf Zitronenschale hinzufügen. Weizenmehl, eventuell Proteinpulver und Salz hinzufügen. Beginnen Sie mit 50 g Milch oder Käse und fügen Sie bei Bedarf noch etwas hinzu: Der Teig sollte dick, aber gießbar sein. Fügen Sie das Bikarbonat noch NICHT hinzu!",
+  "Med proteinpulver": "Mit Proteinpulver",
+  "Mjölk eller fil (börja med denna mängd)": "Milch oder Käse (beginnen Sie mit dieser Menge)",
+  "Protein i kalkylen:": "Protein in der Berechnung:",
+  "Proteinsockerkaka – gräddas i Tefal eller airfryer. Sockerkaka på 2 ägg med valfritt proteinpulver. Mixa smeten i blendern – grädda antingen i…": "Protein-Zuckerkuchen – gebacken in Tefal oder Heißluftfritteuse. Zuckerkuchen auf 2 Eiern mit optionalem Proteinpulver. Mischen Sie den Teig im Mixer – backen Sie ihn entweder in…",
+  "Sockerkaka på 2 ägg med valfritt proteinpulver. Mixa smeten i blendern – grädda antingen i Tefalens Cooking Only-program (med smart sista-minuten-bikarbonat-teknik för max lyft) eller i airfryer. 1 kaka, ca 8 bitar à ca 85 g.": "Zuckerkuchen auf 2 Eiern mit optionalem Proteinpulver. Mischen Sie den Teig im Mixer – backen Sie ihn entweder im „Cooking Only“-Programm von Tefalen (mit intelligenter Last-Minute-Bikarbonat-Technologie für maximalen Auftrieb) oder in der Heißluftfritteuse. 1 Kuchen, ca. 8 Stück à ca. 85 g.",
+  "Turkisk eller grekisk yoghurt": "Türkischer oder griechischer Joghurt",
+  "Utan proteinpulver": "Ohne Proteinpulver",
+  "Valet ändrar bara kalkylen, inte ingredienslistan.": "Durch die Auswahl ändert sich nur die Berechnung, nicht die Zutatenliste.",
+  "Whey-80 proteinpulver (valfritt)": "Whey-80-Proteinpulver (optional)",
+  "🧪 Varianten med 100 g yoghurt och 50 g mjölk eller fil, med eller utan proteinpulver, är inte provbakad än. Börja med 50 g och tillsätt lite mer vätska vid behov. Kontrollera gräddningen med en sticka.": "🧪 Die Variante mit 100 g Joghurt und 50 g Milch oder Filet, mit oder ohne Proteinpulver, wurde noch nicht getestet. Beginnen Sie mit 50 g und fügen Sie bei Bedarf noch etwas Flüssigkeit hinzu. Überprüfen Sie das Backen mit einem Spieß."
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4779,
+ "_auto_genererade": 4790,
  "_handfixade": [
   "Auto",
   "A–Ö",
