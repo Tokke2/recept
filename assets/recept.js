@@ -651,6 +651,32 @@
     var bef = timers.find(function (t) { return t.label === label && !t.done; });
     if (bef) { bef.left = sec; sparaTimers(); paintTimers(); return; }
     timers.push({ id: Date.now() + Math.random(), label: label, left: sec, done: false });
+    /* ⏰ HALVVÄGS-PÅMINNELSER (förslag 4, ägarorder 2026-12-27): stegtexter
+       som "rör om EN gång vid ~20 min" / "vänd vid 8 min" ger en EXTRA
+       timer som pipar vid den tiden – inget mer bränns fast i bottnen.
+       Kräver: huvudtimer ≥ 3 min och påminnelsen tydligt kortare. */
+    if (sec >= 180 && overlay && typeof steps === 'object' && steps[idx]) {
+      try {
+        /* kortets renderade text (injicerat "Du använder <maskin>"-kort med i sökningen) */
+        var kortE = overlay.querySelector('#cmLista .cmKort[data-i="' + idx + '"]');
+        var pt = kortE ? String(kortE.textContent || '') : String(steps[idx].plain || '');
+        /* ⏲️-läran: kocklägets tidshöjdpunkt skjuter in emoji före tiden
+           ("vid ~⏲️ 20 min") – tillåt icke-siffror mellan vid/efter och tiden */
+        var pm = pt.match(/(rör om|vänd|skaka|blanda ner)[^.]{0,60}?vid\s*(?:~|ca\s*)?\s*[^0-9]{0,5}(\d+)\s*(min|sek)/i) ||
+                 pt.match(/efter\s*(?:~|ca\s*)?\s*[^0-9]{0,5}(\d+)\s*(min|sek)\b/i);
+        if (pm) {
+          var verb = (pm[1] || 'efter').toLowerCase();
+          var psec = parseInt(pm[2], 10) * (pm[3] === 'sek' ? 1 : 60);
+          var etik = verb.indexOf('rör') !== -1 ? '⏰ Rör om!' :
+                     verb.indexOf('vänd') !== -1 ? '⏰ Vänd halvvägs!' :
+                     verb.indexOf('skaka') !== -1 ? '⏰ Skaka!' : '⏰ Påminnelse';
+          if (psec > 15 && psec < sec - 30 && !timers.some(function (t) { return t.label === etik && !t.done; })) {
+            timers.push({ id: Date.now() + Math.random() + 1, label: etik + ' (' + Math.round(psec / 60) + ' min)', left: psec, done: false });
+            if (window.__MK_TOAST) window.__MK_TOAST(etik + ' schemalagd om ' + (pm[3] === 'sek' ? psec + ' sek' : Math.round(psec / 60) + ' min'));
+          }
+        }
+      } catch (eP) {}
+    }
     if (!timerInt2) timerInt2 = setInterval(tickTimers, 1000);
     sparaTimers();
     paintTimers();
@@ -1120,10 +1146,30 @@
     /* ✅ KLART-knappen (samma logik som gamla sista-steg-Nästa) */
     var klarBtn = overlay.querySelector('#cmKlar');
     if (klarBtn) klarBtn.onclick = function () {
+      if (klarBtn.disabled) return;   /* 🛡️ aldrig dubbel-räkning */
+      klarBtn.disabled = true;
+      /* 🎉 KLART! (förslag 1+3, ägarorder 2026-12-27): räknar lagningen
+         (lokal + GLOBAL anonym Abacus-räknare, en per webbläsare & dag)
+         och frågar sedan "Hur gick det?" → ✅ Verifiera i den maskin du
+         körde (samma dialog + PIN-lås som maskinchipen). */
       saved.idx = 0;
       saved.cooked = (saved.cooked || 0) + 1;
       saved.lastCooked = new Date().toISOString().slice(0, 10);
-      save(); close();
+      save();
+      try {
+        var filnamnK = location.pathname.split('/').pop() || '';
+        var dagK = new Date().toISOString().slice(0, 10);
+        if (window.__MK_BETYG && window.__MK_BETYG.lagatHit &&
+            !localStorage.getItem('mk-lagat-hit:' + filnamnK + ':' + dagK)) {
+          localStorage.setItem('mk-lagat-hit:' + filnamnK + ':' + dagK, '1');
+          window.__MK_BETYG.lagatHit(filnamnK);
+        }
+      } catch (eL) {}
+      if (window.__MK_VERIF && window.__MK_MASKIN_ID && receptMaskiner().length) {
+        fragaHurDetGick();
+        return;   /* overlayen stängs när frågan besvarats */
+      }
+      close();
       var pv = document.getElementById('mk-provenance');
       if (pv) renderProvenance(pv);
     };
@@ -1266,6 +1312,51 @@
     paintTimers();   /* ⏲️ multitimer-raden återfylls efter varje stegbyte */
   }
 
+  /* 🎉 "HUR GICK DET?" (förslag 1, ägarorder 2026-12-27: verifiera från
+     Klart-flödet) – visar receptets maskiner som knappar i overlayen;
+     valet öppnar EXAKT samma verifieringsdialog som maskinchipen
+     (maskinmatch.js, PIN-låset + recept:testad-metan gäller). */
+  function fragaHurDetGick() {
+    if (!overlay) { return; }
+    var lista = overlay.querySelector('#cmLista');
+    if (!lista) { close(); return; }
+    var val = receptMaskiner().map(function (namn) {
+      var m = window.__MK_MASKIN_ID ? window.__MK_MASKIN_ID(namn) : null;
+      var meta = MK_META.prim.concat(MK_META.alt).filter(function (p) { return p.namn === namn; })[0];
+      return { namn: namn, id: m ? m.id : '', dbNamn: m ? m.namn : namn, info: meta ? meta.info : '' };
+    }).filter(function (m) { return m.id; });
+    lista.innerHTML = '<div style="text-align:center;padding:26px 10px;">' +
+      '<div style="font-size:2.6rem;">🎉</div>' +
+      '<div style="font-size:1.15rem;font-weight:800;margin:8px 0 4px;">Klart – bra jobbat!</div>' +
+      '<div style="opacity:.8;font-size:.9rem;margin-bottom:18px;">Lagningen är räknad. Hur gick det?</div>' +
+      (val.length
+        ? '<div style="font-size:.8rem;opacity:.75;margin-bottom:8px;">✅ Verifiera receptet i den maskin du körde (öppnar dialogen med program/tid förifyllda – PIN krävs som vanligt):</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">' +
+          val.map(function (m) {
+            return '<button type="button" class="cmHurDet" data-id="' + escM(m.id) + '" data-namn="' + escM(m.dbNamn) + '" data-forslag="' + escM(m.info) + '" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">✅ ' + escM(m.namn) + '</button>';
+          }).join('') +
+          '</div>' +
+          '<div style="opacity:.55;font-size:.78rem;margin-top:14px;">Du kan även verifiera senare: håll inne maskinchipet på receptsidan i 3 sek.</div>'
+        : '<div style="opacity:.75;font-size:.85rem;">Receptets maskiner hittades inte i maskindatabasen – verifiera via maskinchipet på receptsidan.</div>') +
+      '<button type="button" id="cmHurStang" style="margin-top:20px;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;">Stäng</button>' +
+      '</div>';
+    overlay.querySelectorAll('.cmHurDet').forEach(function (b) {
+      b.onclick = function () {
+        var o = { id: b.getAttribute('data-id'), namn: b.getAttribute('data-namn'), forslag: b.getAttribute('data-forslag') };
+        close();
+        try { window.__MK_VERIF(o); } catch (eV) {}
+        var pv = document.getElementById('mk-provenance');
+        if (pv) renderProvenance(pv);
+      };
+    });
+    var stang = overlay.querySelector('#cmHurStang');
+    if (stang) stang.onclick = function () {
+      close();
+      var pv = document.getElementById('mk-provenance');
+      if (pv) renderProvenance(pv);
+    };
+  }
+
   function miniBtn() {
     return 'background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:10px;padding:9px 13px;font-size:.95rem;font-weight:700;cursor:pointer;';
   }
@@ -1279,6 +1370,8 @@
   try { ratingData = JSON.parse(localStorage.getItem('recept-' + location.pathname.split('/').pop()) || '{}'); } catch (e) {}
 
   function renderProvenance(el) {
+    if (!el) return;
+    const filnamn = location.pathname.split('/').pop() || '';
     var r = {};
     try { r = JSON.parse(localStorage.getItem('recept-' + location.pathname.split('/').pop()) || '{}'); } catch (e) {}
     var k = {};
@@ -1294,6 +1387,10 @@
     }
     parts.push(k.cooked ? 'Tillagad <b>' + k.cooked + '</b> ' + (k.cooked === 1 ? 'gång' : 'ggr') : 'Ännu inte provlagad');
     if (k.lastCooked) parts.push('Senast: ' + k.lastCooked);
+    /* 🌍 GLOBAL lagat-räknare (förslag 3, ägarorder 2026-12-27): anonym
+       Abacus-räknare som ALLA besökare räknas i (betyg.js, en notering
+       per webbläsare & dag). Fylls async efter texten. */
+    parts.push('<span id="mk-lagat-global" style="opacity:.55;">🌍 …</span>');
     /* 🛡️ "Verifierad med <maskiner>" BORTTAGEN (användarens regel
        2026-11-01: det var ett osant påstående – metan listar bara
        vilka maskiner som ANVÄNDS). Maskinerna visas istället som
@@ -1302,6 +1399,16 @@
 
     el.innerHTML = '<span style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#a5967e;display:block;margin-bottom:4px;">Ur Maskinkökets samling</span>' +
       parts.join('<span style="opacity:.35;margin:0 8px;">·</span>');
+    /* 🌍 global räknare async (förslag 3) – hit endast i Klart-flödet, GET ökar aldrig */
+    try {
+      if (window.__MK_BETYG && window.__MK_BETYG.lagat && el.querySelector('#mk-lagat-global')) {
+        window.__MK_BETYG.lagat(filnamn).then(function (n) {
+          var sp = el.querySelector('#mk-lagat-global');
+          if (sp && n > 0) sp.innerHTML = '🌍 Lagat ' + n + (n === 1 ? ' gång' : ' ggr') + ' i Maskinköket';
+          else if (sp) sp.remove();
+        }).catch(function () { var sp = el.querySelector('#mk-lagat-global'); if (sp) sp.remove(); });
+      }
+    } catch (eG) {}
   }
 
   (function initProvenance() {

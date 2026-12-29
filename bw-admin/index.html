@@ -118,6 +118,7 @@
   <button data-flik="inkorg">📬 Inkorg</button>
   <button data-flik="recept">📥 Recept</button>
   <button data-flik="tider">⏱️ Tider</button>
+  <button data-flik="verif">⏳ Verifiera</button>
   <button data-flik="statistik">📊 Statistik</button>
   <button data-flik="install">⚙️ Inställningar</button>
 </div>
@@ -336,6 +337,17 @@
   <div class="card" style="--tc:var(--line);">
     <h2>Sparade recept med testade tider</h2>
     <div class="lista" id="tid-lista"><span class="mini">Laddar…</span></div>
+  </div>
+</section>
+
+<!-- ================= ⏳ VERIFIERINGSKÖN (runda 9, förslag 2) ================= -->
+<section class="panel" id="panel-verif">
+  <div class="card" style="--tc:var(--guld,#b8860b);">
+    <h2>⏳ Väntar på verifiering <span class="mini" id="ver-raknare">laddar…</span></h2>
+    <p class="mini">Alla recept som ännu inte är verifierade (⏳ på sajten), äldst tillagd först.
+    Öppna ett recept → skriv in <b>program &amp; tid</b> som funkade i maskinen (förifyllt ur receptet) → ▶ Verifiera.
+    Samma meta (<b>recept:testad</b>) som maskinchipens 3-sek-hållning skrivs in i receptfilen – ⏳ blir ✅ direkt.</p>
+    <div class="lista" id="ver-ko"><span class="mini">Laddar…</span></div>
   </div>
 </section>
 
@@ -1462,6 +1474,191 @@ if ('serviceWorker' in navigator) {
     else sattStatus('tid-status', '❌ ' + (r.error || 'Kunde inte spara'), false);
     knapp.disabled = false;
   };
+
+  /* ============================================================
+     ⏳ VERIFIERINGSKÖN (runda 9, förslag 2, ägarorder 2026-12-29:
+     "lista alla recept+maskiner som saknar recept:testad, äldst
+     laggd först, verifiera direkt i panelen → meta i receptfilen").
+     Kön = recepten i json/recept-index.json utan verifiering
+     (kategori-roboten läser recept:verifierad-meta). Maskiner +
+     programförslag ur receptets recept:maskiner/-maskinalt-meta.
+     ▶ Verifiera skriver recept:testad-meta i receptfilen via
+     S.save – EXAKT samma format som maskinmatch.js markeraTestad
+     ("maskin-id: program (verifierad ÅÅÅÅ-MM-DD)"), så ⏳-chipen
+     på receptsidan blir ✅ direkt vid nästa laddning.
+     ============================================================ */
+  var vtInitKlar = false;
+  var vtPark = null;          /* [{id, namn, varumarke, modellnamn, typ}] */
+  var vtKopplade = {};        /* id → {id, namn} snabbslagning */
+  var vtKlara = {};           /* fil → true (verifierad i denna session, innan roboten uppdaterat indexet) */
+  (function () {
+    var kn = document.querySelector('.flikar [data-flik="verif"]');
+    if (kn) kn.addEventListener('click', function () {
+      if (!vtInitKlar) { vtInitKlar = true; vtLadda(); }
+    });
+  })();
+  async function vtLaddaPark() {
+    if (vtPark) return vtPark;
+    var ut = [];
+    try {
+      var idx = await (await fetch('../json/maskiner-index.json', { cache: 'no-store' })).json();
+      await Promise.all(idx.map(async function (f) {
+        try {
+          var mj = await (await fetch('../json/maskiner/' + f, { cache: 'no-store' })).json();
+          ut.push({ id: mj.id, namn: mj.namn || '', varumarke: mj.varumarke || '', modellnamn: mj.modellnamn || '', typ: mj.typ || '' });
+        } catch (e) {}
+      }));
+    } catch (e) {}
+    vtPark = ut;
+    ut.forEach(function (m) { vtKopplade[m.id] = m; });
+    return ut;
+  }
+  function vtNormalisera(t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function vtMaskinId(namn) {
+    /* varumärke-först (samma lära som maskinmatch.js) */
+    var nl = vtNormalisera(namn);
+    var forsta = nl.split(' ')[0] || '';
+    var traff = null;
+    (vtPark || []).forEach(function (m) {
+      var full = vtNormalisera(m.namn);
+      var mm = vtNormalisera((m.varumarke || '') + ' ' + (m.modellnamn || ''));
+      if (full === nl || mm === nl || vtNormalisera(m.varumarke) === nl) traff = traff || m;
+      if (!traff && forsta.length >= 3 && (full.indexOf(forsta) === 0 || mm.indexOf(forsta) === 0)) traff = m;
+    });
+    return traff;
+  }
+  /* maskiner + programförslag ur receptets meta (samma parsning som ⏱️-fliken) */
+  function vtMetaMaskinerInfo(html) {
+    var ut = [], sedda = {};
+    ['recept:maskiner', 'recept:maskinalt'].forEach(function (meta) {
+      var m = html.match(new RegExp('<meta name="' + meta + '" content="([^"]+)"'));
+      if (!m) return;
+      m[1].split(' | ').forEach(function (seg) {
+        seg = seg.trim().replace(/^Alternativ:\s*/i, '');
+        var i = seg.indexOf('·');
+        if (i < 0) return;
+        var namn = seg.slice(0, i).trim().replace(/^(?:Steg \d+|[^·:]+):\s*/, '').replace(/^[^a-zA-ZåäöÅÄÖ0-9]+/, '').trim();
+        var info = seg.slice(i + 1).trim();
+        if (!namn || namn.length > 60) return;
+        var k = vtNormalisera(namn);
+        if (sedda[k]) return;
+        sedda[k] = true;
+        ut.push({ namn: namn, info: info });
+      });
+    });
+    return ut;
+  }
+  async function vtLadda() {
+    var ruta = document.getElementById('ver-ko');
+    var rakn = document.getElementById('ver-raknare');
+    ruta.innerHTML = '<span class="mini">Laddar receptindexet…</span>';
+    await vtLaddaPark();
+    var idx = await lasJson('../json/recept-index.json', { recept: [] });
+    var ko = (idx.recept || []).filter(function (r) { return !r.verifierad; });
+    ko.sort(function (a, b) { return ((a.laggd || '9999').localeCompare(b.laggd || '9999')) || String(a.namn).localeCompare(String(b.namn), 'sv'); });
+    if (rakn) rakn.textContent = ko.length + ' recept väntar på verifiering' + (vtPark && vtPark.length ? ' · ' + vtPark.length + ' maskiner i databasen' : '');
+    if (!ko.length) { ruta.innerHTML = '<span class="mini">🎉 Alla recept är verifierade! Nytt recept dyker upp här när det lagts till.</span>'; return; }
+    ruta.innerHTML = ko.map(function (r) {
+      return '<div style="border-bottom:1px solid var(--line);padding:10px 2px;" data-verfil="' + esc(r.fil) + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+          '<div><b>📄 ' + esc(r.namn || r.fil) + '</b>' +
+            (vtKlara[r.fil] ? '<span class="mini" style="color:#27ae60;font-weight:700;">✅ ny-verifierad!</span>' : '') +
+            '<span class="mini"> · ' + esc(r.kategori || '') + (r.laggd ? ' · tillagd ' + esc(r.laggd) : ' · okänt datum') + '</span></div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<button type="button" class="ver-oppna" data-fil="' + esc(r.fil) + '" style="border:1.5px solid var(--dark,#2c3e50);background:#fff;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font:inherit;font-size:.8rem;">🔧 Visa maskiner</button>' +
+            '<a href="../recept/' + encodeURI(r.fil) + '" target="_blank" rel="noopener" class="mini" style="text-decoration:none;color:var(--accent,#2980b9);align-self:center;">↗ receptet</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ver-maskiner mini" style="margin-top:8px;"></div>' +
+      '</div>';
+    }).join('');
+    ruta.querySelectorAll('.ver-oppna').forEach(function (b) {
+      b.onclick = function () { vtVisaMaskiner(b); };
+    });
+  }
+  async function vtVisaMaskiner(knapp) {
+    var fil = knapp.getAttribute('data-fil');
+    var rad = knapp.closest('[data-verfil]');
+    var ruta = rad.querySelector('.ver-maskiner');
+    if (ruta.dataset.oppn === '1') { ruta.innerHTML = ''; ruta.dataset.oppn = '0'; return; }
+    knapp.disabled = true;
+    ruta.dataset.oppn = '1';
+    ruta.innerHTML = '<span class="mini">Laddar receptets maskin-meta…</span>';
+    var html = '';
+    try {
+      var resp = await fetch('../recept/' + fil.split('/').map(encodeURIComponent).join('/') + '?x=' + Date.now(), { cache: 'no-store' });
+      html = await resp.text();
+    } catch (e) {}
+    var info = vtMetaMaskinerInfo(html);
+    /* ev. redan testade maskiner visas som ✅ (ur recept:testad-meta) */
+    var testade = {};
+    var m0 = html.match(/<meta\s+name="recept:testad"\s+content="([^"]*)"\s*>/i);
+    if (m0) m0[1].split('|').forEach(function (del) {
+      var i = del.indexOf(':'); if (i > 0) testade[vtNormalisera(del.slice(0, i).trim())] = del.slice(i + 1).trim();
+    });
+    if (!info.length) {
+      ruta.innerHTML = '<span class="mini">⚠️ Inga maskiner i receptets meta (recept:maskiner / recept:maskinalt) – lägg in dem via ✏️-redigeringen först.</span>';
+      knapp.disabled = false;
+      return;
+    }
+    ruta.innerHTML = info.map(function (mi, n) {
+      var m = vtMaskinId(mi.namn);
+      var tNyck = vtNormalisera(mi.namn);
+      var redan = null;
+      Object.keys(testade).forEach(function (tk) { if (!redan && (tk === tNyck || tk.indexOf(tNyck.split(' ')[0]) === 0)) redan = testade[tk]; });
+      return '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;padding:8px 10px;background:rgba(0,0,0,.03);border-radius:10px;">' +
+        '<b style="font-size:.85rem;">🔧 ' + esc(mi.namn) + '</b>' +
+        (redan ? '<span class="mini" style="color:#27ae60;font-weight:700;">✅ ' + esc(redan) + '</span>' : '') +
+        (m ? '' : '<span class="mini" style="color:#c0392b;">⚠️ hittas ej i maskindatabasen</span>') +
+        '<input type="text" class="ver-prog" data-fil="' + esc(fil) + '" data-mid="' + esc(m ? m.id : '') + '" data-namn="' + esc(mi.namn) + '" value="' + esc(mi.info) + '" placeholder="Program &amp; tid som funkade" style="flex:1;min-width:180px;padding:8px 10px;border:2px solid #e0d9cd;border-radius:9px;font-size:.85rem;font-family:inherit;">' +
+        '<button type="button" class="ver-kor" data-n="' + n + '" ' + (m ? '' : 'disabled style="opacity:.5;"') + ' style="border:none;background:#27ae60;color:#fff;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit;font-size:.8rem;">▶ Verifiera</button>' +
+      '</div>';
+    }).join('');
+    knapp.disabled = false;
+    ruta.querySelectorAll('.ver-kor').forEach(function (b) { b.onclick = function () { vtVerifiera(b, ruta); }; });
+  }
+  async function vtVerifiera(knapp, ruta) {
+    var inp = ruta.querySelector('.ver-prog[data-n="' + knapp.getAttribute('data-n') + '"]');
+    var fil = inp.getAttribute('data-fil');
+    var mid = inp.getAttribute('data-mid');
+    var prog = inp.value.trim();
+    if (!prog) { sattStatus('ver-raknare', '⚠️ Skriv in program & tid som funkade!', false); inp.focus(); return; }
+    if (!mid) { sattStatus('ver-raknare', '⚠️ Maskinen hittas ej i databasen.', false); return; }
+    knapp.disabled = true;
+    knapp.textContent = '⏳ Sparar…';
+    try {
+      if (!(await S.unlock())) throw new Error('avbröts (PIN)');
+      var txt = await S.load('recept/' + fil);
+      if (!txt) throw new Error('kunde inte läsa receptfilen');
+      /* uppdatera/lägg till maskinens post i recept:testad-metan (samma som markeraTestad) */
+      var alla = {};
+      var metaRe = /<meta\s+name="recept:testad"\s+content="([^"]*)"\s*>\s*\n?/i;
+      var m0 = txt.match(metaRe);
+      if (m0) m0[1].split('|').forEach(function (del) {
+        var i = del.indexOf(':'); if (i > 0) alla[del.slice(0, i).trim()] = del.slice(i + 1).trim();
+      });
+      alla[mid] = prog.replace(/\|/g, '/') + ' (verifierad ' + idag() + ')';
+      var inneh = Object.keys(alla).map(function (k) { return k + ': ' + alla[k]; }).join(' | ');
+      var radMeta = '<meta name="recept:testad" content="' + inneh.replace(/"/g, '&quot;') + '">\n';
+      if (metaRe.test(txt)) txt = txt.replace(metaRe, radMeta);
+      else {
+        var ankare = /(<meta\s+name="recept:maskiner"[^>]*>\s*\n?)/i;
+        if (ankare.test(txt)) txt = txt.replace(ankare, '$1' + radMeta);
+        else txt = txt.replace(/(<meta\s+name="recept:namn"[^>]*>\s*\n?)/i, '$1' + radMeta);
+      }
+      var r = await S.save('recept/' + fil, txt, '✅ Adminpanelen: ' + fil + ' verifierad i ' + (vtKopplade[mid] ? vtKopplade[mid].namn : mid));
+      if (!r.ok) throw new Error(r.error || 'Spara misslyckades');
+      vtKlara[fil] = true;
+      knapp.textContent = '✅ Klar!';
+      inp.disabled = true;
+      sattStatus('ver-raknare', '✅ ' + (vtKopplade[mid] ? vtKopplade[mid].namn : mid) + ' verifierad! Sajten uppdateras när Pages byggt (~1–2 min).', true);
+      vtLadda();   /* uppdatera räknaren/raden */
+    } catch (e) {
+      sattStatus('ver-raknare', '❌ ' + (e.message || e), false);
+      knapp.disabled = false;
+      knapp.textContent = '▶ Verifiera';
+    }
+  }
 
   /* ============================================================
      📥 RECEPT-INLÄMNINGAR (ägarorder 2026-12-27: "Flik där användare

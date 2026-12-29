@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v319';   /* 📥 recept-inlämningar: besökarrecept i testkö (forslag.html flik) – publiceras först efter provlagat */
+const VERSION = 'maskinkok-v320';   /* ⏳ runda 9: verifiera-i-Klart + global lagat-räknare + halvvägs-påminnelser + ⏳-filter + adminpanelens verifieringskö */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
