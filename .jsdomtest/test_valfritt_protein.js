@@ -1,0 +1,45 @@
+/* Kör med node .jsdomtest/test_valfritt_protein.js */
+const {JSDOM} = require('jsdom');
+const fs = require('fs');
+const assert = require('assert');
+const html = fs.readFileSync('recept/bakning/proteinsockerkaka.html', 'utf8');
+const db = JSON.parse(fs.readFileSync('json/ingredienser.json', 'utf8'));
+const sleep = ms => new Promise(r => setTimeout(r,ms));
+(async () => {
+ const dom = new JSDOM(html, {url:'https://example.org/recept/bakning/proteinsockerkaka.html', runScripts:'outside-only', pretendToBeVisual:true});
+ const w=dom.window;
+ w.__MK_ROT='../../';
+ w.fetch=async () => ({ok:true,json:async () => db});
+ w.eval(fs.readFileSync('assets/ingrediens.js','utf8'));
+ w.eval(fs.readFileSync('assets/kalkyl.js','utf8'));
+ w.eval(fs.readFileSync('assets/skala.js','utf8'));
+ await sleep(900);
+ const select = () => w.document.querySelector('#mk-kalkyl-valfri');
+ assert(select(), 'väljare visas');
+ assert.equal(select().value, 'utan');
+ const utan = {...w.__MK_KALKYL_TOT};
+ assert(utan.g > 0);
+ select().value='med'; select().dispatchEvent(new w.Event('change',{bubbles:true}));
+ await sleep(800);
+ const med = {...w.__MK_KALKYL_TOT};
+ console.log({utan, med});
+ assert.equal(select().value,'med');
+ assert.equal(Math.round(med.g - utan.g),20,'20 g protein läggs till');
+ assert(med.prot > utan.prot,'protein räknas in');
+ assert(med.kcal > utan.kcal,'energi räknas in');
+ select().value='utan'; select().dispatchEvent(new w.Event('change',{bubbles:true}));
+ await sleep(800);
+ assert.equal(w.__MK_KALKYL_TOT.g,utan.g,'återställ utan');
+ assert.equal(w.__MK_KALKYL_TOT.prot,utan.prot);
+ w.__MK_SKALA_APPLY(2);
+ await sleep(800);
+ const dubbelUtan = w.__MK_KALKYL_TOT.g;
+ select().value='med'; select().dispatchEvent(new w.Event('change',{bubbles:true}));
+ await sleep(800);
+ assert.equal(Math.round(w.__MK_KALKYL_TOT.g-dubbelUtan),40,'skalat protein läggs till med 40 g');
+ assert.equal(select().value,'med','valet kvar vid omräkning');
+ assert(w.document.body.textContent.includes('inte provbakad än'));
+ assert(w.document.body.textContent.includes('100 g mjölk eller fil')); // ×2 skalning
+ dom.window.close();
+ console.log('✅ Valfritt protein uppdaterar kalkyl, näring och vikt');
+})().catch(e=>{console.error(e);process.exit(1)});

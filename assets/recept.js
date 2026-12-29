@@ -61,7 +61,7 @@
          som hör till receptets maskin ("⚙️ Du använder Tefal: 15. Gröt
          (Porridge) 0:45 h … i stället för Clatronic · 9 Jam · 1:05 h")
        → kortets tid blir klickbar timer precis som receptets egna
-     · Valet sparas lokalt (mk-maskin-valj) och förväljs nästa gång */
+     · Valet sparas lokalt och återställs endast om man fortsätter ett pass */
   var escM = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var MK_META = (function () {
     var m = (document.querySelector('meta[name="recept:maskiner"]') || {}).content || '';
@@ -123,7 +123,14 @@
   var VALJ_LS = 'mk-maskin-valj';
   function lasMaskinValj() { try { return localStorage.getItem(VALJ_LS) || ''; } catch (e) { return ''; } }
   function sparaMaskinValj(n) { try { localStorage.setItem(VALJ_LS, n || ''); } catch (e) {} }
-  var valdAlt = MK_META.alt.find(function (a) { return a.namn === lasMaskinValj(); }) || null;
+  /* Ingen maskin är vald när ett nytt kockpass öppnas. Ett sparat val
+     återställs endast om användaren uttryckligen fortsätter ett gammalt pass. */
+  var valdAlt = null, valdPrim = null;
+  function aterstallMaskinVal() {
+    var namn = lasMaskinValj();
+    valdAlt = MK_META.alt.find(function (a) { return a.namn === namn; }) || null;
+    valdPrim = MK_META.prim.find(function (p) { return p.namn === namn; }) || null;
+  }
   var altTillPrim = MK_META.prim[0] || null;   /* alternativet ersätter receptets första maskin */
 
   /* ⏱️ EGEN TID PER MASKIN (ägarens order 2026-12-26: "kunna ange tid
@@ -355,14 +362,14 @@
      maskin = en hel vägg av fält som pressade stegen ur sikte). */
   function maskinValHtml() {
     function mskB(on) {
-      return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;';
+      return 'background:' + (on ? '#2980b9' : 'rgba(255,255,255,.15)') + ';color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;max-width:100%;overflow-wrap:anywhere;white-space:normal;';
     }
     /* ⏱️ Testad tid – READ-ONLY (ägarorder 2026-12-27: "Ej kunna ange tid
        på steg 1, endast admin ska kunna göra det, ska endast visas om det
        finns – annars stå att det ej är testat än"): inget fält här; tiden
        sätts i adminpanelen (⏱️-fliken → json/kocktider.json). */
     function kockTidStatusRad() {
-      var m = (valdAlt ? valdAlt.namn : (MK_META.prim[0] ? MK_META.prim[0].namn : (receptMaskiner()[0] || '')));
+      var m = valdAlt ? valdAlt.namn : (valdPrim ? valdPrim.namn : '');
       if (!m) return '';
       var gt = hamtaKockTid(m);
       return '<div style="margin-top:10px;font-size:.85rem;">' +
@@ -371,21 +378,19 @@
           : '<span style="opacity:.7;">🧪 Ej testad än – tiden sätts i adminpanelen när du provlagat receptet</span>') +
         '</div>';
     }
-    if (!MK_META.alt.length) {
-      if (!MK_META.prim.length) {
-        var rm = receptMaskiner();
-        return '<div style="font-size:.85rem;opacity:.8;">🔧 Maskin: <b>' + escM(rm.length ? rm.join(' + ') : 'enligt receptets steg') + '</b></div>' + kockTidStatusRad();
-      }
-      return '<div style="font-size:.85rem;opacity:.8;margin-bottom:8px;">🔧 Maskin: <b>' + escM(MK_META.prim.map(function (p) { return p.namn; }).join(' + ')) + '</b></div>' + kockTidStatusRad();
+    if (!MK_META.prim.length && !MK_META.alt.length) {
+      var rm = receptMaskiner();
+      return '<div style="font-size:.85rem;opacity:.8;">🔧 Maskin: <b>' + escM(rm.length ? rm.join(' + ') : 'enligt receptets steg') + '</b></div>';
     }
     return '<div style="font-size:.85rem;opacity:.85;margin-bottom:2px;"><b>🔧 STEG 1:</b> Vilken maskin använder du?</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
       MK_META.prim.map(function (p) {
-        return '<button class="cmMsk" data-m="" style="' + mskB(!valdAlt) + '">' + escM(p.namn) + (!valdAlt ? ' ✓' : '') + '</button>';
+        var on = !!(valdPrim && valdPrim.namn === p.namn);
+        return '<button class="cmMsk" data-kind="prim" data-m="' + escM(p.namn) + '" aria-pressed="' + on + '" style="' + mskB(on) + '">' + escM(p.namn) + (on ? ' ✓' : '') + '</button>';
       }).join('') +
       MK_META.alt.map(function (a) {
         var on = valdAlt && valdAlt.namn === a.namn;
-        return '<button class="cmMsk" data-m="' + escM(a.namn) + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
+        return '<button class="cmMsk" data-kind="alt" data-m="' + escM(a.namn) + '" aria-pressed="' + !!on + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
       }).join('') +
       '</div>' + kockTidStatusRad();
   }
@@ -425,24 +430,28 @@
       ingList.map(function (ing) {
         var kk = 'matt:' + ing.namn.toLowerCase().replace(/\s+/g, ' ').trim();
         var pa = avbockad(kk);
+        /* 📏 ner/upp endast: namnet BRYTS om istället för att trycka ut
+           listan vågrätt (min-width:0 + break-word), mängden får aldrig
+           kasseras (flex:0 0 auto) */
         return '<li style="display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.25);padding:4px 0;align-items:center;">' +
-          '<label style="display:flex;align-items:center;gap:9px;flex:1;cursor:pointer;' + (pa ? 'opacity:.55;text-decoration:line-through;' : '') + '">' +
+          '<label style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer;' + (pa ? 'opacity:.55;text-decoration:line-through;' : '') + '">' +
           '<input type="checkbox" class="cmMatt" data-namn="' + ing.namn.toLowerCase().replace(/"/g, '') + '"' + (pa ? ' checked' : '') +
           ' style="width:20px;height:20px;accent-color:#27ae60;cursor:pointer;flex:0 0 auto;">' +
-          '<span>' + ing.namn + '</span></label>' +
-          '<b style="white-space:nowrap;">' + ing.mangd + '</b></li>';
+          '<span style="overflow-wrap:break-word;">' + ing.namn + '</span></label>' +
+          '<b style="min-width:0;max-width:50%;white-space:normal;overflow-wrap:anywhere;text-align:right;">' + ing.mangd + '</b></li>';
       }).join('') + '</ul>';
     var listPlain = 'Ingredienser: ' + ingList.map(function(i){return i.namn + ' ' + i.mangd;}).join(', ');
     if (!ingStepAdded) {
       steps.unshift({ text: listHtml, plain: listPlain,
                       section: '🧾 Ingredienser', done: false, isIngredients: true });
       ingStepAdded = true;
-    } else if (steps[0] && steps[0].isIngredients) {
-      steps[0].text = listHtml;
-      steps[0].plain = listPlain;
+    } else {
+      var ingSteg = steps.find(function (st) { return st.isIngredients; });
+      if (ingSteg) { ingSteg.text = listHtml; ingSteg.plain = listPlain; }
     }
   }
   function open() {
+    valdAlt = null; valdPrim = null;
     /* 🔄 FÄRSKLÄSNING (punkt 132): mängderna läses om ur tabellen vid
        VARJE öppning – satsväljarens ×½/×2 syns i "Ställ fram allt"
        och stegchipsen (förr lästes de bara en gång vid sidladdning). */
@@ -473,15 +482,31 @@
     overlay = document.createElement('div');
     overlay.className = 'no-print';
     /* 📱 padding skalar med skärmen + safe-area (iPhone-hak/hemlinje) */
-    overlay.style.cssText = 'position:fixed;inset:0;background:#2c3e50;color:#fff;z-index:1000;display:flex;flex-direction:column;' +
+    overlay.style.cssText = 'position:fixed;inset:0;background:#2c3e50;color:#fff;z-index:1000;display:flex;flex-direction:column;box-sizing:border-box;overflow-x:hidden;' +
       'padding:max(clamp(10px,2.5vw,20px),env(safe-area-inset-top)) max(clamp(10px,2.5vw,20px),env(safe-area-inset-right)) ' +
       'max(clamp(10px,2.5vw,20px),env(safe-area-inset-bottom)) max(clamp(10px,2.5vw,20px),env(safe-area-inset-left));font-family:inherit;';
     document.body.appendChild(overlay);
     document.body.style.overflow = 'hidden';
+    /* 📏 NER/UPP ENDAST (ägarorder 2026-12-29: "Ej sida fast ner/upp
+       endast"): listan ALDRIG vågrät – inget innehåll får vara bredare
+       än skärmen (långa ingrediensrader bryts om istället). Ingen vågrät
+       pan/scroll, ingen horisontell scrollbar, allt syns. */
+    if (!document.getElementById('mk-cm-css')) {
+      var st = document.createElement('style');
+      st.id = 'mk-cm-css';
+      st.textContent = '#cmLista{overflow-x:hidden!important;min-width:0;width:100%;}' +
+        '#cmLista .cmKort{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;}' +
+        '#cmLista table{max-width:100%;}' +
+        '#cmLista td,#cmLista th{white-space:normal!important;word-break:break-word;}' +
+        '#cmLista .cmTid{white-space:normal;max-width:100%;}' +
+        '#cmIngPanel table{max-width:100%;table-layout:fixed;}' +
+        '#cmIngPanel td,#cmIngPanel th{white-space:normal!important;word-break:break-word;}';
+      document.head.appendChild(st);
+    }
     getLock();
     document.addEventListener('keydown', keys);
     document.addEventListener('visibilitychange', relock);
-    /* 🔄 scroll-läget: svepgesterna bort – lodrät scroll äger botten,
+    /* 🔄 Svepgesterna bort – lodrät scroll äger botten,
        vågrät svep störde listan (ägarens order: "endast scroll ner upp") */
     /* 🛟 SÄKERHETSNÄT: kraschar render (t.ex. ett oväntat datavärde)
        visar vi en enkel läslig steglista i stället – aldrig en tom
@@ -514,7 +539,7 @@
         '<button id="cmResNo" style="background:rgba(0,0,0,.25);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;">Från början</button>';
       overlay.appendChild(fb);
       fb.querySelector('#cmResYes').onclick = function () {
-        idx = saved.idx; fb.remove(); render(); paintAktiv(true);
+        idx = saved.idx; aterstallMaskinVal(); fb.remove(); render(); paintAktiv(true);
       };
       fb.querySelector('#cmResNo').onclick = function () { fb.remove(); };
     }
@@ -538,6 +563,10 @@
   }
 
   function keys(e) {
+    if (e.target && /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) {
+      if (e.key === 'Escape') close();
+      return;
+    }
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft') prev();
     else if (e.key === 'Escape') close();
@@ -549,20 +578,29 @@
   function paintAktiv(scrollHit) {
     if (!overlay) return;
     overlay.querySelectorAll('#cmLista .cmKort').forEach(function (k) {
-      var on = parseInt(k.getAttribute('data-i'), 10) === idx;
+      var ki = parseInt(k.getAttribute('data-i'), 10);
+      var on = ki === idx;
+      var arIntro = steps[idx] && (steps[idx].isMaskinval || steps[idx].isIngredients);
+      var kortIntro = steps[ki] && (steps[ki].isMaskinval || steps[ki].isIngredients);
+      k.hidden = arIntro ? !on : !!kortIntro;
       k.classList.toggle('on', on);
       k.style.background = on ? 'rgba(255,255,255,.10)' : 'transparent';
       k.style.border = '2px solid ' + (on ? '#27ae60' : 'transparent');
       var tv = k.querySelector('div:nth-child(2)');
       if (tv) tv.style.fontWeight = on ? 700 : 500;
     });
+    var fore = overlay.querySelector('#cmFore');
+    var nasta = overlay.querySelector('#cmNasta');
+    if (fore) fore.disabled = idx <= 0;
+    if (nasta) nasta.disabled = idx >= steps.length - 1;
     var lbl = overlay.querySelector('#cmStegLbl');
     if (lbl) lbl.textContent = 'Steg ' + (idx + 1) + ' av ' + steps.length;
     var prog = overlay.querySelector('#cmProgIn');
     if (prog) prog.style.width = Math.round(((idx + 1) / steps.length) * 100) + '%';
     if (scrollHit) {
       var akt = overlay.querySelector('#cmLista .cmKort[data-i="' + idx + '"]');
-      if (akt && akt.scrollIntoView) { try { akt.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e2) {} }
+      var listEl = overlay.querySelector('#cmLista');
+      if (listEl) listEl.scrollTop = (steps[idx] && (steps[idx].isMaskinval || steps[idx].isIngredients)) ? 0 : (akt ? Math.max(0, akt.offsetTop - listEl.offsetTop) : 0);
     }
   }
   /* ☑️ synka "mätt upp"-bockarna + räknaren (från panelen/röstbockningen) */
@@ -570,6 +608,8 @@
     if (!overlay) return;
     overlay.querySelectorAll('.cmMatt').forEach(function (b) {
       b.checked = avbockad('matt:' + b.getAttribute('data-namn'));
+      var lab = b.closest('label');
+      if (lab) { lab.style.opacity = b.checked ? '.55' : ''; lab.style.textDecoration = b.checked ? 'line-through' : ''; }
     });
     overlay.querySelectorAll('.cmMattRak').forEach(function (r) {
       var n = ingList.filter(function (ig) { return avbockad('matt:' + ig.namn.toLowerCase().replace(/\s+/g, ' ').trim()); }).length;
@@ -944,11 +984,11 @@
        steg som hör till receptets maskin (tider i kortet blir timrar) */
     var visText = s.text, visPlain = s.plain, visSektion = s.section;
     var mkNyckel = altTillPrim ? maskinNyckel(altTillPrim.namn) : '';
-    var anpassa = !!(valdAlt && mkNyckel && (
+    var anpassa = !!(valdAlt && mkNyckel && !s.isMaskinval && !s.isIngredients && (
       String(s.maskin || '').toLowerCase().indexOf(mkNyckel) !== -1 ||
       String(s.text || '').toLowerCase().indexOf(mkNyckel) !== -1));
     if (anpassa) {
-      visText = '<div style="background:#eef4fb;border-left:5px solid #2980b9;border-radius:10px;padding:10px 14px;font-size:.6em;margin:0 0 14px;line-height:1.45;">' +
+      visText = '<div style="background:#eef4fb;color:#24384b;border-left:5px solid #2980b9;border-radius:10px;padding:10px 14px;font-size:.6em;margin:0 0 14px;line-height:1.45;">' +
         '<b>⚙️ Du använder ' + escM(valdAlt.namn) + ':</b> ' + escM(valdAlt.info) +
         ' <span style="opacity:.7;">(i stället för ' + escM(altTillPrim.namn) + ' · ' + escM(altTillPrim.info) + ')</span></div>' + s.text;
       visPlain = 'Du använder ' + valdAlt.namn + ': ' + valdAlt.info + '. ' + s.plain;
@@ -958,9 +998,9 @@
 
     overlay.innerHTML =
       /* Topprad */
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
-        '<span style="opacity:.75;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (visSektion || 'Steg') + '</span>' +
-        '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;min-width:0;">' +
+        '<span style="opacity:.75;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;">' + (visSektion || 'Steg') + '</span>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%;">' +
           '<button id="cmFontM" title="Mindre text (' + Math.round(fontScale * 100) + '%)" style="' + miniBtn() + '">A−</button>' +
           '<button id="cmFontP" title="Större text (' + Math.round(fontScale * 100) + '%)" style="' + miniBtn() + '">A+</button>' +
           (window.__MK_SKALA_APPLY ? '<button id="cmSats" title="⚖️ Satsstorlek – skalar ingredienserna (×½ → ×1 → ×2)" style="' + miniBtn() + '">⚖️' +
@@ -1003,9 +1043,9 @@
           var vt2 = st2.text, vp2 = st2.plain, vs2 = st2.section;
           /* 🔧 maskinvalet gäller hela listan: anpassningskortet injiceras
              i de steg som hör till receptets maskin */
-          if (valdAlt && mkNyckel && (String(st2.maskin || '').toLowerCase().indexOf(mkNyckel) !== -1 ||
+          if (valdAlt && mkNyckel && !st2.isMaskinval && !st2.isIngredients && (String(st2.maskin || '').toLowerCase().indexOf(mkNyckel) !== -1 ||
               String(st2.text || '').toLowerCase().indexOf(mkNyckel) !== -1)) {
-            vt2 = '<div style="background:#eef4fb;border-left:5px solid #2980b9;border-radius:10px;padding:10px 14px;font-size:.72em;margin:0 0 12px;line-height:1.45;">' +
+            vt2 = '<div style="background:#eef4fb;color:#24384b;border-left:5px solid #2980b9;border-radius:10px;padding:10px 14px;font-size:.72em;margin:0 0 12px;line-height:1.45;">' +
               '<b>⚙️ Du använder ' + escM(valdAlt.namn) + ':</b> ' + escM(valdAlt.info) +
               ' <span style="opacity:.7;">(i stället för ' + escM(altTillPrim.namn) + ' · ' + escM(altTillPrim.info) + ')</span></div>' + st2.text;
             vp2 = 'Du använder ' + valdAlt.namn + ': ' + valdAlt.info + '. ' + st2.plain;
@@ -1015,9 +1055,11 @@
              i de steg som hör till maskinen NÄR den finns – annars står
              "🧪 Ej testad än". Ingen tid kan anges här (endast admin). */
           var tidChip2 = '';
-          var egen2 = kockTidForSteg(st2.maskin);
+          var arAlternativsteg = !!(valdAlt && mkNyckel && st2.maskin &&
+            String(st2.maskin).toLowerCase().indexOf(mkNyckel) !== -1);
+          var egen2 = arAlternativsteg ? hamtaKockTid(valdAlt.namn) : kockTidForSteg(st2.maskin);
           if (egen2) {
-            var mNamn2 = (receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === maskinNyckel(stegRubrikMaskin(String(st2.maskin || ''))); })[0]) || stegRubrikMaskin(String(st2.maskin || '')) || 'maskinen';
+            var mNamn2 = arAlternativsteg ? valdAlt.namn : ((receptMaskiner().filter(function (mn) { return maskinNyckel(mn) === maskinNyckel(stegRubrikMaskin(String(st2.maskin || ''))); })[0]) || stegRubrikMaskin(String(st2.maskin || '')) || 'maskinen');
             tidChip2 = '<div class="cmEgenTid" style="background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.6);border-radius:10px;padding:8px 12px;font-size:.8em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
               '<span>⏱️ <b>Testad tid: ' + egen2 + ' min</b> · ' + escM(mNamn2) + '</span>' +
               '<button class="cmTid" data-sec="' + (egen2 * 60) + '" data-label="Testad tid ' + egen2 + ' min · ' + escM(mNamn2) + '" style="background:#27ae60;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font:inherit;flex:0 0 auto;">▶ Starta</button></div>';
@@ -1041,13 +1083,15 @@
           '</div>';
         }).join('') +
       '</div>' +
-      /* ⬇️ scroll-läget: ingen sidbläddring – bara ner/upp */
+      /* Maskin- och ingrediensval visas var för sig; övriga steg scrollas lodrätt. */
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;align-items:center;">' +
+        '<button id="cmFore" type="button" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:.9rem;cursor:pointer;">← Föregående</button>' +
+        '<button id="cmNasta" type="button" style="background:#2980b9;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:.9rem;font-weight:700;cursor:pointer;">Nästa →</button>' +
         '<button id="cmSpeak" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:.95rem;cursor:pointer;">🔊 Läs upp</button>' +
         '<span style="flex:1;"></span>' +
         '<button id="cmKlar" style="background:#27ae60;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:.95rem;font-weight:700;cursor:pointer;">✅ Klart!</button>' +
       '</div>' +
-      '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:4px;">Scrolla ner/upp · tryck på ett steg = markera · skärmen hålls tänd · position sparas</div>' +
+      '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:4px;">Nästa / föregående · scrolla ner/upp · skärmen hålls tänd · position sparas</div>' +
       /* Ingredienspanel (dold) */
       (ingHTML ? '<div id="cmIngPanel" style="display:none;position:absolute;inset:56px 16px 16px;background:#fff;color:#2c3e50;border-radius:14px;padding:18px;overflow:auto;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5);">' +
         '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>🧾 Ingredienser <span id="cmIngKlar" style="color:#27ae60;"></span></b>' +
@@ -1059,9 +1103,19 @@
     overlay.querySelectorAll('.cmMsk').forEach(function (b) {
       b.onclick = function () {
         var namn = b.getAttribute('data-m');
-        valdAlt = namn ? (MK_META.alt.find(function (a) { return a.namn === namn; }) || null) : null;
-        sparaMaskinValj(valdAlt ? valdAlt.namn : '');
-        if (window.__MK_TOAST) window.__MK_TOAST(valdAlt ? '⚙️ Kockläget anpassat till ' + valdAlt.namn : '⚙️ Receptets maskin (som filen är skriven)');
+        var arPrim = b.getAttribute('data-kind') === 'prim';
+        var arVald = (valdAlt && valdAlt.namn === namn) || (valdPrim && valdPrim.namn === namn);
+        if (arVald) {
+          valdAlt = null;
+          valdPrim = null;
+          sparaMaskinValj('__ingen__');
+          if (window.__MK_TOAST) window.__MK_TOAST('⚙️ Maskinvalet borttaget');
+        } else {
+          valdPrim = arPrim ? (MK_META.prim.find(function (p) { return p.namn === namn; }) || null) : null;
+          valdAlt = !arPrim ? (MK_META.alt.find(function (a) { return a.namn === namn; }) || null) : null;
+          sparaMaskinValj(namn);
+          if (window.__MK_TOAST) window.__MK_TOAST('⚙️ Maskin vald: ' + namn);
+        }
         render();
       };
     });
@@ -1087,6 +1141,8 @@
       }
     };
     overlay.querySelector('#cmClose').onclick = close;
+    overlay.querySelector('#cmFore').onclick = prev;
+    overlay.querySelector('#cmNasta').onclick = next;
     /* 📻 Köksradio (roadmap 75): knapp + ommålning av panelen efter stegbyte */
     var radioBtn = overlay.querySelector('#cmRadio');
     if (radioBtn && window.__MK_RADIO) radioBtn.onclick = function () { window.__MK_RADIO.vaxla(overlay); };
@@ -1174,6 +1230,7 @@
       if (pv) renderProvenance(pv);
     };
     paintAktiv(false);
+    syncMatt();
     var scN = overlay.querySelector('#cmLista');
     if (scN && scY) scN.scrollTop = scY;
     overlay.querySelector('#cmFontP').onclick = function () { fontScale = Math.min(3.0, fontScale + 0.25); save(); render(); };
