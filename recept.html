@@ -298,6 +298,7 @@
       <button id="fLatt" onclick="makroToggle('latt')" title="Visa bara recept med högst 150 kcal per 100 g" style="border:1.5px solid #2980b9;background:#fff;color:#2980b9;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">🍃 Lätt</button>
       <button id="fFav" onclick="favToggle()" title="Visa bara dina favoriter (⭐-knappen på varje recept)" style="border:1.5px solid #f39c12;background:#fff;color:#f39c12;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">⭐ Favoriter</button>
       <button id="fVerif" onclick="makroToggle('verif')" title="Visa bara recept som är verifierade (lagade på riktigt med tid & maskin kontrollerade)" style="border:1.5px solid #b8860b;background:#fff;color:#b8860b;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">🌟 Verifierade</button>
+      <button id="fEjVerif" onclick="makroToggle('ejverif')" title="Visa bara recept som ÄN inte är verifierade (⏳ på receptsidan) – äldst tillagd först, så de enklaste bakas först" style="border:1.5px solid #c0392b;background:#fff;color:#c0392b;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;">⏳ Ej verifierade</button>
       <select id="tidFilter" onchange="apply()" title="Filtrera på verifierad maskintid (recept utan utläsbar tid döljs när filtret är aktivt)">
         <option value="0">⏱️ Alla tider</option>
         <option value="30">⏱️ ≤ 30 min</option>
@@ -560,7 +561,7 @@ async function init() {
    ÄRLIGHET: visas ENDAST när ≥70 % av receptets vikt matchats –
    annars inga siffror alls. Per styck när recept:portioner finns.
    ============================================================ */
-const MAKRO = { prot: false, latt: false, verif: false };
+const MAKRO = { prot: false, latt: false, verif: false, ejverif: false };   /* ⏳ ejverif = förslag 5 (2026-12-29): visa bara overifierade */
 /* ⭐ FAVORITFILTRET (SPEC 263, förslag 1158): läser samma lista som
    ⭐-knappen på receptsidorna (assets/favorit.js, localStorage) */
 let FAV = false;
@@ -574,10 +575,15 @@ function favToggle() {
   el.style.color = FAV ? '#fff' : '#f39c12';
   apply();
 }
-const MAKRO_EL = { prot: 'fProt', latt: 'fLatt', verif: 'fVerif' };
-const MAKRO_FARG = { prot: '#27ae60', latt: '#2980b9', verif: '#b8860b' };
+const MAKRO_EL = { prot: 'fProt', latt: 'fLatt', verif: 'fVerif', ejverif: 'fEjVerif' };
+const MAKRO_FARG = { prot: '#27ae60', latt: '#2980b9', verif: '#b8860b', ejverif: '#c0392b' };
 function makroToggle(k) {
   MAKRO[k] = !MAKRO[k];
+  /* 🌟 vs ⏳ är varandras motsatser – båda på samtidigt ger inget */
+  if (MAKRO[k] && (k === 'verif' || k === 'ejverif')) {
+    const mots = k === 'verif' ? 'ejverif' : 'verif';
+    if (MAKRO[mots]) { MAKRO[mots] = false; ritaMakroKnapp(mots); }
+  }
   ritaMakroKnapp(k);
   apply();
 }
@@ -611,7 +617,7 @@ function rensaFilter(typ) {
   else if (typ === 'k') { activeKat = 'all'; const sel = document.getElementById('katTop'); if (sel) sel.value = 'all'; apply(); }
   else if (typ === 'tid') { document.getElementById('tidFilter').value = '0'; apply(); }
   else if (typ === 'fav') favToggle();
-  else if (typ === 'prot' || typ === 'latt' || typ === 'verif') makroToggle(typ);
+  else if (typ === 'prot' || typ === 'latt' || typ === 'verif' || typ === 'ejverif') makroToggle(typ);
   else if (typ === 'alla') {
     document.getElementById('q').value = '';
     document.getElementById('tidFilter').value = '0';
@@ -918,6 +924,9 @@ function apply() {
   else if (sort === 'protein') list.sort((a, b) => ((b.makro ? b.makro.prot100 : -1)) - ((a.makro ? a.makro.prot100 : -1)));
   else if (sort === 'kcallag') list.sort((a, b) => ((a.makro ? a.makro.kcal100 : 1e9)) - ((b.makro ? b.makro.kcal100 : 1e9)));
   else if (sort === 'saknar') list.sort((a, b) => (b.saknar || 0) - (a.saknar || 0) || toppJmf(a, b));
+  /* ⏳ förslag 5 (2026-12-29): ej-verifierade-chippet sorterar ÄLDST
+     tillagd först – de som väntat längst bakas/lagas först. */
+  if (MAKRO.ejverif) list.sort((a, b) => ((a.laggd || '9999').localeCompare(b.laggd || '9999')) || a.namn.localeCompare(b.namn, 'sv'));
 
   const filtered = list.filter(r => {
     const text = (r.namn + ' ' + r.beskrivning + ' ' + r.taggar.join(' ') + ' ' + r.maskiner.join(' ')).toLowerCase();
@@ -926,10 +935,21 @@ function apply() {
            (!MAKRO.prot || (r.makro && r.makro.prot100 >= 8)) &&
            (!MAKRO.latt || (r.makro && r.makro.kcal100 <= 150)) &&
            (!MAKRO.verif || r.verifierad) &&
+           (!MAKRO.ejverif || !r.verifierad) &&   /* ⏳ förslag 5: bara overifierade */
            (!TIDMAX || (tidUr(r) !== null && tidUr(r) <= TIDMAX)) &&
            (!FAV || favLista().includes(r.file));
   });
 
+  /* ⏳ chippets räknare (förslag 5): antalet overifierade i aktuell
+     samling uppdateras vid varje rendering (🌟-stjärnan på korten
+     är indikatorn för helt verifierade recept). */
+  try {
+    const ev = document.getElementById('fEjVerif');
+    if (ev) {
+      const nEv = collection.filter(r => !r.verifierad).length;
+      ev.textContent = nEv ? '⏳ Ej verifierade (' + nEv + ')' : '⏳ Ej verifierade';
+    }
+  } catch (eEv) {}
   document.getElementById('grid').classList.toggle('mini', VY === 'mini');
 
   /* Alla kategorier + namnsortering → GRUPPERAT med rubriker per kategori */
@@ -965,6 +985,7 @@ function apply() {
     if (MAKRO.prot) chip('prot', '💪 Proteinrikt');
     if (MAKRO.latt) chip('latt', '🍃 Lätt');
     if (MAKRO.verif) chip('verif', '🌟 Verifierade');
+    if (MAKRO.ejverif) chip('ejverif', '⏳ Ej verifierade');   /* förslag 5 */
     if (FAV) chip('fav', '⭐ Favoriter');
     if (chips.length >= 2) chips.push(`<button onclick="rensaFilter('alla')" style="border:1.5px solid #c0392b;background:#fff;color:#c0392b;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;">✖ Rensa alla</button>`);
     /* 📱 SPEC 334 (förslag 1225): QR-kod för den delbara filterlänken */

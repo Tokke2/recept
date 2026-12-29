@@ -992,4 +992,26 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
+
+  /* 🌐 PUBLIKT API (ägarorder 2026-12-27, förslag 1: "✅ Verifiera i
+     Klart-flödet") – kocklägets "Hur gick det?"-fråga öppnar EXAKT
+     samma verifieringsdialog som chipen (PIN-låset + recept:testad-
+     metan gäller som vanligt):
+     · __MK_VERIF({id, namn, forslag}) = öppna verifieringen
+     · __MK_MASKIN_ID('Tefal Pain & Delices PF240E') = {id, namn} ur
+       maskindatabasen (varumärke/modell-match, samma logik som chipsen) */
+  window.__MK_VERIF = markeraTestad;
+  window.__MK_MASKIN_ID = function (namn) {
+    var nl = String(namn || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    var forsta = nl.split(' ')[0] || '';
+    var kand = null;
+    PARK.forEach(function (p) {
+      var full = ((p.varumarke || '') + ' ' + (p.modellnamn || '')).toLowerCase().replace(/\s+/g, ' ').trim();
+      var n = p.namn ? String(p.namn).toLowerCase() : full;
+      if (full === nl || n === nl) { kand = p; return; }
+      if (!kand && forsta.length >= 3 && (full.indexOf(forsta) === 0 || n.indexOf(forsta) === 0)) kand = p;
+    });
+    if (!kand) return null;
+    return { id: kand.id, namn: ((kand.varumarke || '') + ' ' + (kand.modellnamn || '')).trim() || kand.namn || kand.id };
+  };
 })();

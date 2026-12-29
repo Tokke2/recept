@@ -215,7 +215,7 @@
   {
    "byte": 12748,
    "fil": "recept-ingredienser.json",
-   "sha256": "2dd28b70a31f6b750e4a268513e1af033b93046d915f673c71fb2fa681636129"
+   "sha256": "b82a6b7e427a7607e6175241c1c967e72908ff35853064f7d1acaa6bb5ce0d6c"
   },
   {
    "byte": 222,
@@ -233,19 +233,19 @@
    "sha256": "052814bb1c86430729faab0ebcc95a427f13fa48f52686bcbf8cd2d91bbebc9e"
   },
   {
-   "byte": 631524,
+   "byte": 634439,
    "fil": "sprak/de.json",
-   "sha256": "d850705ac3de86e0c6978b46330ca8ec3feaf32d1c080e740810ae419caa7eb8"
+   "sha256": "5a66b5e29f57eb0d79dc604fe6b16e032ab90afc1c6caa41c536c745a4d66ad7"
   },
   {
-   "byte": 586143,
+   "byte": 588803,
    "fil": "sprak/en.json",
-   "sha256": "b78bac11359a1a1d28d3152ec5fc5a23ef49762eb4a0675d9c7bea134ab35145"
+   "sha256": "21a1dc6d63bb6c2bfef44039a7e2581721a3dd9ed662f9d540648cea7c5a09cb"
   },
   {
    "byte": 7832,
    "fil": "sprak/granskning.json",
-   "sha256": "bac537ac29698ecb91c5769fee37d49e6fa4b9db749c9e9fca1ec1cc6305c740"
+   "sha256": "2ff36fbfae25133e091b82467b8691eb2e673b661ce4f0208c82b9c240f4169f"
   },
   {
    "byte": 2558,
@@ -254,5 +254,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1450578
+ "totalt_byte": 1456153
 }
