@@ -4767,14 +4767,27 @@
   "💡 Receptet mailas direkt till sajtens ägaren – inget konto behövs. Det ligger sedan i testkön tills det provlagats & testats; först därefter publiceras det på sajten. 🧪→📣": "💡 Das Rezept wird direkt per E-Mail an den Websitebesitzer gesendet – kein Konto erforderlich. Es befindet sich dann in der Testwarteschlange, bis ein Prototyp erstellt und getestet wird. Erst dann wird es auf der Website veröffentlicht. 🧪→📣",
   "📄 Skicka via GitHub-ärende": "📄 Über GitHub-Ausgabe einreichen",
   "📤 Skicka receptet till testkön": "📤 Senden Sie das Rezept an die Testwarteschlange",
-  "🧪 Ej testad än": "🧪 Noch nicht getestet"
+  "🧪 Ej testad än": "🧪 Noch nicht getestet",
+  "HUR GICK DET?": "Wie ist es gelaufen?",
+  "Hur gick det?": "Wie ist es gelaufen?",
+  "Visa bara recept som ÄN inte är verifierade (⏳ på receptsidan) – äldst tillagd först, så de enklaste bakas först": "Zeigt nur Rezepte an, die NOCH NICHT verifiziert sind (⏳ auf der Rezeptseite) – die ältesten werden zuerst hinzugefügt, sodass die einfachsten zuerst gebacken werden",
+  "i Maskinköket": "in der Maschinenküche",
+  "rör": "Rohr",
+  "rör om EN gång vid ~20 min": "EINMAL bei ca. 20 Min. umrühren",
+  "vänd": "drehen",
+  "vänd vid 8 min": "nach 8 Min. wenden",
+  "⏰ Påminnelse": "⏰ Erinnerung",
+  "⏰ Rör om!": "⏰ Umrühren!",
+  "⏰ Vänd halvvägs!": "⏰ Auf halbem Weg umdrehen!",
+  "⏳ Ej verifierade": "⏳ Nicht verifiziert",
+  "✅ Verifiera i Klart-flödet": "✅ Überprüfen Sie im Fertig-Flow"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4766,
+ "_auto_genererade": 4779,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4806,5 +4819,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-28"
+ "_senast_robot": "2026-12-29"
 }
