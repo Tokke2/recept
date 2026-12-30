@@ -1,6 +1,5 @@
-<!-- LOGGDAG: 2026-12-29 · FIL: robotar-logg.md · robotägd, roteras av loggroboten -->
-# 🤖 Robotar-logg – 2026-12-29
+<!-- LOGGDAG: 2026-12-30 · FIL: robotar-logg.md · robotägd, roteras av loggroboten -->
+# 🤖 Robotar-logg – 2026-12-30
 
 Vad robotarna gjorde idag (commits sen 24 h + loggrobotens steg).
-- 09:48 · commits sen 24 h: 🖼️ Galleri-roboten ×3 · 📔 Loggroboten ×2 · ⏳ Runda 9 ×1 · 🌐 Språkrobot ×1 · Merge pull request #76 from Tokke2/arena/8bb25537-recept ×1 · 🗄️ Backupmanifestet synkat efter recept-inlamningar (robotsvängen) ×1 · Flik för besökarnas recept-inlämningar → testkö i adminpanelen → publiceras först efter provlagat, v319 ×1 · Merge pull request #75 from Tokke2/arena/e41efe56-recept ×1 · Tid på steg 1 borttagen ×1 · Merge pull request #74 from Tokke2/arena/a0ab47d4-recept ×1 · Kocklägets stegflöde ×1
-- 09:49 · commits sen 24 h: 📔 Loggroboten ×3 · 🖼️ Galleri-roboten ×3 · Merge pull request #77 from Tokke2/arena/4235616e-recept ×1 · ⏳ Runda 9 ×1 · 🌐 Språkrobot ×1 · Merge pull request #76 from Tokke2/arena/8bb25537-recept ×1 · 🗄️ Backupmanifestet synkat efter recept-inlamningar (robotsvängen) ×1 · Flik för besökarnas recept-inlämningar → testkö i adminpanelen → publiceras först efter provlagat, v319 ×1 · Merge pull request #75 from Tokke2/arena/e41efe56-recept ×1 · Tid på steg 1 borttagen ×1 · Merge pull request #74 from Tokke2/arena/a0ab47d4-recept ×1 · Kocklägets stegflöde ×1
+- 08:49 · commits sen 24 h: 🌐 Språkrobot ×3 · 🩹 Självläkning ×2 · 🖼️ Galleri-roboten ×2 · 🤖 Ingrediensindexet ×2 · 📔 Loggroboten ×2 · Gör checklistan tydligare och aktivera röstbockning ×1 · 💰 Pris-varningsroboten ×1 · Merge pull request #79 from Tokke2/arena/c886f676-recept ×1 · Lägg till vätskeguide och förbättra kocklägets timer ×1 · 🗄️ Backuproboten ×1 · Merge pull request #78 from Tokke2/arena/85b0cfdc-recept ×1 · Förbättra kockläget och anpassa sockerkakan ×1 · Merge pull request #77 from Tokke2/arena/4235616e-recept ×1 · ⏳ Runda 9 ×1
