@@ -2,6 +2,14 @@
  "_plats": "/json/recept-index.json (KATEGORIROBOTEN kategori-sort.py – sorterad: kategori → senast verifierad/tillagd överst → nyast → A–Ö)",
  "recept": [
   {
+   "fil": "tillbehor/potatisgratang-riskokare-airfryer.html",
+   "kategori": "tillbehor",
+   "namn": "Potatisgratäng i riskokare och airfryer",
+   "laggd": "2026-12-30",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
    "fil": "tillbehor/risgrynsgrot-i-bakmaskin-allt-kokat-med.html",
    "kategori": "tillbehor",
    "namn": "Risgrynsgröt i bakmaskin med Turkisk yoghurt",
