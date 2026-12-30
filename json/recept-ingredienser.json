@@ -1,7 +1,7 @@
 {
  "_plats": "/json/recept-ingredienser.json  (byggs av bygg-ingredienser.py – ändra ALDRIG för hand)",
- "byggd": "2026-12-30 08:29",
- "antal": 42,
+ "byggd": "2026-12-30 15:46",
+ "antal": 43,
  "recept": [
   {
    "fil": "bakning/applekaka-i-riskokare.html",
@@ -488,6 +488,19 @@
     "💧 Vatten",
     "Ris Långkornigt",
     "Salt"
+   ]
+  },
+  {
+   "fil": "tillbehor/potatisgratang-riskokare-airfryer.html",
+   "namn": "Potatisgratäng i riskokare och airfryer",
+   "ings": [
+    "Potatis",
+    "Gul lök",
+    "Mjölk",
+    "Matlagningsgrädde",
+    "Smör",
+    "Salt",
+    "Vitpeppar"
    ]
   },
   {
