@@ -4,3 +4,4 @@
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
 underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-29/.
 - 14:27 · push: loggkörning · senaste commit: e0c9ff3 Merge pull request #81 from Tokke2/arena/ee94b0e0-recept
+- 19:54 · push: loggkörning · senaste commit: 0f6a1f3 Välj flera maskiner och koppla dem per kocksteg
