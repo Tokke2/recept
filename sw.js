@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v321';   /* 📏 runda 10: kockläget aldrig vågrät (ner/upp endast) + välja bort maskin via klick */
+const VERSION = 'maskinkok-v322';   /* 💧 vätskeguide, tryckbara ingrediensrader och frivilliga timeraviseringar */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
