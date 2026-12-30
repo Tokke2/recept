@@ -1,6 +1,6 @@
 {
  "_plats": "/json/recept-ingredienser.json  (byggs av bygg-ingredienser.py – ändra ALDRIG för hand)",
- "byggd": "2026-12-30 15:47",
+ "byggd": "2026-12-30 16:15",
  "antal": 43,
  "recept": [
   {
@@ -496,8 +496,8 @@
    "ings": [
     "Potatis",
     "Gul lök",
+    "Vitlökspulver",
     "Mjölk",
-    "Matlagningsgrädde",
     "Smör",
     "Salt",
     "Vitpeppar"
