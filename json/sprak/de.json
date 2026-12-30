@@ -4838,14 +4838,18 @@
   "Potatisgratäng med lök, mjölk och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer.": "Kartoffelgratin mit Zwiebeln, Milch und optional Knoblauchpulver. Die Kartoffeln mit dem Allesschneider oder der Mandoline der Küchenmaschine in Scheiben schneiden, im Reiskocher vorgaren und in der Heißluftfritteuse gratinieren.",
   "Potatisgratäng med lök, mjölk och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer. 4 portioner som tillbehör.": "Kartoffelgratin mit Zwiebeln, Milch und optional Knoblauchpulver. Die Kartoffeln mit dem Allesschneider oder der Mandoline der Küchenmaschine in Scheiben schneiden, im Reiskocher vorgaren und in der Heißluftfritteuse gratinieren. 4 Portionen als Beilage.",
   "Potatisgratäng med lök, mjölk och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer. Receptet är ännu inte provlagat.": "Kartoffelgratin mit Zwiebeln, Milch und optional Knoblauchpulver. Die Kartoffeln mit dem Allesschneider oder der Mandoline der Küchenmaschine in Scheiben schneiden, im Reiskocher vorgaren und in der Heißluftfritteuse gratinieren. Das Rezept wurde noch nicht getestet.",
-  "Skiva löken tunt. Skölj inte potatisskivorna; stärkelsen hjälper gratängen att bli krämig.": "Die Zwiebel in dünne Scheiben schneiden. Spülen Sie die Kartoffelscheiben nicht ab; Die Stärke trägt dazu bei, dass das Gratin cremig wird."
+  "Skiva löken tunt. Skölj inte potatisskivorna; stärkelsen hjälper gratängen att bli krämig.": "Die Zwiebel in dünne Scheiben schneiden. Spülen Sie die Kartoffelscheiben nicht ab; Die Stärke trägt dazu bei, dass das Gratin cremig wird.",
+  "Lägg potatis och lök i riskokarens innerkruka. Blanda mjölk, vatten, salt, vitpeppar och eventuellt vitlökspulver och häll över. Vätskan behöver inte täcka helt.": "Kartoffeln und Zwiebeln in den Innentopf des Reiskochers geben. Milch, Wasser, Salz, weißen Pfeffer und eventuell Knoblauchpulver verrühren und darübergießen. Die Flüssigkeit muss nicht vollständig bedeckt sein.",
+  "Potatisgratäng med lök, mjölk, vatten och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer.": "Kartoffelgratin mit Zwiebeln, Milch, Wasser und optional Knoblauchpulver. Die Kartoffeln mit dem Allesschneider oder der Mandoline der Küchenmaschine in Scheiben schneiden, im Reiskocher vorgaren und in der Heißluftfritteuse gratinieren.",
+  "Potatisgratäng med lök, mjölk, vatten och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer. 4 portioner som tillbehör.": "Kartoffelgratin mit Zwiebeln, Milch, Wasser und optional Knoblauchpulver. Die Kartoffeln mit dem Allesschneider oder der Mandoline der Küchenmaschine in Scheiben schneiden, im Reiskocher vorgaren und in der Heißluftfritteuse gratinieren. 4 Portionen als Beilage.",
+  "Potatisgratäng med lök, mjölk, vatten och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer. Receptet är ännu inte provlagat.": "Kartoffelgratin mit Zwiebeln, Milch, Wasser und optional Knoblauchpulver. Die Kartoffeln mit dem Allesschneider oder der Mandoline der Küchenmaschine in Scheiben schneiden, im Reiskocher vorgaren und in der Heißluftfritteuse gratinieren. Das Rezept wurde noch nicht getestet."
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4837,
+ "_auto_genererade": 4841,
  "_handfixade": [
   "Auto",
   "A–Ö",
