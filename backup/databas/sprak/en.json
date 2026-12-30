@@ -4627,7 +4627,23 @@
   "⏰ Rör om!": "⏰ Stir!",
   "⏰ Vänd halvvägs!": "⏰ Turn halfway!",
   "⏳ Ej verifierade": "⏳ Not verified",
-  "✅ Verifiera i Klart-flödet": "✅ Verify in the Done flow"
+  "✅ Verifiera i Klart-flödet": "✅ Verify in the Done flow",
+  "Lägg ägg, socker, smält smör/olja, yoghurt, 50 g mjölk eller fil och vaniljsocker i blendern. Tillsätt ev. citronskal. Lägg på vetemjöl, eventuellt proteinpulver och salt. Börja med 50 g mjölk eller fil och tillsätt lite mer vid behov: smeten ska vara tjock men hällbar. LÄGG INTE i bikarbonatet än!": "Put eggs, sugar, melted butter/oil, yogurt, 50 g milk or filet and vanilla sugar in the blender. Add if necessary lemon peel. Add wheat flour, possibly protein powder and salt. Start with 50 g of milk or cheese and add a little more if necessary: ​​the batter should be thick but pourable. DO NOT add the bicarbonate yet!",
+  "Med proteinpulver": "With protein powder",
+  "Mjölk eller fil (börja med denna mängd)": "Milk or cheese (start with this amount)",
+  "Protein i kalkylen:": "Protein in the calculation:",
+  "Proteinsockerkaka – gräddas i Tefal eller airfryer. Sockerkaka på 2 ägg med valfritt proteinpulver. Mixa smeten i blendern – grädda antingen i…": "Protein sugar cake - baked in Tefal or air fryer. Sugar cake on 2 eggs with optional protein powder. Mix the batter in the blender - bake either in…",
+  "Sockerkaka på 2 ägg med valfritt proteinpulver. Mixa smeten i blendern – grädda antingen i Tefalens Cooking Only-program (med smart sista-minuten-bikarbonat-teknik för max lyft) eller i airfryer. 1 kaka, ca 8 bitar à ca 85 g.": "Sugar cake on 2 eggs with optional protein powder. Mix the batter in the blender - bake either in Tefalen's Cooking Only program (with smart last-minute bicarbonate technology for maximum lift) or in the air fryer. 1 cake, approx. 8 pieces of approx. 85 g.",
+  "Turkisk eller grekisk yoghurt": "Turkish or Greek yogurt",
+  "Utan proteinpulver": "Without protein powder",
+  "Valet ändrar bara kalkylen, inte ingredienslistan.": "The selection only changes the calculation, not the ingredient list.",
+  "Whey-80 proteinpulver (valfritt)": "Whey-80 protein powder (optional)",
+  "🧪 Varianten med 100 g yoghurt och 50 g mjölk eller fil, med eller utan proteinpulver, är inte provbakad än. Börja med 50 g och tillsätt lite mer vätska vid behov. Kontrollera gräddningen med en sticka.": "🧪 The variant with 100 g yogurt and 50 g milk or filet, with or without protein powder, has not been test baked yet. Start with 50 g and add a little more liquid if necessary. Check the baking with a skewer.",
+  "Stöds inte här. På iPhone kan avisering kräva att webbappen lagts till på hemskärmen.": "Not supported here. On iPhone, notification may require the web app to be added to the home screen.",
+  "Tillsätt lite mer vid behov; smeten ska vara tjock men hällbar. Varianten är inte provbakad.": "Add a little more if needed; the batter should be thick but pourable. The variant is not test-baked.",
+  "Tillåtna i webbläsaren.": "Allowed in the browser.",
+  "Tryck för att tillåta aviseringar.": "Tap to allow notifications.",
+  "⏰ Timern är klar": "⏰ The timer is ready"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4637,7 +4653,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4626,
+ "_auto_genererade": 4642,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4680,5 +4696,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-29"
+ "_senast_robot": "2026-12-30"
 }
