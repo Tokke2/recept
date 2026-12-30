@@ -74,7 +74,7 @@ krav('endast scroll ner/upp: #cmLista overflow-y:auto + scroll-restore vid omren
      "id=\"cmLista\" style=\"flex:1;overflow-y:auto" in rj and 'var scY = 0;' in rj and 'scN.scrollTop = scY' in rj)
 krav('tryck på steg = markera (kortklick → idx + paintAktiv)', "closest('.cmKort')" in rj and 'function paintAktiv' in rj)
 krav('navigering utan sidbyte: next/prev → paintAktiv(true)',
-     'function next() { if (idx < steps.length - 1) { steps[idx].done = true; idx++; save(); paintAktiv(true); } }' in rj)
+     'function next() { if (idx < steps.length - 1) { idx++; save(); paintAktiv(true); } }' in rj)
 krav('✅ Klart!-knappen bevarar lagat-logiken', "id=\"cmKlar\"" in rj and 'saved.cooked = (saved.cooked || 0) + 1' in rj)
 krav('🔊 Läs upp läser AKTIVT steg live', 'speak(steps[idx].plain)' in rj)
 krav('progress + "Steg X av Y" uppdateras utan omrendering',
