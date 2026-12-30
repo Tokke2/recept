@@ -82,7 +82,7 @@ krav('progress + "Steg X av Y" uppdateras utan omrendering',
 krav('checklista: kryssrutor "mätt upp" i ingrediens-steget',
      'class="cmMatt" data-namn=' in rj and '☑️ Bocka av det du mätt upp' in rj)
 krav('checklistan synkas med 🧾-panelen + röstbockningen (samma lager mk-cock-avb)',
-     'function syncMatt' in rj and "__MK_MATT_SYNC" in rj and "sattAvbock('matt:'" in rj)
+     'function syncMatt' in rj and ".cmMatt, .cmIngBox" in rj and 'sattAvbock(mattNyckel(ig.namn), true)' in rj and 'sattAvbock(mattNyckel(ing.namn), box.checked)' in rj)
 krav('räknare n/N mätt upp (cmMattRak)', 'cmMattRak' in rj)
 krav('maskinvalet = STEG 1', '<b>🔧 STEG 1:</b> Vilken maskin använder du?' in rj)
 
