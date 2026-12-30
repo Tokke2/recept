@@ -84,7 +84,7 @@ krav('checklista: kryssrutor "mätt upp" i ingrediens-steget',
 krav('checklistan synkas med 🧾-panelen + röstbockningen (samma lager mk-cock-avb)',
      'function syncMatt' in rj and ".cmMatt, .cmIngBox" in rj and 'sattAvbock(mattNyckel(ig.namn), true)' in rj and 'sattAvbock(mattNyckel(ing.namn), box.checked)' in rj)
 krav('räknare n/N mätt upp (cmMattRak)', 'cmMattRak' in rj)
-krav('maskinvalet = STEG 1', '<b>🔧 STEG 1:</b> Vilken maskin använder du?' in rj)
+krav('maskinvalet = STEG 1', '<b>🔧 STEG 1:</b> Vilken maskin eller vilka maskiner använder du?' in rj)
 
 # ---------- 6) kategoriroboten läser hela receptet ----------
 ks = open('.github/workflows/kategori-sort.py', encoding='utf-8').read()

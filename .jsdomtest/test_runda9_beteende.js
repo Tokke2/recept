@@ -173,6 +173,9 @@ const vanta = ms => new Promise(r => setTimeout(r, ms));
       JSON.stringify([...ov.querySelectorAll('.cmMsk')].map(x => x.textContent)));
     tefal.click();
     await vanta(200);
+    /* Robotförslag kopplas uttryckligen till ett steg, aldrig automatiskt. */
+    const huvudKort = [...ov.querySelectorAll('.cmKort')].find(k=>k.querySelector('.cmTid[data-sec="3900"]'));
+    if (huvudKort) huvudKort.querySelector('.cmStegMaskin').click();
     /* flera kort innehåller meta-infot (maskinvalet + Tefal-steget) –
        det relevanta är det som också har en HUVUDTIMER (längsta ▶) */
     const kortKandidater = [...ov.querySelectorAll('.cmKort')].filter(k => k.textContent.indexOf('rör om EN gång vid') !== -1);

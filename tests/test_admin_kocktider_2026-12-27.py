@@ -43,11 +43,11 @@ krav('kockläget: INGET tidfält (.cmKockTid borta helt)',
 krav('kockläget: "⏱️ Testad tid för <maskin>: X min" (read-only) när tiden finns',
      '⏱️ Testad tid för <b>' in rj)
 krav('kockläget: "🧪 Ej testad än – tiden sätts i adminpanelen" annars (STEG 1)',
-     '🧪 Ej testad än – tiden sätts i adminpanelen när du provlagat receptet' in rj)
+     '🧪 <b>' in rj and 'Ej testad än' in rj)
 krav('maskinsteg: "🧪 Ej testad än (programmets tid kan behöva justeras)" utan tid',
-     'class="cmEjTestad"' in rj and 'Ej testad än (programmets tid kan behöva justeras)' in rj)
+     'class="cmEjTestad"' in rj and 'Ej testad än för' in rj)
 krav('maskinsteg: grön "⏱️ Testad tid: X min ▶"-chip NÄR tiden finns (cmEgenTid + cmTid)',
-     "⏱️ <b>Testad tid: ' + egen2 + ' min</b>" in rj and "data-sec=\"' + (egen2 * 60)" in rj)
+     "Testad recepttid för" in rj and "data-sec=\"' + (egen * 60)" in rj)
 
 # ---------- adminpanelens ⏱️-flik ----------
 adm = open('bw-admin/index.html', encoding='utf-8').read()
