@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v323';   /* 💧 vätskeguide, tryckbara ingrediensrader och frivilliga timeraviseringar */
+const VERSION = 'maskinkok-v324';   /* ☑️ sortera avbockade ingredienser och börja om vid nytt kockpass */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder

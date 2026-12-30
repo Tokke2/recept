@@ -14,7 +14,7 @@
    ✔ 🧾 Ingredienspanel – kika på ingredienserna utan att lämna steget
    ✔ Svepgester på mobil (vänster/höger)
    ✔ A+/A− textstorlek (sparas)
-   ✔ Fortsätt där du var – positionen sparas per recept
+   ✔ Nytt kockpass börjar om vid stängning och öppning
    ✔ Skärmen hålls tänd (Wake Lock, återtas när fliken fokuseras)
    ✔ Piltangenter, mellanslag, Escape
    ============================================================ */
@@ -61,7 +61,7 @@
          som hör till receptets maskin ("⚙️ Du använder Tefal: 15. Gröt
          (Porridge) 0:45 h … i stället för Clatronic · 9 Jam · 1:05 h")
        → kortets tid blir klickbar timer precis som receptets egna
-     · Valet sparas lokalt och återställs endast om man fortsätter ett pass */
+     · Valet nollställs när kockläget stängs eller öppnas igen */
   var escM = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var MK_META = (function () {
     var m = (document.querySelector('meta[name="recept:maskiner"]') || {}).content || '';
@@ -121,16 +121,9 @@
     });
   })();
   var VALJ_LS = 'mk-maskin-valj';
-  function lasMaskinValj() { try { return localStorage.getItem(VALJ_LS) || ''; } catch (e) { return ''; } }
   function sparaMaskinValj(n) { try { localStorage.setItem(VALJ_LS, n || ''); } catch (e) {} }
-  /* Ingen maskin är vald när ett nytt kockpass öppnas. Ett sparat val
-     återställs endast om användaren uttryckligen fortsätter ett gammalt pass. */
+  /* Ingen maskin är vald när ett nytt kockpass öppnas. */
   var valdAlt = null, valdPrim = null;
-  function aterstallMaskinVal() {
-    var namn = lasMaskinValj();
-    valdAlt = MK_META.alt.find(function (a) { return a.namn === namn; }) || null;
-    valdPrim = MK_META.prim.find(function (p) { return p.namn === namn; }) || null;
-  }
   var altTillPrim = MK_META.prim[0] || null;   /* alternativet ersätter receptets första maskin */
 
   /* ⏱️ EGEN TID PER MASKIN (ägarens order 2026-12-26: "kunna ange tid
@@ -428,14 +421,14 @@
       /* 🛒 Inköpslista ur kockläget (förslag 22, ägarorder 2026-12-27):
          skalade mängder (×½/×2) går rakt till inköpslistan */
       '<button type="button" class="cmInkop" style="background:#27ae60;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.9em;cursor:pointer;font-family:inherit;white-space:nowrap;">🛒 Lägg i inköpslistan</button></div>' +
-      '<ul style="list-style:none;padding:0;font-size:.85em;line-height:1.8;">' +
-      ingList.map(function (ing) {
+      '<ul class="cmIngLista" style="list-style:none;padding:0;font-size:.85em;line-height:1.8;">' +
+      ingList.map(function (ing, ordning) {
         var kk = mattNyckel(ing.namn);
         var pa = avbockad(kk);
         /* 📏 ner/upp endast: namnet BRYTS om istället för att trycka ut
            listan vågrätt (min-width:0 + break-word), mängden får aldrig
            kasseras (flex:0 0 auto) */
-        return '<li style="border-bottom:1px dashed rgba(255,255,255,.25);">' +
+        return '<li data-cm-ord="' + ordning + '" style="border-bottom:1px dashed rgba(255,255,255,.25);">' +
           '<label style="display:flex;align-items:center;gap:9px;min-width:0;width:100%;min-height:48px;padding:8px 2px;cursor:pointer;' + (pa ? 'text-decoration:line-through;' : '') + '">' +
           '<input type="checkbox" class="cmMatt" data-namn="' + escM(mattNamn(ing.namn)) + '"' + (pa ? ' checked' : '') +
           ' style="cursor:pointer;flex:0 0 auto;">' +
@@ -462,8 +455,19 @@
       if (ingSteg) { ingSteg.text = listHtml; ingSteg.plain = listPlain; }
     }
   }
-  function open() {
+  /* Ett nytt pass börjar tomt; lagat-historik, textstorlek och aktiva
+     timrar är separata och får inte rensas. */
+  function nollstallKockpass() {
+    idx = 0; saved.idx = 0;
+    steps.forEach(function (st) { st.done = false; });
     valdAlt = null; valdPrim = null;
+    try { sessionStorage.removeItem(AVB_NYCKEL); } catch (e) {}
+    try { localStorage.removeItem(VALJ_LS); } catch (e2) {}
+    save();
+  }
+  function open() {
+    if (overlay) return;
+    nollstallKockpass();
     /* 🔄 FÄRSKLÄSNING (punkt 132): mängderna läses om ur tabellen vid
        VARJE öppning – satsväljarens ×½/×2 syns i "Ställ fram allt"
        och stegchipsen (förr lästes de bara en gång vid sidladdning). */
@@ -488,9 +492,6 @@
         });
       }
     } catch (e) {}
-    // Fortsätt där du var? (egen fråga i overlayn – confirm() blockeras av Brave!)
-    idx = 0;
-    var fragaFortsatt = (saved.idx > 0 && saved.idx < steps.length);
     overlay = document.createElement('div');
     overlay.className = 'no-print';
     /* 📱 padding skalar med skärmen + safe-area (iPhone-hak/hemlinje) */
@@ -544,24 +545,7 @@
         if (window.console) console.warn('MK kockläge (fallback-vy):', eR);
       } catch (e2) {}
     }
-    /* ✅ fortsätt där du var → scrolla direkt till kortet */
-    if (saved.idx > 0) setTimeout(function () { paintAktiv(true); }, 60);
-    /* Fortsätt-frågan som banner ÖVER stegvyn (ett tryck – aldrig confirm) */
-    if (fragaFortsatt) {
-      var fb = document.createElement('div');
-      fb.id = 'cmResume';
-      fb.style.cssText = 'position:absolute;left:16px;right:16px;bottom:110px;background:#e67e22;color:#fff;' +
-        'border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;' +
-        'box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:6;font-size:.95rem;';
-      fb.innerHTML = '<span style="flex:1;min-width:140px;"><b>👋 Välkommen tillbaka!</b> Du var på steg ' + (saved.idx + 1) + '.</span>' +
-        '<button id="cmResYes" style="background:#fff;color:#e67e22;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;">Fortsätt där</button>' +
-        '<button id="cmResNo" style="background:rgba(0,0,0,.25);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;">Från början</button>';
-      overlay.appendChild(fb);
-      fb.querySelector('#cmResYes').onclick = function () {
-        idx = saved.idx; aterstallMaskinVal(); fb.remove(); render(); paintAktiv(true);
-      };
-      fb.querySelector('#cmResNo').onclick = function () { fb.remove(); };
-    }
+
   }
 
   function close() {
@@ -572,6 +556,7 @@
        Stoppra: ✕ på chipet, 🎤 "stoppa timern" eller ⏹️ i bannern. */
     stopSpeak();
     rostStopp();   /* 🎤 mikrofonen ALLTID av när kockläget stängs */
+    nollstallKockpass();
     if (window.__MK_RADIO) window.__MK_RADIO.stopp();   /* 📻 radion ALLTID av när kockläget stängs */
     if (overlay) overlay.remove();
     overlay = null;
@@ -638,10 +623,44 @@
       var nPanel = overlay.querySelectorAll('.cmIngBox:checked').length;
       panelCount.textContent = nPanel ? '· ' + nPanel + '/' + panelBoxes.length + ' blandat' : '';
     }
+    sorteraChecklista();
     overlay.querySelectorAll('.cmMattRak').forEach(function (r) {
       var n = ingList.filter(function (ig) { return avbockad(mattNyckel(ig.namn)); }).length;
       r.textContent = n ? n + '/' + ingList.length : '';
     });
+  }
+  /* Behåll ursprunglig ordning inom vardera gruppen. Använd samma DOM-
+     noder så klick, tal och tangentbordsfokus överlever omsorteringen. */
+  function sorteraChecklista() {
+    if (!overlay) return;
+    var fokus = document.activeElement;
+    function sortera(rader, boxSel) {
+      if (rader.length < 2) return;
+      var on = rader.filter(function (r) { var b = r.querySelector(boxSel); return b && b.checked; });
+      var off = rader.filter(function (r) { var b = r.querySelector(boxSel); return b && !b.checked; });
+      if (on.length + off.length !== rader.length) return;
+      var ord = function (a, b) { return +a.getAttribute('data-cm-ord') - +b.getAttribute('data-cm-ord'); };
+      var sorted = off.sort(ord).concat(on.sort(ord));
+      /* Endast de befintliga radernas platser byts; rubriker rörs aldrig. */
+      var parent = rader[0].parentNode;
+      var after = rader[rader.length - 1].nextSibling;
+      if (rader.some(function (r, i) { return r !== sorted[i]; })) {
+        sorted.forEach(function (r) { parent.insertBefore(r, after); });
+      }
+    }
+    var ul = overlay.querySelector('.cmIngLista');
+    if (ul) sortera(Array.prototype.slice.call(ul.children), '.cmMatt');
+    overlay.querySelectorAll('#cmIngPanel tbody').forEach(function (body) {
+      var grupp = [];
+      Array.prototype.slice.call(body.children).forEach(function (tr) {
+        if (tr.querySelector('.cmIngBox')) grupp.push(tr);
+        else { sortera(grupp, '.cmIngBox'); grupp = []; }
+      });
+      sortera(grupp, '.cmIngBox');
+    });
+    if (fokus && fokus !== document.activeElement && overlay.contains(fokus) && fokus.focus) {
+      try { fokus.focus({preventScroll:true}); } catch (e) { fokus.focus(); }
+    }
   }
   function save() { saved.idx = idx; saved.font = fontScale; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
 
@@ -1193,7 +1212,7 @@
         '<span style="flex:1;"></span>' +
         '<button id="cmKlar" style="background:#27ae60;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:.95rem;font-weight:700;cursor:pointer;">✅ Klart!</button>' +
       '</div>' +
-      '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:4px;">Nästa / föregående · scrolla ner/upp · skärmen hålls tänd · position sparas</div>' +
+      '<div style="text-align:center;opacity:.5;font-size:clamp(.68rem,1.8vw,.8rem);margin-top:4px;">Nästa / föregående · scrolla ner/upp · skärmen hålls tänd</div>' +
       /* Ingredienspanel (dold) */
       (ingHTML ? '<div id="cmIngPanel" style="display:none;position:absolute;inset:56px 16px 16px;background:#fff;color:#2c3e50;border-radius:14px;padding:18px;overflow:auto;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5);">' +
         '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>🧾 Ingredienser <span id="cmIngKlar" style="color:#27ae60;"></span></b>' +
@@ -1364,6 +1383,7 @@
       /* Samma lager för sidopanelen, ingredienssteget och röststyrning. */
       var panel = overlay.querySelector('#cmIngPanel');
       panel.querySelectorAll('table tr').forEach(function (tr) {
+        tr.setAttribute('data-cm-ord', Array.prototype.indexOf.call(tr.parentNode.children, tr));
         var cells = tr.querySelectorAll('td');
         if (cells.length < 2) return;
         var namn = cellText(cells[0]);
