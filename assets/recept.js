@@ -433,13 +433,20 @@
         /* 📏 ner/upp endast: namnet BRYTS om istället för att trycka ut
            listan vågrätt (min-width:0 + break-word), mängden får aldrig
            kasseras (flex:0 0 auto) */
-        return '<li style="display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.25);padding:4px 0;align-items:center;">' +
-          '<label style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer;' + (pa ? 'opacity:.55;text-decoration:line-through;' : '') + '">' +
-          '<input type="checkbox" class="cmMatt" data-namn="' + ing.namn.toLowerCase().replace(/"/g, '') + '"' + (pa ? ' checked' : '') +
-          ' style="width:20px;height:20px;accent-color:#27ae60;cursor:pointer;flex:0 0 auto;">' +
-          '<span style="overflow-wrap:break-word;">' + ing.namn + '</span></label>' +
-          '<b style="min-width:0;max-width:50%;white-space:normal;overflow-wrap:anywhere;text-align:right;">' + ing.mangd + '</b></li>';
+        return '<li style="border-bottom:1px dashed rgba(255,255,255,.25);">' +
+          '<label style="display:flex;align-items:center;gap:9px;min-width:0;width:100%;min-height:48px;padding:8px 2px;cursor:pointer;' + (pa ? 'opacity:.55;text-decoration:line-through;' : '') + '">' +
+          '<input type="checkbox" class="cmMatt" data-namn="' + escM(ing.namn.toLowerCase()) + '"' + (pa ? ' checked' : '') +
+          ' style="width:24px;height:24px;accent-color:#27ae60;cursor:pointer;flex:0 0 auto;">' +
+          '<span style="flex:1;min-width:0;overflow-wrap:break-word;">' + escM(ing.namn) + '</span>' +
+          '<b style="min-width:0;max-width:50%;white-space:normal;overflow-wrap:anywhere;text-align:right;">' + escM(ing.mangd) + '</b></label></li>';
       }).join('') + '</ul>';
+    /* Endast uttryckligen angivna tips; hitta aktuell skalad mängd i tabellen. */
+    var guideMeta = document.querySelector('meta[name="recept:vatskeguide"]');
+    var tipsMeta = document.querySelector('meta[name="recept:vatsketips"]');
+    var guideIng = guideMeta && ingList.find(function (ig) { return ig.namn === guideMeta.content; });
+    if (guideIng && tipsMeta && tipsMeta.content) {
+      listHtml += '<div class="cmVatskeguide" style="margin-top:12px;padding:10px 12px;border-left:4px solid #64b5f6;background:rgba(255,255,255,.12);border-radius:8px;font-size:.82em;">💧 <b>Vätskeguide:</b> Börja med ' + escM(guideIng.mangd) + ' ' + escM(guideIng.namn.replace(/\s*\([^)]*\)/g, '')) + '. ' + escM(tipsMeta.content) + '</div>';
+    }
     var listPlain = 'Ingredienser: ' + ingList.map(function(i){return i.namn + ' ' + i.mangd;}).join(', ');
     if (!ingStepAdded) {
       steps.unshift({ text: listHtml, plain: listPlain,
@@ -663,16 +670,51 @@
   var timers = [];          /* [{id, label, left, done}] */
   var timerInt2 = null;
 
+  /* Webbläsaren kan pausa sidan: inga lokala JS- eller SW-timers är
+     garanterade när appen är låst/stängd. Inget behörighetsfönster visas
+     utan ett uttryckligt knapptryck. */
+  function aviseringFinns() { return typeof window.Notification !== 'undefined'; }
+  function uppdateraAviseringStatus() {
+    if (!overlay) return;
+    var status = overlay.querySelector('#cmAviseringStatus');
+    if (!status) return;
+    if (!aviseringFinns()) status.textContent = 'Stöds inte här. På iPhone kan avisering kräva att webbappen lagts till på hemskärmen.';
+    else if (window.Notification.permission === 'granted') status.textContent = 'Tillåtna i webbläsaren.';
+    else if (window.Notification.permission === 'denied') status.textContent = 'Blockerade – ändra i enhetens/webbläsarens inställningar.';
+    else status.textContent = 'Tryck för att tillåta aviseringar.';
+  }
+  function beOmTimerAvisering() {
+    if (!aviseringFinns() || window.Notification.permission !== 'default') { uppdateraAviseringStatus(); return; }
+    try {
+      Promise.resolve(window.Notification.requestPermission()).then(uppdateraAviseringStatus, uppdateraAviseringStatus);
+    } catch (e) { uppdateraAviseringStatus(); }
+  }
+  function timerAvisera(label) {
+    if (!aviseringFinns() || window.Notification.permission !== 'granted') return;
+    var title = '⏰ Timern är klar';
+    var options = { body: String(label || 'Timer'), tag: 'mk-timer-' + String(label || 'timer') };
+    function fallback() { try { new window.Notification(title, options); } catch (e) {} }
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (reg && reg.showNotification) return reg.showNotification(title, options).catch(fallback);
+          fallback();
+        }).catch(fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
   var tickN = 0;
   function tickTimers() {
     var aktiva = false, klaarde = false;
     tickN++;
     timers.forEach(function (t) {
       if (t.done) return;
-      t.left--;
+      t.left = Math.max(0, Math.ceil((t.end - Date.now()) / 1000));
       if (t.left <= 0) {
         t.done = true; klaarde = true;
         beep();
+        if (document.visibilityState !== 'visible') timerAvisera(t.label);
         /* 📳 vibration vid timerklart (bättre kockläge – som köksskärmen) */
         try { if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } catch (e2) {}
         if (overlay) {
@@ -689,8 +731,8 @@
   function startTimer(sec, label) {
     /* samma etikett redan igång? starta om den istället för dubblett */
     var bef = timers.find(function (t) { return t.label === label && !t.done; });
-    if (bef) { bef.left = sec; sparaTimers(); paintTimers(); return; }
-    timers.push({ id: Date.now() + Math.random(), label: label, left: sec, done: false });
+    if (bef) { bef.left = sec; bef.end = Date.now() + sec * 1000; sparaTimers(); paintTimers(); return; }
+    timers.push({ id: Date.now() + Math.random(), label: label, left: sec, end: Date.now() + sec * 1000, done: false });
     /* ⏰ HALVVÄGS-PÅMINNELSER (förslag 4, ägarorder 2026-12-27): stegtexter
        som "rör om EN gång vid ~20 min" / "vänd vid 8 min" ger en EXTRA
        timer som pipar vid den tiden – inget mer bränns fast i bottnen.
@@ -711,7 +753,7 @@
                      verb.indexOf('vänd') !== -1 ? '⏰ Vänd halvvägs!' :
                      verb.indexOf('skaka') !== -1 ? '⏰ Skaka!' : '⏰ Påminnelse';
           if (psec > 15 && psec < sec - 30 && !timers.some(function (t) { return t.label === etik && !t.done; })) {
-            timers.push({ id: Date.now() + Math.random() + 1, label: etik + ' (' + Math.round(psec / 60) + ' min)', left: psec, done: false });
+            timers.push({ id: Date.now() + Math.random() + 1, label: etik + ' (' + Math.round(psec / 60) + ' min)', left: psec, end: Date.now() + psec * 1000, done: false });
             if (window.__MK_TOAST) window.__MK_TOAST(etik + ' schemalagd om ' + (pm[3] === 'sek' ? psec + ' sek' : Math.round(psec / 60) + ' min'));
           }
         }
@@ -724,13 +766,13 @@
   /* ⏲️ TIMERS ÖVERLEVER APP-STÄNGNING (ägarens order 2026-12-26:
      "timern fortfarande på om du stänger appen"): sluttiden sparas som
      ABSOLUT timestamp (mk-timers) – efter omladdning/appstart räknas
-     kvarvarande tid rätt och pipet kommer i tid. KLART-chip visas i 15
-     min efteråt. Utanför kockläget visas en flytande banner. */
+     kvarvarande tid rätt. En förfallen timer visas vid återkomst inom 15
+     minuter, men pip/avisering i bakgrunden kan inte garanteras. Utanför kockläget visas en flytande banner. */
   var TIMER_LS = 'mk-timers';
   function sparaTimers() {
     try {
       var ut = timers.filter(function (t) { return !t.done; }).map(function (t) {
-        return { label: t.label, end: Date.now() + t.left * 1000 };
+        return { label: t.label, end: t.end };
       });
       localStorage.setItem(TIMER_LS, JSON.stringify(ut));
     } catch (e) {}
@@ -742,14 +784,15 @@
     var nu = Date.now();
     arr.forEach(function (t) {
       var left = Math.round(((t.end || 0) - nu) / 1000);
-      if (left > -900) timers.push({ id: Date.now() + Math.random(), label: String(t.label || 'Timer'), left: Math.max(left, 0), done: left <= 0 });
+      if (left > -900 && Number.isFinite(+t.end)) timers.push({ id: Date.now() + Math.random(), label: String(t.label || 'Timer'), left: Math.max(left, 0), end: +t.end, done: false });
     });
     if (timers.length) {
       if (!timerInt2) timerInt2 = setInterval(tickTimers, 1000);
-      paintTimers();   /* ingen overlay → flytande bannern */
+      tickTimers();   /* förfallna timers uppmärksammas när sidan åter öppnas */
     }
   }
   lasaTimers();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && timers.length) tickTimers(); });
   function stopTimer() { /* multitimer: stoppa ALDRIG automatiskt vid stegbyte */ }
   function stopAllaTimers() {
     timers = [];
@@ -1027,6 +1070,7 @@
       '</div>' +
       /* ⏲️ Multitimer-rad: överlever stegbyten (fylls av paintTimers) */
       '<div id="cmTimers" style="display:none;flex-wrap:wrap;gap:7px;margin-bottom:8px;"></div>' +
+      '<div style="margin-bottom:8px;font-size:.72rem;line-height:1.35;"><button id="cmAvisering" type="button" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:6px 9px;font:inherit;cursor:pointer;">🔔 Timeraviseringar</button> <span id="cmAviseringStatus"></span><div style="opacity:.75;margin-top:3px;">Avisering kan försenas eller utebli när sidan pausas eller stängs. Använd mobilens timer som reserv.</div></div>' +
       /* 🎤 Röststyrningens statusrad (fylls av paintRost) */
       '<div id="cmRostInfo" style="display:none;background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.5);border-radius:9px;padding:6px 12px;font-size:.85rem;margin-bottom:8px;"></div>' +
       /* 📻 Köksradions rad (roadmap 75 – fylls av __MK_RADIO.mala, överlever stegbyten) */
@@ -1140,6 +1184,8 @@
         }).catch(function () {});
       }
     };
+    uppdateraAviseringStatus();
+    overlay.querySelector('#cmAvisering').onclick = beOmTimerAvisering;
     overlay.querySelector('#cmClose').onclick = close;
     overlay.querySelector('#cmFore').onclick = prev;
     overlay.querySelector('#cmNasta').onclick = next;
