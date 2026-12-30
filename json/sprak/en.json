@@ -4638,7 +4638,12 @@
   "Utan proteinpulver": "Without protein powder",
   "Valet ändrar bara kalkylen, inte ingredienslistan.": "The selection only changes the calculation, not the ingredient list.",
   "Whey-80 proteinpulver (valfritt)": "Whey-80 protein powder (optional)",
-  "🧪 Varianten med 100 g yoghurt och 50 g mjölk eller fil, med eller utan proteinpulver, är inte provbakad än. Börja med 50 g och tillsätt lite mer vätska vid behov. Kontrollera gräddningen med en sticka.": "🧪 The variant with 100 g yogurt and 50 g milk or filet, with or without protein powder, has not been test baked yet. Start with 50 g and add a little more liquid if necessary. Check the baking with a skewer."
+  "🧪 Varianten med 100 g yoghurt och 50 g mjölk eller fil, med eller utan proteinpulver, är inte provbakad än. Börja med 50 g och tillsätt lite mer vätska vid behov. Kontrollera gräddningen med en sticka.": "🧪 The variant with 100 g yogurt and 50 g milk or filet, with or without protein powder, has not been test baked yet. Start with 50 g and add a little more liquid if necessary. Check the baking with a skewer.",
+  "Stöds inte här. På iPhone kan avisering kräva att webbappen lagts till på hemskärmen.": "Not supported here. On iPhone, notification may require the web app to be added to the home screen.",
+  "Tillsätt lite mer vid behov; smeten ska vara tjock men hällbar. Varianten är inte provbakad.": "Add a little more if needed; the batter should be thick but pourable. The variant is not test-baked.",
+  "Tillåtna i webbläsaren.": "Allowed in the browser.",
+  "Tryck för att tillåta aviseringar.": "Tap to allow notifications.",
+  "⏰ Timern är klar": "⏰ The timer is ready"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4648,7 +4653,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4637,
+ "_auto_genererade": 4642,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4691,5 +4696,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-29"
+ "_senast_robot": "2026-12-30"
 }

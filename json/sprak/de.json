@@ -4791,14 +4791,19 @@
   "Utan proteinpulver": "Ohne Proteinpulver",
   "Valet ändrar bara kalkylen, inte ingredienslistan.": "Durch die Auswahl ändert sich nur die Berechnung, nicht die Zutatenliste.",
   "Whey-80 proteinpulver (valfritt)": "Whey-80-Proteinpulver (optional)",
-  "🧪 Varianten med 100 g yoghurt och 50 g mjölk eller fil, med eller utan proteinpulver, är inte provbakad än. Börja med 50 g och tillsätt lite mer vätska vid behov. Kontrollera gräddningen med en sticka.": "🧪 Die Variante mit 100 g Joghurt und 50 g Milch oder Filet, mit oder ohne Proteinpulver, wurde noch nicht getestet. Beginnen Sie mit 50 g und fügen Sie bei Bedarf noch etwas Flüssigkeit hinzu. Überprüfen Sie das Backen mit einem Spieß."
+  "🧪 Varianten med 100 g yoghurt och 50 g mjölk eller fil, med eller utan proteinpulver, är inte provbakad än. Börja med 50 g och tillsätt lite mer vätska vid behov. Kontrollera gräddningen med en sticka.": "🧪 Die Variante mit 100 g Joghurt und 50 g Milch oder Filet, mit oder ohne Proteinpulver, wurde noch nicht getestet. Beginnen Sie mit 50 g und fügen Sie bei Bedarf noch etwas Flüssigkeit hinzu. Überprüfen Sie das Backen mit einem Spieß.",
+  "Stöds inte här. På iPhone kan avisering kräva att webbappen lagts till på hemskärmen.": "Wird hier nicht unterstützt. Auf dem iPhone erfordert die Benachrichtigung möglicherweise, dass die Web-App zum Startbildschirm hinzugefügt wird.",
+  "Tillsätt lite mer vid behov; smeten ska vara tjock men hällbar. Varianten är inte provbakad.": "Bei Bedarf noch etwas hinzufügen; Der Teig sollte dick, aber gießbar sein. Die Variante ist nicht probegebacken.",
+  "Tillåtna i webbläsaren.": "Im Browser erlaubt.",
+  "Tryck för att tillåta aviseringar.": "Tippen Sie, um Benachrichtigungen zuzulassen.",
+  "⏰ Timern är klar": "⏰ Der Timer ist bereit"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4790,
+ "_auto_genererade": 4795,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4830,5 +4835,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-29"
+ "_senast_robot": "2026-12-30"
 }
