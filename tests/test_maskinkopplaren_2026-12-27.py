@@ -79,8 +79,10 @@ krav('kockläget: dedupe mot prim + ägarens alt',
      'prim.some(function (p) { return p.namn === namn; }) ||' in rj)
 krav('kockläget: valet görs fortfarande i kockläget (🔧 STEG 1-kommentar kvar)',
      '🔧 STEG 1:' in rj)
-krav('kockläget: robotens anpassningskort hamnar på den ersatta maskinens steg (mkNyckel = prim)',
-     'var mkNyckel = altTillPrim ? maskinNyckel(altTillPrim.namn)' in rj)
+krav('kockläget: robotförslag kopplas manuellt och ersätter inte instruktionerna',
+     'Alternativförslag har ingen säker stegkoppling och kopplas manuellt' in rj
+     and 'recepttexten ändras inte automatiskt' in rj)
+
 
 # ---------- programvakten bevakar maskinalt ----------
 sj = open('.github/workflows/sjalvlakning.py', encoding='utf-8').read()

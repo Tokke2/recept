@@ -65,29 +65,26 @@ const vanta = ms => new Promise(r => setTimeout(r, ms));
     JSON.stringify(msk().map(x => x.textContent)));
   tefal().click();
   await vanta(150);
-  krav('2b: valet valt: anpassningskortet "Du använder Tefal" syns + ✓',
-    ov.querySelector('#cmLista').textContent.indexOf('Du använder Tefal') !== -1 &&
-    msk().find(x => x.textContent.indexOf('Tefal Pain & Delices') !== -1).textContent.indexOf('✓') !== -1);
-  tefal().click();          /* 👆 klick på redan vald = VÄLJA BORT */
-  await vanta(150);
-  krav('2c: andra klicket VÄLJER BORT: anpassningskortet borta',
-    ov.querySelector('#cmLista').textContent.indexOf('Du använder Tefal') === -1);
-  krav('2d: ingen maskin är markerad efter avmarkering',
-    msk().every(x => x.getAttribute('aria-pressed') === 'false'), JSON.stringify(msk().map(x => x.outerHTML)));
-  krav('2e: avmarkeringen sparas', w.localStorage.getItem('mk-maskin-valj') === '__ingen__');
+  krav('2b: Tefal markerad men inte automatiskt kopplad till ett steg',
+    tefal().getAttribute('aria-pressed') === 'true' &&
+    [...ov.querySelectorAll('.cmStegMaskin')].filter(x => x.dataset.m === tefal().dataset.m).every(x => x.getAttribute('aria-pressed') === 'false'));
+  const assoc = () => [...ov.querySelectorAll('.cmStegMaskin')].find(x => x.dataset.m === tefal().dataset.m);
+  assoc().click();
+  krav('2c: manuell koppling visar rätt programuppgift', !!ov.querySelector('.cmKoppladInfo') && ov.querySelector('.cmKoppladInfo').textContent.includes('Tefal'));
+  const anpassning = ov.querySelector('.cmKoppladInfo');
+  krav('2i: programrutan har mörk text på ljus bakgrund', !!anpassning && anpassning.style.color === 'rgb(36, 56, 75)');
+  tefal().click();
+  krav('2d: andra klicket avmarkerar och tar bort kopplingen',
+    msk().every(x => x.getAttribute('aria-pressed') === 'false') && !ov.querySelector('.cmKoppladInfo'));
+  krav('2e: inget maskinval kvar i permanent lagring', w.localStorage.getItem('mk-maskin-valj') === null);
   const prim = () => msk().find(x => x.getAttribute('data-kind') === 'prim');
   prim().click();
   krav('2g: originalmaskinen kan väljas', prim().getAttribute('aria-pressed') === 'true');
   prim().click();
   krav('2h: originalmaskinen kan också avmarkeras', msk().every(x => x.getAttribute('aria-pressed') === 'false'));
-  tefal().click();          /* välj igen → funkar fortfarande */
-  await vanta(150);
-  krav('2f: valet kan sättas igen efter borttag (ingen låsning)',
-    ov.querySelector('#cmLista').textContent.indexOf('Du använder Tefal') !== -1);
-
-  const anpassning = [...ov.querySelectorAll('#cmLista .cmKort div')].find(x => x.style.backgroundColor === 'rgb(238, 244, 251)');
-  krav('2i: anpassningsrutan har mörk text på ljus bakgrund', !!anpassning && anpassning.style.color === 'rgb(36, 56, 75)');
-  krav('2j: maskinvalssteget innehåller inget anpassningskort', !ov.querySelector('.cmMsk').closest('.cmKort').textContent.includes('Du använder'));
+  tefal().click();
+  krav('2f: valet kan sättas igen efter borttag', tefal().getAttribute('aria-pressed') === 'true');
+  krav('2j: maskinvalssteget innehåller inget programkort', !ov.querySelector('.cmMsk').closest('.cmKort').querySelector('.cmKoppladInfo'));
   const toolbar = ov.querySelector('#cmFontM').parentElement;
   krav('1g: verktygsraden får brytas på smala skärmar', toolbar.style.flexWrap === 'wrap');
   // Sparad avmarkering överlever en ny sidladdning.
@@ -108,6 +105,8 @@ const vanta = ms => new Promise(r => setTimeout(r, ms));
   await vanta(700);
   const tknapp = [...medTid.window.document.querySelectorAll('.cmMsk')].find(x => x.getAttribute('data-m') === 'Tefal Pain & Delices PF240E');
   tknapp.click();
+  const koppling = [...medTid.window.document.querySelectorAll('.cmStegMaskin')].find(x=>x.dataset.m === tknapp.dataset.m);
+  koppling.click();
   const tider = [...medTid.window.document.querySelectorAll('.cmEgenTid')].map(x => x.textContent);
   krav('2l: alternativmaskinens testade tid visas på dess anpassade steg', tider.some(x => x.includes('42 min') && x.includes('Tefal Pain & Delices PF240E')), JSON.stringify(tider));
   krav('2m: originalmaskinens tid visas inte som alternativmaskinens tid', !tider.some(x => x.includes('65 min') && x.includes('Tefal Pain & Delices PF240E')));

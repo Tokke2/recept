@@ -64,7 +64,7 @@ krav('variant-steget landar EFTER maskin + ingredienser',
      'var pos = (steps[0] && steps[0].isMaskinval) ? 1 : 0;' in rj
      and 'if (steps[pos] && steps[pos].isIngredients) pos++;' in rj)
 krav('väljarraden sitter kvar: "🔧 STEG 1: Vilken maskin använder du?" + .cmMsk-knappar',
-     '<b>🔧 STEG 1:</b> Vilken maskin använder du?' in rj and 'class="cmMsk"' in rj)
+     '<b>🔧 STEG 1:</b> Vilken maskin eller vilka maskiner använder du?' in rj and 'class="cmMsk"' in rj)
 
 # ---------- jsdom-beteende ----------
 rn = subprocess.run(['node', '.jsdomtest/test_kock_beteende.js'],

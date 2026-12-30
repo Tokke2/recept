@@ -41,29 +41,17 @@ krav('maskinNyckel (Clatronic BBA 3774 → clatronic)', 'function maskinNyckel' 
 krav('stegen får .maskin = närmast föregående machine-step-rubrik',
      "querySelectorAll('.machine-step, .card ol li, .machine-step ol li')" in rj and 'steps[i].maskin = senaste' in rj)
 
-# ---------- väljarraden ----------
-krav('väljarrad: "🔧 STEG 1: Vilken maskin använder du?"', '<b>🔧 STEG 1:</b> Vilken maskin använder du?' in rj)
-krav('knappar .cmMsk för primär + alternativ, ✓ på valt', "class=\"cmMsk\"" in rj and "' ✓'" in rj)
-krav('utan alternativ: passiv "🔧 Maskin: …"-etikett', '🔧 Maskin: <b>' in rj)
-krav('valet sparas (mk-maskin-valj) + förväljs vid nästa öppning',
-     "VALJ_LS = 'mk-maskin-valj'" in rj and 'sparaMaskinValj' in rj and
-     'MK_META.alt.find(function (a) { return a.namn === lasMaskinValj(); })' in rj)
-krav('klick → anpassar omgående + toast "Kockläget anpassat till …"',
-     "querySelectorAll('.cmMsk').forEach" in rj and 'Kockläget anpassat till' in rj)
-krav('tillbaka till receptets maskin (data-m="") + toast', 'Receptets maskin (som filen är skriven)' in rj)
+# ---------- flerval och explicita stegkopplingar ----------
+krav('väljarraden stöder flera maskiner', 'Vilken maskin eller vilka maskiner använder du?' in rj and 'var valdaMaskiner = [];' in rj)
+krav('knappar .cmMsk för primär + alternativ', 'class="cmMsk"' in rj and "' ✓'" in rj)
+krav('äldre recept utan metadata får manuellt maskinval', 'function reservMaskiner()' in rj)
+krav('val och stegkopplingar återställs vid nytt pass', 'valdaMaskiner = [];' in rj and 'delete st.maskinKoppling' in rj)
+krav('maskiner kopplas oberoende per steg', 'class="cmStegMaskin"' in rj and 'koppladeMaskiner(st)' in rj)
+krav('automatiska förslag kräver entydiga stegnummer', 'allaPrimNumrerade' in rj and 'kopplingar = []' in rj)
+krav('programuppgifter ändrar inte originalreceptet', 'recepttexten ändras inte automatiskt' in rj)
+krav('testad tid hämtas för exakt kopplad maskin', 'hamtaKockTid(namn)' in rj)
+krav('MK_META returnerar kopplingar', 'return { prim: prim, alt: alt, kopplingar: kopplingar };' in rj)
 
-# ---------- anpassningskortet ----------
-krav('kort: "⚙️ Du använder …" i stället för receptets maskin',
-     '<b>⚙️ Du använder ' in rj and '(i stället för ' in rj)
-krav('kortet matchar steg via s.maskin ELLER stegtext', "String(s.maskin || '').toLowerCase().indexOf(mkNyckel)" in rj)
-krav('kortets tid blir klickbar timer: findTimes(visPlain)', 'times = findTimes(visPlain)' in rj)
-krav('TTS läser anpassningen: visPlain = "Du använder …"', "visPlain = 'Du använder ' + valdAlt.namn" in rj)
-krav('anpassningen gäller korten i scroll-listan (vt2/vp2 + STEG 1-maskinval)',
-     'klickTider(vt2, vp2)' in rj and "vs2 = '⚙️ ' + valdAlt.namn" in rj)
-krav('blå anpassningskort-stil (#2980b9)', '#2980b9' in rj)
-
-# ---------- js-syntax + sw ----------
-krav('recept.js: MK_META-blocket avslutas korrekt', 'return { prim: prim, alt: alt };' in rj)
 # 🔄 2026-12-27 (ägarorder "Kockläget ska ha steg: Välj maskin - ingredienser
 #    med kryssfunktion -"): väljarraden är nu STEG 1 I LISTAN (isMaskinval),
 #    inte panelen ovanför listan

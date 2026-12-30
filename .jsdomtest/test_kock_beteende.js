@@ -88,7 +88,8 @@ async function oppnaPaaRecept(relFil, opt) {
     krav('INGEN tidinmatning i kockläget (endast admin ska kunna ange tid)',
       a.ov.querySelectorAll('.cmKockTid').length === 0,
       a.ov.querySelectorAll('.cmKockTid').length + ' fält kvar');
-    krav('STEG 1: "🧪 Ej testad än" när ingen testad tid finns (ägarorder 2026-12-27)',
+    forsta.querySelector('.cmMsk').click();
+    krav('vald maskin: Ej testad än när ingen testad tid finns',
       a.ov.textContent.indexOf('Ej testad än') !== -1);
   }
 
@@ -103,8 +104,10 @@ async function oppnaPaaRecept(relFil, opt) {
       msk.filter(n => n.indexOf('KLAIF') !== -1).length === 1 &&
       msk.some(n => n.indexOf('Clatronic BBA 3774') !== -1),
       JSON.stringify(msk));
-    krav('pizzadeg: "🧪 Ej testad än" på maskinstegen utan testad tid',
-      p.ov.querySelectorAll('.cmEjTestad').length >= 2,
+    p.ov.querySelector('.cmMsk').click();
+    p.ov.querySelector('.cmStegMaskin').click();
+    krav('pizzadeg: Ej testad än på kopplat maskinsteg',
+      p.ov.querySelectorAll('.cmEjTestad').length >= 1,
       p.ov.querySelectorAll('.cmEjTestad').length + ' noteringar');
   }
 
@@ -115,13 +118,17 @@ async function oppnaPaaRecept(relFil, opt) {
       : null
   });
   {
-    krav('admin-tid: "⏱️ Testad tid: 3 min" i KLAIF-steget (ur json/kocktider.json)',
-      [...pt.ov.querySelectorAll('.cmEgenTid')].filter(x => x.textContent.indexOf('Testad tid: 3 min') !== -1).length === 3,
+    [...pt.ov.querySelectorAll('.cmMsk')].find(x=>x.dataset.m.includes('KLAIF')).click();
+    [...pt.ov.querySelectorAll('.cmStegMaskin')].find(x=>x.dataset.m.includes('KLAIF')).click();
+    krav('admin-tid: testad tid 3 min på kopplat KLAIF-steg (ur json/kocktider.json)',
+      [...pt.ov.querySelectorAll('.cmEgenTid')].some(x => x.textContent.includes('KLAIF') && x.textContent.includes('3 min')),
       pt.ov.querySelectorAll('.cmEgenTid').length + ' chips');
     krav('admin-tid: ▶ Starta-timern = 3 min (data-sec=180)',
       !!pt.ov.querySelector('.cmEgenTid .cmTid[data-sec="180"]'));
+    [...pt.ov.querySelectorAll('.cmMsk')].find(x=>x.dataset.m.includes('Clatronic')).click();
+    [...pt.ov.querySelectorAll('.cmStegMaskin')].find(x=>x.dataset.m.includes('Clatronic')).click();
     krav('admin-tid: Clatronic-steget står fortfarande "Ej testad än"',
-      pt.ov.querySelectorAll('.cmEjTestad').length >= 2,
+      pt.ov.querySelectorAll('.cmEjTestad').length >= 1,
       pt.ov.querySelectorAll('.cmEjTestad').length + ' noteringar');
     krav('admin-tid: fortfarande INGEN tidinmatning i kockläget',
       pt.ov.querySelectorAll('.cmKockTid').length === 0);
