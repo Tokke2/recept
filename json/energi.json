@@ -462,6 +462,18 @@
     "min": 35,
     "moment": "Steg 11 (🤖 auto ur receptets meta)"
    }
+  ],
+  "potatisgratang-riskokare-airfryer.html": [
+   {
+    "maskin": "midea-mb-fs5017",
+    "min": 60,
+    "moment": "Steg 3 (🤖 auto ur receptets meta)"
+   },
+   {
+    "maskin": "cosori-twinfry-10l",
+    "min": 120,
+    "moment": "Steg 6 (🤖 auto ur receptets meta)"
+   }
   ]
  }
 }
