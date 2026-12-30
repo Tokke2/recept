@@ -4679,7 +4679,13 @@
   "🤔 Flera ingredienser matchar – säg hela namnet": "🤔 Several ingredients match - say the full name",
   "🤔 Ingen ingrediens matchade – försök igen": "🤔 No ingredient matched - try again",
   "🥔 Potatisgratäng i riskokare och airfryer": "🥔 Potato gratin in rice cooker and air fryer",
-  "🥔 Potatisgratäng i riskokare och airfryer | Mitt Maskinkök": "🥔 Potato gratin in rice cooker and airfryer | My Machine Kitchen"
+  "🥔 Potatisgratäng i riskokare och airfryer | Mitt Maskinkök": "🥔 Potato gratin in rice cooker and airfryer | My Machine Kitchen",
+  "Kontrollera först i maskinens bruksanvisning att mejeriprodukter får användas på Stuvning. Starta Stuvning och prova cirka 35 minuter som utgångspunkt. Håll uppsikt eftersom mjölk kan skumma över; avbryt om det skummar upp eller fastnar. Rör försiktigt någon gång enligt bruksanvisningen.": "First, check in the machine's user manual that dairy products may be used on Stewing. Start Stewing and try about 35 minutes as a starting point. Be careful as milk may foam over; Discontinue if foaming or sticking. Stir gently once in a while according to the instructions for use.",
+  "Lägg potatis och lök i riskokarens innerkruka. Blanda mjölk, salt, vitpeppar och eventuellt vitlökspulver och häll över. Vätskan behöver inte täcka helt.": "Place potatoes and onions in the inner pot of the rice cooker. Mix milk, salt, white pepper and possibly garlic powder and pour over. The liquid does not need to cover completely.",
+  "Potatisgratäng med lök, mjölk och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer.": "Potato gratin with onion, milk and optional garlic powder. Slice the potatoes with the food processor's slicer or mandolin, pre-cook in a rice cooker and au gratin in the air fryer.",
+  "Potatisgratäng med lök, mjölk och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer. 4 portioner som tillbehör.": "Potato gratin with onion, milk and optional garlic powder. Slice the potatoes with the food processor's slicer or mandolin, pre-cook in a rice cooker and au gratin in the air fryer. 4 servings as side dish.",
+  "Potatisgratäng med lök, mjölk och valfritt vitlökspulver. Skiva potatisen med matberedarens skivskiva eller mandolin, förkoka i riskokare och gratinera i airfryer. Receptet är ännu inte provlagat.": "Potato gratin with onion, milk and optional garlic powder. Slice the potatoes with the food processor's slicer or mandolin, pre-cook in a rice cooker and au gratin in the air fryer. The recipe has not yet been tested.",
+  "Skiva löken tunt. Skölj inte potatisskivorna; stärkelsen hjälper gratängen att bli krämig.": "Slice the onion thinly. Do not rinse the potato slices; the starch helps the gratin to become creamy."
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4689,7 +4695,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4678,
+ "_auto_genererade": 4684,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
