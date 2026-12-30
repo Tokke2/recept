@@ -239,6 +239,8 @@
     try { return new Set(JSON.parse(sessionStorage.getItem(AVB_NYCKEL) || '[]')); } catch (e) { return new Set(); }
   }
   function avbockad(k) { return avbSet().has(k); }
+  function mattNamn(n) { return String(n || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function mattNyckel(n) { return 'matt:' + mattNamn(n); }
   function sattAvbock(k, pa) {
     var st = avbSet();
     if (pa) st.add(k); else st.delete(k);
@@ -428,15 +430,15 @@
       '<button type="button" class="cmInkop" style="background:#27ae60;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.9em;cursor:pointer;font-family:inherit;white-space:nowrap;">🛒 Lägg i inköpslistan</button></div>' +
       '<ul style="list-style:none;padding:0;font-size:.85em;line-height:1.8;">' +
       ingList.map(function (ing) {
-        var kk = 'matt:' + ing.namn.toLowerCase().replace(/\s+/g, ' ').trim();
+        var kk = mattNyckel(ing.namn);
         var pa = avbockad(kk);
         /* 📏 ner/upp endast: namnet BRYTS om istället för att trycka ut
            listan vågrätt (min-width:0 + break-word), mängden får aldrig
            kasseras (flex:0 0 auto) */
         return '<li style="border-bottom:1px dashed rgba(255,255,255,.25);">' +
-          '<label style="display:flex;align-items:center;gap:9px;min-width:0;width:100%;min-height:48px;padding:8px 2px;cursor:pointer;' + (pa ? 'opacity:.55;text-decoration:line-through;' : '') + '">' +
-          '<input type="checkbox" class="cmMatt" data-namn="' + escM(ing.namn.toLowerCase()) + '"' + (pa ? ' checked' : '') +
-          ' style="width:24px;height:24px;accent-color:#27ae60;cursor:pointer;flex:0 0 auto;">' +
+          '<label style="display:flex;align-items:center;gap:9px;min-width:0;width:100%;min-height:48px;padding:8px 2px;cursor:pointer;' + (pa ? 'text-decoration:line-through;' : '') + '">' +
+          '<input type="checkbox" class="cmMatt" data-namn="' + escM(mattNamn(ing.namn)) + '"' + (pa ? ' checked' : '') +
+          ' style="cursor:pointer;flex:0 0 auto;">' +
           '<span style="flex:1;min-width:0;overflow-wrap:break-word;">' + escM(ing.namn) + '</span>' +
           '<b style="min-width:0;max-width:50%;white-space:normal;overflow-wrap:anywhere;text-align:right;">' + escM(ing.mangd) + '</b></label></li>';
       }).join('') + '</ul>';
@@ -447,6 +449,9 @@
     if (guideIng && tipsMeta && tipsMeta.content) {
       listHtml += '<div class="cmVatskeguide" style="margin-top:12px;padding:10px 12px;border-left:4px solid #64b5f6;background:rgba(255,255,255,.12);border-radius:8px;font-size:.82em;">💧 <b>Vätskeguide:</b> Börja med ' + escM(guideIng.mangd) + ' ' + escM(guideIng.namn.replace(/\s*\([^)]*\)/g, '')) + '. ' + escM(tipsMeta.content) + '</div>';
     }
+    listHtml += RostAPI
+      ? '<p style="font-size:.78em;margin-top:10px;">🎙️ Tryck på mikrofonen och säg till exempel ”check ägg” eller ”tillagt ägg”.</p>'
+      : '<p style="font-size:.78em;margin-top:10px;">🎙️ Röststyrning stöds inte i denna webbläsare – kryssa i manuellt.</p>';
     var listPlain = 'Ingredienser: ' + ingList.map(function(i){return i.namn + ' ' + i.mangd;}).join(', ');
     if (!ingStepAdded) {
       steps.unshift({ text: listHtml, plain: listPlain,
@@ -507,7 +512,14 @@
         '#cmLista td,#cmLista th{white-space:normal!important;word-break:break-word;}' +
         '#cmLista .cmTid{white-space:normal;max-width:100%;}' +
         '#cmIngPanel table{max-width:100%;table-layout:fixed;}' +
-        '#cmIngPanel td,#cmIngPanel th{white-space:normal!important;word-break:break-word;}';
+        '#cmIngPanel td,#cmIngPanel th{white-space:normal!important;word-break:break-word;}' +
+        /* Egen tydlig checkbox med vit kant runt den mörka ramen – syns
+           mot såväl ljus som mörk bakgrund, oberoende av color-scheme. */
+        '#cmLista input.cmMatt,#cmIngPanel input.cmIngBox{-webkit-appearance:none;appearance:none;display:inline-grid;place-content:center;width:26px;height:26px;box-sizing:border-box;border:3px solid #172c3c!important;border-radius:5px;background:#fff!important;box-shadow:0 0 0 2px #fff;color:#fff;vertical-align:middle;cursor:pointer;}' +
+        '#cmLista input.cmMatt:checked,#cmIngPanel input.cmIngBox:checked{background:#006b32!important;border-color:#006b32!important;}' +
+        '#cmLista input.cmMatt:checked::after,#cmIngPanel input.cmIngBox:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px);}' +
+        '#cmLista input.cmMatt:focus-visible,#cmIngPanel input.cmIngBox:focus-visible{outline:3px solid #ffbf47;outline-offset:4px;}' +
+        '@media (forced-colors:active){#cmLista input.cmMatt,#cmIngPanel input.cmIngBox{-webkit-appearance:auto;appearance:auto;forced-color-adjust:auto;box-shadow:none;}#cmLista input.cmMatt:checked::after,#cmIngPanel input.cmIngBox:checked::after{content:none;}}';
       document.head.appendChild(st);
     }
     getLock();
@@ -613,13 +625,21 @@
   /* ☑️ synka "mätt upp"-bockarna + räknaren (från panelen/röstbockningen) */
   function syncMatt() {
     if (!overlay) return;
-    overlay.querySelectorAll('.cmMatt').forEach(function (b) {
-      b.checked = avbockad('matt:' + b.getAttribute('data-namn'));
+    overlay.querySelectorAll('.cmMatt, .cmIngBox').forEach(function (b) {
+      b.checked = avbockad(mattNyckel(b.getAttribute('data-namn')));
       var lab = b.closest('label');
-      if (lab) { lab.style.opacity = b.checked ? '.55' : ''; lab.style.textDecoration = b.checked ? 'line-through' : ''; }
+      if (lab) { lab.style.opacity = ''; lab.style.textDecoration = b.checked ? 'line-through' : ''; }
+      var row = b.closest('tr');
+      if (row && b.classList.contains('cmIngBox')) row.style.textDecoration = b.checked ? 'line-through' : '';
     });
+    var panelCount = overlay.querySelector('#cmIngKlar');
+    if (panelCount) {
+      var panelBoxes = overlay.querySelectorAll('.cmIngBox');
+      var nPanel = overlay.querySelectorAll('.cmIngBox:checked').length;
+      panelCount.textContent = nPanel ? '· ' + nPanel + '/' + panelBoxes.length + ' blandat' : '';
+    }
     overlay.querySelectorAll('.cmMattRak').forEach(function (r) {
-      var n = ingList.filter(function (ig) { return avbockad('matt:' + ig.namn.toLowerCase().replace(/\s+/g, ' ').trim()); }).length;
+      var n = ingList.filter(function (ig) { return avbockad(mattNyckel(ig.namn)); }).length;
       r.textContent = n ? n + '/' + ingList.length : '';
     });
   }
@@ -922,10 +942,12 @@
   function rostStart() {
     if (!RostAPI || rostIgang) return;
     rec = new RostAPI();
+    var session = rec;
     rec.lang = 'sv-SE';
     rec.continuous = true;
     rec.interimResults = false;
     rec.onresult = function (e) {
+      if (session !== rec || !rostAktiv || !overlay) return;
       var txt = '';
       for (var i = e.resultIndex; i < e.results.length; i++) {
         if (e.results[i].isFinal) txt += e.results[i][0].transcript + ' ';
@@ -934,6 +956,7 @@
       if (txt) rostKommando(txt);
     };
     rec.onend = function () {
+      if (session !== rec) return;
       rostIgang = false;
       /* håll igång så länge användaren inte stängt av (webbläsare
          avbryter själva efter tystnad) */
@@ -941,22 +964,58 @@
       else paintRost();
     };
     rec.onerror = function (e) {
+      if (session !== rec) return;
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         rostAktiv = false; rostIgang = false;
         rostFeedback = '🚫 Mikrofon nekad';
         paintRost();
       }
     };
-    try { rec.start(); rostIgang = true; } catch (e) {}
+    try { rec.start(); rostIgang = true; } catch (e) { rec = null; rostAktiv = false; rostIgang = false; rostFeedback = '🚫 Mikrofonen kunde inte startas'; }
     paintRost();
   }
   function rostStopp() {
     rostAktiv = false;
-    if (rec) { try { rec.stop(); } catch (e) {} }
+    var gammalRec = rec; rec = null;
+    if (gammalRec) { try { gammalRec.stop(); } catch (e) {} }
     rostIgang = false;
     paintRost();
   }
+  /* Röstbockning accepterar uttryckliga kommandon och hela ord, även
+     korta ingredienser som ägg. Vid tvetydighet bockas inget av. */
+  function rostOrd(s) {
+    return String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ')
+      .replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o')
+      .replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  }
+  function rostBocka(txt) {
+    var ord = rostOrd(txt);
+    var kommandon = ['check', 'checka', 'bocka', 'bockat', 'kryssa', 'kryssat', 'tillagt', 'tillagd', 'tillsatt', 'klar', 'fardig', 'fardigt'];
+    var harKommando = ord.some(function (w) { return kommandon.indexOf(w) !== -1; }) ||
+      ord.join(' ').indexOf('lagt till') !== -1;
+    if (!harKommando) return false;
+    var stoppord = kommandon.concat(['jag', 'har', 'lagt', 'till', 'i', 'av', 'den', 'det', 'en', 'ett', 'och', 'ingrediens', 'ingredienser']);
+    var sok = ord.filter(function (w) { return stoppord.indexOf(w) === -1 && w.length >= 2; });
+    if (!sok.length) { blink('🎙️ Säg till exempel ”check ägg”'); return true; }
+    var basta = 0, traffar = [];
+    ingList.forEach(function (ig) {
+      var namnOrd = rostOrd(ig.namn);
+      var poang = sok.filter(function (w) { return namnOrd.indexOf(w) !== -1; }).length;
+      if (poang !== sok.length) return;
+      if (poang > basta) { basta = poang; traffar = [ig]; }
+      else if (poang === basta) traffar.push(ig);
+    });
+    if (!traffar.length) { blink('🤔 Ingen ingrediens matchade – försök igen'); return true; }
+    if (traffar.length > 1) { blink('🤔 Flera ingredienser matchar – säg hela namnet'); return true; }
+    var ig = traffar[0];
+    if (avbockad(mattNyckel(ig.namn))) { blink('☑️ ' + ig.namn + ' är redan avbockad'); return true; }
+    sattAvbock(mattNyckel(ig.namn), true);
+    syncMatt();
+    blink('✅ Avbockad: ' + ig.namn);
+    return true;
+  }
   function rostKommando(txt) {
+    if (rostBocka(txt)) return;
     var s = steps[idx];
     if (/\bnästa\b|\bnesta\b|framåt/.test(txt)) { blink('→ Nästa'); next(); }
     else if (/tillbaka|föregående|backa/.test(txt)) { blink('← Tillbaka'); prev(); }
@@ -1002,12 +1061,12 @@
     if (b) {
       b.textContent = rostAktiv ? '🎤' : '🎙️';
       b.style.background = rostAktiv ? '#27ae60' : 'rgba(255,255,255,.15)';
-      b.title = rostAktiv ? 'Röststyrning PÅ – säg "nästa", "tillbaka", "timer 5 minuter", "tid kvar", "läs upp", "tyst" (klicka för att stänga av)'
-                          : 'Röststyrning: bläddra med rösten – mjöliga händer? (klicka för att slå på)';
+      b.title = rostAktiv ? 'Röststyrning PÅ – säg ”check ägg”, ”tillagt ägg”, ”nästa” eller ”tillbaka” (klicka för att stänga av)'
+                          : 'Röststyrning och röstbockning (klicka för att slå på)';
     }
     var f = overlay.querySelector('#cmRostInfo');
     if (f) {
-      f.textContent = rostFeedback || (rostAktiv ? '🎤 Lyssnar: "nästa" · "tillbaka" · "timer 5 minuter" · "tid kvar" · "läs upp" · "tyst"' : '');
+      f.textContent = rostFeedback || (rostAktiv ? '🎤 Lyssnar: ”check ägg” · ”tillagt ägg” · ”nästa” · ”tillbaka”' : '');
       f.style.display = (rostAktiv || rostFeedback) ? 'block' : 'none';
     }
   }
@@ -1049,7 +1108,6 @@
           (window.__MK_SKALA_APPLY ? '<button id="cmSats" title="⚖️ Satsstorlek – skalar ingredienserna (×½ → ×1 → ×2)" style="' + miniBtn() + '">⚖️' +
             ((window.__MK_SKALA_F === 0.5) ? '½' : (window.__MK_SKALA_F === 2 ? '×2' : '×1')) + '</button>' : '') +
           (RostAPI ? '<button id="cmRost" style="' + miniBtn() + '">🎙️</button>' : '') +
-          ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button id="cmMic" title="🎙️ Röstbockning: säg t.ex. vatten klar" style="' + miniBtn() + '">🎙️</button>' : '') +
           (window.__MK_RADIO ? '<button id="cmRadio" title="📻 Köksradio – bakgrundsmusik" style="' + miniBtn() + '">📻</button>' : '') +
           (ingHTML ? '<button id="cmIng" style="' + miniBtn() + '">🧾</button>' : '') +
           '<button id="cmDela" title="📤 Dela receptet" style="' + miniBtn() + '">📤</button>' +
@@ -1114,7 +1172,7 @@
              röstbockningen + 🧾-panelen) */
           var ingBox2 = '';
           if (st2.isIngredients && ingList.length) {
-            var nKlar2 = ingList.filter(function (ig) { return avbockad('matt:' + ig.namn.toLowerCase().replace(/\s+/g, ' ').trim()); }).length;
+            var nKlar2 = ingList.filter(function (ig) { return avbockad(mattNyckel(ig.namn)); }).length;
             ingBox2 = '<div style="margin-top:10px;display:flex;justify-content:space-between;gap:10px;"><span style="font-size:.72em;opacity:.7;">☑️ Bocka av det du mätt upp:</span>' +
               '<b class="cmMattRak" style="font-size:.8em;color:#7ee2a8;">' + (nKlar2 ? nKlar2 + '/' + ingList.length : '') + '</b></div>';
           }
@@ -1217,19 +1275,12 @@
       });
       lista.addEventListener('change', function (e) {
         if (!e.target.classList || !e.target.classList.contains('cmMatt')) return;
-        sattAvbock('matt:' + e.target.getAttribute('data-namn'), e.target.checked);
+        sattAvbock(mattNyckel(e.target.getAttribute('data-namn')), e.target.checked);
         var lab = e.target.closest('label');
-        if (lab) { lab.style.opacity = e.target.checked ? '.55' : ''; lab.style.textDecoration = e.target.checked ? 'line-through' : ''; }
+        if (lab) { lab.style.opacity = ''; lab.style.textDecoration = e.target.checked ? 'line-through' : ''; }
         syncMatt();
         if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e3) {} }
       });
-    }
-    /* ☑️ kryssrutor i 🧾-panelen → synka "mätt upp"-listan med en gång */
-    if (!window.__MK_MATT_SYNC) {
-      window.__MK_MATT_SYNC = true;
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.classList && e.target.classList.contains('cmIngBox')) setTimeout(syncMatt, 60);
-      }, true);
     }
     /* ⚖️ Satsväxling INNE i kockläget (punkt 133): ×1 → ×2 → ×½ → ×1,
        samma motor + samma sparade val som satsväljaren på sidan */
@@ -1310,107 +1361,32 @@
     if (ingHTML) {
       overlay.querySelector('#cmIng').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'block'; };
       overlay.querySelector('#cmIngClose').onclick = function () { overlay.querySelector('#cmIngPanel').style.display = 'none'; };
-      /* ✅ INGREDIENTSCHECKOFF (ägarens order 2026-12-23): bocka av vad man
-         blandat – MANUELLT (kryssruta per rad / klick på raden) eller med
-         RÖSTEN (mikrofonen kopplas upp automatiskt när kockläget öppnas). */
-      (function () {
-        var panel = overlay.querySelector('#cmIngPanel');
-        if (!panel) return;
-        var raknare = panel.querySelector('#cmIngKlar');
-        var rader = [];
-        panel.querySelectorAll('table tr').forEach(function (tr) {
-          var td0 = tr.querySelector('td');
-          if (!td0) return;
-          var box = document.createElement('input');
-          box.type = 'checkbox';
-          box.className = 'cmIngBox';
-          box.style.cssText = 'width:20px;height:20px;accent-color:#27ae60;cursor:pointer;margin-right:7px;vertical-align:middle;';
-          td0.insertBefore(box, td0.firstChild);
-          var rad = { tr: tr, box: box, namn: (td0.textContent || '').replace(/[^A-Za-zÅÄÖåäöé0-9%\.\- ]/g, ' ').replace(/\s+/g, ' ').trim(), vaxla: null };
-          function vaxla() {
-            tr.style.opacity = box.checked ? '.5' : '';
-            td0.style.textDecoration = box.checked ? 'line-through' : '';
-            td0.style.color = box.checked ? '#27ae60' : '';
-            var n = rader.filter(function (r2) { return r2.box.checked; }).length;
-            if (raknare) raknare.textContent = n ? '· ' + n + '/' + rader.length + ' blandat' : '';
-          }
-          rad.vaxla = vaxla;
-          rader.push(rad);
-          box.addEventListener('click', function (e) { e.stopPropagation(); vaxla(); });
-          tr.style.cursor = 'pointer';
-          tr.addEventListener('click', function () { box.checked = !box.checked; vaxla(); });
+      /* Samma lager för sidopanelen, ingredienssteget och röststyrning. */
+      var panel = overlay.querySelector('#cmIngPanel');
+      panel.querySelectorAll('table tr').forEach(function (tr) {
+        var cells = tr.querySelectorAll('td');
+        if (cells.length < 2) return;
+        var namn = cellText(cells[0]);
+        var ing = ingList.find(function (item) { return mattNamn(item.namn) === mattNamn(namn); });
+        if (!ing) return;
+        var box = document.createElement('input');
+        box.type = 'checkbox'; box.className = 'cmIngBox';
+        box.setAttribute('data-namn', mattNamn(ing.namn));
+        box.setAttribute('aria-label', ing.namn);
+        box.style.cssText = 'margin-right:7px;';
+        cells[0].insertBefore(box, cells[0].firstChild);
+        box.addEventListener('click', function (e) { e.stopPropagation(); });
+        box.addEventListener('change', function () {
+          sattAvbock(mattNyckel(ing.namn), box.checked); syncMatt();
         });
-        /* 🎙️ RÖSTBOCKNING: säg t.ex. "vatten klar" → raden bockas av.
-           Auto-start när kockläget öppnas (avstängs/slås på med
-           🎙️-knappen; valet sparas lokalt). */
-        var micBtn = overlay.querySelector('#cmMic');
-        if (!micBtn || !(window.SpeechRecognition || window.webkitSpeechRecognition)) return;
-        var rec = null, lyssnar = false;
-        function norm(s) {
-          return String(s).toLowerCase().replace(/\([^)]*\)/g, ' ')
-            .replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o')
-            .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-        }
-        function tolka(txt) {
-          var t = ' ' + norm(txt) + ' ';
-          var av = [];
-          rader.forEach(function (r2) {
-            if (r2.box.checked) return;
-            var nycklar = norm(r2.namn).split(' ').filter(function (w) { return w.length >= 4; });
-            var traf = nycklar.length && (nycklar.some(function (w) { return t.indexOf(' ' + w + ' ') !== -1; }) ||
-              t.indexOf(' ' + norm(r2.namn) + ' ') !== -1);
-            if (traf) { r2.box.checked = true; r2.vaxla(); av.push(r2.namn.slice(0, 24)); }
-          });
-          if (av.length) { if (window.__MK_TOAST) window.__MK_TOAST('✅ Bockade av: ' + av.join(', ')); }
-          else if (t.replace(/\s/g, '').length > 2) { if (window.__MK_TOAST) window.__MK_TOAST('🤔 Hörde inget ingrediensnamn – säg t.ex. vatten klar'); }
-        }
-        function stopp() {
-          if (rec) { try { rec.stop(); } catch (e2) {} rec = null; }
-          lyssnar = false;
-          micBtn.textContent = '🎙️';
-          micBtn.style.background = 'rgba(255,255,255,.15)';
-        }
-        function starta(auto) {
-          if (lyssnar) return;
-          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          rec = new SR();
-          rec.lang = 'sv-SE'; rec.continuous = true; rec.interimResults = false;
-          rec.onresult = function (e) {
-            for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) tolka(e.results[i][0].transcript);
-          };
-          rec.onerror = function (e3) {
-            if (e3.error === 'not-allowed' || e3.error === 'service-not-allowed') {
-              if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Tillåt mikrofonen i webbläsaren för röstbockning (eller bocka av manuellt via 🧾)');
-            }
-            stopp();
-          };
-          rec.onend = function () { if (lyssnar && rec) { try { rec.start(); } catch (e4) {} } };
-          try {
-            rec.start();
-            lyssnar = true;
-            micBtn.textContent = '⏹';
-            micBtn.style.background = '#c0392b';
-            if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Lyssnar – säg t.ex. vatten klar (eller bocka av manuellt via 🧾)');
-          } catch (e5) {
-            if (!auto && window.__MK_TOAST) window.__MK_TOAST('🎙️ Mikrofonen kunde inte startas just nu');
-            stopp();
-          }
-        }
-        var lagrad = null;
-        try { lagrad = localStorage.getItem('mk-cock-mic'); } catch (e6) {}
-        if (lagrad === 'av') { if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Röstbockning är avstängd (knappen slår på igen)'); }
-        else starta(true);
-        micBtn.onclick = function () {
-          if (lyssnar) {
-            try { localStorage.setItem('mk-cock-mic', 'av'); } catch (e7) {}
-            stopp();
-            if (window.__MK_TOAST) window.__MK_TOAST('🎙️ Röstbockning avstängd');
-          } else {
-            try { localStorage.setItem('mk-cock-mic', 'pa'); } catch (e8) {}
-            starta(false);
-          }
-        };
-      })();
+        tr.style.cursor = 'pointer';
+        tr.addEventListener('click', function (e) {
+          if (e.target.closest('a,button,input,select')) return;
+          box.checked = !box.checked;
+          sattAvbock(mattNyckel(ing.namn), box.checked); syncMatt();
+        });
+      });
+      syncMatt();
     }
     paintTimers();   /* ⏲️ multitimer-raden återfylls efter varje stegbyte */
   }
