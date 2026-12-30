@@ -605,7 +605,7 @@
     else if (e.key === 'ArrowLeft') prev();
     else if (e.key === 'Escape') close();
   }
-  function next() { if (idx < steps.length - 1) { steps[idx].done = true; idx++; save(); paintAktiv(true); } }
+  function next() { if (idx < steps.length - 1) { idx++; save(); paintAktiv(true); } }
   function prev() { if (idx > 0) { idx--; save(); paintAktiv(true); } }
   /* 🔄 paintAktiv: uppdaterar markerat kort + progress + etikett utan att
      bygga om listan (scroll-läget: inga hopp, bara markering + mjuk scroll) */
@@ -636,6 +636,22 @@
       var listEl = overlay.querySelector('#cmLista');
       if (listEl) listEl.scrollTop = (steps[idx] && (steps[idx].isMaskinval || steps[idx].isIngredients)) ? 0 : (akt ? Math.max(0, akt.offsetTop - listEl.offsetTop) : 0);
     }
+  }
+  /* Bocka endast av genom ett aktivt val – bläddring betyder inte klart. */
+  function paintStegKlara() {
+    if (!overlay) return;
+    var receptsteg = steps.filter(function (st) { return !!st.receptSteg; });
+    var klara = receptsteg.filter(function (st) { return st.done; }).length;
+    var raknare = overlay.querySelector('#cmKlaraRak');
+    if (raknare) raknare.textContent = klara + ' av ' + receptsteg.length + ' receptsteg klara · ' + (receptsteg.length - klara) + ' kvar';
+    overlay.querySelectorAll('.cmStegKlar').forEach(function (b) {
+      var st = steps[Number(b.getAttribute('data-i'))];
+      if (!st || !st.receptSteg) return;
+      b.setAttribute('aria-pressed', st.done ? 'true' : 'false');
+      b.setAttribute('aria-label', (st.done ? 'Ångra klart för receptsteg ' : 'Markera receptsteg ') + st.receptSteg + (st.done ? '' : ' som klart'));
+      b.textContent = st.done ? '✅ Klart – ångra' : '☐ Markera steget klart';
+      b.style.background = st.done ? '#006b32' : 'rgba(255,255,255,.15)';
+    });
   }
   /* ☑️ synka "mätt upp"-bockarna + räknaren (från panelen/röstbockningen) */
   function syncMatt() {
@@ -805,10 +821,20 @@
     if (klaarde || tickN % 10 === 0) sparaTimers();   /* sluttiden sparad → appstängning överlevs */
   }
   function startTimer(sec, label) {
-    /* samma etikett redan igång? starta om den istället för dubblett */
-    var bef = timers.find(function (t) { return t.label === label && !t.done; });
-    if (bef) { bef.left = sec; bef.end = Date.now() + sec * 1000; sparaTimers(); paintTimers(); return; }
-    timers.push({ id: Date.now() + Math.random(), label: label, left: sec, end: Date.now() + sec * 1000, done: false });
+    /* Visa nästa RECEPTSTEG från timersteget, inte från användarens
+       senare scrollposition. Texten är inte ett löfte om parallellarbete. */
+    var kommande = overlay && steps[idx] && steps[idx].receptSteg
+      ? steps.slice(idx + 1).find(function (st) { return !!st.receptSteg; }) : null;
+    var nasta = kommande ? String(kommande.plain || '').replace(/\s+/g, ' ').trim() : '';
+    if (nasta.length > 220) nasta = nasta.slice(0, 217).trim() + '…';
+    var kontext = { recept: location.pathname, start: steps[idx] && steps[idx].receptSteg || 0, steg: kommande ? kommande.receptSteg : 0, text: nasta };
+    /* Samma tid på olika steg ska kunna köras som separata timrar. */
+    var bef = timers.find(function (t) {
+      return t.label === label && !t.done && t.nasta &&
+        t.nasta.recept === kontext.recept && t.nasta.start === kontext.start;
+    });
+    if (bef) { bef.left = sec; bef.end = Date.now() + sec * 1000; bef.nasta = kontext; sparaTimers(); paintTimers(); return; }
+    timers.push({ id: Date.now() + Math.random(), label: label, left: sec, end: Date.now() + sec * 1000, done: false, nasta: kontext });
     /* ⏰ HALVVÄGS-PÅMINNELSER (förslag 4, ägarorder 2026-12-27): stegtexter
        som "rör om EN gång vid ~20 min" / "vänd vid 8 min" ger en EXTRA
        timer som pipar vid den tiden – inget mer bränns fast i bottnen.
@@ -848,7 +874,7 @@
   function sparaTimers() {
     try {
       var ut = timers.filter(function (t) { return !t.done; }).map(function (t) {
-        return { label: t.label, end: t.end };
+        return { label: t.label, end: t.end, nasta: t.nasta || null };
       });
       localStorage.setItem(TIMER_LS, JSON.stringify(ut));
     } catch (e) {}
@@ -860,7 +886,7 @@
     var nu = Date.now();
     arr.forEach(function (t) {
       var left = Math.round(((t.end || 0) - nu) / 1000);
-      if (left > -900 && Number.isFinite(+t.end)) timers.push({ id: Date.now() + Math.random(), label: String(t.label || 'Timer'), left: Math.max(left, 0), end: +t.end, done: false });
+      if (left > -900 && Number.isFinite(+t.end)) timers.push({ id: Date.now() + Math.random(), label: String(t.label || 'Timer'), left: Math.max(left, 0), end: +t.end, done: false, nasta: t.nasta && typeof t.nasta === 'object' ? t.nasta : null });
     });
     if (timers.length) {
       if (!timerInt2) timerInt2 = setInterval(tickTimers, 1000);
@@ -890,14 +916,14 @@
     if (!timers.length) { rad.innerHTML = ''; rad.style.display = 'none'; return; }
     rad.style.display = 'flex';
     rad.innerHTML = timers.map(function (t) {
-      return '<span data-tid="' + t.id + '" style="display:inline-flex;align-items:center;gap:6px;' +
-        (t.done
-          ? 'background:#c0392b;animation:mkBlink 1s infinite;'
-          : 'background:rgba(243,156,18,.25);border:1px solid rgba(243,156,18,.7);') +
-        'border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:700;">' +
-        (t.done ? '⏰ KLART! ' : '⏱️ ' + fmt(t.left) + ' ') + t.label +
-        '<button data-del="' + t.id + '" style="background:rgba(255,255,255,.25);color:#fff;border:none;' +
-        'border-radius:99px;width:20px;height:20px;line-height:1;cursor:pointer;font-size:.7rem;">✕</button></span>';
+      var n = t.nasta && t.nasta.recept === location.pathname && t.nasta.text ? t.nasta : null;
+      return '<div class="cmTimerBox" style="max-width:100%;min-width:0;">' +
+        '<span data-tid="' + t.id + '" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;' +
+        (t.done ? 'background:#c0392b;animation:mkBlink 1s infinite;' : 'background:rgba(243,156,18,.25);border:1px solid rgba(243,156,18,.7);') +
+        'border-radius:16px;padding:5px 12px;font-size:.9rem;font-weight:700;">' +
+        (t.done ? '⏰ KLART! ' : '⏱️ ' + fmt(t.left) + ' ') + escM(t.label) +
+        '<button data-del="' + t.id + '" aria-label="Ta bort timer" style="background:rgba(255,255,255,.25);color:#fff;border:none;border-radius:99px;width:20px;height:20px;line-height:1;cursor:pointer;font-size:.7rem;flex:0 0 auto;">✕</button></span>' +
+        (n ? '<div class="cmTimerNasta" style="font-size:.75rem;line-height:1.35;margin:4px 2px 8px;max-width:36rem;overflow-wrap:anywhere;"><b>Nästa receptsteg ' + escM(n.steg) + ':</b> ' + escM(n.text) + ' <span style="opacity:.8;">' + (t.done ? '(timern är klar)' : '(kan behöva vänta tills timern är klar)') + '</span></div>' : '') + '</div>';
     }).join('');
     rad.querySelectorAll('[data-del]').forEach(function (b) {
       b.onclick = function () {
@@ -930,7 +956,7 @@
           ? 'background:#c0392b;animation:mkBlink 1s infinite;'
           : 'background:rgba(243,156,18,.25);border:1px solid rgba(243,156,18,.7);') +
         'border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;">' +
-        (t.done ? '⏰ KLART! ' : '⏱️ ' + fmt(t.left) + ' ') + t.label +
+        (t.done ? '⏰ KLART! ' : '⏱️ ' + fmt(t.left) + ' ') + escM(t.label) +
         '<button data-del="' + t.id + '" style="background:rgba(255,255,255,.25);color:#fff;border:none;' +
         'border-radius:99px;width:20px;height:20px;line-height:1;cursor:pointer;font-size:.7rem;">✕</button></span>';
     }).join('') +
@@ -1127,6 +1153,28 @@
     }
   }
 
+  /* Återger bara redskap/formuppgifter som faktiskt står i receptets
+     steg, som källcitat. Ingen storlek, mängd eller kompatibilitet gissas. */
+  function sammanfattningHtml() {
+    var maskiner = valdaMaskiner.length ? valdaMaskiner.map(escM).join(' · ') : 'Ingen maskin vald än';
+    var redskap = [], re = /(?:^|[^a-zåäö])(?:mandolin(?:en|ens)?|skivskiv(?:a|an|ans)|matarpinn(?:e|en|ens)|fingerskydd(?:et)?|(?:ugnsfast|ugnssäker|värmetålig|smord|grund|rund)\s+form(?:en)?|(?:bak|silikon|paj|bröd|kak|muffins|ugn)s?form(?:en)?|form(?:en)?\s+(?:som|på|med|i|ca|cirka|ø|\d)|bakplåtspapper|bakplåt|plåt(?:en)?|termometer(?:n)?|kastrull(?:en)?|bunke(?:n)?|visp(?:en)?)(?=$|[^a-zåäö])/i;
+    steps.forEach(function (st) {
+      if (!st.receptSteg) return;
+      (String(st.plain || '').match(/[^.!?]+[.!?]?/g) || []).forEach(function (mening) {
+        mening = mening.replace(/\s+/g, ' ').trim();
+        if (mening && re.test(mening) && redskap.indexOf(mening) < 0) redskap.push(mening);
+      });
+    });
+    /* Visa formuppgifter först så att de inte faller bort om receptet
+       nämner många redskap. Allt är fortfarande citat ur originalstegen. */
+    redskap = redskap.filter(function (t) { return /form/i.test(t); }).concat(redskap.filter(function (t) { return !/form/i.test(t); }));
+    return '<div class="cmStartSammanfattning" style="margin:14px 0 4px;padding:12px;border:1px solid rgba(255,255,255,.45);border-radius:10px;font-size:.78em;line-height:1.45;">' +
+      '<b>📋 Före start</b><div style="margin-top:6px;"><b>Valda maskiner:</b> ' + maskiner + '</div>' +
+      '<div style="margin-top:6px;"><b>Redskap och form – ur receptstegen:</b></div>' +
+      (redskap.length ? '<ul style="padding-left:20px;margin:4px 0;">' + redskap.slice(0, 8).map(function (t) { return '<li>' + escM(t) + '</li>'; }).join('') + '</ul>' + (redskap.length > 8 ? '<div>Fler uppgifter kan finnas i stegen.</div>' : '') : '<div>Inga tydliga uppgifter hittades. Kontrollera receptstegen.</div>') +
+      '<div style="opacity:.8;">Uppgifterna kan innehålla alternativ. Kontrollera receptet för övriga redskap och eventuell formstorlek.</div></div>';
+  }
+
   /* ================== RENDERING ================== */
   function render() {
     stopSpeak();   /* multitimern rullar vidare över stegbyten */
@@ -1165,11 +1213,12 @@
          – panelen visar bara progress/timers/röst/radio. */
       '<div style="display:flex;justify-content:space-between;align-items:center;font-size:.95rem;margin-bottom:6px;gap:8px;">' +
         '<span id="cmStegLbl" style="opacity:.75;flex-shrink:0;">Steg ' + (idx + 1) + ' av ' + steps.length + '</span>' +
+        '<span id="cmKlaraRak" aria-live="polite" style="font-size:.78rem;text-align:right;"></span>' +
         /* 🔘 stegprickarna borta i scroll-läget (17 prickar flöt över
            på mobil – scroll-läget + "Steg X av Y" ersätter dem) */
       '</div>' +
       /* ⏲️ Multitimer-rad: överlever stegbyten (fylls av paintTimers) */
-      '<div id="cmTimers" style="display:none;flex-wrap:wrap;gap:7px;margin-bottom:8px;"></div>' +
+      '<div id="cmTimers" style="display:none;flex-wrap:wrap;gap:7px;margin-bottom:8px;max-height:22vh;overflow-y:auto;min-width:0;"></div>' +
       '<div style="margin-bottom:8px;font-size:.72rem;line-height:1.35;"><button id="cmAvisering" type="button" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:6px 9px;font:inherit;cursor:pointer;">🔔 Timeraviseringar</button> <span id="cmAviseringStatus"></span><div style="opacity:.75;margin-top:3px;">Avisering kan försenas eller utebli när sidan pausas eller stängs. Använd mobilens timer som reserv.</div></div>' +
       /* 🎤 Röststyrningens statusrad (fylls av paintRost) */
       '<div id="cmRostInfo" style="display:none;background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.5);border-radius:9px;padding:6px 12px;font-size:.85rem;margin-bottom:8px;"></div>' +
@@ -1218,6 +1267,8 @@
             maskinStegHtml + tidChip2 +
             '<div style="font-size:calc(clamp(1.02rem,2.9vw,1.4rem)*' + fontScale + ');line-height:1.4;font-weight:' + (akt2 ? 700 : 500) + ';overflow-wrap:break-word;">' + klickTider(vt2, vp2) + '</div>' +
             ingBox2 +
+            (st2.isMaskinval || (i2 === 0 && !steps.some(function (st) { return st.isMaskinval; })) ? sammanfattningHtml() : '') +
+            (st2.receptSteg ? '<button type="button" class="cmStegKlar" data-i="' + i2 + '" aria-pressed="false" style="margin-top:10px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:9px;padding:9px 12px;font:inherit;font-size:.78em;cursor:pointer;">☐ Markera steget klart</button>' : '') +
           '</div>';
         }).join('') +
       '</div>' +
@@ -1261,6 +1312,14 @@
         render();
         var btn = Array.prototype.find.call(overlay.querySelectorAll('.cmStegMaskin'), function (el) { return Number(el.getAttribute('data-i')) === i && el.getAttribute('data-m') === n; });
         if (btn) btn.focus();
+      };
+    });
+    overlay.querySelectorAll('.cmStegKlar').forEach(function (b) {
+      b.onclick = function () {
+        var st = steps[Number(b.getAttribute('data-i'))];
+        if (!st || !st.receptSteg) return;
+        st.done = !st.done;
+        paintStegKlara();
       };
     });
     overlay.querySelectorAll('.cmTid').forEach(function (b) {
@@ -1374,6 +1433,7 @@
       if (pv) renderProvenance(pv);
     };
     paintAktiv(false);
+    paintStegKlara();
     syncMatt();
     var scN = overlay.querySelector('#cmLista');
     if (scN && scY) scN.scrollTop = scY;

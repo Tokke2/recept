@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v325';   /* 🔧 flera maskiner och koppling per receptsteg */
+const VERSION = 'maskinkok-v326';   /* 📋 före start, klara steg och nästa steg vid timer */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder

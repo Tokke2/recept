@@ -1,0 +1,61 @@
+/* Kör från reporoten: node .jsdomtest/test_kock_forberedelse_framsteg.js */
+const assert = require('assert'), fs = require('fs'), {JSDOM} = require('jsdom');
+const file='recept/tillbehor/potatisgratang-riskokare-airfryer.html';
+const script=fs.readFileSync('assets/recept.js','utf8'), ing=fs.readFileSync('assets/ingrediens.js','utf8');
+const html=fs.readFileSync(file,'utf8'), wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function setup(src=html, pathname='/'+file, storage=null){
+  const dom=new JSDOM(src,{url:'https://example.org'+pathname+'?kock=1',runScripts:'outside-only',pretendToBeVisual:true});
+  const w=dom.window; w.fetch=async()=>({ok:true,json:async()=>({tider:{}})});
+  if(storage) w.localStorage.setItem('mk-timers',storage);
+  w.eval(ing);await wait(20);w.eval(script);await wait(750);return dom;
+}
+(async()=>{
+  let dom=await setup(), w=dom.window, d=w.document;
+  const q=s=>d.querySelector(s), all=s=>[...d.querySelectorAll(s)];
+  assert(q('.cmStartSammanfattning').textContent.includes('Ingen maskin vald än'));
+  assert(/skivskiva/i.test(q('.cmStartSammanfattning').textContent));
+  assert(/mandolin/i.test(q('.cmStartSammanfattning').textContent));
+  assert(/värmetålig form/i.test(q('.cmStartSammanfattning').textContent));
+  assert(!/20 cm/i.test(q('.cmStartSammanfattning').textContent),'inte hittad storlek får inte hittas på');
+  for(const n of ['Ninja Detect','Midea','COSORI']) all('.cmMsk').find(b=>b.dataset.m.includes(n)).click();
+  for(const n of ['Ninja Detect','Midea','COSORI']) assert(q('.cmStartSammanfattning').textContent.includes(n));
+  assert(q('#cmKlaraRak').textContent.includes('0 av 8'));assert.equal(all('.cmStegKlar').length,8);
+  q('#cmNasta').click();q('#cmNasta').click();
+  assert(q('#cmKlaraRak').textContent.includes('0 av 8'),'navigering räknas inte som klart');
+  const first=()=>q('.cmStegKlar[data-i="2"]');
+  first().focus();first().click();assert.equal(d.activeElement,first());
+  assert.equal(first().getAttribute('aria-pressed'),'true');assert(q('#cmKlaraRak').textContent.includes('1 av 8')&&q('#cmKlaraRak').textContent.includes('7 kvar'));
+  first().click();assert(q('#cmKlaraRak').textContent.includes('0 av 8'));first().click();
+  q('#cmFontP').click();assert.equal(first().getAttribute('aria-pressed'),'true','överlever omrendering');
+  let cards=()=>all('.cmKort');
+  const time35=cards().find(x=>x.textContent.includes('Starta Stuvning')).querySelector('.cmTid');
+  assert(time35);time35.click();
+  let hints=all('.cmTimerNasta');assert.equal(hints.length,1);
+  assert(hints[0].textContent.includes('Kontrollera potatisen med en kniv'),'förhandsvisar nästa steg från timerns steg');
+  assert(hints[0].textContent.includes('kan behöva vänta'));
+  cards().find(x=>x.textContent.includes('Ta ut formen försiktigt')).click();
+  assert(q('.cmTimerNasta').textContent.includes('Kontrollera potatisen med en kniv'),'scroll ändrar inte timersteg');
+  const stored=w.localStorage.getItem('mk-timers');assert(JSON.parse(stored)[0].nasta.text.includes('Kontrollera potatisen'));
+  q('#cmClose').click();assert(w.localStorage.getItem('mk-timers').includes('Kontrollera potatisen'));
+  w.__MK_COOK();assert(q('#cmKlaraRak').textContent.includes('0 av 8'),'nytt pass nollställer steg');
+  assert(all('.cmMsk').every(b=>b.getAttribute('aria-pressed')==='false'));
+  assert(q('.cmTimerNasta').textContent.includes('Kontrollera potatisen'),'timer och nästa steg överlever stängning');
+  dom.window.close();
+  dom=await setup(html,'/'+file,stored);d=dom.window.document;
+  assert(d.querySelector('.cmTimerNasta').textContent.includes('Kontrollera potatisen'),'timer och kontext överlever omladdning');dom.window.close();
+  dom=await setup(html,'/annat/recept.html',stored);d=dom.window.document;
+  assert(d.querySelector('#cmTimers').textContent.includes('35 minuter'));
+  assert(!d.querySelector('.cmTimerNasta'),'förhandsvisning från annat recept får inte visas som detta recept');dom.window.close();
+  // Formmått citeras enbart när det faktiskt anges och maskiner saknas inte på recept utan metadata.
+  const test=`<!doctype html><html><head><meta name="recept:namn" content="Test"></head><body><div class="card"><h2>Gör så här</h2><ol><li>Koka i 10 min.</li><li>Häll i en ugnsfast form på 20 cm och vänta 10 min.</li><li>Servera.</li></ol></div></body></html>`;
+  dom=await setup(test,'/test.html');w=dom.window;d=w.document;
+  assert(d.querySelector('.cmStartSammanfattning').textContent.includes('20 cm'));
+  let buttons=()=>[...d.querySelectorAll('.cmTid')].filter(b=>b.dataset.sec==='600');
+  buttons()[0].click();buttons()[1].click();
+  assert.equal(d.querySelectorAll('.cmTimerBox').length,2,'samma tid i olika steg får separata timers');
+  hints=[...d.querySelectorAll('.cmTimerNasta')];assert.equal(hints.length,2);
+  assert(hints[0].textContent.includes('20 cm'));assert(hints[1].textContent.includes('Servera'));
+  assert.equal(JSON.parse(w.localStorage.getItem('mk-timers')).length,2);
+  dom.window.close();
+  console.log('✅ Startsammanfattning, avbockade steg, timerns nästa steg och omstart');
+})().catch(e=>{console.error(e);process.exit(1)});
