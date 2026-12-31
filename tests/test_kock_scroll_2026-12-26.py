@@ -76,7 +76,7 @@ krav('tryck på steg = markera (kortklick → idx + paintAktiv)', "closest('.cmK
 krav('navigering utan sidbyte: next/prev → paintAktiv(true)',
      'function next() { if (idx < steps.length - 1) { idx++; save(); paintAktiv(true); } }' in rj)
 krav('✅ Klart!-knappen bevarar lagat-logiken', "id=\"cmKlar\"" in rj and 'saved.cooked = (saved.cooked || 0) + 1' in rj)
-krav('🔊 Läs upp läser AKTIVT steg live', 'speak(steps[idx].plain)' in rj)
+krav('🔊 Läs upp läser AKTIVT steg live', 'speak(lasbarStegtext(steps[idx]))' in rj)
 krav('progress + "Steg X av Y" uppdateras utan omrendering',
      'id="cmProgIn"' in rj and 'id="cmStegLbl"' in rj and "lbl.textContent = 'Steg ' + (idx + 1)" in rj)
 krav('checklista: kryssrutor "mätt upp" i ingrediens-steget',

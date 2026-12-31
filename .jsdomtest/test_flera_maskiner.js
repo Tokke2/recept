@@ -48,7 +48,8 @@ async function open(content=html) {
   [...d.querySelectorAll('.cmMsk')].filter(x=>x.dataset.kind==='prim').forEach(x=>{
     [...d.querySelectorAll('.cmMsk')].find(y=>y.dataset.m===x.dataset.m).click();
   });
-  assert([...d.querySelectorAll('.cmStegMaskin')].every(x=>x.getAttribute('aria-pressed')==='false'),'blandad metadata ger ingen gissad fördelning');
+  assert([...d.querySelectorAll('.cmKort[data-i="2"] .cmStegMaskin')].every(x=>x.getAttribute('aria-pressed')==='false'),'oklar rubrik ger ingen gissad fördelning');
+  assert([...d.querySelectorAll('.cmStegMaskin[aria-pressed="true"]')].every(x=>x.dataset.m.includes('Midea')),'exakt maskinrubrik kan matchas utan stegnummer');
   const first=d.querySelector('.cmStegMaskin');first.click();
   assert(d.querySelector('.cmStegMaskin[aria-pressed="true"]'),'manuell koppling finns trots otydlig metadata');
   dom.window.close();

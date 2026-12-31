@@ -51,14 +51,14 @@
 
   /* ================== 🔧 MASKINVAL I KOCKLÄGET ==================
      Flera maskiner kan väljas samtidigt och kopplas till varje receptsteg.
-     Entydiga stegnummer i recept:maskiner ger ändringsbara förslag;
-     övriga maskiner kopplas manuellt. Recepttexten ersätts inte och
-     testade tider hämtas bara för den maskin som är kopplad till steget.
+     Entydiga stegnummer och ägarens uttryckliga alternativ ger ändringsbara
+     förslag. Program byts bara när kopplingen och uppgifterna är entydiga;
+     övriga tider och testade recepttider hålls separata.
      Alla val och kopplingar nollställs när kockpasset stängs/öppnas. */
   var escM = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var MK_META = (function () {
     var m = (document.querySelector('meta[name="recept:maskiner"]') || {}).content || '';
-    var prim = [], alt = [], kopplingar = [], allaPrimNumrerade = true;
+    var prim = [], alt = [], kopplingar = [], allaPrimNumrerade = true, senastePrim = '';
     m.split(' | ').forEach(function (seg) {
       seg = seg.trim();
       var arAlt = /^Alternativ:\s*/i.test(seg);
@@ -68,8 +68,9 @@
       var namn = seg.slice(0, i).trim().replace(/^(?:Steg \d+|[^·:]+):\s*/, '');
       var info = seg.slice(i + 1).trim();
       if (!namn) return;
-      if (arAlt) alt.push({ namn: namn, info: info });
+      if (arAlt) alt.push({ namn: namn, info: info, ersatter: senastePrim });
       else {
+        senastePrim = namn;
         var match = seg.match(/^Steg\s+(\d+)\s*:/i);
         if (match) kopplingar.push({ steg: Number(match[1]), namn: namn });
         else allaPrimNumrerade = false;
@@ -93,7 +94,15 @@
       if (!namn) return;
       if (prim.some(function (p) { return p.namn === namn; }) ||
           alt.some(function (a) { return a.namn === namn; })) return;
-      alt.push({ namn: namn, info: info });
+      /* Maskindatabasen anger uttryckligen PF240E40 som modellnamn
+         för PF240E. Kopiera relationen bara när även programnumret stämmer. */
+      var modell = ['tefal pf240e40', 'tefal pain & delices pf240e'];
+      var lik = alt.find(function (a) {
+        var aProg = a.info.match(/^\s*(\d+)\./), bProg = info.match(/^\s*(\d+)\./);
+        return modell.indexOf(a.namn.toLowerCase()) >= 0 && modell.indexOf(namn.toLowerCase()) >= 0 &&
+          aProg && bProg && aProg[1] === bProg[1] && a.ersatter;
+      });
+      alt.push({ namn: namn, info: info, ersatter: lik ? lik.ersatter : '' });
     });
     /* Koppla bara när samtliga primärmaskiner har entydiga stegnummer.
        Alternativförslag har ingen säker stegkoppling och kopplas manuellt. */
@@ -125,8 +134,7 @@
     });
   })();
   var VALJ_LS = 'mk-maskin-valj';
-  /* Bara under pågående pass. Varje steg har egna kopplingar; inget
-     automatiskt utbyte av en annan maskins instruktioner eller tider. */
+  /* Bara under pågående pass. Varje steg har egna maskinkopplingar. */
   var valdaMaskiner = [];
   function maskinObj(namn) {
     var m = MK_META.prim.concat(MK_META.alt).find(function (x) { return x.namn === namn; });
@@ -139,11 +147,103 @@
     var k = MK_META.kopplingar.filter(function (x) { return x.steg <= st.receptSteg; }).pop();
     return k ? k.namn : '';
   }
+  /* Modellnamnet måste stämma helt, inte bara fabrikatet. */
+  function primarForSteg(st) {
+    var n = forvalForSteg(st);
+    if (n) return MK_META.prim.find(function (p) { return p.namn === n; }) || null;
+    var rubrik = stegRubrikMaskin(st.maskin).toLowerCase();
+    if (!rubrik) return null;
+    var träffar = MK_META.prim.filter(function (p) { return stegRubrikMaskin(p.namn).toLowerCase() === rubrik; });
+    return träffar.length === 1 ? träffar[0] : null;
+  }
   function koppladeMaskiner(st) {
+    var original = primarForSteg(st);
     return valdaMaskiner.filter(function (namn) {
       if (st.maskinKoppling && Object.prototype.hasOwnProperty.call(st.maskinKoppling, namn)) return st.maskinKoppling[namn];
-      return forvalForSteg(st) === namn;
+      if (original && original.namn === namn) return true;
+      var m = maskinObj(namn);
+      /* Ägarens uttalade alternativ till just denna maskin – aldrig
+         varumärkesgissning eller ett orelaterat robotförslag. */
+      return !!(m && m.ersatter && original && m.ersatter === original.namn && valdaMaskiner.indexOf(original.namn) < 0);
     });
+  }
+  function programUppgift(info) {
+    info = String(info || '');
+    var m = info.match(/^\s*(\d{1,2})\.\s*/);
+    if (!m) return null;
+    var tider = findTimes(info);
+    if (tider.length > 1 || /(?:\d\s*[–-]\s*\d|\d\s+till\s+\d)/i.test(info)) return null;
+    var t = tider.length === 1 ? tider[0] : null;
+    var slut = t ? info.indexOf(t.label) : info.length;
+    var namn = info.slice(m[0].length, slut).replace(/\s*\(programförslag[^)]*\)/ig, '').replace(/[\s·,–-]+$/, '').trim();
+    if (!namn || namn.length > 80) return null;
+    return { nr: m[1], namn: namn, tid: t };
+  }
+  /* Verifiering gäller endast det uttryckligen testade programmet.
+     Robotens generella ”ej provlagat”-text får inte motsäga den. */
+  function verifieratProgram(namn, info) {
+    var maskin = null;
+    try { if (window.__MK_MASKIN_ID) maskin = window.__MK_MASKIN_ID(namn); } catch (e) {}
+    var id = maskin && maskin.id;
+    if (!id && ['tefal pf240e40', 'tefal pain & delices pf240e'].indexOf(String(namn).toLowerCase()) >= 0) id = 'tefal-pain-delices-pf240e';
+    var el = document.querySelector('meta[name="recept:testad"]'), prog = programUppgift(info);
+    if (!id || !el || !prog) return '';
+    var delar = String(el.content || '').split('|');
+    for (var i = 0; i < delar.length; i++) {
+      var pos = delar[i].indexOf(':');
+      if (pos < 0 || delar[i].slice(0, pos).trim() !== id) continue;
+      var txt = delar[i].slice(pos + 1).trim();
+      var nummer = txt.match(/^(?:program\s*)?(\d{1,2})(?:\.|\b)/i);
+      if (nummer && nummer[1] === prog.nr) return txt;
+    }
+    return '';
+  }
+  function regexOrd(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* Ändra enbart uttryckligt angivet ursprungsprogram och dess exakta
+     totaltid. Andra fas-/temperaturtider räknas aldrig om på gissning. */
+  function stegVisning(st) {
+    var original = { text: st.text, plain: st.plain, kontroll: false, bytt: false, programtid: null };
+    if (!st.receptSteg) return original;
+    var prim = primarForSteg(st), länkade = koppladeMaskiner(st);
+    if (!länkade.length) return original;
+    if (!prim) {
+      var rubrik = stegRubrikMaskin(st.maskin).toLowerCase();
+      var samma = länkade.length === 1 && rubrik && stegRubrikMaskin(länkade[0]).toLowerCase() === rubrik;
+      if (!samma && (/\bprogram(?:met)?\b/i.test(st.plain) || findTimes(st.plain).length || /\d\s*°/.test(st.plain))) original.kontroll = true;
+      return original;
+    }
+    if (länkade.length === 1 && länkade[0] === prim.namn) {
+      var pp = programUppgift(prim.info);
+      var pm = pp && new RegExp('\\bprogram(?:met)?\\s*' + regexOrd(pp.nr) + '(?!\\d)', 'i');
+      if (pm && pm.test(st.plain) && pp.tid && !/ej timer/i.test(prim.info)) {
+        original.programtid = pp.tid; original.maskin = prim.namn;
+      }
+      return original;
+    }
+    if (länkade.length !== 1) {
+      if (/\bprogram(?:met)?\b/i.test(st.plain) || findTimes(st.plain).length) original.kontroll = true;
+      return original;
+    }
+    var vald = maskinObj(länkade[0]);
+    var före = programUppgift(prim.info), efter = vald && programUppgift(vald.info);
+    var förstaOrd = före && före.namn.match(/^[a-zåäö0-9-]+/i);
+    var matcha = före && new RegExp('\\bprogram(?:met)?\\s*' + regexOrd(före.nr) + '(?!\\d)' +
+      (förstaOrd ? '(?:\\s*\\.?\\s*' + regexOrd(förstaOrd[0]) + '(?:\\s*\\([^)]*\\))?)?' : ''), 'gi');
+    var p = String(st.plain || '');
+    var negation = /(?:inte|ej|aldrig|undvik)\b[^.!?]{0,80}\bprogram(?:met)?\b/i.test(p);
+    if (vald && vald.ersatter === prim.namn && före && efter && matcha && !negation && matcha.test(p)) {
+      matcha.lastIndex = 0;
+      p = p.replace(matcha, 'Program ' + efter.nr + ' ' + efter.namn);
+      if (före.tid && efter.tid) {
+        var total = new RegExp('(\\bProgram\\s*' + regexOrd(efter.nr) + '(?!\\d)[^.!?]{0,80}?)' + regexOrd(före.tid.label), 'i');
+        p = p.replace(total, function (_, början) { return början + efter.tid.label; });
+      }
+      return { text: escM(p), plain: p, kontroll: true, bytt: true, programtid: /ej timer/i.test(vald.info) ? null : efter.tid, maskin: vald.namn };
+    }
+    /* Inget säkert programbyte: behåll originalet tydligt märkt och gör
+       inte dess tider till klickbara för den andra maskinen. */
+    if (/\bprogram(?:met)?\b/i.test(p) || findTimes(p).length || /\d\s*°/.test(p)) original.kontroll = true;
+    return original;
   }
 
   /* ⏱️ EGEN TID PER MASKIN (ägarens order 2026-12-26: "kunna ange tid
@@ -392,10 +492,10 @@
        sätts i adminpanelen (⏱️-fliken → json/kocktider.json). */
     function kockTidStatusRad() {
       return valdaMaskiner.map(function (m) {
-        var gt = hamtaKockTid(m);
-        return '<div style="margin-top:8px;font-size:.8rem;">' + (gt
+        var gt = hamtaKockTid(m), obj = maskinObj(m), provat = obj && verifieratProgram(m, obj.info);
+        return '<div style="margin-top:8px;font-size:.8rem;">' + (provat ? '✅ ' + escM(m) + ': program ' + escM(programUppgift(obj.info).nr) + ' verifierat · ' : '') + (gt
           ? '⏱️ Testad tid för <b>' + escM(m) + '</b>: ' + gt + ' min'
-          : '🧪 <b>' + escM(m) + '</b>: Ej testad än') + '</div>';
+          : '🧪 <b>' + escM(m) + '</b>: Tid ej testad än') + '</div>';
       }).join('');
     }
     if (!MK_META.prim.length && !MK_META.alt.length) {
@@ -406,7 +506,7 @@
           return '<button class="cmMsk" data-kind="prim" data-m="' + escM(namn) + '" aria-pressed="' + on + '" style="' + mskB(on) + '">' + escM(namn) + (on ? ' ✓' : '') + '</button>';
         }).join('') + '</div>' + kockTidStatusRad();
     }
-    return '<div style="font-size:.85rem;opacity:.85;margin-bottom:2px;"><b>🔧 STEG 1:</b> Vilken maskin eller vilka maskiner använder du? Välj flera vid behov. Kontrollera och ändra maskinerna vid varje receptsteg; recepttexten ändras inte automatiskt.</div>' +
+    return '<div style="font-size:.85rem;opacity:.85;margin-bottom:2px;"><b>🔧 STEG 1:</b> Vilken maskin eller vilka maskiner använder du? Välj flera vid behov. Kontrollera maskin och program vid varje steg; endast tydliga programuppgifter ändras automatiskt.</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
       MK_META.prim.map(function (p) {
         var on = valdaMaskiner.indexOf(p.namn) !== -1;
@@ -710,6 +810,12 @@
   }
   function save() { saved.idx = idx; saved.font = fontScale; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
 
+  function lasbarStegtext(st) {
+    var vy = stegVisning(st);
+    return (vy.kontroll && !vy.bytt ? 'Kontrollera program och tider för den valda maskinen. Originalsteg: ' : '') + vy.plain +
+      (vy.programtid ? ' Angiven programtid: ' + vy.programtid.label + '. Kontrollera maskinens inställning.' : '');
+  }
+
   async function getLock() {
     try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
   }
@@ -825,7 +931,7 @@
        senare scrollposition. Texten är inte ett löfte om parallellarbete. */
     var kommande = overlay && steps[idx] && steps[idx].receptSteg
       ? steps.slice(idx + 1).find(function (st) { return !!st.receptSteg; }) : null;
-    var nasta = kommande ? String(kommande.plain || '').replace(/\s+/g, ' ').trim() : '';
+    var nasta = kommande ? String(stegVisning(kommande).plain || '').replace(/\s+/g, ' ').trim() : '';
     if (nasta.length > 220) nasta = nasta.slice(0, 217).trim() + '…';
     var kontext = { recept: location.pathname, start: steps[idx] && steps[idx].receptSteg || 0, steg: kommande ? kommande.receptSteg : 0, text: nasta };
     /* Samma tid på olika steg ska kunna köras som separata timrar. */
@@ -1102,7 +1208,8 @@
     if (/\bnästa\b|\bnesta\b|framåt/.test(txt)) { blink('→ Nästa'); next(); }
     else if (/tillbaka|föregående|backa/.test(txt)) { blink('← Tillbaka'); prev(); }
     else if (/starta.*(timer|klocka)|\btimer\b/.test(txt)) {
-      var t = findTimes(s.plain);
+      var vy = stegVisning(s);
+      var t = vy.programtid ? [vy.programtid] : (vy.kontroll ? [] : findTimes(vy.plain));
       if (t.length) { blink('⏱️ ' + t[0].label); startTimer(t[0].sec, t[0].label); }
       else blink('⏱️ Ingen tid i steget');
     }
@@ -1128,7 +1235,7 @@
     else if (/stoppa timern|stäng timer|stäng av timern|stäng av timer/.test(txt)) {
       stopAllaTimers(); blink('⏹️ Timrarna stoppade');
     }
-    else if (/läs\s*upp|läsupp/.test(txt)) { blink('🔊 Läser'); speak(s.plain); }
+    else if (/läs\s*upp|läsupp/.test(txt)) { blink('🔊 Läser'); speak(lasbarStegtext(s)); }
     else if (/\btyst\b|sluta läs/.test(txt)) { blink('🔇 Tyst'); stopSpeak(); paintSpeak(); }
     else if (/stäng kockläge|avsluta kockläge/.test(txt)) { close(); }
   }
@@ -1233,7 +1340,8 @@
       '<div id="cmLista" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;">' +
         steps.map(function (st2, i2) {
           var akt2 = i2 === idx;
-          var vt2 = st2.text, vp2 = st2.plain, vs2 = st2.section;
+          var vy2 = stegVisning(st2);
+          var vt2 = vy2.text, vp2 = vy2.plain, vs2 = st2.section;
           /* Flera valda maskiner kan kopplas individuellt till varje
              receptsteg. Endast entydiga stegnummer ger automatisk koppling. */
           var maskinStegHtml = '', tidChip2 = '';
@@ -1248,9 +1356,13 @@
               (kopplade.length ? '' : '<div style="opacity:.75;margin-top:4px;">Ingen maskin kopplad. Tryck på en maskin om den används här.</div>') + '</div>';
             tidChip2 = kopplade.map(function (namn) {
               var m = maskinObj(namn), egen = hamtaKockTid(namn);
-              var info = m && m.info ? '<div style="opacity:.85;">Programuppgift (kontrollera mot steget): ' + escM(m.info) + '</div>' : '';
-              var tid = egen ? '<div class="cmEgenTid">⏱️ Testad recepttid för ' + escM(namn) + ': <b>' + egen + ' min</b> <button class="cmTid" data-sec="' + (egen * 60) + '" data-label="Testad recepttid ' + egen + ' min · ' + escM(namn) + '" style="background:#27ae60;color:#fff;border:0;border-radius:8px;padding:5px 9px;font:inherit;">▶ Starta</button></div>' : '<div class="cmEjTestad">🧪 Ej testad än för ' + escM(namn) + '</div>';
-              return '<div class="cmKoppladInfo" style="background:#eef4fb;color:#24384b;border-left:4px solid #2980b9;border-radius:8px;padding:7px 10px;font-size:.72em;margin:6px 0;line-height:1.4;"><b>⚙️ ' + escM(namn) + '</b>' + info + tid + '</div>';
+              var provat = m && verifieratProgram(namn, m.info);
+              var infoText = m && m.info ? (provat ? m.info.replace(/\s*\(programförslag, ej provlagat\)/ig, '') : m.info) : '';
+              var info = infoText ? '<div style=\"opacity:.85;\">Programuppgift (kontrollera mot steget): ' + escM(infoText) + (provat ? ' · ✅ Program verifierat' : '') + '</div>' : '';
+              var progTimer = vy2.maskin === namn && vy2.programtid && !/ej timer/i.test(m.info)
+                ? '<div>⏱️ Angiven programtid (kontrollera): <button class="cmTid cmProgramTid" data-sec="' + vy2.programtid.sec + '" data-label="Programtid ' + escM(vy2.programtid.label) + ' · ' + escM(namn) + '" style="background:#2980b9;color:#fff;border:0;border-radius:8px;padding:5px 9px;font:inherit;">▶ ' + escM(vy2.programtid.label) + '</button></div>' : '';
+              var tid = egen ? '<div class="cmEgenTid">⏱️ Testad recepttid för ' + escM(namn) + ': <b>' + egen + ' min</b> <button class="cmTid" data-sec="' + (egen * 60) + '" data-label="Testad recepttid ' + egen + ' min · ' + escM(namn) + '" style="background:#27ae60;color:#fff;border:0;border-radius:8px;padding:5px 9px;font:inherit;">▶ Starta</button></div>' : '<div class="cmEjTestad">🧪 Tid: Ej testad än för ' + escM(namn) + '</div>';
+              return '<div class="cmKoppladInfo" style="background:#eef4fb;color:#24384b;border-left:4px solid #2980b9;border-radius:8px;padding:7px 10px;font-size:.72em;margin:6px 0;line-height:1.4;"><b>⚙️ ' + escM(namn) + '</b>' + info + progTimer + tid + '</div>';
             }).join('');
           }
           /* ✅ CHECKLISTA "mätt upp" i ingrediens-steget (samma lager som
@@ -1265,7 +1377,8 @@
             ';border:2px solid ' + (akt2 ? '#27ae60' : 'transparent') + ';border-radius:14px;padding:12px 14px;margin:0 0 10px;">' +
             '<div style="font-size:.72rem;opacity:.6;margin-bottom:4px;">' + (vs2 || 'Steg') + '</div>' +
             maskinStegHtml + tidChip2 +
-            '<div style="font-size:calc(clamp(1.02rem,2.9vw,1.4rem)*' + fontScale + ');line-height:1.4;font-weight:' + (akt2 ? 700 : 500) + ';overflow-wrap:break-word;">' + klickTider(vt2, vp2) + '</div>' +
+            (vy2.kontroll ? '<div class="cmProgramKontroll" style="background:#fff1ce;color:#473400;border-left:4px solid #e67e22;padding:8px;border-radius:8px;font-size:.75em;margin:8px 0;">' + (vy2.bytt ? 'Programmet är anpassat till vald maskin. Kontrollera övriga tider och instruktioner – de räknas inte om automatiskt.' : 'Originalstegets program eller tider är inte säkert anpassade. Kontrollera mot vald maskin innan du fortsätter.') + '</div>' : '') +
+            '<div class="cmStegText" style="font-size:calc(clamp(1.02rem,2.9vw,1.4rem)*' + fontScale + ');line-height:1.4;font-weight:' + (akt2 ? 700 : 500) + ';overflow-wrap:break-word;">' + (vy2.kontroll ? vt2 : klickTider(vt2, vp2)) + '</div>' +
             ingBox2 +
             (st2.isMaskinval || (i2 === 0 && !steps.some(function (st) { return st.isMaskinval; })) ? sammanfattningHtml() : '') +
             (st2.receptSteg ? '<button type="button" class="cmStegKlar" data-i="' + i2 + '" aria-pressed="false" style="margin-top:10px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:9px;padding:9px 12px;font:inherit;font-size:.78em;cursor:pointer;">☐ Markera steget klart</button>' : '') +
@@ -1439,7 +1552,7 @@
     if (scN && scY) scN.scrollTop = scY;
     overlay.querySelector('#cmFontP').onclick = function () { fontScale = Math.min(3.0, fontScale + 0.25); save(); render(); };
     overlay.querySelector('#cmFontM').onclick = function () { fontScale = Math.max(0.7, fontScale - 0.25); save(); render(); };
-    overlay.querySelector('#cmSpeak').onclick = function () { speaking ? (stopSpeak(), paintSpeak()) : speak(steps[idx].plain); };
+    overlay.querySelector('#cmSpeak').onclick = function () { speaking ? (stopSpeak(), paintSpeak()) : speak(lasbarStegtext(steps[idx])); };
     /* 🎤 Röststyrning på/av (knappen finns bara när webbläsaren stödjer det) */
     var rostBtn = overlay.querySelector('#cmRost');
     if (rostBtn) {

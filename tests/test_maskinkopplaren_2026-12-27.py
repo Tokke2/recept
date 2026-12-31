@@ -74,14 +74,14 @@ krav('git-diff rör inte recept:maskiner-raden',
 # ---------- kockläget: förslagen i STEG 1 ----------
 rj = open('assets/recept.js', encoding='utf-8').read()
 krav('kockläget: MK_META läser recept:maskinalt som alternativa maskiner',
-     'recept:maskinalt' in rj and 'mAlt.split(' in rj and 'alt.push({ namn: namn, info: info });' in rj)
+     'recept:maskinalt' in rj and 'mAlt.split(' in rj and 'alt.push({ namn: namn, info: info, ersatter:' in rj)
 krav('kockläget: dedupe mot prim + ägarens alt',
      'prim.some(function (p) { return p.namn === namn; }) ||' in rj)
 krav('kockläget: valet görs fortfarande i kockläget (🔧 STEG 1-kommentar kvar)',
      '🔧 STEG 1:' in rj)
-krav('kockläget: robotförslag kopplas manuellt och ersätter inte instruktionerna',
+krav('kockläget: programbyte bygger på uttrycklig relation och varnar vid osäkerhet',
      'Alternativförslag har ingen säker stegkoppling och kopplas manuellt' in rj
-     and 'recepttexten ändras inte automatiskt' in rj)
+     and 'function stegVisning(st)' in rj)
 
 
 # ---------- programvakten bevakar maskinalt ----------

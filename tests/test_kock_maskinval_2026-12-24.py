@@ -48,7 +48,7 @@ krav('äldre recept utan metadata får manuellt maskinval', 'function reservMask
 krav('val och stegkopplingar återställs vid nytt pass', 'valdaMaskiner = [];' in rj and 'delete st.maskinKoppling' in rj)
 krav('maskiner kopplas oberoende per steg', 'class="cmStegMaskin"' in rj and 'koppladeMaskiner(st)' in rj)
 krav('automatiska förslag kräver entydiga stegnummer', 'allaPrimNumrerade' in rj and 'kopplingar = []' in rj)
-krav('programuppgifter ändrar inte originalreceptet', 'recepttexten ändras inte automatiskt' in rj)
+krav('programbyte visas bara i kockläget och osäkra uppgifter varnas', 'function stegVisning(st)' in rj and 'Originalstegets program eller tider är inte säkert anpassade' in rj)
 krav('testad tid hämtas för exakt kopplad maskin', 'hamtaKockTid(namn)' in rj)
 krav('MK_META returnerar kopplingar', 'return { prim: prim, alt: alt, kopplingar: kopplingar };' in rj)
 

@@ -65,11 +65,11 @@ const vanta = ms => new Promise(r => setTimeout(r, ms));
     JSON.stringify(msk().map(x => x.textContent)));
   tefal().click();
   await vanta(150);
-  krav('2b: Tefal markerad men inte automatiskt kopplad till ett steg',
+  krav('2b: Tefal markerad och kopplad till receptets uttryckliga alternativ',
     tefal().getAttribute('aria-pressed') === 'true' &&
-    [...ov.querySelectorAll('.cmStegMaskin')].filter(x => x.dataset.m === tefal().dataset.m).every(x => x.getAttribute('aria-pressed') === 'false'));
-  const assoc = () => [...ov.querySelectorAll('.cmStegMaskin')].find(x => x.dataset.m === tefal().dataset.m);
-  assoc().click();
+    [...ov.querySelectorAll('.cmStegMaskin')].filter(x => x.dataset.m === tefal().dataset.m).some(x => x.getAttribute('aria-pressed') === 'true'));
+  const assoc = () => [...ov.querySelectorAll('.cmStegMaskin')].find(x => x.dataset.m === tefal().dataset.m && x.getAttribute('aria-pressed') === 'false');
+  if (assoc()) assoc().click();
   krav('2c: manuell koppling visar rätt programuppgift', !!ov.querySelector('.cmKoppladInfo') && ov.querySelector('.cmKoppladInfo').textContent.includes('Tefal'));
   const anpassning = ov.querySelector('.cmKoppladInfo');
   krav('2i: programrutan har mörk text på ljus bakgrund', !!anpassning && anpassning.style.color === 'rgb(36, 56, 75)');
