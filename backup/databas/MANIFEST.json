@@ -1,6 +1,6 @@
 {
  "_plats": "/backup/databas/MANIFEST.json (BACKUPROBOTEN – rullande backup av json/, fylls på: samma vägar skrivs över, inga nya daterade arkiv)",
- "antal": 50,
+ "antal": 51,
  "filer": [
   {
    "byte": 2101,
@@ -195,7 +195,7 @@
   {
    "byte": 9928,
    "fil": "prishistorik.json",
-   "sha256": "ff009f5bd17ecc8723595f4addbf1508d46b5521fa07ebb94878a2d80f6ffa9e"
+   "sha256": "29f66ac0ebd0e54aad4a0641c14857d6cd954fb169f1f031de269121f11d9ae9"
   },
   {
    "byte": 454,
@@ -248,11 +248,16 @@
    "sha256": "bf30fbbf1484f271b0479386b2dce3e128705c0a8c02a27beda6029c525f9098"
   },
   {
+   "byte": 107,
+   "fil": "tillbehor.json",
+   "sha256": "b3a0ae44c663a2ce1a3cacbb696f17883cb90384d40acbd8c5f4a723341f90f4"
+  },
+  {
    "byte": 2558,
    "fil": "varianter.json",
    "sha256": "3c9b52cabf4db961276d4e52654061b6a99ddc9237e668f6bc06e2328e429074"
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1489613
+ "totalt_byte": 1489720
 }
