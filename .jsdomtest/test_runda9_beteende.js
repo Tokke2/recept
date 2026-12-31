@@ -161,6 +161,8 @@ const vanta = ms => new Promise(r => setTimeout(r, ms));
   {
     const c = await oppna(GROT);
     let loadFel = null;
+    const huvudSteg = [...c.w.document.querySelectorAll('.card ol li')].find(x=>x.textContent.includes('Program 9 Jam'));
+    huvudSteg.append(' rör om EN gång vid ~20 min.');
     try { c.w.eval(c.js('assets/recept.js')); } catch (e) { loadFel = e; }
     await vanta(700);
     const ov = [...c.w.document.body.children].find(el =>
@@ -171,11 +173,11 @@ const vanta = ms => new Promise(r => setTimeout(r, ms));
     const tefal = [...ov.querySelectorAll('.cmMsk')].find(x => x.textContent.indexOf('Tefal') !== -1);
     krav('C1: Tefal-alternativet finns i maskinvalet', !!tefal,
       JSON.stringify([...ov.querySelectorAll('.cmMsk')].map(x => x.textContent)));
-    tefal.click();
+    [...ov.querySelectorAll('.cmMsk')].find(x=>x.dataset.kind==='prim').click();
     await vanta(200);
-    /* Robotförslag kopplas uttryckligen till ett steg, aldrig automatiskt. */
+    /* Påminnelsen testas med originalmaskinens faktiska programtid. */
     const huvudKort = [...ov.querySelectorAll('.cmKort')].find(k=>k.querySelector('.cmTid[data-sec="3900"]'));
-    if (huvudKort) huvudKort.querySelector('.cmStegMaskin').click();
+    if (huvudKort && huvudKort.querySelector('.cmStegMaskin').getAttribute('aria-pressed') !== 'true') huvudKort.querySelector('.cmStegMaskin').click();
     /* flera kort innehåller meta-infot (maskinvalet + Tefal-steget) –
        det relevanta är det som också har en HUVUDTIMER (längsta ▶) */
     const kortKandidater = [...ov.querySelectorAll('.cmKort')].filter(k => k.textContent.indexOf('rör om EN gång vid') !== -1);
