@@ -332,6 +332,7 @@ window.__MK_UNDERKAT = {
       { file: 'recept.html', ikon: '📖', namn: 'Recept', kort: 'Recept' },
       { file: 'matratter.html', ikon: '🍽️', namn: 'Maträtter', kort: 'Rätter' },
       { file: 'maskindatabas.html', ikon: '🔧', namn: 'Maskiner', kort: 'Maskiner' },
+      { file: 'tillbehor.html', ikon: '🍴', namn: 'Tillbehör', kort: 'Tillbehör' },
       { file: 'ingredienser.html', ikon: '🥫', namn: 'Ingredienser', kort: 'Varor' },
       { file: 'nyheter.html', ikon: '📰', namn: 'Nyheter', kort: 'Nytt' },
       { file: 'galleri.html', ikon: '🖼️', namn: 'Galleri', kort: 'Bilder' },

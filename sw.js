@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v327';   /* 🔧 maskinspecifika program och programtider */
+const VERSION = 'maskinkok-v328';   /* 🔧 maskinspecifika program och programtider */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
@@ -139,6 +139,8 @@ self.addEventListener('fetch', e => {
   const url = e.request.url;
 
   if (NEVER_CACHE.some(h => url.includes(h))) return;
+  /* Aktuella affiliatelänkar och avpubliceringar får inte komma från en gammal cache. */
+  if (new URL(url).pathname.endsWith('/json/tillbehor.json')) return;
 
   /* 🔐 SPEC 304: SÄKERHETSFILEN ALLTID NÄTVERK-FÖRST – en gammal cache
      fick servera ett redan lagat hål (ägarens "inget pin igen" 2026-11-29).

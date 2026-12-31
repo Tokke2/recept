@@ -115,6 +115,7 @@
   <button data-flik="some">📣 Sociala medier</button>
   <button data-flik="shorts">🎬 Shorts</button>
   <button data-flik="merch">🛍️ Merch</button>
+  <button data-flik="tillbehor">🍴 Tillbehör</button>
   <button data-flik="inkorg">📬 Inkorg</button>
   <button data-flik="recept">📥 Recept</button>
   <button data-flik="tider">⏱️ Tider</button>
@@ -236,6 +237,28 @@
     <p class="mini">Roboten listar misstänkta auto-översättningar (oöversatta rader, svenska tecken kvar i engelskan). Säg till i chatten vilka som ska handrättas – handfixade poster skrivs aldrig över.</p>
     <div class="lista" id="ov-lista"><span class="mini">Laddar…</span></div>
   </div>
+</section>
+
+<!-- Tillbehör och affiliatelänkar -->
+<section class="panel" id="panel-tillbehor">
+  <div class="card" style="--tc:var(--gron);">
+    <h2>🍴 Tillbehör <span class="mini">→ <a href="../tillbehor.html" target="_blank" rel="noopener">öppna sidan</a></span></h2>
+    <p class="mini">Lägg in exakta köplänkar och kontrollera att de gäller rätt produkt. Amazon-taggen läggs på automatiskt. Andra nätverk kräver din färdiga affiliatelänk. Spara som utkast tills du vill publicera.</p>
+    <form id="tb-form">
+      <input id="tb-id" type="hidden">
+      <label for="tb-namn">Namn *</label><input id="tb-namn" type="text" maxlength="140" required>
+      <label for="tb-kategori">Kategori (valfri)</label><input id="tb-kategori" type="text" maxlength="80" placeholder="T.ex. Bakning">
+      <label for="tb-passar">Passar till (valfritt)</label><input id="tb-passar" type="text" maxlength="180" placeholder="T.ex. Tefal PF240E40 – kontrollera modell">
+      <label for="tb-beskrivning">Beskrivning (valfri)</label><textarea id="tb-beskrivning" maxlength="1000"></textarea>
+      <label for="tb-bild">Bildlänk, https (valfri – använd en bild du får publicera)</label><input id="tb-bild" type="url" placeholder="https://…">
+      <label for="tb-lank">Exakt köplänk / affiliatelänk *</label><input id="tb-lank" type="url" required placeholder="https://…">
+      <label for="tb-status">Status</label><select id="tb-status"><option value="utkast">Utkast – visas inte</option><option value="aktiv">Aktiv – visas på sidan</option></select>
+      <button class="knapp" id="tb-spara" type="submit">💾 Spara tillbehör</button>
+      <button class="knapp ghost" id="tb-avbryt" type="button">Rensa formuläret</button>
+      <div class="status" id="tb-statusrad" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="card" style="--tc:var(--bla);"><h2>Inlagda tillbehör</h2><p class="mini">Ändringar kan ta en stund att synas på den publika sidan efter publicering.</p><div class="lista" id="tb-lista">Laddar…</div></div>
 </section>
 
 <!-- ================= 🛍️ MERCH ================= -->
@@ -1868,5 +1891,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
+<script src="../assets/admin-tillbehor.js"></script>
 </body>
 </html>
