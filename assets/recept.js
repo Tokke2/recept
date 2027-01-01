@@ -227,8 +227,9 @@
     var vald = maskinObj(länkade[0]);
     var före = programUppgift(prim.info), efter = vald && programUppgift(vald.info);
     var förstaOrd = före && före.namn.match(/^[a-zåäö0-9-]+/i);
+    var heltNamn = före && före.namn.split(/\s+/).map(regexOrd).join('\\s+');
     var matcha = före && new RegExp('\\bprogram(?:met)?\\s*' + regexOrd(före.nr) + '(?!\\d)' +
-      (förstaOrd ? '(?:\\s*\\.?\\s*' + regexOrd(förstaOrd[0]) + '(?:\\s*\\([^)]*\\))?)?' : ''), 'gi');
+      (förstaOrd ? '(?:\\s*\\.?\\s*(?:' + heltNamn + '|' + regexOrd(förstaOrd[0]) + ')(?:\\s*\\([^)]*\\))?)?' : ''), 'gi');
     var p = String(st.plain || '');
     var negation = /(?:inte|ej|aldrig|undvik)\b[^.!?]{0,80}\bprogram(?:met)?\b/i.test(p);
     if (vald && vald.ersatter === prim.namn && före && efter && matcha && !negation && matcha.test(p)) {
