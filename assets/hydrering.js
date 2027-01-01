@@ -35,8 +35,8 @@
     { re: /ägg|agg/i, andel: 0.76 }
   ];
   var NYCKEL = 'mk-hydr:' + decodeURIComponent(location.pathname.split('/').pop());
-  /* Ny grundmängd: gamla reglageval från 300 g får inte ersätta 350 g. */
-  if (document.body.hasAttribute('data-mk-pizza-hydr')) NYCKEL += ':v2';
+  /* Ändrad grundmängd: tidigare reglageval får inte ersätta receptets vattenmängd. */
+  if (document.body.hasAttribute('data-mk-pizza-hydr')) NYCKEL += ':v3';
 
   function ingTable() {
     var t = document.querySelector('.mk-ing2');
@@ -155,7 +155,7 @@
     }
     function satt(procent, spara) {
       var f = window.__MK_SKALA_F || 1;
-      var bas = procent === origProcent ? vattenOrig : Math.max(0, torrOrig * procent / 100 - ovrigOrig);
+      var bas = procent === origProcent ? vattenOrig : Math.max(0, (torrOrig * procent) / 100 - ovrigOrig);
       skriv(vatten, bas, f);
       if (total && totalOrig) skriv(total, totalOrig + bas - vattenOrig, f);
       box.querySelector('#mk-hydr-val').textContent = procent + ' %';
