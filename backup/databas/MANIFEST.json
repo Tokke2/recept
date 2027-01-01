@@ -73,9 +73,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13617,
+   "byte": 13735,
    "fil": "maskin-recept.json",
-   "sha256": "2ed0627f5ec0095dae77a7802e2847c58bd7f53d3f7a0e7168e69778261fcd8f"
+   "sha256": "bded88a6ceada8820f7854d545ab5665148c5b25d3a713584b912232c8a011dd"
   },
   {
    "byte": 1729,
@@ -208,14 +208,14 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 9724,
+   "byte": 9715,
    "fil": "recept-index.json",
-   "sha256": "65097765c5502c1f39b03a357f856f5a46cbedf3fb0b9f4a939aba3e390b800f"
+   "sha256": "720454496c9d49da671a69d2241aa23bb89c4d43db0c6018d7345f9ad1758acc"
   },
   {
    "byte": 13048,
    "fil": "recept-ingredienser.json",
-   "sha256": "3e93a571f9f5cb7daa6409d7367c179eb1c3ae579355c40ccf83460eaa3dae4e"
+   "sha256": "c7c3bbb58c71bccff254de72f0d220212f99e26d916191dccbd16cd850bec2be"
   },
   {
    "byte": 222,
@@ -264,5 +264,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1501424
+ "totalt_byte": 1501533
 }
