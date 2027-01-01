@@ -273,7 +273,8 @@
 <!-- ================= 🛍️ MERCH ================= -->
 <section class="panel" id="panel-merch">
   <div class="card" style="--tc:var(--orange);">
-    <h2>🛍️ Lägg in vara <span class="mini">→ <a href="../merch.html?granska=1" target="_blank">förhandsgranska butiken</a></span></h2>
+    <h2>🛍️ Lägg in vara</h2>
+    <p class="mini">Granska varor och tryckoriginal nedan. Sidan och filerna är inte hemliga på en offentlig statisk webbplats.</p>
     <p class="mini" id="me-lage"></p>
     <label for="me-namn">Varans namn</label>
     <input type="text" id="me-namn" placeholder="T.ex. Förkläde – Mitt Maskinkök">
@@ -1109,7 +1110,7 @@
     document.getElementById('me-lage').innerHTML = (d.lanserad
       ? '🟢 Butiken är <b>LANSERAD</b> – aktiva varor syns för besökare. ' +
         '<button class="knapp rod" id="me-stang" style="margin:6px 0 0;padding:8px 14px;font-size:.8rem;">⏸️ Stäng butiken</button>'
-      : '🟡 Butiken är <b>förberedd men EJ lanserad</b> – besökare ser "öppnar snart".<br>' +
+      : '🟡 Butiken är <b>förberedd men EJ lanserad</b> – butiken visas inte för besökare.<br>' +
         '<button class="knapp" id="me-lansera" style="margin:8px 0 0;"' + (aktiva ? '' : ' disabled') + '>🚀 Lansera butiken</button>' +
         '<span class="mini" style="display:block;margin-top:4px;">' +
         (aktiva ? 'Lansering: butiken öppnas, roboten länkar in den i meny + sitemap inom ett dygn, och ett nyhetsinlägg skapas.'

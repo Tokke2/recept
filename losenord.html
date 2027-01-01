@@ -115,7 +115,7 @@
 
   <div class="info">🛡️ <b>Ärligt om skyddet:</b> PIN-hashen ligger i publika <code>json/las.json</code> (numera PBKDF2-SHA256 med 310&nbsp;000 varv + slumpad salt – tål offline-angrepp) –
     grinden stoppar nyfikna besökare. Det RIKTIGA skyddet är din personliga GitHub-nyckel som bara
-    finns i din webbläsare. PIN-byte tvingas automatiskt var 20:e dag.</div>
+    finns i din webbläsare. Du blir ombedd att byta PIN vid nästa upplåsning efter två kalendermånader.</div>
 </div>
 
 <script>
@@ -128,9 +128,8 @@
     var info = await window.__MK_SPARA.lasInfo();
     el('stDatum').textContent = info.pinDatum || 'ej satt ännu';
     if (info.pinDatum) {
-      var alder = Math.floor((Date.now() - Date.parse(info.pinDatum)) / 86400000);
-      var kvar = 20 - alder;
-      el('stKvar').textContent = kvar > 0 ? kvar + ' dagar' : 'vid nästa upplåsning!';
+      var kvar = window.__MK_SPARA.pinDagarKvar(info.pinDatum);
+      el('stKvar').textContent = kvar === null ? 'okänt datum' : kvar > 0 ? kvar + ' dagar' : 'vid nästa upplåsning!';
       el('stKvar').style.color = kvar > 5 ? '#27ae60' : '#c0392b';
     } else { el('stKvar').textContent = '–'; }
     EPOST_NU = info.epost || '';
@@ -235,7 +234,7 @@
       /* 🔧 PIN-statusfixen (2026-11-08): optimistisk visning direkt –
          CDN-fördröjningen fick statusen att ljuga "ej satt ännu" */
       el('stDatum').textContent = new Date().toISOString().slice(0, 10);
-      el('stKvar').textContent = '20 dagar';
+      el('stKvar').textContent = window.__MK_SPARA.pinDagarKvar(new Date().toISOString().slice(0, 10)) + ' dagar';
       el('stKvar').style.color = '#27ae60';
     }
   };
@@ -248,10 +247,10 @@
     var info = await window.__MK_SPARA.lasInfo();
     var inneh = {
       _plats: '/json/las.json  (central laasfil - PIN-skyddet. Byts via adminpanelen losenord.html, aldrig for hand)',
-      kommentar: 'PIN lagras som saltad SHA-256. Filen ar publikt lasbar - PIN-grinden stoppar nyfikna, det riktiga skyddet ar din personliga GitHub-nyckel i webblasaren. Nytt PIN-val tvingas var 20:e dag.',
+      kommentar: 'PIN lagras som saltad SHA-256. Filen ar publikt lasbar - PIN-grinden stoppar nyfikna, det riktiga skyddet ar din personliga GitHub-nyckel i webblasaren. Nytt PIN-val efterfragas varannan manad.',
       pin_kdf: info.pinKdf || undefined, pin_salt: info.pinSalt || undefined,
       pin_iter: info.pinIter || undefined,
-      pin_hash: info.pinHash, pin_datum: info.pinDatum, epost: ep, las_redigering: true
+      pin_hash: info.pinHash, pin_datum: info.pinDatum, egen_pin: info.egenPin, epost: ep, las_redigering: true
     };
     var res = await window.__MK_SPARA.save('json/las.json', JSON.stringify(inneh, null, 1) + '\n', '📧 Admin-e-post uppdaterad');
     var ok = res && res.ok;

@@ -1,16 +1,9 @@
-# ============================================================
-# PLATS: /.github/workflows/pin-rotation.yml
-# 🔐 AUTOMATISKT PIN-BYTE VAR 20:e DAG (SPEC 279, ägarorder
-# 2026-11-28: "pin lösen, som byts var 20 dag och mail går till
-# tokke2@gmail.com efter byte med pin koden").
-# Logiken bor i pinrotation.py (testbar). Mejl FÖRE skrivning –
-# ägaren kan aldrig låsas ute. Koden loggas ALDRIG.
-# ============================================================
-name: PIN-rotation (20 dagar)
+# PIN-påminnelse efter två kalendermånader; PIN ändras aldrig av roboten.
+name: PIN-påminnelse
 
 on:
   schedule:
-    - cron: '30 3 * * *'      # varje natt 03:30 UTC – byter bara när 20 dagar passerat
+    - cron: '30 3 * * *'      # varje natt 03:30 UTC – påminner först efter två kalendermånader
   workflow_dispatch: {}
 
 permissions:
@@ -22,18 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rotera PIN vid behov (mejlar fore byte)
+      - name: Påminn om PIN-byte vid behov
         run: python .github/workflows/pinrotation.py
 
-      - name: Committa nya las.json
+      - name: Spara markering för skickad påminnelse
         run: |
           git config user.name  "PIN-roboten"
           git config user.email "actions@users.noreply.github.com"
           git add json/las.json
           if git diff --cached --quiet; then
-            echo "Ingen rotation idag - inget att committa."
+            echo "Ingen ny påminnelse idag."
           else
-            git commit -m "🔐 PIN-roboten: automatiskt 20-dagarsbyte (koden mejlad till ägaren)"
+            git commit -m "🔔 PIN-påminnelse skickad"
             for i in 1 2 3; do
               if git push; then exit 0; fi
               git pull --rebase origin main || { git rebase --abort || true; exit 1; }
