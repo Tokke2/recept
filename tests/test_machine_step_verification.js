@@ -44,7 +44,7 @@ krav('grön ruta "Admin har verifierat i denna maskin" renderas',
   () => /Admin har verifierat i denna maskin/.test(mm));
 
 /* Ny vattenmängd är inte provad; maskinprogrammets tidigare verifiering bevaras separat. */
-krav('350 g-varianten är inte markerad som färdigverifierat recept', () => !/<meta name="recept:verifierad"/.test(html));
+krav('320 g-varianten är inte markerad som färdigverifierat recept', () => !/<meta name="recept:verifierad"/.test(html));
 
 if (fel) { console.error(`\n${fel} fel i test_machine_step_verification.js`); process.exit(1); }
 console.log('\n✅ test_machine_step_verification.js – alla krav passerade');
