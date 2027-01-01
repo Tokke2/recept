@@ -250,19 +250,14 @@
   ],
   "snabba-frallor-bakmaskin.html": [
    {
-    "maskin": "clatronic-bba3774",
-    "min": 90,
-    "moment": "Tillagning (🤖 auto ur receptets meta)"
-   },
-   {
-    "maskin": "clatronic-bba3774",
-    "min": 35,
-    "moment": "Tillagning (🤖 auto ur receptets meta)"
+    "maskin": "tefal-pain-delices-pf240e",
+    "min": 69,
+    "moment": "Degprogram (Tefal, alternativ till Clatronic)"
    },
    {
     "maskin": "cosori-twinfry-10l",
-    "min": 120,
-    "moment": "Tillagning (🤖 auto ur receptets meta)"
+    "min": 35,
+    "moment": "Gräddning av två limpor"
    }
   ],
   "pizzadeg-med-50-g-rivet-apple.html": [
