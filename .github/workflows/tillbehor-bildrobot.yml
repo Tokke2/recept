@@ -1,0 +1,59 @@
+name: Bildförslag för tillbehör
+on:
+  push:
+    paths:
+      - 'json/tillbehor.json'
+      - '.github/workflows/tillbehor-bildrobot.py'
+      - '.github/workflows/tillbehor-bildrobot.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: tillbehor-bilder
+  cancel-in-progress: false
+jobs:
+  skapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kontrollera om det finns bildlösa tillbehör
+        id: behov
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import importlib.util, json
+          s=importlib.util.spec_from_file_location('robot','.github/workflows/tillbehor-bildrobot.py')
+          m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+          with open('json/tillbehor.json',encoding='utf-8') as f: products=json.load(f).get('tillbehor',[])
+          print('behov=' + ('ja' if m.kandidater(products,m.las_register()) else 'nej'))
+          PY
+      - name: Installera bildmodellen (CPU)
+        if: steps.behov.outputs.behov == 'ja'
+        run: |
+          pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet 'numpy<2' diffusers==0.32.2 transformers==4.48.3 huggingface-hub==0.28.1 safetensors==0.5.2 pillow==11.1.0
+      - name: Skapa högst två bildförslag
+        if: steps.behov.outputs.behov == 'ja'
+        run: python .github/workflows/tillbehor-bildrobot.py
+      - name: Spara endast robotens bilder och register
+        if: always() && steps.behov.outputs.behov == 'ja'
+        run: |
+          set -euo pipefail
+          git config user.name 'Tillbehörsbildroboten'
+          git config user.email 'actions@users.noreply.github.com'
+          git add json/tillbehor-bilder.json
+          if [ -d images/tillbehor ]; then git add images/tillbehor/; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m '🎨 Bildroboten: förslag till tillbehör'
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1

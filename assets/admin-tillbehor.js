@@ -2,12 +2,25 @@
    inte skriver över tidigare sparade tillbehör. S.save sköter PIN och sparning. */
 (function () {
   'use strict';
-  var S = window.__MK_SPARA, file = 'json/tillbehor.json', data = null, busy = false;
+  var S = window.__MK_SPARA, file = 'json/tillbehor.json', data = null, aiData = {}, busy = false;
   var $ = function (id) { return document.getElementById(id); };
   var fields = ['namn','kategori','passar','beskrivning','bild','lank','status'];
   var forslagna = {};
   function status(text, ok) { $('tb-statusrad').textContent=text; $('tb-statusrad').className='status '+(ok?'ok':'fel'); }
   function safeHttps(s) { try { var u=new URL(s); return u.protocol==='https:' && !u.username && !u.password; } catch(e) {return false;} }
+  function robotBild(s) { return /^images\/tillbehor\/ai-[a-f0-9]{64}\.jpg$/.test(s || ''); }
+  function matchar(p, f) {
+    return f && robotBild(f.bild) && ['namn','kategori','beskrivning'].every(function(k){return String(p[k] || '') === String(f[k] || '');});
+  }
+  async function lasBilder() {
+    try {
+      var r=await fetch('https://api.github.com/repos/Tokke2/recept/contents/json/tillbehor-bilder.json?ref=main&_='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+      if(!r.ok) return;
+      var json=await r.json(), bin=atob(json.content.replace(/\s/g,''));
+      var parsed=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(bin,function(c){return c.charCodeAt(0);})));
+      if(parsed && parsed.bilder && typeof parsed.bilder==='object') aiData=parsed.bilder;
+    } catch(e) { /* Ägarens produkter fungerar även om bildroboten inte går att nå. */ }
+  }
   async function latest() {
     var r = await fetch('https://api.github.com/repos/Tokke2/recept/contents/json/tillbehor.json?ref=main&_=' + Date.now(), {cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
     if (!r.ok) throw Error('Kunde inte läsa senaste listan från GitHub. Inget sparades.');
@@ -55,7 +68,30 @@
       var row=document.createElement('div'); row.className='rad';
       var title=document.createElement('b'); title.textContent=p.namn+' · '+(p.status==='aktiv'?'🟢 Aktiv':'🟡 Utkast'); row.appendChild(title);
       var meta=document.createElement('div'); meta.className='mini'; meta.textContent=[p.kategori,p.passar,p.lank].filter(Boolean).join(' · '); row.appendChild(meta);
+      var proposal=aiData[p.id];
+      if (!p.bild && matchar(p,proposal)) {
+        var box=document.createElement('div'); box.className='mini';
+        var image=document.createElement('img'); image.className='tumme'; image.alt='AI-genererat bildförslag';
+        image.src='https://raw.githubusercontent.com/Tokke2/recept/main/'+proposal.bild;
+        box.appendChild(image); box.appendChild(document.createTextNode('AI-förslag – illustration, kan avvika från produkten.'));
+        row.appendChild(box);
+      }
       var actions=document.createElement('div'); actions.className='ikonrad';
+      if (!p.bild && matchar(p,proposal)) {
+        var use=document.createElement('button'); use.type='button'; use.textContent='🖼️ Använd AI-bilden';
+        use.addEventListener('click',async function(){
+          if(busy || !confirm('Använd den här AI-illustrationen? Den kan skilja sig från den riktiga produkten.')) return;
+          busy=true; use.disabled=true;
+          try {
+            var current=await latest(), item=current.tillbehor.find(function(v){return v.id===p.id;});
+            if(!item || item.bild || !matchar(item,proposal)) throw Error('Produkten eller bilden har ändrats. Ladda om och granska igen.');
+            item.bild=proposal.bild; item.bildtyp='ai';
+            var r=await S.save(file,JSON.stringify(current,null,1)+'\n','🎨 Admin: godkänt bildförslag');
+            if(!r.ok) throw Error(r.error || 'Kunde inte spara.');
+            data=current; draw(); status('✅ AI-illustrationen är vald. Den märks på den publika sidan.',true);
+          } catch(e){status('❌ '+e.message,false);} finally {busy=false;use.disabled=false;}
+        }); actions.appendChild(use);
+      }
       var edit=document.createElement('button'); edit.type='button'; edit.textContent='✏️ Ändra'; edit.addEventListener('click',function(){
         forslagna={}; $('tb-import-status').textContent=''; $('tb-id').value=p.id; fields.forEach(function(f){$('tb-'+f).value=p[f] || (f==='status'?'utkast':'');});
         $('tb-spara').textContent='💾 Spara ändringar'; $('tb-namn').focus();
@@ -78,22 +114,27 @@
     e.preventDefault(); if(busy) return;
     var p={}; fields.forEach(function(f){p[f]=$('tb-'+f).value.trim();});
     if (!p.namn || !safeHttps(p.lank)) return status('Ange namn och en giltig köplänk med https.',false);
-    if (p.bild && !safeHttps(p.bild)) return status('Bildlänken måste vara en giltig https-adress.',false);
+    if (p.bild && !safeHttps(p.bild) && !robotBild(p.bild)) return status('Bildlänken måste vara en giltig https-adress eller ett bildförslag från roboten.',false);
     if (['utkast','aktiv'].indexOf(p.status)<0) return status('Välj giltig status.',false);
     busy=true; $('tb-spara').disabled=true; status('Hämtar senaste listan och sparar…',true);
     try {
-      var d=await latest(), id=$('tb-id').value;
+      var d=await latest(), id=$('tb-id').value, bildBehoverNyGranskning=false;
       if(id) {
         var index=d.tillbehor.findIndex(function(v){return v.id===id;});
         if(index<0) throw Error('Tillbehöret finns inte längre. Ladda om sidan.');
-        p=Object.assign({},d.tillbehor[index],p,{id:id}); d.tillbehor[index]=p;
+        var bef=d.tillbehor[index];
+        if (robotBild(bef.bild) && p.bild===bef.bild && ['namn','kategori','beskrivning'].some(function(k){return String(bef[k]||'')!==p[k];})) {
+          p.bild=''; bildBehoverNyGranskning=true;
+        }
+        p=Object.assign({},bef,p,{id:id}); d.tillbehor[index]=p;
       } else {
         p.id='tb-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); d.tillbehor.push(p);
       }
+      if (robotBild(p.bild)) p.bildtyp='ai'; else delete p.bildtyp;
       var result=await S.save(file,JSON.stringify(d,null,1)+'\n','🍴 Admin: tillbehör '+p.namn);
       if(!result.ok) throw Error(result.error || 'Kunde inte spara.');
-      data=d; reset(); draw(); status('✅ Sparat! Aktiva tillbehör visas när sidan publicerats.',true);
+      data=d; reset(); draw(); status(bildBehoverNyGranskning ? '✅ Sparat. AI-bilden togs bort eftersom uppgifterna ändrades; granska ett nytt bildförslag när det är klart.' : '✅ Sparat! Aktiva tillbehör visas när sidan publicerats.',true);
     } catch(err){status('❌ '+(err.message || err),false);} finally {busy=false; $('tb-spara').disabled=false;}
   });
-  latest().then(function(d){data=d; draw();}).catch(function(){ $('tb-lista').textContent='Kunde inte läsa listan från GitHub. Ladda om sidan och försök igen.'; });
+  Promise.all([latest(),lasBilder()]).then(function(res){data=res[0]; draw();}).catch(function(){ $('tb-lista').textContent='Kunde inte läsa listan från GitHub. Ladda om sidan och försök igen.'; });
 })();

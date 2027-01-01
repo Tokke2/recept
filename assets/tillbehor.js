@@ -18,7 +18,10 @@
     state.textContent = found.length ? '' : (list.length ? 'Inga tillbehör matchar sökningen.' : 'Inga tillbehör publicerade ännu. Kom gärna tillbaka senare.');
     found.forEach(function (p) {
       var box = element('article','item'), image = url(p.bild, true), link = url(p.lank, false);
-      if (image) { var img = element('img'); img.src = image; img.alt = p.namn; img.loading = 'lazy'; box.appendChild(img); }
+      if (image) {
+        var img = element('img'); img.src = image; img.alt = (p.bildtyp === 'ai' ? 'AI-illustration av ' : '') + p.namn; img.loading = 'lazy'; box.appendChild(img);
+        if (p.bildtyp === 'ai') box.appendChild(element('div','ai-note','AI-illustration – kan skilja sig från produkten.'));
+      }
       var body = element('div','body');
       if (p.kategori) body.appendChild(element('div','type',p.kategori));
       body.appendChild(element('h2','',p.namn));
