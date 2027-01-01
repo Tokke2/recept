@@ -36,7 +36,7 @@
   ];
   var NYCKEL = 'mk-hydr:' + decodeURIComponent(location.pathname.split('/').pop());
   /* Ändrad grundmängd: tidigare reglageval får inte ersätta receptets vattenmängd. */
-  if (document.body.hasAttribute('data-mk-pizza-hydr')) NYCKEL += ':v3';
+  if (document.body.hasAttribute('data-mk-pizza-hydr')) NYCKEL += ':v4';
 
   function ingTable() {
     var t = document.querySelector('.mk-ing2');
