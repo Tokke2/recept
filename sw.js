@@ -22,7 +22,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'maskinkok-v332';   /* 🔧 maskinspecifika program och programtider */
+const VERSION = 'maskinkok-v333';   /* 🔧 maskinspecifika program och programtider */
 const CACHE_CORE = VERSION + '-core';     // assets + startsida (förcachas)
 const CACHE_PAGES = VERSION + '-pages';   // recept & övriga sidor
 const CACHE_IMG = VERSION + '-img';       // bilder
@@ -159,6 +159,24 @@ self.addEventListener('fetch', e => {
   const isRecipePdf  = url.includes('/recept/') && /\.pdf(\?|$)/i.test(url);
   const isAsset      = url.includes('/assets/') || url.includes('/json/');
   const isImage      = /\.(jpe?g|png|webp|gif|svg|ico)(\?|$)/i.test(url);
+
+  /* Det här receptet har nyligen korrigerats efter en äldre cachad version.
+     Hämta den nya instruktionen först; behåll offline-reserv. Låt en långsam
+     uppdatering fortsätta i bakgrunden om en cachad sida redan finns. */
+  if (isRecipeHtml && new URL(url).pathname.endsWith('/recept/brod/snabba-frallor-bakmaskin.html')) {
+    const network = fetch(e.request, {cache: 'no-cache'})
+      .then(res => healAndCache(e.request, res)).catch(() => null);
+    e.waitUntil(network.then(res => {
+      if (!res || !res.ok) return;
+      return caches.open(CACHE_PAGES).then(c => c.put(e.request, res.clone())).catch(() => {});
+    }));
+    e.respondWith(caches.match(e.request).then(cached => {
+      if (!cached) return network.then(r => r || offlineFallback());
+      return Promise.race([network, new Promise(resolve => setTimeout(() => resolve(null), 4000))])
+        .then(r => r || cached);
+    }));
+    return;
+  }
 
   /* ---------- RECEPT-HTML: stale-while-revalidate + självläkning ---------- */
   if (isRecipeHtml) {
