@@ -19,12 +19,26 @@
     found.forEach(function (p) {
       var box = element('article','item'), image = url(p.bild, true), link = url(p.lank, false);
       if (image) {
-        var img = element('img'); img.src = image; img.alt = (p.bildtyp === 'ai' ? 'AI-illustration av ' : '') + p.namn; img.loading = 'lazy'; box.appendChild(img);
+        var img = element('img'); img.src = image; img.alt = (p.bildtyp === 'ai' ? 'AI-illustration av ' : '') + p.namn; img.loading = 'lazy';
+        if (typeof p.id === 'string' && p.id) {
+          var imageLink = element('a'); imageLink.href = 'tillbehor-detalj.html?id=' + encodeURIComponent(p.id);
+          imageLink.setAttribute('aria-label','Visa ' + p.namn); imageLink.appendChild(img); box.appendChild(imageLink);
+        } else box.appendChild(img);
         if (p.bildtyp === 'ai') box.appendChild(element('div','ai-note','AI-illustration – kan skilja sig från produkten.'));
       }
       var body = element('div','body');
       if (p.kategori) body.appendChild(element('div','type',p.kategori));
-      body.appendChild(element('h2','',p.namn));
+      var heading = element('h2');
+      if (typeof p.id === 'string' && p.id) {
+        var detail = element('a','detail-link',p.namn);
+        detail.href = 'tillbehor-detalj.html?id=' + encodeURIComponent(p.id);
+        heading.appendChild(detail);
+      } else heading.textContent = p.namn;
+      body.appendChild(heading);
+      if (typeof p.id === 'string' && p.id) {
+        var more = element('a','more','Visa tillbehör och recept →');
+        more.href = 'tillbehor-detalj.html?id=' + encodeURIComponent(p.id); body.appendChild(more);
+      }
       if (p.beskrivning) body.appendChild(element('p','',p.beskrivning));
       if (p.passar) body.appendChild(element('p','compat','Passar: ' + p.passar + ' · Kontrollera alltid modell och mått före köp.'));
       if (link) { var a = element('a','buy','Till butiken (betald länk)'); a.href = link; a.target = '_blank'; a.rel = 'sponsored noopener noreferrer'; body.appendChild(a); }

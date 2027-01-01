@@ -5,7 +5,36 @@
   var S = window.__MK_SPARA, file = 'json/tillbehor.json', data = null, aiData = {}, busy = false;
   var $ = function (id) { return document.getElementById(id); };
   var fields = ['namn','kategori','passar','beskrivning','bild','lank','status'];
-  var forslagna = {};
+  var forslagna = {}, recipes = null, chosen = new Set(), baseline = new Set();
+  function safeRecipe(path) { return typeof path === 'string' && /^[a-z0-9_/-]+\.html$/i.test(path) && !path.split('/').some(function(v){return !v || v==='..';}); }
+  function recipeName(s) { var t=document.createElement('textarea'); t.innerHTML=String(s || ''); return t.value; }
+  function drawRecipes() {
+    var list=$('tb-recept-lista'), label=$('tb-recept-status'); list.replaceChildren();
+    if (!recipes) { label.textContent='Receptlistan kunde inte hämtas. Befintliga kopplingar bevaras när du sparar.'; return; }
+    var query=$('tb-recept-sok').value.trim().toLocaleLowerCase('sv'), visible=0;
+    function updateCount() { label.textContent=chosen.size+' valda · '+visible+' recept visas'+(chosen.size > recipes.filter(function(r){return chosen.has(r.fil);}).length ? ' (vissa finns inte i aktuell receptlista)' : '')+'.'; }
+    recipes.forEach(function(r){
+      var name=recipeName(r.namn); if(query && (name+' '+r.fil).toLocaleLowerCase('sv').indexOf(query)<0) return;
+      visible++; var row=document.createElement('label'); row.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:normal;';
+      var box=document.createElement('input'); box.type='checkbox'; box.checked=chosen.has(r.fil); box.style.cssText='width:auto;margin:0;';
+      box.addEventListener('change',function(){if(box.checked) chosen.add(r.fil); else chosen.delete(r.fil); updateCount();});
+      row.appendChild(box); row.appendChild(document.createTextNode(name)); list.appendChild(row);
+    });
+    updateCount();
+  }
+  $('tb-recept-sok').addEventListener('input',drawRecipes);
+  async function loadRecipes() {
+    try {
+      var r=await fetch('../json/recept-index.json',{cache:'no-store'}); if(!r.ok) throw Error();
+      var d=await r.json(); if(!Array.isArray(d.recept)) throw Error();
+      var seen=new Set(); recipes=d.recept.filter(function(x){
+        if(!x || !safeRecipe(x.fil) || typeof x.namn!=='string' || seen.has(x.fil)) return false;
+        seen.add(x.fil); return true;
+      });
+    } catch(e) { recipes=null; }
+    drawRecipes();
+  }
+  loadRecipes();
   function status(text, ok) { $('tb-statusrad').textContent=text; $('tb-statusrad').className='status '+(ok?'ok':'fel'); }
   function safeHttps(s) { try { var u=new URL(s); return u.protocol==='https:' && !u.username && !u.password; } catch(e) {return false;} }
   function robotBild(s) { return /^images\/tillbehor\/ai-[a-f0-9]{64}\.jpg$/.test(s || ''); }
@@ -31,7 +60,7 @@
     if (!d || !Array.isArray(d.tillbehor)) throw Error('Listan har oväntat format. Inget sparades.');
     return d;
   }
-  function reset() { $('tb-form').reset(); $('tb-id').value=''; forslagna={}; $('tb-import-status').textContent=''; $('tb-spara').textContent='💾 Spara tillbehör'; }
+  function reset() { $('tb-form').reset(); $('tb-id').value=''; chosen=new Set(); baseline=new Set(); drawRecipes(); forslagna={}; $('tb-import-status').textContent=''; $('tb-spara').textContent='💾 Spara tillbehör'; }
   /* Inga Amazon-produktsidor eller -bilder skrapas. URL-sluggen är en
      ofullständig söktext, aldrig verifierad produktdata eller passform. */
   function urlForslag(raw) {
@@ -93,6 +122,7 @@
         }); actions.appendChild(use);
       }
       var edit=document.createElement('button'); edit.type='button'; edit.textContent='✏️ Ändra'; edit.addEventListener('click',function(){
+        chosen=new Set(Array.isArray(p.recept)?p.recept.filter(safeRecipe):[]); baseline=new Set(chosen); $('tb-recept-sok').value=''; drawRecipes();
         forslagna={}; $('tb-import-status').textContent=''; $('tb-id').value=p.id; fields.forEach(function(f){$('tb-'+f).value=p[f] || (f==='status'?'utkast':'');});
         $('tb-spara').textContent='💾 Spara ändringar'; $('tb-namn').focus();
       }); actions.appendChild(edit);
@@ -129,6 +159,16 @@
         p=Object.assign({},bef,p,{id:id}); d.tillbehor[index]=p;
       } else {
         p.id='tb-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); d.tillbehor.push(p);
+      }
+      if (recipes) {
+        /* Applicera bara ägarens ändringar mot den färska GitHub-versionen.
+           Länkar som tillkommit på annat håll eller inte finns i index bevaras. */
+        var current=new Set(Array.isArray(p.recept) ? p.recept : []);
+        recipes.forEach(function(r){
+          if(chosen.has(r.fil) && !baseline.has(r.fil)) current.add(r.fil);
+          if(!chosen.has(r.fil) && baseline.has(r.fil)) current.delete(r.fil);
+        });
+        if(current.size || Array.isArray(p.recept)) p.recept=Array.from(current);
       }
       if (robotBild(p.bild)) p.bildtyp='ai'; else delete p.bildtyp;
       var result=await S.save(file,JSON.stringify(d,null,1)+'\n','🍴 Admin: tillbehör '+p.namn);

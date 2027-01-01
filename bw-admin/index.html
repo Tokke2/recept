@@ -254,6 +254,13 @@
       <label for="tb-passar">Passar till (valfritt)</label><input id="tb-passar" type="text" maxlength="180" placeholder="T.ex. Tefal PF240E40 – kontrollera modell">
       <label for="tb-beskrivning">Beskrivning (valfri)</label><textarea id="tb-beskrivning" maxlength="1000"></textarea>
       <label for="tb-bild">Bildlänk, https (valfri – använd en bild du får publicera)</label><input id="tb-bild" type="text" placeholder="https://…">
+      <fieldset style="border:1px solid #d7ddd9;border-radius:9px;padding:12px;margin:14px 0;">
+        <legend>Kopplade recept (valfritt)</legend>
+        <p class="mini">Välj bara recept där tillbehöret faktiskt används. Kopplingarna visas på tillbehörets sida.</p>
+        <label for="tb-recept-sok">Sök recept</label><input id="tb-recept-sok" type="search" placeholder="Sök bland recepten">
+        <div id="tb-recept-status" class="mini" role="status">Laddar recept…</div>
+        <div id="tb-recept-lista" style="max-height:230px;overflow:auto;"></div>
+      </fieldset>
       <label for="tb-status">Status</label><select id="tb-status"><option value="utkast">Utkast – visas inte</option><option value="aktiv">Aktiv – visas på sidan</option></select>
       <button class="knapp" id="tb-spara" type="submit">💾 Spara tillbehör</button>
       <button class="knapp ghost" id="tb-avbryt" type="button">Rensa formuläret</button>
