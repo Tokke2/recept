@@ -20,10 +20,11 @@
    "kategori": "Bakning",
    "passar": "",
    "beskrivning": "",
-   "bild": "",
+   "bild": "images/tillbehor/ai-467e6288f332fcc6ac259c94c0479e8ed96e554cadf8f539c3bdffb97dfcad7b.jpg",
    "lank": "https://www.amazon.se/Pietuley-silikonformar-luftfrit%C3%B6s-FlexDrawer-luftfrit%C3%B6ser/dp/B0D49ZP7NY/ref=sr_1_2?sr=8-2",
    "status": "aktiv",
-   "id": "tb-mycz5ao3-v9it36ml"
+   "id": "tb-mycz5ao3-v9it36ml",
+   "bildtyp": "ai"
   }
  ]
 }
