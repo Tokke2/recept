@@ -248,14 +248,14 @@
    "sha256": "3dad7c2c02780870c8dfc5b34d06b38ee58edce6f7cd521edb6bc8ada8490787"
   },
   {
-   "byte": 358,
+   "byte": 696,
    "fil": "tillbehor-bilder.json",
-   "sha256": "ef50d54a7438975448ca026391852f0250fa1bfe1d8ff83b70cc8dd1b977e101"
+   "sha256": "0ddb555e28e893826337c5c18c3a479f5973a151fb34059b8c80d18ed17a0e32"
   },
   {
-   "byte": 888,
+   "byte": 983,
    "fil": "tillbehor.json",
-   "sha256": "c23bec6e3d3e121419a0b6b3e6eaec5b591106e6d2ea5261115d940c53c7f392"
+   "sha256": "0ebe81adaebd54b46c1a0ad7ae7caac6620ab4769557230446eeefbd868f7346"
   },
   {
    "byte": 2558,
@@ -264,5 +264,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1500753
+ "totalt_byte": 1501186
 }

@@ -2,17 +2,18 @@
  "_plats": "/json/tillbehor.json – ägarens tillbehör, hanteras via adminpanelen",
  "tillbehor": [
   {
-   "namn": "Bakformar silikonformar rektangulära brödformar oljepensel",
+   "namn": "Silikonbrödformar 2-pack med pensel och skrapa",
    "kategori": "Bakning",
    "passar": "",
    "beskrivning": "",
-   "bild": "",
-   "lank": "https://www.amazon.se/Br%C3%B6dform-silikonbakformar-br%C3%B6dform-rektangul%C3%A4r-silikonbakform/dp/B0G11HV828/ref=sr_1_17?sr=8-17",
+   "bild": "images/tillbehor/ai-7f4be9b4ac84a3801337125588bdba3d70fd7be8b5346f337ccac5672f4378b5.jpg",
+   "lank": "https://www.amazon.se/Br%C3%B6dform-silikonbakformar-br%C3%B6dform-rektangul%C3%A4r-silikonbakform/dp/B0G11HV828/ref=sr_1_16?sr=8-16",
    "status": "aktiv",
    "id": "tb-mycx8kvs-mqdv096u",
    "recept": [
     "brod/snabba-frallor-bakmaskin.html"
-   ]
+   ],
+   "bildtyp": "ai"
   },
   {
    "namn": "Pietuley silikonformar luftfritös FlexDrawer luftfritöser",
