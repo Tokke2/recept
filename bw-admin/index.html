@@ -243,15 +243,17 @@
 <section class="panel" id="panel-tillbehor">
   <div class="card" style="--tc:var(--gron);">
     <h2>🍴 Tillbehör <span class="mini">→ <a href="../tillbehor.html" target="_blank" rel="noopener">öppna sidan</a></span></h2>
-    <p class="mini">Lägg in exakta köplänkar och kontrollera att de gäller rätt produkt. Amazon-taggen läggs på automatiskt. Andra nätverk kräver din färdiga affiliatelänk. Spara som utkast tills du vill publicera.</p>
+    <p class="mini">Klistra in en Amazon.se-produktlänk först. Namn och kategori föreslås när de kan utläsas ur länken. Kontrollera förslagen och fyll själv i bild, beskrivning och passform – de finns inte säkert i länken. Amazon-taggen läggs på automatiskt. Andra nätverk kräver din färdiga affiliatelänk.</p>
     <form id="tb-form">
       <input id="tb-id" type="hidden">
+      <label for="tb-lank">Exakt köplänk / affiliatelänk *</label><input id="tb-lank" type="url" required placeholder="Klistra in produktlänken här, https://…">
+      <button class="knapp ghost" id="tb-import" type="button">🔎 Hämta förslag från länken</button>
+      <div class="status" id="tb-import-status" role="status" aria-live="polite"></div>
       <label for="tb-namn">Namn *</label><input id="tb-namn" type="text" maxlength="140" required>
       <label for="tb-kategori">Kategori (valfri)</label><input id="tb-kategori" type="text" maxlength="80" placeholder="T.ex. Bakning">
       <label for="tb-passar">Passar till (valfritt)</label><input id="tb-passar" type="text" maxlength="180" placeholder="T.ex. Tefal PF240E40 – kontrollera modell">
       <label for="tb-beskrivning">Beskrivning (valfri)</label><textarea id="tb-beskrivning" maxlength="1000"></textarea>
       <label for="tb-bild">Bildlänk, https (valfri – använd en bild du får publicera)</label><input id="tb-bild" type="url" placeholder="https://…">
-      <label for="tb-lank">Exakt köplänk / affiliatelänk *</label><input id="tb-lank" type="url" required placeholder="https://…">
       <label for="tb-status">Status</label><select id="tb-status"><option value="utkast">Utkast – visas inte</option><option value="aktiv">Aktiv – visas på sidan</option></select>
       <button class="knapp" id="tb-spara" type="submit">💾 Spara tillbehör</button>
       <button class="knapp ghost" id="tb-avbryt" type="button">Rensa formuläret</button>
