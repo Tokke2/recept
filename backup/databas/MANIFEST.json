@@ -195,7 +195,7 @@
   {
    "byte": 9928,
    "fil": "prishistorik.json",
-   "sha256": "29f66ac0ebd0e54aad4a0641c14857d6cd954fb169f1f031de269121f11d9ae9"
+   "sha256": "4bbc43117540110718d6a4fdaf5fd833efd06d3afa6f9367d220c6bad0855a0c"
   },
   {
    "byte": 454,
@@ -253,9 +253,9 @@
    "sha256": "ef50d54a7438975448ca026391852f0250fa1bfe1d8ff83b70cc8dd1b977e101"
   },
   {
-   "byte": 527,
+   "byte": 589,
    "fil": "tillbehor.json",
-   "sha256": "a90a6d05fad89da753505ef176e7965b464f15dc4c4db3805deb757165bce176"
+   "sha256": "8862aeb45333490e3b10110e3926a9787144774cd06e2a90ea1e807e1d02880f"
   },
   {
    "byte": 2558,
@@ -264,5 +264,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1500392
+ "totalt_byte": 1500454
 }
