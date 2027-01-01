@@ -164,14 +164,13 @@
      🔢 PIN-LÅSET (användarens order 2026-11-07, punkt 142):
      · PIN ersätter lösenordet helt – väljs av admin vid FÖRSTA
        upplåsningen (gamla lösenordet krävs en sista gång)
-     · Efter 20 dagar tvingas nytt PIN-val vid nästa upplåsning
+     · Efter två kalendermånader efterfrågas ett nytt PIN-val vid nästa upplåsning
      · Adminpanelen (losenord.html) byter PIN & e-post – bakom samma PIN
      ÄRLIGHET: hashen ligger i publika json/las.json → PIN-grinden
      stoppar nyfikna, det RIKTIGA skyddet är din personliga
      GitHub-nyckel som bara finns i din webbläsare.
      ============================================================ */
   var PINSALT = 'mitt-maskinkok:';
-  var PIN_DAGAR = 20;
   function pinHashOf(pin) { return sha256(PINSALT + pin); }
 
   /* 🔐 SPEC 249 "100 % säker PIN" (2026-07-05):
@@ -218,9 +217,20 @@
   }
   function sparrSpara(o) { try { localStorage.setItem(SPARR_KEY, JSON.stringify(o)); } catch (e) {} }
   function sparrMin(n) { return n >= 12 ? 120 : n >= 9 ? 30 : n >= 6 ? 5 : 0; }
-  function dagarSedan(d) {
-    var t = Date.parse(d);
-    return isNaN(t) ? 9999 : Math.floor((Date.now() - t) / 86400000);
+  /* Två kalendermånader; månadens sista dag används om datumet saknas. */
+  function pinBytesdatum(d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return null;
+    var dt = new Date(d + 'T00:00:00Z');
+    if (isNaN(dt.getTime()) || dt.toISOString().slice(0, 10) !== d) return null;
+    var ar = dt.getUTCFullYear(), man = dt.getUTCMonth() + 2, dag = dt.getUTCDate();
+    var sista = new Date(Date.UTC(ar, man + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(ar, man, Math.min(dag, sista)));
+  }
+  function pinDagarKvar(d) {
+    var byte = pinBytesdatum(d);
+    if (!byte) return null;
+    var nu = new Date();
+    return Math.ceil((byte.getTime() - Date.UTC(nu.getUTCFullYear(), nu.getUTCMonth(), nu.getUTCDate())) / 86400000);
   }
   function pinOk(p) { return typeof p === 'string' && p.length >= 4 && p.length <= 20; }   /* 🔣 punkt 176: siffror, bokstäver & specialtecken */
 
@@ -384,7 +394,7 @@
     var hash = await pbkdf2Hex(nyPin, salt, PIN_ITER);
     var inneh = {
       _plats: '/json/las.json  (central laasfil - PIN-skyddet. Byts via adminpanelen losenord.html, aldrig for hand)',
-      kommentar: 'PIN lagras som PBKDF2-SHA256 (' + PIN_ITER + ' varv, slumpad salt) - SPEC 249. Filen ar publikt lasbar; grinden stoppar nyfikna och haschen tal numera offline-angrepp. Riktiga skrivskyddet ar din personliga GitHub-nyckel i webblasaren. Nytt PIN-val tvingas var ' + PIN_DAGAR + ':e dag.',
+      kommentar: 'PIN lagras som PBKDF2-SHA256 (' + PIN_ITER + ' varv, slumpad salt) - SPEC 249. Filen ar publikt lasbar; grinden stoppar nyfikna och haschen tal numera offline-angrepp. Riktiga skrivskyddet ar din personliga GitHub-nyckel i webblasaren. Nytt PIN-val efterfragas varannan manad vid nasta upplasning.',
       pin_kdf: 'pbkdf2-sha256',
       pin_salt: salt,
       pin_iter: PIN_ITER,
@@ -425,15 +435,15 @@
     if (lock.pinHash) {
       if (!(await askPin(lock))) return false;
       lasUpp();
-      /* ⏳ 20-dagarsregeln: tvinga nytt val */
-      var alder = dagarSedan(lock.pinDatum);
+      /* ⏳ Två kalendermånader sedan senaste byte. */
+      var kvar = pinDagarKvar(lock.pinDatum);
       /* 🔔 PÅMINNELSE-POPUPEN (roadmap 162, punkt 176+177): ≤3 dagar kvar →
          vänlig fråga INNAN tvånget slår till. Max en gång per session.
          ENDAST vid admin-INLOGGNINGEN (adminpanelen losenord.html) –
          aldrig mitt i en verifiering/redigering ute i köket
          (användarens förtydligande 2026-11-15). */
       var arAdminpanel = /losenord\.html$/i.test(location.pathname);
-      if (arAdminpanel && alder > PIN_DAGAR - 3 && alder <= PIN_DAGAR) {
+      if (arAdminpanel && kvar !== null && kvar > 0 && kvar <= 3) {
         var visad = false;
         try { visad = sessionStorage.getItem('mk-pin-pamind') === '1'; } catch (e) {}
         if (!visad) {
@@ -443,7 +453,7 @@
             pb.className = 'no-print';
             pb.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:460;display:flex;align-items:center;justify-content:center;padding:16px;';
             pb.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:360px;width:100%;padding:24px 26px;text-align:center;font-family:Segoe UI,system-ui,sans-serif;color:#2c3e50;">' +
-              '<div style="font-size:2rem;">⏳</div><h3 style="margin:6px 0 4px;">PIN-koden går ut om ' + (PIN_DAGAR - alder) + ' dag(ar)</h3>' +
+              '<div style="font-size:2rem;">⏳</div><h3 style="margin:6px 0 4px;">PIN-koden går ut om ' + kvar + ' dag(ar)</h3>' +
               '<p style="font-size:.86rem;color:#5f6e70;margin:0 0 14px;">Byt nu och slipp tvånget mitt i baket.</p>' +
               '<div style="display:flex;gap:10px;"><button id="mkPp1" style="flex:1;background:#27ae60;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">🔢 Byt nu</button>' +
               '<button id="mkPp2" style="flex:1;background:#ecf0f1;color:#2c3e50;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;">Senare</button></div></div>';
@@ -453,15 +463,20 @@
           });
           if (svar) {
             var nyP = await askNyPin('🔢 Byt PIN', 'Välj en ny PIN (4–20 tecken – specialtecken går bra).');
-            if (nyP) await sparaLas(nyP, lock.epost);
+            if (nyP && !(await sparaLas(nyP, lock.epost)) && window.__MK_TOAST)
+              window.__MK_TOAST('⚠️ PIN-koden kunde inte sparas – den gamla gäller fortfarande.');
           }
         }
       }
-      if (alder > PIN_DAGAR) {   /* 🔄 SPEC 302: gäller även egen PIN – Bitwarden uppdaterar sin post via new-password-formuläret */
+      if (kvar === null || kvar <= 0) {   /* 🔄 SPEC 302: gäller även egen PIN – Bitwarden uppdaterar sin post via new-password-formuläret */
         var ny = await askNyPin('⏳ Dags för ny PIN',
-          'Din PIN är ' + alder + ' dagar gammal (gränsen är ' + PIN_DAGAR + ') – välj en ny för att fortsätta. Sparar du PIN i Bitwarden föreslår den själv att uppdatera posten.');
-        if (!ny) { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} return false; }
-        await sparaLas(ny, lock.epost);
+          'Det är dags att byta din PIN efter två månader – välj en ny för att fortsätta. Sparar du PIN i Bitwarden föreslår den att uppdatera posten.');
+        if (!ny) { loggaUtAllt(); return false; }
+        if (!(await sparaLas(ny, lock.epost))) {
+          loggaUtAllt();
+          if (window.__MK_TOAST) window.__MK_TOAST('⚠️ PIN-koden kunde inte sparas – den gamla gäller fortfarande. Prova igen.');
+          return false;
+        }
       }
       return true;
     }
@@ -469,7 +484,7 @@
     /* 🆕 FÖRSTA GÅNGEN: gamla lösenordet en sista gång → skapa PIN */
     if (!(await askPassword(lock))) return false;   /* sätter UNLOCK_KEY vid rätt svar */
     var pin1 = await askNyPin('🆕 Skapa din PIN',
-      'Första inloggningen med nya låset: välj en PIN (4–20 tecken – specialtecken går bra). Den ersätter lösenordet HELT och byts var ' + PIN_DAGAR + ':e dag.');
+      'Första inloggningen med nya låset: välj en PIN (4–20 tecken – specialtecken går bra). Den ersätter lösenordet HELT och du blir ombedd att byta den varannan månad.');
     if (pin1) {
       var okSpar = await sparaLas(pin1, lock.epost);
       if (!okSpar && window.__MK_TOAST) window.__MK_TOAST('⚠️ PIN-koden kunde inte sparas – prova i adminpanelen (losenord.html).');
@@ -647,6 +662,7 @@
     requireUnlock: requireUnlock,   /* 🔐 SPEC 249: ett enda PIN-lås för hela sajten (redigera.js delegerar hit) */
     loggaUt: loggaUtAllt,   /* 🚪 SPEC 310: adminpanelens utloggning (30-min + 24h-läget) */
     pinByt: sparaLas,        /* 🔢 adminpanelen: (nyPin, epost) – kräver unlock först */
+    pinDagarKvar: pinDagarKvar,
     lasInfo: getLock,        /* 🔢 adminpanelen: pin_datum/epost (read-only) */
     hasToken: function () { return !!getToken(); },
     clearToken: clearToken
