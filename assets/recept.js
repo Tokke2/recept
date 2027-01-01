@@ -431,6 +431,10 @@
   var fontScale = saved.font || 1;
   var overlay = null, wakeLock = null, timerInt = null;
   window.addEventListener('mk-maskinpark-klar', function () { if (overlay && idx === 0) render(); });
+  /* Vald hydrering kan läsas in efter att QR-kockläget redan öppnats. */
+  document.addEventListener('mk-hydr-andrad', function () {
+    if (overlay) { uppdateraIngSteg(); render(); }
+  });
 
   /* ================== KNAPP ================== */
   /* Exponera kockläget för receptnav-verktygsraden */

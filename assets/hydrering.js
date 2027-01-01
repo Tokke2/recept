@@ -100,6 +100,106 @@
 
   function fmt(n) { return String(Math.round(n)); }
 
+  /* Pizzadegen har en uttrycklig definition och en verifierad originalmängd.
+     Håll ändringen lokal till detta recept och låt satsväljaren skala den. */
+  function pizzaValjare(a, card, tbl) {
+    var vatten = a.vattenTr;
+    var total = Array.prototype.find.call(tbl.querySelectorAll('tr'), function (tr) {
+      return /^total/i.test(rowName(tr));
+    });
+    var faktorVidStart = window.__MK_SKALA_F || 1;
+    function ursprung(tr) {
+      var cell = qtyCell(tr);
+      var span = cell && cell.querySelector('.mk-skala');
+      return span ? span.getAttribute('data-orig') : (cell ? cell.textContent : '');
+    }
+    var vattenOrig = parseFloat(String(ursprung(vatten)).replace(',', '.'));
+    var totalOrig = total ? parseFloat(String(ursprung(total)).replace(',', '.')) : 0;
+    var torrOrig = a.torr / faktorVidStart;
+    var ovrigOrig = a.ovrig / faktorVidStart;
+    if (!isFinite(vattenOrig) || !torrOrig) return;
+    var origProcent = Math.round((vattenOrig + ovrigOrig) / torrOrig * 100);
+    var box = document.createElement('div');
+    box.id = 'mk-hydr';
+    box.className = 'no-print';
+    box.style.cssText = 'margin-top:14px;padding:14px 16px;background:#eef7fb;border:1.5px solid #cfe5ef;border-radius:12px;font-size:.9rem;';
+    box.innerHTML = '<label for="mk-hydr-sl"><b>💧 Välj hydrering</b></label> ' +
+      '<span style="color:#5f6e70;font-size:.85em;">(original cirka ' + origProcent + ' %)</span>' +
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">' +
+      '<input type="range" id="mk-hydr-sl" min="' + origProcent + '" max="80" step="1" value="' + origProcent + '" style="flex:1;min-width:140px;accent-color:#2980b9;">' +
+      '<output for="mk-hydr-sl" id="mk-hydr-val" style="font-weight:800;color:#2980b9;min-width:48px;"></output>' +
+      '<button type="button" id="mk-hydr-reset" style="border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;">Återställ</button></div>' +
+      '<div id="mk-hydr-info" aria-live="polite" style="margin-top:8px;line-height:1.5;"></div>' +
+      '<p style="margin-top:8px;color:#5f6e70;font-size:.85em;">Beräknat som vatten plus cirka 80 % av yoghurten, delat med mjöl och proteinpulver. Endast vattnet ändras; degens totalvikt ökar. Högre hydrering är inte verifierad och kan kräva annan hantering. Välj före kockläget.</p>';
+    card.appendChild(box);
+    var sl = box.querySelector('#mk-hydr-sl');
+    var info = box.querySelector('#mk-hydr-info');
+    function skriv(tr, bas, faktor) {
+      if (!tr) return;
+      var cell = qtyCell(tr);
+      if (!cell) return;
+      if (!tr.hasAttribute('data-mk-hydr-orig')) {
+        tr.setAttribute('data-mk-hydr-orig', JSON.stringify({mangd: ursprung(tr), data: tr.getAttribute('data-mangd')}));
+      }
+      var visat = Math.round(bas * faktor) + ' g';
+      if (Math.abs(faktor - 1) > 0.001) {
+        var span = document.createElement('span');
+        span.className = 'mk-skala';
+        span.setAttribute('data-orig', Math.round(bas) + ' g');
+        span.textContent = visat;
+        cell.replaceChildren(span);
+      } else cell.textContent = visat;
+      if (tr.hasAttribute('data-mangd')) tr.setAttribute('data-mangd', visat);
+    }
+    function satt(procent, spara) {
+      var f = window.__MK_SKALA_F || 1;
+      var bas = procent === origProcent ? vattenOrig : Math.max(0, torrOrig * procent / 100 - ovrigOrig);
+      skriv(vatten, bas, f);
+      if (total && totalOrig) skriv(total, totalOrig + bas - vattenOrig, f);
+      box.querySelector('#mk-hydr-val').textContent = procent + ' %';
+      var differens = Math.round(bas * f) - Math.round(vattenOrig * f);
+      info.textContent = 'Vatten: ' + Math.round(bas * f) + ' g' +
+        (differens ? ' (' + (differens > 0 ? '+' : '') + differens + ' g jämfört med originalet för vald sats)' : ' (originalet för vald sats)') +
+        (totalOrig ? ' · Total deg: cirka ' + Math.round((totalOrig + bas - vattenOrig) * f) + ' g.' : '.');
+      if (spara) {
+        try {
+          if (procent === origProcent) localStorage.removeItem(NYCKEL);
+          else localStorage.setItem(NYCKEL, String(procent));
+        } catch (e) {}
+      }
+      if (window.__MK_KALKYL_REFRESH) window.__MK_KALKYL_REFRESH();
+      try { document.dispatchEvent(new CustomEvent('mk-hydr-andrad')); } catch (e) {}
+    }
+    sl.addEventListener('input', function () { satt(+sl.value, true); });
+    box.querySelector('#mk-hydr-reset').addEventListener('click', function () {
+      sl.value = origProcent;
+      satt(origProcent, true);
+    });
+    document.addEventListener('mk-skala', function () { if (box.isConnected) satt(+sl.value, false); });
+    /* Vid redigering ska ägaren se och kunna ändra receptets original,
+       inte en besökares val. Väljaren återkommer vid nästa sidladdning. */
+    window.__MK_PIZZA_HYDR_EDIT = function () {
+      if (window.__MK_SKALA_APPLY && (window.__MK_SKALA_F || 1) !== 1) window.__MK_SKALA_APPLY(1);
+      sl.value = origProcent;
+      satt(origProcent, false);
+      [vatten, total].forEach(function (tr) {
+        if (!tr || !tr.hasAttribute('data-mk-hydr-orig')) return;
+        var original = JSON.parse(tr.getAttribute('data-mk-hydr-orig'));
+        var cell = qtyCell(tr);
+        if (cell) cell.textContent = original.mangd;
+        if (original.data === null) tr.removeAttribute('data-mangd');
+        else tr.setAttribute('data-mangd', original.data);
+        tr.removeAttribute('data-mk-hydr-orig');
+      });
+      box.remove();
+      delete window.__MK_PIZZA_HYDR_EDIT;
+    };
+    var sparad;
+    try { sparad = parseInt(localStorage.getItem(NYCKEL), 10); } catch (e) {}
+    if (sparad >= origProcent && sparad <= 80) sl.value = sparad;
+    satt(+sl.value, false);
+  }
+
   function bygg() {
     if (document.getElementById('mk-hydr')) return;
     if (!arDeg()) return;
@@ -107,6 +207,10 @@
     if (!a) return;
     var tbl = ingTable();
     var card = tbl.closest('.card') || tbl.parentNode;
+    if (document.body.hasAttribute('data-mk-pizza-hydr')) {
+      pizzaValjare(a, card, tbl);
+      return;
+    }
 
     var origVatten = a.vattenG;                     /* filens originalvärde */
     var origHydr = (a.vattenG + a.ovrig) / a.torr;  /* receptets hydrering */
