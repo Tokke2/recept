@@ -1106,6 +1106,7 @@
 
   function startEdit() {
     if (editing) return;
+    if (window.__MK_PIZZA_HYDR_EDIT) window.__MK_PIZZA_HYDR_EDIT();
     editing = true;
     document.body.classList.add('mk-editing');
 
@@ -1977,6 +1978,17 @@
     });
     clone.querySelectorAll('span.mk-enh, span.mk-skala, span.mk-stegmark').forEach(function (s) {
       s.parentNode.replaceChild(clone.ownerDocument.createTextNode(s.getAttribute('data-orig') || s.textContent), s);
+    });
+    /* Hydreringsvalet är besökarens, aldrig en permanent receptändring. */
+    clone.querySelectorAll('tr[data-mk-hydr-orig]').forEach(function (tr) {
+      try {
+        var o = JSON.parse(tr.getAttribute('data-mk-hydr-orig'));
+        var qc = tr.querySelector('.mg') || tr.querySelectorAll('td')[1];
+        if (qc) qc.textContent = o.mangd;
+        if (o.data === null) tr.removeAttribute('data-mangd');
+        else tr.setAttribute('data-mangd', o.data);
+      } catch (e) {}
+      tr.removeAttribute('data-mk-hydr-orig');
     });
     /* 🔗 Maskinlänkar → ren text */
     clone.querySelectorAll('a.mk-masklank').forEach(function (a) {
