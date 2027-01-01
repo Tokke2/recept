@@ -183,9 +183,9 @@
    "sha256": "b82ec739daeef89c3a5b85e950c46f619939de0505966f18d29103e2508086b8"
   },
   {
-   "byte": 2655,
+   "byte": 2646,
    "fil": "merch.json",
-   "sha256": "8bc6ee46f9c772d7b5936d1e8182f983165a34cd9f1f6ccd45c7eb61b4e8de1e"
+   "sha256": "0f64a780faf28b3a3598de092c7a03636387fdebff19886109fc5d8d5466d05f"
   },
   {
    "byte": 150,
@@ -215,7 +215,7 @@
   {
    "byte": 13048,
    "fil": "recept-ingredienser.json",
-   "sha256": "6e011e7ee7db584b3a4920307d9e2b1a818a5c4d0374b8f36d0e1feedf40e979"
+   "sha256": "f29ffe81e743d77abbc967fe343bc09b46157363205e938b5038d3b2f81c1133"
   },
   {
    "byte": 222,
@@ -264,5 +264,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1501433
+ "totalt_byte": 1501424
 }
