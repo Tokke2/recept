@@ -1,6 +1,6 @@
 {
   "_plats": "/json/prisvarningar.json  (robotägd – pris-varningsrobot.py regenererar varje körning; prishistoriken ändras ALDRIG här)",
-  "byggd": "2026-12-30",
+  "byggd": "2026-12-31",
   "jfr": "kostnad/portion vid råvarornas två senaste prisbyten (samma gram-logik som kalkyl.js)",
   "varningar": [],
   "ragor": [
@@ -9,7 +9,7 @@
       "forr": 327.0,
       "nu": 399.55,
       "procent": 22.2,
-      "datum": "2026-12-30"
+      "datum": "2026-12-31"
     }
   ]
 }

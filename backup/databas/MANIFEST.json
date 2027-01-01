@@ -40,7 +40,7 @@
   {
    "byte": 11391,
    "fil": "galleri.json",
-   "sha256": "4d9be9cde38fdbd7b543c503d237bd1232a02423ef1a78e6944490244cdc5393"
+   "sha256": "f68b505fce10bb7e58fc3450283f438c23c04be5584a92e034a0104307912f20"
   },
   {
    "byte": 3105,
@@ -200,7 +200,7 @@
   {
    "byte": 454,
    "fil": "prisvarningar.json",
-   "sha256": "8f4ad3b271e8b617a96203ddf7131bdd2ab6720ee28f2f786f5038e9c6fff3d4"
+   "sha256": "28883a9aed36234c1b027805a7f00583c618ca171d13fe64a7a2ec3379cc7057"
   },
   {
    "byte": 2570,
@@ -248,9 +248,9 @@
    "sha256": "681f2b75ce0270ee7d488751f1e7f39886bf6deecc6f4867064de6bec73f3144"
   },
   {
-   "byte": 107,
+   "byte": 528,
    "fil": "tillbehor.json",
-   "sha256": "b3a0ae44c663a2ce1a3cacbb696f17883cb90384d40acbd8c5f4a723341f90f4"
+   "sha256": "8930958b8d200a9d77858e5982214599377668c0bdac50484de29aaa271a26d1"
   },
   {
    "byte": 2558,
@@ -259,5 +259,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1497746
+ "totalt_byte": 1498167
 }
