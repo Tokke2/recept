@@ -4730,7 +4730,17 @@
   "🍴 Admin: tillbehör": "🍴 Admin: accessories",
   "🍴 Admin: tillbehör borttaget": "🍴 Admin: accessory removed",
   "💾 Spara tillbehör": "💾 Save accessories",
-  "💾 Spara ändringar": "💾 Save changes"
+  "💾 Spara ändringar": "💾 Save changes",
+  "AI-förslag – illustration, kan avvika från produkten.": "AI suggestion - illustration, may differ from product.",
+  "AI-genererat bildförslag": "AI-generated image suggestion",
+  "AI-illustration – kan skilja sig från produkten.": "AI illustration - may differ from product.",
+  "Använd den här AI-illustrationen? Den kan skilja sig från den riktiga produkten.": "Use this AI illustration? It may differ from the actual product.",
+  "Bakning": "Baking",
+  "Förslag från länkens text:": "Suggestions from the text of the link:",
+  "Produkten eller bilden har ändrats. Ladda om och granska igen.": "The product or image has been changed. Reload and review again.",
+  "✅ AI-illustrationen är vald. Den märks på den publika sidan.": "✅ The AI illustration is selected. It is noticeable on the public side.",
+  "🎨 Admin: godkänt bildförslag": "🎨 Admin: approved image suggestion",
+  "🖼️ Använd AI-bilden": "🖼️ Use the AI image"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4740,7 +4750,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4729,
+ "_auto_genererade": 4739,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4783,5 +4793,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-31"
+ "_senast_robot": "2027-01-01"
 }

@@ -4883,14 +4883,24 @@
   "🍴 Admin: tillbehör": "🍴 Admin: Zubehör",
   "🍴 Admin: tillbehör borttaget": "🍴 Admin: Zubehör entfernt",
   "💾 Spara tillbehör": "💾 Zubehör aufbewahren",
-  "💾 Spara ändringar": "💾 Änderungen speichern"
+  "💾 Spara ändringar": "💾 Änderungen speichern",
+  "AI-förslag – illustration, kan avvika från produkten.": "KI-Vorschlag – Abbildung, kann vom Produkt abweichen.",
+  "AI-genererat bildförslag": "KI-generierter Bildvorschlag",
+  "AI-illustration – kan skilja sig från produkten.": "AI-Abbildung – kann vom Produkt abweichen.",
+  "Använd den här AI-illustrationen? Den kan skilja sig från den riktiga produkten.": "Verwenden Sie diese KI-Illustration? Es kann vom tatsächlichen Produkt abweichen.",
+  "Bakning": "Backen",
+  "Förslag från länkens text:": "Anregungen aus dem Linktext:",
+  "Produkten eller bilden har ändrats. Ladda om och granska igen.": "Das Produkt oder Bild wurde geändert. Neu laden und noch einmal überprüfen.",
+  "✅ AI-illustrationen är vald. Den märks på den publika sidan.": "✅ Die KI-Illustration ist ausgewählt. Das macht sich auf der öffentlichen Seite bemerkbar.",
+  "🎨 Admin: godkänt bildförslag": "🎨 Admin: Bildvorschlag genehmigt",
+  "🖼️ Använd AI-bilden": "🖼️ Verwenden Sie das KI-Bild"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4882,
+ "_auto_genererade": 4892,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -4922,5 +4932,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2026-12-31"
+ "_senast_robot": "2027-01-01"
 }
