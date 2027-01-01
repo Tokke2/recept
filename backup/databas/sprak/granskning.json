@@ -1,6 +1,6 @@
 {
  "_plats": "/json/sprak/granskning.json - skrivs av sprak-robotens vakt (SPEC 324)",
- "datum": "2026-12-30",
+ "datum": "2026-12-31",
  "en": [
   {
    "k": "Kcal",
@@ -150,6 +150,11 @@
   {
    "k": "Sajten drivs av Rickard Längkvist som privatperson – maskinerna kommer från egna inköp, utan tillverkarpåverkan. Därför är informationen opartisk, och därför är den trovärdig.",
    "v": "The site is run by Rickard Längkvist as a private individual - the machines come from his own purchases, without manufacturer influence. Therefore, the information is unbiased, and therefore it is credible.",
+   "orsak": "svenska tecken kvar i engelskan"
+  },
+  {
+   "k": "Köplänkarna på sidan är affiliatelänkar. Om du handlar via dem kan Mitt Maskinkök få provision utan extra kostnad för dig. Som Amazon-associate tjänar jag pengar på kvalificerade köp.",
+   "v": "The purchase links on the page are affiliate links. If you shop through them, Mitt Maskinkök can receive a commission at no extra cost to you. As an Amazon Associate, I earn money on qualified purchases.",
    "orsak": "svenska tecken kvar i engelskan"
   },
   {
