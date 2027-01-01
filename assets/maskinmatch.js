@@ -469,7 +469,7 @@
           mEl.setAttribute('name', 'recept:testad');
           document.head.appendChild(mEl);
         }
-        var a2 = lasTestade(); a2[maskin.id] = prog;
+        var a2 = lasTestade(); a2[vNyckel] = alla[vNyckel];
         mEl.setAttribute('content', Object.keys(a2).map(function (k) { return k + ': ' + a2[k]; }).join(' | '));
         /* ============ STEG 2 (punkt 176, användarens order): appen
            frågar efter YTTERLIGARE instruktioner – två val ============ */
@@ -482,6 +482,10 @@
           if (gammal) gammal.remove();
           var topp = document.getElementById('mk-maskintop');
           if (topp) topp.remove();
+          var verified = document.getElementById('mk-verifierade-forst');
+          if (verified) verified.remove();
+          document.querySelectorAll('.machine-step .mk-verifmask, .machine-step .mk-verifdel, .machine-step .mk-brodstatus, .machine-step .mk-testad, .machine-step .mk-altinfo').forEach(function(el){el.remove();});
+          document.querySelectorAll('.machine-step .prog[data-mk-orig]').forEach(function(el){el.textContent=el.getAttribute('data-mk-orig');el.removeAttribute('data-mk-orig');});
           run();
         }
         async function sparaNote(txt2) {

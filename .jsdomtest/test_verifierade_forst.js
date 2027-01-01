@@ -23,5 +23,16 @@ async function open(tested){let dom=new JSDOM(html(tested),{url:'https://example
  dom=await open('alpha-two: Kontroll utan angiven tid');d=dom.window.document;
  assert(d.querySelector('#mk-verifierade-forst').textContent.includes('ingen tid registrerad'));assert(!d.querySelector('#mk-verifierade-forst').textContent.includes('standardtid'));dom.window.close();
  dom=await open('');d=dom.window.document;assert(d.querySelector('#mk-verifierade-forst').textContent.includes('Ingen maskinspecifik verifiering'));assert(![...d.querySelectorAll('.cmMsk')].some(x=>x.textContent.includes('✅')));dom.window.close();
+ // Spara en brödvariant: ändringen får inte förvandlas till generell maskinverifiering.
+ const raw=fs.readFileSync('recept/brod/snabba-frallor-bakmaskin.html','utf8');
+ dom=new JSDOM(raw,{url:'https://example.org/recept/brod/snabba-frallor-bakmaskin.html',runScripts:'outside-only'});
+ let w=dom.window;d=w.document;w.__MK_ROT='../../';
+ w.sessionStorage.setItem('mk-maskinpark',JSON.stringify(['clatronic-bba3774','tefal-pain-delices-pf240e','cosori-twinfry-10l'].map(n=>JSON.parse(fs.readFileSync('json/maskiner/'+n+'.json','utf8')))));
+ let saved='';w.__MK_SPARA={unlock:async()=>true,load:async()=>raw,save:async(path,text)=>{saved=text;return {ok:true}}};
+ w.eval(match);await wait(80);let btn=[...d.querySelectorAll('.mk-verifdel')].find(x=>x.textContent.includes('BITAR'));assert(btn);btn.click();await wait(20);
+ d.querySelector('#mt-prog').value='Bake 25 min';d.querySelector('#mt-spara').click();await wait(40);assert(saved.includes('cosori-twinfry-10l#fralla: Bake 25 min'));
+ let meta=d.querySelector('meta[name="recept:testad"]').content;assert(meta.includes('cosori-twinfry-10l#fralla: Bake 25 min'));assert(!/\|\s*cosori-twinfry-10l:/.test(meta));
+ d.querySelector('#mt-klar').click();await wait(80);assert(d.querySelector('#mk-verifierade-forst').textContent.includes('Bitar · Bake 25 min'));assert.equal(d.querySelectorAll('#mk-verifierade-forst').length,1);
+ assert(fs.readFileSync('assets/redigera.js','utf8').includes('#mk-verifierade-forst'),'redigeraren sparar inte dynamisk verifieringsruta');dom.window.close();
  console.log('✅ Verifierade först, tydliga tider, flera maskiner, asynkron laddning och inga gissningar');
 })().catch(e=>{console.error(e);process.exit(1)});
