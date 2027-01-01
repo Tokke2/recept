@@ -35,6 +35,8 @@
     { re: /ägg|agg/i, andel: 0.76 }
   ];
   var NYCKEL = 'mk-hydr:' + decodeURIComponent(location.pathname.split('/').pop());
+  /* Ny grundmängd: gamla reglageval från 300 g får inte ersätta 350 g. */
+  if (document.body.hasAttribute('data-mk-pizza-hydr')) NYCKEL += ':v2';
 
   function ingTable() {
     var t = document.querySelector('.mk-ing2');
@@ -100,7 +102,7 @@
 
   function fmt(n) { return String(Math.round(n)); }
 
-  /* Pizzadegen har en uttrycklig definition och en verifierad originalmängd.
+  /* Pizzadegen har en uttrycklig definition och en angiven grundmängd.
      Håll ändringen lokal till detta recept och låt satsväljaren skala den. */
   function pizzaValjare(a, card, tbl) {
     var vatten = a.vattenTr;
