@@ -156,6 +156,16 @@
   }
 
   var PARK = [];   /* fylls i run() – markeraTestad slår upp typ/modellnamn här */
+  /* Exakt modellmatchning: aldrig dra slutsatser från enbart fabrikatet. */
+  function maskinExakt(namn) {
+    function norm(s) { return String(s || '').toLocaleLowerCase('sv').replace(/[^a-zåäö0-9]/g, ''); }
+    var n = norm(namn); if (!n) return null;
+    var matches = PARK.filter(function (p) {
+      return [p.namn, ((p.varumarke || '') + ' ' + (p.modellnamn || '')).trim()].some(function (x) { return norm(x) === n; });
+    });
+    return matches.length === 1 ? matches[0] : null;
+  }
+  window.__MK_MASKIN_EXAKT = function (namn) { var m = maskinExakt(namn); return m ? m.id : ''; };
   function parkInfo(id) {
     for (var i = 0; i < PARK.length; i++) if (PARK[i].id === id) return PARK[i];
     return null;
@@ -555,7 +565,8 @@
     var glaskat = (meta('kategori') || '').toLowerCase();   /* 🥤 receptets kategori */
     var known = mentioned();
     var machines = await loadMachines();
-    if (!machines.length) return;
+    /* Även om maskinregistret inte kan laddas visas verifieringsmetan
+       med råa id:n och utan gissningar om namn eller standardtider. */
 
     /* 🧪 TESTAD-MED-VILKEN? (användarens regel): finns FLERA maskiner
        av samma typ i parken (t.ex. 2 riskokare: Midea + Yum Asia) ska
@@ -575,7 +586,15 @@
              (m.modellnamn && known.indexOf(String(m.modellnamn).toLowerCase()) !== -1);
     }
     PARK = machines;
-    var testade = machines.filter(arKand);
+    var manTest = lasTestade();   /* Endast uttryckliga maskin- och variantverifieringar. */
+    function explicitVerifierad(m) {
+      return Object.keys(manTest).some(function (k) { return (k === m.id || k.indexOf(m.id + '#') === 0) && !!manTest[k]; });
+    }
+    var testade = machines.filter(function (m) { return arKand(m) || explicitVerifierad(m); })
+      .map(function (m, i) { return {m:m, i:i}; })
+      .sort(function (a,b) { return Number(explicitVerifierad(b.m)) - Number(explicitVerifierad(a.m)) || a.i-b.i; })
+      .map(function (x) { return x.m; });
+    window.dispatchEvent(new Event('mk-maskinpark-klar'));
     /* 🍞 BRÖDSIDA? (punkt 179) – namn/taggar/titel, köttbullar undantagna */
     var brodTxt = ((document.querySelector('meta[name="recept:namn"]') || {}).content || '') + ' ' +
       ((document.querySelector('meta[name="recept:taggar"]') || {}).content || '') + ' ' + document.title;
@@ -600,8 +619,50 @@
        (.mk-verifmask) städas alltid av buildCleanHtml.
        🧪-syskonpillen kräver samma verifiering (annars vore
        "Testad med denna" en osann utfästelse). */
-    var manTest = lasTestade();   /* ur recept:testad-metan */
     var receptVerifierad = !!document.querySelector('meta[name="recept:verifierad"]');
+
+    /* Visa bara uttryckligen registrerade maskinmoment överst i Gör så här.
+       Originalsteg och ordningsföljden mellan olika tillagningsmoment ändras
+       aldrig. Programtid är inte samma sak som en uppmätt recepttid. */
+    (function visaVerifieradeForst() {
+      if (document.getElementById('mk-verifierade-forst')) return;
+      var h2 = Array.prototype.find.call(document.querySelectorAll('.card h2'), function (h) { return /gör så här/i.test(h.textContent); });
+      var anchor = h2 || document.querySelector('body > header') || document.querySelector('header') || document.querySelector('h1');
+      if (!anchor || !anchor.parentNode) return;
+      var box=document.createElement('div'); box.id='mk-verifierade-forst'; box.className='no-print';
+      box.style.cssText='margin:10px 0 16px;padding:12px 15px;border:1px solid #b9d8c6;border-radius:10px;background:#f3faf5;font-size:.9rem;';
+      var title=document.createElement('strong'); title.textContent='✅ Verifierade maskiner och moment'; box.appendChild(title);
+      var entries=[];
+      testade.filter(explicitVerifierad).forEach(function(m) {
+        Object.keys(manTest).filter(function(k){return (k===m.id || k.indexOf(m.id+'#')===0) && manTest[k];}).forEach(function(k){entries.push({m:m,key:k,value:manTest[k]});});
+      });
+      Object.keys(manTest).filter(function(k){return !!manTest[k] && !entries.some(function(e){return e.key===k;});}).forEach(function(k){
+        var id=k.split('#')[0]; entries.push({m:{id:id,namn:id+' (finns inte i maskinregistret)'},key:k,value:manTest[k]});
+      });
+      if (!entries.length) { var none=document.createElement('div'); none.textContent='Ingen maskinspecifik verifiering är registrerad ännu.'; box.appendChild(none); }
+      entries.forEach(function(e){
+        var row=document.createElement('div'); row.style.cssText='margin-top:7px;';
+        var a=document.createElement('a'); a.href=(window.__MK_ROT || '../')+'maskindatabas.html#'+encodeURIComponent(e.m.id); a.textContent=e.m.namn || ((e.m.varumarke || '')+' '+(e.m.modellnamn || '')).trim(); a.style.fontWeight='700'; row.appendChild(a);
+        var variant=e.key.indexOf('#')>=0 ? e.key.split('#').slice(1).join('#') : '';
+        var text=(variant ? ' · '+({limpa:'Limpa',fralla:'Bitar'}[variant] || variant) : '')+' · '+e.value;
+        /* Bara om samma maskin OCH exakt samma programnummer är angivna kan
+           en separat standardtid visas. Den kallas aldrig testad tid. */
+        if (!/\b\d+(?:[:.,]\d+)?\s*(?:min(?:uter)?|h|tim(?:mar)?|s(?:ek(?:under)?)?)\b/i.test(e.value)) {
+          var nr=e.value.match(/^(?:program\s*)?(\d{1,2})(?:\.|\b)/i), metaEl=document.querySelector('meta[name="recept:maskiner"]'), standard='';
+          if (nr && metaEl) String(metaEl.content || '').split(' | ').some(function(seg){
+            var at=seg.indexOf('·'); if(at<0) return false;
+            var n=seg.slice(0,at).trim().replace(/^(?:Alternativ|Steg\s+\d+|[^:]+):\s*/i,'');
+            var m=maskinExakt(n), info=seg.slice(at+1).trim(), pn=info.match(/^(?:program\s*)?(\d{1,2})(?:\.|\b)/i);
+            if(!m || m.id!==e.m.id || !pn || pn[1]!==nr[1]) return false;
+            var t=info.match(/\b\d{1,2}:\d{2}\s*h\b|\b\d+\s*(?:min(?:uter)?|h|tim(?:mar)?)\b/i);
+            if(t) standard=t[0]; return !!standard;
+          });
+          text += standard ? ' · standardtid '+standard+' (inte uppmätt)' : ' · ingen tid registrerad';
+        }
+        row.appendChild(document.createTextNode(text)); box.appendChild(row);
+      });
+      anchor.parentNode.insertBefore(box,anchor.nextSibling);
+    })();
 
     /* 🔧 MASKIN-THUMBS ÖVER RECEPTET (användarens regel 2026-11-01:
        "visa thumb med länkar ovan receptet, ange att det är de
@@ -912,7 +973,7 @@
       /* 🏷️ typ i namnet – "Clatronic BBA 3774 (Bakmaskin)" (användarens regel) */
       name = window.__MK_MED_TYP ? window.__MK_MED_TYP(name || m.namn || m.id, m.typ) : name;
       /* hoppa över maskiner som redan står i receptet */
-      if (arKand(m)) return;
+      if (arKand(m) || explicitVerifierad(m)) return;
       /* 🥤 glass-/drink-maskin + receptkategori utanför glass/dryck?  */
       if (GLASS_TYPER.test(String(m.typ || '')) && glaskat && GLASS_KAT.indexOf(glaskat) === -1) return;
       var b = bestProgram(m, text);

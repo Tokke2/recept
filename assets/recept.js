@@ -430,6 +430,7 @@
   var idx = 0;
   var fontScale = saved.font || 1;
   var overlay = null, wakeLock = null, timerInt = null;
+  window.addEventListener('mk-maskinpark-klar', function () { if (overlay && idx === 0) render(); });
 
   /* ================== KNAPP ================== */
   /* Exponera kockläget för receptnav-verktygsraden */
@@ -481,6 +482,18 @@
     })();
   }
 
+  /* Matcha endast exakta kända modeller mot explicit maskinverifiering.
+     Listans ordning påverkar aldrig val, programbyte eller stegkopplingar. */
+  function maskinVerifiering(namn) {
+    var id = typeof window.__MK_MASKIN_EXAKT === 'function' ? window.__MK_MASKIN_EXAKT(namn) : '';
+    if (!id) return [];
+    var meta = document.querySelector('meta[name="recept:testad"]');
+    return String(meta ? meta.content : '').split('|').map(function (del) {
+      var i=del.indexOf(':'); return i>0 ? {key:del.slice(0,i).trim(), info:del.slice(i+1).trim()} : null;
+    }).filter(function (v) { return v && v.info && (v.key===id || v.key.indexOf(id+'#')===0); });
+  }
+  function verifieradeForst(a,b) { return Number(maskinVerifiering(b.namn).length>0)-Number(maskinVerifiering(a.namn).length>0); }
+
   /* 🔧 Maskinvalet är steg 1: flera valbara maskiner och read-only
      status per vald maskin. Stegkopplingar kan ändras längre ner. */
   function maskinValHtml() {
@@ -500,24 +513,28 @@
       }).join('');
     }
     if (!MK_META.prim.length && !MK_META.alt.length) {
-      var rm = reservMaskiner();
+      var rm = reservMaskiner().map(function(namn){return {namn:namn,kind:'prim'};}).sort(verifieradeForst);
       return '<div style="font-size:.85rem;opacity:.85;"><b>🔧 STEG 1:</b> Vilken maskin eller vilka maskiner använder du? Välj flera och koppla dem till stegen.</div>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' + rm.map(function (namn) {
-          var on = valdaMaskiner.indexOf(namn) !== -1;
-          return '<button class="cmMsk" data-kind="prim" data-m="' + escM(namn) + '" aria-pressed="' + on + '" style="' + mskB(on) + '">' + escM(namn) + (on ? ' ✓' : '') + '</button>';
-        }).join('') + '</div>' + kockTidStatusRad();
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' + rm.map(maskinKnapp).join('') + '</div>' + kockTidStatusRad();
     }
+    function maskinKnapp(p) {
+      var on=valdaMaskiner.indexOf(p.namn)!==-1, prov=maskinVerifiering(p.namn);
+      var label=prov.map(function(v){var variant=v.key.indexOf('#')>=0 ? v.key.split('#')[1] : ''; return (variant ? ({limpa:'Limpa',fralla:'Bitar'}[variant] || variant)+': ' : '')+v.info;}).join(' · ');
+      var pn=p.info && programUppgift(p.info), verified=prov.length && prov[0].info.match(/^(?:program\s*)?(\d{1,2})(?:\.|\b)/i);
+      if(prov.length && !/\b\d+(?:[:.,]\d+)?\s*(?:min(?:uter)?|h|tim(?:mar)?|s(?:ek(?:under)?)?)\b/i.test(prov[0].info)) {
+        label += pn && verified && pn.nr===verified[1] && pn.tid ? ' · standardtid '+pn.tid.label+' (inte uppmätt)' : ' · ingen tid registrerad';
+      }
+      return '<button class="cmMsk" data-kind="'+escM(p.kind)+'" data-m="'+escM(p.namn)+'" aria-pressed="'+on+'" style="'+mskB(on)+'">'+(prov.length?'✅ ':'')+escM(p.namn)+(on?' ✓':'')+(prov.length?'<span style="display:block;font-weight:400;">'+escM(label)+'</span>':'')+'</button>';
+    }
+    var ordnade=MK_META.prim.map(function(p){return {namn:p.namn,info:p.info,kind:'prim'};})
+      .concat(MK_META.alt.map(function(a){return {namn:a.namn,info:a.info,kind:'alt'};}))
+      .filter(function(p) {
+        if(p.kind!=='alt' || typeof window.__MK_MASKIN_EXAKT!=='function') return true;
+        var id=window.__MK_MASKIN_EXAKT(p.namn);
+        return !id || !MK_META.prim.some(function(prim){return window.__MK_MASKIN_EXAKT(prim.namn)===id;});
+      }).sort(verifieradeForst);
     return '<div style="font-size:.85rem;opacity:.85;margin-bottom:2px;"><b>🔧 STEG 1:</b> Vilken maskin eller vilka maskiner använder du? Välj flera vid behov. Kontrollera maskin och program vid varje steg; endast tydliga programuppgifter ändras automatiskt.</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-      MK_META.prim.map(function (p) {
-        var on = valdaMaskiner.indexOf(p.namn) !== -1;
-        return '<button class="cmMsk" data-kind="prim" data-m="' + escM(p.namn) + '" aria-pressed="' + on + '" style="' + mskB(on) + '">' + escM(p.namn) + (on ? ' ✓' : '') + '</button>';
-      }).join('') +
-      MK_META.alt.map(function (a) {
-        var on = valdaMaskiner.indexOf(a.namn) !== -1;
-        return '<button class="cmMsk" data-kind="alt" data-m="' + escM(a.namn) + '" aria-pressed="' + !!on + '" style="' + mskB(on) + '">' + escM(a.namn) + (on ? ' ✓' : '') + '</button>';
-      }).join('') +
-      '</div>' + kockTidStatusRad();
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' + ordnade.map(maskinKnapp).join('') + '</div>' + kockTidStatusRad();
   }
 
   /* ================== ÖPPNA/STÄNG ================== */
