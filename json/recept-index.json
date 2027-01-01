@@ -226,14 +226,6 @@
    "verif_datum": "2026-12-06"
   },
   {
-   "fil": "deg/pizzadeg-bakmaskin-4x250g.html",
-   "kategori": "deg",
-   "namn": "Pizzadeg – Bakmaskin",
-   "laggd": "2026-07-29",
-   "verifierad": true,
-   "verif_datum": "2026-12-06"
-  },
-  {
    "fil": "deg/pajdeg-i-bakmaskin.html",
    "kategori": "deg",
    "namn": "Pajdeg i bakmaskin",
@@ -254,6 +246,14 @@
    "kategori": "deg",
    "namn": "Proteinrik Biscoff-smuldeg för pizza – bakmaskinsanpassad",
    "laggd": "2026-08-01",
+   "verifierad": false,
+   "verif_datum": ""
+  },
+  {
+   "fil": "deg/pizzadeg-bakmaskin-4x250g.html",
+   "kategori": "deg",
+   "namn": "Pizzadeg – Bakmaskin",
+   "laggd": "2026-07-29",
    "verifierad": false,
    "verif_datum": ""
   },
