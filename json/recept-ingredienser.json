@@ -1,6 +1,6 @@
 {
  "_plats": "/json/recept-ingredienser.json  (byggs av bygg-ingredienser.py – ändra ALDRIG för hand)",
- "byggd": "2027-01-01 14:03",
+ "byggd": "2027-01-02 11:37",
  "antal": 43,
  "recept": [
   {
@@ -483,7 +483,7 @@
   },
   {
    "fil": "tillbehor/kokt-ris-i-riskokare-500-g-ris-1000-g-vatten.html",
-   "namn": "Kokt ris i riskokare – 500 g ris, 1000 g vatten",
+   "namn": "Kokt ris i riskokare – 250 g ris, 500 g vatten",
    "ings": [
     "💧 Vatten",
     "Ris Långkornigt",

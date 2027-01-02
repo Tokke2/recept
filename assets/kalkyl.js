@@ -32,7 +32,8 @@
   /* ---------- Mängd → gram ---------- */
   var UNITS = { g: 1, gram: 1, kg: 1000, l: 1000, liter: 1000, dl: 100, cl: 10, ml: 1, msk: 15, tsk: 5, krm: 1 };
   function toGrams(mangd, namn) {
-    var s = String(mangd).toLowerCase().replace(',', '.');
+    // Skalning formaterar tusental med svenskt mellanrum (t.ex. 1 000 g).
+    var s = String(mangd).toLowerCase().replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?:\D|$))/g, '$1').replace(',', '.');
     var m = s.match(/([\d.]+)\s*(kg|g|gram|dl|cl|ml|l|liter|msk|tsk|krm|st)\b/);
     if (!m) {
       var bare = s.match(/^([\d.]+)\s*$/);           /* "2" utan enhet = st */
