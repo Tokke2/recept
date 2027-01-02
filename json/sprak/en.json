@@ -4841,7 +4841,13 @@
   "⚠️ PIN-koden kunde inte sparas – den gamla gäller fortfarande. Prova igen.": "⚠️ The PIN could not be saved - the old one is still valid. Try again.",
   "🍕 Pizzadeg – Bakmaskin 4 × cirka 254 g": "🍕 Pizza dough – Baking machine 4 × about 254 g",
   "🍕 Pizzadeg – Bakmaskin 4 × cirka 254 g – Clatronic BBA 3774 & KLAIF Pizzaugn | Mitt Maskinkök": "🍕 Pizza dough – Baking machine 4 × approx. 254 g – Clatronic BBA 3774 & KLAIF Pizza oven | My Machine Kitchen",
-  "🍞 Snabb limpa – Bakmaskin – Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🍞 Quick loaf - Baking machine - Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | My Machine Kitchen"
+  "🍞 Snabb limpa – Bakmaskin – Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🍞 Quick loaf - Baking machine - Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | My Machine Kitchen",
+  "Den här ändrade satsen behöver provlagas.": "This modified batch needs to be proofread.",
+  "Långkornigt ris i riskokare: 250 g ris, 500 g vatten och 5 g salt. En bas till grytor, wok eller andra rätter.": "Long grain rice in a rice cooker: 250 g rice, 500 g water and 5 g salt. A base for casseroles, woks or other dishes.",
+  "💡 250 g torrt ris ger uppskattningsvis cirka 600 g kokt ris, men mängden kan variera. Fyll aldrig riskokaren över maxmarkeringen. Kyl överblivet ris snabbt och förvara det i kylskåp.": "💡 250 g of dry rice gives an estimated 600 g of cooked rice, but the amount may vary. Never fill the rice cooker above the maximum mark. Cool leftover rice quickly and store in the refrigerator.",
+  "🥩 Kokt ris i riskokare – 250 g ris, 500 g vatten": "🥩 Cooked rice in a rice cooker - 250 g rice, 500 g water",
+  "🥩 Kokt ris i riskokare – 250 g ris, 500 g vatten – Recept": "🥩 Cooked rice in a rice cooker - 250 g rice, 500 g water - Recipe",
+  "🥩 Kokt ris i riskokare – 250 g ris, 500 g vatten – Yum Asia YUM-EN15EU (Sakura) & Midea MB-FS5017 | Mitt Maskinkök": "🥩 Cooked rice in rice cooker - 250g rice, 500g water - Yum Asia YUM-EN15EU (Sakura) & Midea MB-FS5017 | My Machine Kitchen"
  },
  "monster": {
   "Steg {1} av {2}": "Step {1} of {2}",
@@ -4851,7 +4857,7 @@
   "Sök recept... (t.ex. kaka, ananas, fika)": "Search recipes... (e.g. cake, pineapple)",
   "🔍 Sök recept... (t.ex. kaka, ananas, fika)": "🔍 Search recipes... (e.g. cake, pineapple)"
  },
- "_auto_genererade": 4839,
+ "_auto_genererade": 4846,
  "_handfixade": [
   "(programstandard 25 min – förläng). Täck med folie första halvan så toppen inte bränns. Sticktest!",
   "5-lagers keramisk Ninja-innerskål 2 mm",
@@ -4894,5 +4900,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2027-01-01"
+ "_senast_robot": "2027-01-02"
 }

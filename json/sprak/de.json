@@ -4993,14 +4993,20 @@
   "⚠️ PIN-koden kunde inte sparas – den gamla gäller fortfarande. Prova igen.": "⚠️ Die PIN konnte nicht gespeichert werden – die alte ist weiterhin gültig. Versuchen Sie es erneut.",
   "🍕 Pizzadeg – Bakmaskin 4 × cirka 254 g": "🍕 Pizzateig – Backmaschine 4 × ca. 254 g",
   "🍕 Pizzadeg – Bakmaskin 4 × cirka 254 g – Clatronic BBA 3774 & KLAIF Pizzaugn | Mitt Maskinkök": "🍕 Pizzateig – Backmaschine 4 × ca. 254 g – Clatronic BBA 3774 & KLAIF Pizzaofen | Meine Maschinenküche",
-  "🍞 Snabb limpa – Bakmaskin – Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🍞 Schneller Laib – Backmaschine – Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | Meine Maschinenküche"
+  "🍞 Snabb limpa – Bakmaskin – Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | Mitt Maskinkök": "🍞 Schneller Laib – Backmaschine – Tefal Pain & Delices PF240E & COSORI CAF-TF101S (Dual Blaze TwinFry) | Meine Maschinenküche",
+  "Den här ändrade satsen behöver provlagas.": "Dieser geänderte Stapel muss Korrektur gelesen werden.",
+  "Långkornigt ris i riskokare: 250 g ris, 500 g vatten och 5 g salt. En bas till grytor, wok eller andra rätter.": "Langkornreis im Reiskocher: 250 g Reis, 500 g Wasser und 5 g Salz. Eine Basis für Aufläufe, Woks oder andere Gerichte.",
+  "💡 250 g torrt ris ger uppskattningsvis cirka 600 g kokt ris, men mängden kan variera. Fyll aldrig riskokaren över maxmarkeringen. Kyl överblivet ris snabbt och förvara det i kylskåp.": "💡 250 g Trockenreis ergeben schätzungsweise 600 g gekochten Reis, die Menge kann jedoch variieren. Füllen Sie den Reiskocher niemals über die Maximalmarkierung hinaus. Restreis schnell abkühlen lassen und im Kühlschrank aufbewahren.",
+  "🥩 Kokt ris i riskokare – 250 g ris, 500 g vatten": "🥩 Gekochter Reis im Reiskocher – 250 g Reis, 500 g Wasser",
+  "🥩 Kokt ris i riskokare – 250 g ris, 500 g vatten – Recept": "🥩 Gekochter Reis im Reiskocher – 250 g Reis, 500 g Wasser – Rezept",
+  "🥩 Kokt ris i riskokare – 250 g ris, 500 g vatten – Yum Asia YUM-EN15EU (Sakura) & Midea MB-FS5017 | Mitt Maskinkök": "🥩 Gekochter Reis im Reiskocher – 250 g Reis, 500 g Wasser – Yum Asia YUM-EN15EU (Sakura) & Midea MB-FS5017 | Meine Maschinenküche"
  },
  "monster": {
   "Steg {1} av {2}": "Schritt {1} von {2}",
   "{1} program": "{1} Programme",
   "~{1} kr": "~{1} SEK"
  },
- "_auto_genererade": 4991,
+ "_auto_genererade": 4998,
  "_handfixade": [
   "Auto",
   "A–Ö",
@@ -5032,5 +5038,5 @@
   "📔 E-kokboken",
   "🔍 Sök i fliken..."
  ],
- "_senast_robot": "2027-01-01"
+ "_senast_robot": "2027-01-02"
 }
