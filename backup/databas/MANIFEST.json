@@ -38,9 +38,9 @@
    "sha256": "fa4d192db5483fa2a1b25de47667072336520a0549a3a33a6692de7893210043"
   },
   {
-   "byte": 11391,
+   "byte": 11390,
    "fil": "galleri.json",
-   "sha256": "f68b505fce10bb7e58fc3450283f438c23c04be5584a92e034a0104307912f20"
+   "sha256": "e2739996b98a2d9920816fd503f5c7c9cacdba6b1aca3f106653a19dadc72917"
   },
   {
    "byte": 3105,
@@ -73,9 +73,9 @@
    "sha256": "529870d9375434d35e00731dafde2f640b008d59085600aad03d602b2096d62d"
   },
   {
-   "byte": 13735,
+   "byte": 13733,
    "fil": "maskin-recept.json",
-   "sha256": "bded88a6ceada8820f7854d545ab5665148c5b25d3a713584b912232c8a011dd"
+   "sha256": "6e6fbfcc62d8b4f8dd3688e8cb26bc7c53ba323f3eea634526e2602061e43e3a"
   },
   {
    "byte": 1729,
@@ -208,14 +208,14 @@
    "sha256": "1fc72e137cfac9b4850637bf0a510766fb213c7d6881cbeddfffa2eac18e7ba8"
   },
   {
-   "byte": 9715,
+   "byte": 9714,
    "fil": "recept-index.json",
-   "sha256": "720454496c9d49da671a69d2241aa23bb89c4d43db0c6018d7345f9ad1758acc"
+   "sha256": "8224de3d153da8a1d349a70e44b815f57366c26c5cea51e670211917f812df0a"
   },
   {
-   "byte": 13048,
+   "byte": 13047,
    "fil": "recept-ingredienser.json",
-   "sha256": "c7c3bbb58c71bccff254de72f0d220212f99e26d916191dccbd16cd850bec2be"
+   "sha256": "9e9fb15c56ed11e749709e6d475b66d77b362cfc033f3aae9146213ed08e30fc"
   },
   {
    "byte": 222,
@@ -228,24 +228,24 @@
    "sha256": "00597643fa8085d122056533b6d595bb9c0a6a25d2e0eb7a705d7ac9f1febdfc"
   },
   {
-   "byte": 32428,
+   "byte": 32392,
    "fil": "some-utkast.json",
-   "sha256": "ff28fa38bc9ac51d24a7e51eb08c14187520fbdd89cf93b2b792a0640004bf81"
+   "sha256": "c356adf6ca0f933e346fa1c0d662f0e0bf67090dc15faba3afd3a6cefcf4cec3"
   },
   {
-   "byte": 656065,
+   "byte": 677287,
    "fil": "sprak/de.json",
-   "sha256": "86d8646ef0e76febf5996ecb7498cf529287c449aa9be25b9f2542543c3dccf7"
+   "sha256": "9efda60c9b37b10b4ae213678a7d4eb3472fad277f0fbd787b840808264fc29e"
   },
   {
-   "byte": 608204,
+   "byte": 628155,
    "fil": "sprak/en.json",
-   "sha256": "c1a10de70963db64e4b94ab2e19fa500493bcf3c1da58f17301bde6d38ef422a"
+   "sha256": "4dda67b7866ad1b8c339fb84195ea0274b9c870aa9f6e2b0f723e36de7a3f37c"
   },
   {
-   "byte": 8309,
+   "byte": 8976,
    "fil": "sprak/granskning.json",
-   "sha256": "3dad7c2c02780870c8dfc5b34d06b38ee58edce6f7cd521edb6bc8ada8490787"
+   "sha256": "c1509bd1de5db7febbf75dba65dfe059a4b72e3a521212998f8bab3324ed585e"
   },
   {
    "byte": 696,
@@ -264,5 +264,5 @@
   }
  ],
  "kalla": "json/",
- "totalt_byte": 1501533
+ "totalt_byte": 1543332
 }
