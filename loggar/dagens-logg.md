@@ -1,6 +1,6 @@
-<!-- LOGGDAG: 2027-01-01 · FIL: dagens-logg.md · robotägd, roteras av loggroboten -->
-# 📔 Dagens logg – 2027-01-01
+<!-- LOGGDAG: 2027-01-02 · FIL: dagens-logg.md · robotägd, roteras av loggroboten -->
+# 📔 Dagens logg – 2027-01-02
 
 Allmänna händelser på sajten: loggkörningar, pushes, Pages-byggen,
-underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2026-12-31/.
-- 11:56 · push: loggkörning · senaste commit: 352c254 Merge pull request #90 from Tokke2/arena/b66fbdb3-recept
+underhåll. Tider i UTC. Igårdagens fil finns i arkiv/2027-01-01/.
+- 11:37 · push: loggkörning · senaste commit: f293ede Merge pull request #104 from Tokke2/arena/e80c0f8f-recept
