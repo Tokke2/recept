@@ -119,7 +119,7 @@
     document.querySelectorAll('.mk-ing2 tr[data-namn]').forEach(function (tr) {
       var namn = tr.getAttribute('data-namn');
       var matt = (tr.querySelector('.matt') || {}).textContent || tr.getAttribute('data-mangd') || '';
-      var m = String(matt).replace(',', '.').match(/([\d.]+)\s*(kg|g|l|dl|cl|ml)\b/i);
+      var m = String(matt).replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?:\D|$))/g, '$1').replace(',', '.').match(/([\d.]+)\s*(kg|g|l|dl|cl|ml)\b/i);
       if (!m) return;
       var tal = parseFloat(m[1]);
       var enhet = m[2].toLowerCase();
